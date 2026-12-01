@@ -41,8 +41,8 @@
   { "type": "item", "id": "gloves_of_copper", "name": "Gloves of Copper", "kind": "gauntlets", "cost": 6000, "currency": "gold", "weight": 1, "modifiers": [ { "stat": "ac", "value": "-1" } ] },
   { "type": "item", "id": "gloves_of_silver", "name": "Gloves of Silver", "kind": "gauntlets", "cost": 60000, "currency": "gold", "weight": 1, "modifiers": [ { "stat": "ac", "value": "-3" } ] },
   { "type": "item", "id": "ring_of_porfic", "name": "Ring of Porfic", "unknown_name": "?Ring", "kind": "accessory", "cost": 10000, "currency": "gold", "weight": 0, "modifiers": [ { "stat": "ac", "value": "-2" } ] },
-  { "type": "item", "id": "ring_of_healing", "name": "Ring of Healing", "unknown_name": "?Ring", "kind": "accessory", "cost": 30000, "currency": "gold", "weight": 0, "modifiers": [ { "stat": "save_bonus", "value": "1" } ] },
-  { "type": "item", "id": "deadly_ring", "name": "Deadly Ring", "unknown_name": "?Ring", "kind": "accessory", "cost": 50000, "currency": "gold", "weight": 0, "cursed": true, "modifiers": [ { "stat": "ac", "value": "3" } ] },
+  { "type": "item", "id": "ring_of_healing", "name": "Ring of Healing", "unknown_name": "?Ring", "kind": "accessory", "cost": 30000, "currency": "gold", "weight": 0, "modifiers": [ { "stat": "save_bonus", "value": "1" } ], "each_step": [ { "op": "heal", "track": "hit_points", "amount": "1" } ] },
+  { "type": "item", "id": "deadly_ring", "name": "Deadly Ring", "unknown_name": "?Ring", "kind": "accessory", "cost": 50000, "currency": "gold", "weight": 0, "cursed": true, "modifiers": [ { "stat": "ac", "value": "3" } ], "each_step": [ { "op": "damage", "track": "hit_points", "amount": "3" } ] },
   { "type": "item", "id": "armour_of_cursed_minus_2", "name": "Armour -2 (Cursed)", "unknown_name": "?Armour", "kind": "armour", "cost": 1000, "currency": "gold", "weight": 8, "cursed": true, "modifiers": [ { "stat": "ac", "value": "2" } ] },
 
   {

@@ -8,12 +8,12 @@ Coordinates:
 - Rusty Tales AreaMap uses x in 0..19 (west -> east) and y in 0..19 (north -> south),
   so tales_y = 19 - sorcery_y.
 
-Baseline approximation notes (upgraded as rusty-goldbox #11298 lands):
-- Outer perimeter edges are closed walls (toroidal wrap-around awaits #11298).
-- One-way doors (5, 8) map to ordinary doors (DD/D); one-way hidden doors (6, 9)
-  and secret walls/doors (4, 13, 29) map to secret doors (SS/S); one-way walls (7, 10)
-  map to secret doors (SS/S) so passages stay traversable until native one-way edges land.
-- Darkness, anti-magic, and spinners are reported for COVER_NOTES.md and future #11298 use.
+Native #11298 topology mapping:
+- Toroidal wrap-around (`"wrap": true`) keeps open outer-perimeter edges open.
+- One-way edges (Grid Cartographer codes 5/6/7 = exiting north/west; 8/9/10 = exiting
+  south/east) emit native Rusty Tales directional edges (`^^`, `vv`, `<`, `>`).
+- Secret walls/doors (4, 13, 29) emit `SS`/`S`; ordinary/locked doors (2, 3, 12, 33) emit `DD`/`D`.
+- Darkness, anti-magic, and spinner coordinates are emitted for area `cells`.
 """
 
 from __future__ import annotations
@@ -57,10 +57,14 @@ def edge_code_to_tales(code: int, horizontal: bool) -> str:
         return "  " if horizontal else " "
     if code == 1:
         return "--" if horizontal else "|"
-    if code in (2, 3, 5, 8, 12, 33):
+    if code in (2, 3, 12, 33):
         return "DD" if horizontal else "D"
-    if code in (4, 6, 7, 9, 10, 13, 29):
+    if code in (4, 13, 29):
         return "SS" if horizontal else "S"
+    if code in (5, 6, 7):
+        return "^^" if horizontal else "<"
+    if code in (8, 9, 10):
+        return "vv" if horizontal else ">"
     return "--" if horizontal else "|"
 
 
@@ -92,11 +96,15 @@ def convert_floor(floor: dict) -> dict:
     stats = {
         "darkness_cells": 0,
         "antimagic_cells": 0,
+        "spinner_cells": 0,
         "rock_cells": 0,
         "one_way_edges": 0,
-        "wrap_openings_closed": 0,
+        "wrap_openings": 0,
         "secret_edges": 0,
         "locked_edges": [],
+        "darkness": [],
+        "antimagic": [],
+        "spinners": [],
         "markers": [],
         "notes": [],
     }
@@ -107,44 +115,38 @@ def convert_floor(floor: dict) -> dict:
         h_parts = ["+"]
         for tx in range(width):
             raw = get_b(tx, sy + 1)
-            if ty == 0:
-                if raw == 0:
-                    stats["wrap_openings_closed"] += 1
-                h_parts.append("--+")
-            else:
-                if raw in (5, 6, 7, 8, 9, 10):
-                    stats["one_way_edges"] += 1
-                if raw == 3:
-                    stats["locked_edges"].append({"at": [tx, ty], "facing": "north"})
-                seg = edge_code_to_tales(raw, horizontal=True)
-                if seg == "SS":
-                    stats["secret_edges"] += 1
-                h_parts.append(seg + "+")
+            if ty == 0 and raw != 1:
+                stats["wrap_openings"] += 1
+            if raw in (5, 6, 7, 8, 9, 10):
+                stats["one_way_edges"] += 1
+            if raw == 3:
+                stats["locked_edges"].append({"at": [tx, ty], "facing": "north"})
+            seg = edge_code_to_tales(raw, horizontal=True)
+            if seg == "SS":
+                stats["secret_edges"] += 1
+            h_parts.append(seg + "+")
         lines.append("".join(h_parts))
 
         # Vertical edges of row ty
         v_parts = []
         for tx in range(width):
             raw_w = get_r(tx - 1, sy)
-            if tx == 0:
-                if raw_w == 0:
-                    stats["wrap_openings_closed"] += 1
-                v_parts.append("|")
-            else:
-                if raw_w in (5, 6, 7, 8, 9, 10):
-                    stats["one_way_edges"] += 1
-                if raw_w == 3:
-                    stats["locked_edges"].append({"at": [tx, ty], "facing": "west"})
-                seg = edge_code_to_tales(raw_w, horizontal=False)
-                if seg == "S":
-                    stats["secret_edges"] += 1
-                v_parts.append(seg)
+            if tx == 0 and raw_w != 1:
+                stats["wrap_openings"] += 1
+            if raw_w in (5, 6, 7, 8, 9, 10):
+                stats["one_way_edges"] += 1
+            if raw_w == 3:
+                stats["locked_edges"].append({"at": [tx, ty], "facing": "west"})
+            seg = edge_code_to_tales(raw_w, horizontal=False)
+            if seg == "S":
+                stats["secret_edges"] += 1
+            v_parts.append(seg)
             v_parts.append("  ")
         # Far east boundary
         raw_e = get_r(width - 1, sy)
-        if raw_e == 0:
-            stats["wrap_openings_closed"] += 1
-        v_parts.append("|")
+        if raw_e != 1:
+            stats["wrap_openings"] += 1
+        v_parts.append(edge_code_to_tales(raw_e, horizontal=False))
         lines.append("".join(v_parts))
 
         # Inspect cell metadata
@@ -152,12 +154,17 @@ def convert_floor(floor: dict) -> dict:
             td = cells.get((tx, sy), {})
             if td.get("d") == "1":
                 stats["darkness_cells"] += 1
+                stats["darkness"].append([tx, ty])
             t_code = int(td.get("t", 0))
             if t_code == 34:
                 stats["antimagic_cells"] += 1
+                stats["antimagic"].append([tx, ty])
             elif t_code == 35:
                 stats["rock_cells"] += 1
             m_code = int(td.get("m", 0))
+            if m_code == 11:
+                stats["spinner_cells"] += 1
+                stats["spinners"].append([tx, ty])
             if m_code in MARKER_NAMES:
                 stats["markers"].append(
                     {
@@ -171,9 +178,9 @@ def convert_floor(floor: dict) -> dict:
     b_parts = ["+"]
     for tx in range(width):
         raw = get_b(tx, 0)
-        if raw == 0:
-            stats["wrap_openings_closed"] += 1
-        b_parts.append("--+")
+        if raw != 1:
+            stats["wrap_openings"] += 1
+        b_parts.append(edge_code_to_tales(raw, horizontal=True) + "+")
     lines.append("".join(b_parts))
 
     for n in floor.get("notes", []):
@@ -231,8 +238,9 @@ def main() -> int:
             st = res["stats"]
             print(
                 f"dark={st['darkness_cells']} antimagic={st['antimagic_cells']} "
-                f"one_way={st['one_way_edges']} secret={st['secret_edges']} "
-                f"wrap_closed={st['wrap_openings_closed']} locked={len(st['locked_edges'])}"
+                f"spinners={st['spinner_cells']} one_way={st['one_way_edges']} "
+                f"secret={st['secret_edges']} wrap_open={st['wrap_openings']} "
+                f"locked={len(st['locked_edges'])}"
             )
             print("Markers:")
             for m in st["markers"]:

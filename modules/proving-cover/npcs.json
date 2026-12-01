@@ -378,6 +378,7 @@
         "proving-rules:potion_of_dios"
       ],
       "spells": [
+        "proving-rules:milwa",
         "proving-rules:dios",
         "proving-rules:badios",
         "proving-rules:kalki"

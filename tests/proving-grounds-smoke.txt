@@ -76,6 +76,6 @@ south
 choose 2
 north
 north
-identify 3
+identify 1
 leave
 status

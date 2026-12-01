@@ -175,6 +175,24 @@
 
   {
     "type": "spell",
+    "id": "milwa",
+    "name": "Milwa (Light)",
+    "lists": { "priest": 1, "bishop": 1, "lord": 1 },
+    "range": "Party",
+    "duration": "30 steps",
+    "area": "All allies",
+    "casting_time": "Field",
+    "cost": { "divine_1": "1" },
+    "field": {
+      "target": "party",
+      "duration_steps": "30",
+      "operations": [ { "op": "apply_condition", "condition": "light_aura" } ],
+      "text": "A soft silver lantern-glow blooms around the party, piercing maze darkness."
+    },
+    "description": "Illuminates dark dungeon corridors for 30 steps."
+  },
+  {
+    "type": "spell",
     "id": "dios",
     "name": "Dios (Heal)",
     "lists": { "priest": 1, "bishop": 1, "lord": 1 },
@@ -254,6 +272,24 @@
     "cost": { "divine_2": "1" },
     "effect": { "action": "spell_paralyze" },
     "description": "Freezes enemies in place, paralyzing them."
+  },
+  {
+    "type": "spell",
+    "id": "lomilwa",
+    "name": "Lomilwa (More Light)",
+    "lists": { "priest": 3, "bishop": 3, "lord": 3 },
+    "range": "Party",
+    "duration": "120 steps",
+    "area": "All allies",
+    "casting_time": "Field",
+    "cost": { "divine_3": "1" },
+    "field": {
+      "target": "party",
+      "duration_steps": "120",
+      "operations": [ { "op": "apply_condition", "condition": "light_aura" } ],
+      "text": "Bright white light radiates from the party, banishing the labyrinth's dark zones."
+    },
+    "description": "Illuminates dark dungeon corridors for 120 steps."
   },
   {
     "type": "spell",

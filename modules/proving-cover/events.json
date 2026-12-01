@@ -254,17 +254,9 @@
     "text": "Chiseled into the stone alcove: \"To test the curiosity of delvers, this shaft opens nowhere on the second tier. Take the stairs to earn the Bear, the Frog, and the Gold.\""
   },
 
-  { "type": "event", "id": "f1_wrap_n_to_s", "kind": "teleport", "area": "floor1", "entry": "wrap_south" },
-  { "type": "event", "id": "f1_wrap_s_to_n", "kind": "teleport", "area": "floor1", "entry": "wrap_north" },
   { "type": "event", "id": "f1_chute_teleport", "kind": "teleport", "area": "floor1", "entry": "teleport_dest", "next": "f1_chute_msg" },
   { "type": "event", "id": "f1_chute_msg", "kind": "text", "text": "The flagstones flash with cold violet light—when your eyes clear, the corridors have shifted around you!" },
 
-  { "type": "event", "id": "f2_wrap_17_w", "kind": "teleport", "area": "floor2", "entry": "wrap_17_east" },
-  { "type": "event", "id": "f2_wrap_17_e", "kind": "teleport", "area": "floor2", "entry": "wrap_17_west" },
-  { "type": "event", "id": "f2_wrap_16_w", "kind": "teleport", "area": "floor2", "entry": "wrap_16_east" },
-  { "type": "event", "id": "f2_wrap_16_e", "kind": "teleport", "area": "floor2", "entry": "wrap_16_west" },
-  { "type": "event", "id": "f2_wrap_9_w", "kind": "teleport", "area": "floor2", "entry": "wrap_9_east" },
-  { "type": "event", "id": "f2_wrap_9_e", "kind": "teleport", "area": "floor2", "entry": "wrap_9_west" },
 
   {
     "type": "event",
