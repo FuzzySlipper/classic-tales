@@ -1,6 +1,8 @@
 # Proving Grounds in a Minor Key — Deterministic Smoke Playtest
 # Covers: Castle Shop -> Maze Floor 1 -> Combat & Loot -> Floor 2 -> Return -> Inn Rest & Status
 status
+reorder 1 2
+reorder 1 2
 west
 north
 buy 15
@@ -11,7 +13,7 @@ cast 6 dumapic
 north
 north
 north
-cast 4 dios 6
+cast 4 milwa
 north
 north
 north
@@ -76,6 +78,6 @@ south
 choose 2
 north
 north
-identify 1
+identify 2
 leave
 status

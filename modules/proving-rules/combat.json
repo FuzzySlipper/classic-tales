@@ -13,7 +13,8 @@
     "budget": [ { "id": "action", "per_turn": 1 } ],
     "track": "hit_points",
     "defeated": "self.hit_points <= 0 or self.condition.stoned or self.condition.dead",
-    "presentation": "first_person"
+    "presentation": "first_person",
+    "front_row_size": 3
   },
 
   {
@@ -236,6 +237,8 @@
     "name": "Fight",
     "cost": { "action": 1 },
     "target": "enemy",
+    "available": "self.row == 1",
+    "valid_target": "target.row == 1",
     "portions": "use.attacks",
     "parameters": ["damage", "attacks", "hit_bonus"],
     "check": "melee_hit",
@@ -251,6 +254,8 @@
     "name": "Strike",
     "cost": { "action": 1 },
     "target": "enemy",
+    "available": "self.row == 1",
+    "valid_target": "target.row == 1",
     "parameters": ["damage"],
     "check": "melee_hit",
     "outcomes": {
@@ -332,13 +337,76 @@
   },
   {
     "type": "action",
+    "id": "spell_damage_group",
+    "name": "Cast Group Blast",
+    "cost": { "action": 1 },
+    "target": "enemy_group",
+    "available": "not self.condition.silenced",
+    "parameters": ["damage"],
+    "score": "13",
+    "always": [
+      {
+        "op": "check",
+        "check": "save_spell",
+        "by": "target",
+        "outcomes": {
+          "success": [ { "op": "damage", "amount": "max(1, floor(use.damage / 2))", "damage_type": "magic" } ],
+          "failure": [ { "op": "damage", "amount": "use.damage", "damage_type": "magic" } ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_fire_group",
+    "name": "Cast Group Fire",
+    "cost": { "action": 1 },
+    "target": "enemy_group",
+    "available": "not self.condition.silenced",
+    "parameters": ["damage"],
+    "score": "14",
+    "always": [
+      {
+        "op": "check",
+        "check": "save_spell",
+        "by": "target",
+        "outcomes": {
+          "success": [ { "op": "damage", "amount": "max(1, floor(use.damage / 2))", "damage_type": "fire" } ],
+          "failure": [ { "op": "damage", "amount": "use.damage", "damage_type": "fire" } ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_cold_group",
+    "name": "Cast Group Frost",
+    "cost": { "action": 1 },
+    "target": "enemy_group",
+    "available": "not self.condition.silenced",
+    "parameters": ["damage"],
+    "score": "14",
+    "always": [
+      {
+        "op": "check",
+        "check": "save_spell",
+        "by": "target",
+        "outcomes": {
+          "success": [ { "op": "damage", "amount": "max(1, floor(use.damage / 2))", "damage_type": "cold" } ],
+          "failure": [ { "op": "damage", "amount": "use.damage", "damage_type": "cold" } ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "action",
     "id": "spell_damage_all",
     "name": "Cast Area Spell",
     "cost": { "action": 1 },
     "target": "all_enemies",
     "available": "not self.condition.silenced",
     "parameters": ["damage"],
-    "score": "14",
+    "score": "16",
     "always": [
       {
         "op": "check",
@@ -398,7 +466,7 @@
     "id": "spell_sleep",
     "name": "Cast Katino",
     "cost": { "action": 1 },
-    "target": "all_enemies",
+    "target": "enemy_group",
     "available": "not self.condition.silenced",
     "valid_target": "not target.condition.asleep",
     "score": "12",
@@ -418,7 +486,7 @@
     "id": "spell_silence",
     "name": "Cast Montino",
     "cost": { "action": 1 },
-    "target": "all_enemies",
+    "target": "enemy_group",
     "available": "not self.condition.silenced",
     "valid_target": "not target.condition.silenced",
     "score": "9",
@@ -438,7 +506,7 @@
     "id": "spell_fear",
     "name": "Cast Morlis",
     "cost": { "action": 1 },
-    "target": "all_enemies",
+    "target": "enemy_group",
     "available": "not self.condition.silenced",
     "valid_target": "not target.condition.afraid",
     "score": "8",
@@ -458,7 +526,7 @@
     "id": "spell_paralyze",
     "name": "Cast Manifo",
     "cost": { "action": 1 },
-    "target": "all_enemies",
+    "target": "enemy_group",
     "available": "not self.condition.silenced",
     "valid_target": "not target.condition.paralyzed",
     "score": "11",
@@ -478,13 +546,32 @@
     "id": "spell_darken",
     "name": "Cast Dilto",
     "cost": { "action": 1 },
-    "target": "all_enemies",
+    "target": "enemy_group",
     "available": "not self.condition.silenced",
     "valid_target": "not target.condition.dilto_darkened",
     "score": "7",
     "always": [
       { "op": "apply_condition", "condition": "dilto_darkened", "rounds": "6" }
     ]
+  },
+  {
+    "type": "action",
+    "id": "spell_latumapic",
+    "name": "Cast Latumapic",
+    "cost": { "action": 1 },
+    "target": "self",
+    "available": "not self.condition.silenced",
+    "score": "5",
+    "always": [ { "op": "identify_enemies", "scope": "all" } ]
+  },
+  {
+    "type": "action",
+    "id": "bishop_identify_foe",
+    "name": "Identify Group",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "score": "-6",
+    "always": [ { "op": "identify_enemies", "scope": "group" } ]
   },
   {
     "type": "action",
@@ -594,6 +681,8 @@
     "name": "Attack",
     "cost": { "action": 1 },
     "target": "enemy",
+    "available": "self.row == 1",
+    "valid_target": "target.row == 1",
     "portions": "use.attacks",
     "parameters": ["damage", "attacks"],
     "check": "melee_hit",
@@ -608,6 +697,8 @@
     "name": "Venomous Strike",
     "cost": { "action": 1 },
     "target": "enemy",
+    "available": "self.row == 1",
+    "valid_target": "target.row == 1",
     "portions": "use.attacks",
     "parameters": ["damage", "attacks"],
     "check": "melee_hit",
@@ -635,6 +726,8 @@
     "name": "Numbling Touch",
     "cost": { "action": 1 },
     "target": "enemy",
+    "available": "self.row == 1",
+    "valid_target": "target.row == 1",
     "portions": "use.attacks",
     "parameters": ["damage", "attacks"],
     "check": "melee_hit",
@@ -655,6 +748,36 @@
         }
       ]
     }
+  },
+  {
+    "type": "action",
+    "id": "monster_call_orc",
+    "name": "Call Reinforcements",
+    "cost": { "action": 1 },
+    "target": "self",
+    "available": "combat.round == 2 and self.hit_points <= 2",
+    "score": "6",
+    "always": [ { "op": "summon", "monster": "orc", "count": "1d2", "chance": "0.35", "group": "same" } ]
+  },
+  {
+    "type": "action",
+    "id": "monster_call_kobold",
+    "name": "Call Reinforcements",
+    "cost": { "action": 1 },
+    "target": "self",
+    "available": "combat.round == 2 and self.hit_points <= 3",
+    "score": "6",
+    "always": [ { "op": "summon", "monster": "kobold", "count": "1d2", "chance": "0.35", "group": "same" } ]
+  },
+  {
+    "type": "action",
+    "id": "monster_call_creeping_coin",
+    "name": "Call Reinforcements",
+    "cost": { "action": 1 },
+    "target": "self",
+    "available": "combat.round == 1",
+    "score": "10",
+    "always": [ { "op": "summon", "monster": "creeping_coin", "count": "1d2", "chance": "0.5", "group": "same" } ]
   },
   {
     "type": "action",

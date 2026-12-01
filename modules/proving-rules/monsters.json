@@ -24,7 +24,8 @@
     "xp": 55,
     "tags": [
       "animal"
-    ]
+    ],
+    "unknown_name": "Slime"
   },
   {
     "type": "monster",
@@ -46,12 +47,22 @@
         "name": "rusty blade",
         "damage": "1d4",
         "attacks": "1"
+      },
+      {
+        "action": "monster_call_orc"
       }
     ],
     "xp": 235,
     "tags": [
       "fighter"
-    ]
+    ],
+    "unknown_name": "Small Humanoid",
+    "partner": {
+      "monster": "kobold",
+      "count": "1d2",
+      "chance": 0.25,
+      "row": 2
+    }
   },
   {
     "type": "monster",
@@ -73,12 +84,22 @@
         "name": "jagged spear",
         "damage": "1d2 + 1",
         "attacks": "2"
+      },
+      {
+        "action": "monster_call_kobold"
       }
     ],
     "xp": 415,
     "tags": [
       "fighter"
-    ]
+    ],
+    "unknown_name": "Small Humanoid",
+    "partner": {
+      "monster": "undead_kobold",
+      "count": "1",
+      "chance": 0.25,
+      "row": 2
+    }
   },
   {
     "type": "monster",
@@ -115,7 +136,8 @@
         "damage_type": "sacred",
         "multiplier": "1.5"
       }
-    ]
+    ],
+    "unknown_name": "Skeleton"
   },
   {
     "type": "monster",
@@ -142,7 +164,8 @@
     "xp": 380,
     "tags": [
       "thief"
-    ]
+    ],
+    "unknown_name": "Man in Leather"
   },
   {
     "type": "monster",
@@ -169,7 +192,14 @@
     "xp": 620,
     "tags": [
       "fighter"
-    ]
+    ],
+    "unknown_name": "Armed Man",
+    "partner": {
+      "monster": "apprentice_mage",
+      "count": "1",
+      "chance": 0.35,
+      "row": 2
+    }
   },
   {
     "type": "monster",
@@ -196,7 +226,8 @@
     "xp": 840,
     "tags": [
       "thief"
-    ]
+    ],
+    "unknown_name": "Armed Man"
   },
   {
     "type": "monster",
@@ -233,7 +264,8 @@
         "damage_type": "sacred",
         "multiplier": "1.5"
       }
-    ]
+    ],
+    "unknown_name": "Rotting Corpse"
   },
   {
     "type": "monster",
@@ -260,7 +292,14 @@
     "xp": 550,
     "tags": [
       "animal"
-    ]
+    ],
+    "unknown_name": "Slime",
+    "partner": {
+      "monster": "vorpal_bunny",
+      "count": "1",
+      "chance": 0.25,
+      "row": 2
+    }
   },
   {
     "type": "monster",
@@ -287,7 +326,8 @@
     "xp": 350,
     "tags": [
       "enchanted"
-    ]
+    ],
+    "unknown_name": "Mist Cloud"
   },
   {
     "type": "monster",
@@ -323,7 +363,8 @@
     "xp": 475,
     "tags": [
       "mage"
-    ]
+    ],
+    "unknown_name": "Man in Robes"
   },
   {
     "type": "monster",
@@ -359,7 +400,8 @@
     "xp": 515,
     "tags": [
       "priest"
-    ]
+    ],
+    "unknown_name": "Man in Robes"
   },
   {
     "type": "monster",
@@ -381,6 +423,9 @@
         "name": "gleaming bite",
         "damage": "1d2",
         "attacks": "1"
+      },
+      {
+        "action": "monster_call_creeping_coin"
       }
     ],
     "xp": 920,
@@ -400,7 +445,8 @@
         "damage_type": "magic",
         "multiplier": "0.5"
       }
-    ]
+    ],
+    "unknown_name": "Strange Object"
   },
   {
     "type": "monster",
@@ -428,7 +474,8 @@
     "tags": [
       "thief",
       "fighter"
-    ]
+    ],
+    "unknown_name": "Shadowed Figure"
   },
   {
     "type": "monster",
@@ -455,7 +502,8 @@
     "xp": 735,
     "tags": [
       "animal"
-    ]
+    ],
+    "unknown_name": "Small Animal"
   },
   {
     "type": "monster",
@@ -482,7 +530,8 @@
     "xp": 795,
     "tags": [
       "animal"
-    ]
+    ],
+    "unknown_name": "Large Amphibian"
   },
   {
     "type": "monster",
@@ -509,7 +558,8 @@
     "xp": 780,
     "tags": [
       "animal"
-    ]
+    ],
+    "unknown_name": "Wild Beast"
   },
   {
     "type": "monster",
@@ -549,7 +599,8 @@
     "xp": 990,
     "tags": [
       "priest"
-    ]
+    ],
+    "unknown_name": "Man in Robes"
   },
   {
     "type": "monster",
@@ -576,7 +627,8 @@
     "xp": 795,
     "tags": [
       "fighter"
-    ]
+    ],
+    "unknown_name": "Armored Warrior"
   },
   {
     "type": "monster",
@@ -604,7 +656,14 @@
     "tags": [
       "were",
       "animal"
-    ]
+    ],
+    "unknown_name": "Shaggy Beast",
+    "partner": {
+      "monster": "coyote",
+      "count": "1d2",
+      "chance": 0.35,
+      "row": 2
+    }
   },
   {
     "type": "monster",
@@ -642,7 +701,8 @@
         "damage_type": "fire",
         "multiplier": "0.5"
       }
-    ]
+    ],
+    "unknown_name": "Giant Insect"
   },
   {
     "type": "monster",
@@ -679,7 +739,8 @@
         "damage_type": "sacred",
         "multiplier": "1.5"
       }
-    ]
+    ],
+    "unknown_name": "Undead Figure"
   },
   {
     "type": "monster",
@@ -706,7 +767,8 @@
     "xp": 960,
     "tags": [
       "giant"
-    ]
+    ],
+    "unknown_name": "Large Humanoid"
   },
   {
     "type": "monster",
@@ -733,7 +795,8 @@
     "xp": 875,
     "tags": [
       "insect"
-    ]
+    ],
+    "unknown_name": "Giant Insect"
   },
   {
     "type": "monster",
@@ -760,7 +823,8 @@
     "xp": 920,
     "tags": [
       "were"
-    ]
+    ],
+    "unknown_name": "Small Beast"
   },
   {
     "type": "monster",
@@ -793,7 +857,8 @@
         "damage_type": "physical",
         "value": "-1"
       }
-    ]
+    ],
+    "unknown_name": "Winged Statue"
   },
   {
     "type": "monster",
@@ -830,7 +895,8 @@
         "damage_type": "sacred",
         "multiplier": "1.5"
       }
-    ]
+    ],
+    "unknown_name": "Unseen Entity"
   },
   {
     "type": "monster",
@@ -877,6 +943,7 @@
         "damage_type": "cold",
         "multiplier": "1.5"
       }
-    ]
+    ],
+    "unknown_name": "Huge Reptile"
   }
 ]

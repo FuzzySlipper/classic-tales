@@ -91,8 +91,8 @@
     "area": "Enemy group",
     "casting_time": "1 round",
     "cost": { "arcane_3": "1" },
-    "effect": { "action": "spell_fire_all", "damage": "4d6" },
-    "description": "Engulfs enemy ranks in roaring flame for 4d6 fire damage."
+    "effect": { "action": "spell_fire_group", "damage": "4d6" },
+    "description": "Engulfs one enemy group in roaring flame for 4d6 fire damage."
   },
   {
     "type": "spell",
@@ -104,8 +104,8 @@
     "area": "Enemy group",
     "casting_time": "1 round",
     "cost": { "arcane_3": "1" },
-    "effect": { "action": "spell_damage_all", "damage": "3d6" },
-    "description": "Showers foes with dancing sparks for 3d6 magic damage."
+    "effect": { "action": "spell_damage_group", "damage": "3d6" },
+    "description": "Showers one enemy group with dancing sparks for 3d6 magic damage."
   },
   {
     "type": "spell",
@@ -117,8 +117,8 @@
     "area": "Enemy group",
     "casting_time": "1 round",
     "cost": { "arcane_4": "1" },
-    "effect": { "action": "spell_cold_all", "damage": "6d6" },
-    "description": "Blasts enemies with freezing sleet for 6d6 cold damage."
+    "effect": { "action": "spell_cold_group", "damage": "6d6" },
+    "description": "Blasts one enemy group with freezing sleet for 6d6 cold damage."
   },
   {
     "type": "spell",
@@ -130,8 +130,8 @@
     "area": "Enemy group",
     "casting_time": "1 round",
     "cost": { "arcane_4": "1" },
-    "effect": { "action": "spell_fire_all", "damage": "6d6" },
-    "description": "Unleashes a sweeping firestorm for 6d6 fire damage."
+    "effect": { "action": "spell_fire_group", "damage": "6d6" },
+    "description": "Unleashes a sweeping firestorm against one enemy group for 6d6 fire damage."
   },
   {
     "type": "spell",
@@ -290,6 +290,19 @@
       "text": "Bright white light radiates from the party, banishing the labyrinth's dark zones."
     },
     "description": "Illuminates dark dungeon corridors for 120 steps."
+  },
+  {
+    "type": "spell",
+    "id": "latumapic",
+    "name": "Latumapic (Identify Foes)",
+    "lists": { "priest": 3, "bishop": 3, "lord": 3 },
+    "range": "All foes",
+    "duration": "Combat",
+    "area": "All enemies",
+    "casting_time": "1 round",
+    "cost": { "divine_3": "1" },
+    "effect": { "action": "spell_latumapic" },
+    "description": "Reveals the true identities and forms of all enemy groups in combat."
   },
   {
     "type": "spell",

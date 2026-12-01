@@ -465,8 +465,8 @@
     },
     "wrap": true,
     "wandering": {
-      "chance": 0.08,
-      "every": 3,
+      "chance": 0.05,
+      "every": 4,
       "combat": "proving-rules:maze_battle",
       "encounters": [
         {

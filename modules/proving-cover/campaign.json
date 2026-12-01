@@ -3,86 +3,513 @@
     "type": "campaign",
     "id": "proving_cover",
     "name": "Proving Grounds in a Minor Key",
-    "start": { "area": "castle", "entry": "courtyard" },
-    "party": { "min": 1, "max": 6 },
-    "inventory": { "shared": false, "spaces": 12, "columns": 6 },
+    "start": {
+      "area": "castle",
+      "entry": "courtyard"
+    },
+    "party": {
+      "min": 1,
+      "max": 6
+    },
+    "inventory": {
+      "shared": false,
+      "spaces": 12,
+      "columns": 6
+    },
     "intro": "castle_intro",
     "skin": "wizardry-art:grimoire",
     "combat_presentation": "first_person",
-    "starting_party": ["alden", "kenji", "pip", "mira", "orion", "lyra"]
+    "starting_party": [
+      "alden",
+      "kenji",
+      "pip",
+      "mira",
+      "orion",
+      "lyra"
+    ]
   },
-
-  { "type": "variable", "id": "has_visited_maze", "value_type": "boolean", "initial": "false" },
-  { "type": "variable", "id": "took_bronze_key", "value_type": "boolean", "initial": "false" },
-  { "type": "variable", "id": "took_silver_key", "value_type": "boolean", "initial": "false" },
-  { "type": "variable", "id": "took_bear_statue", "value_type": "boolean", "initial": "false" },
-  { "type": "variable", "id": "took_frog_statue", "value_type": "boolean", "initial": "false" },
-  { "type": "variable", "id": "took_gold_key", "value_type": "boolean", "initial": "false" },
-  { "type": "variable", "id": "murphy_bouts", "value_type": "number", "initial": "0" },
-  { "type": "variable", "id": "shop_stock_dios", "value_type": "number", "initial": "6" },
-  { "type": "variable", "id": "shop_stock_dial", "value_type": "number", "initial": "3" },
-  { "type": "variable", "id": "shop_stock_latumofis", "value_type": "number", "initial": "4" },
-  { "type": "variable", "id": "shop_stock_sword1", "value_type": "number", "initial": "1" },
-  { "type": "variable", "id": "shop_stock_shield1", "value_type": "number", "initial": "1" },
-  { "type": "variable", "id": "shop_stock_mogref", "value_type": "number", "initial": "1" },
-
-  { "type": "figure", "id": "fig_bubbly_slime", "monster": "proving-rules:bubbly_slime", "sprite": "wizardry-art:ghoul", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_orc", "monster": "proving-rules:orc", "sprite": "wizardry-art:bone_guard", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_kobold", "monster": "proving-rules:kobold", "sprite": "wizardry-art:bone_guard", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_undead_kobold", "monster": "proving-rules:undead_kobold", "sprite": "wizardry-art:ghoul", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_rogue", "monster": "proving-rules:rogue", "sprite": "wizardry-art:cultist", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_bushwacker", "monster": "proving-rules:bushwacker", "sprite": "wizardry-art:bone_guard", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_highwayman", "monster": "proving-rules:highwayman", "sprite": "wizardry-art:dread_knight", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_zombie", "monster": "proving-rules:zombie", "sprite": "wizardry-art:ghoul", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_creeping_crud", "monster": "proving-rules:creeping_crud", "sprite": "wizardry-art:ghoul", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_gas_cloud", "monster": "proving-rules:gas_cloud", "sprite": "wizardry-art:cultist", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_apprentice_mage", "monster": "proving-rules:apprentice_mage", "sprite": "wizardry-art:cultist", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_acolyte_priest", "monster": "proving-rules:acolyte_priest", "sprite": "wizardry-art:cultist", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_creeping_coin", "monster": "proving-rules:creeping_coin", "sprite": "wizardry-art:gargoyle", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_initiate_ninja", "monster": "proving-rules:initiate_ninja", "sprite": "wizardry-art:dread_knight", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_vorpal_bunny", "monster": "proving-rules:vorpal_bunny", "sprite": "wizardry-art:gargoyle", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_giant_toad", "monster": "proving-rules:giant_toad", "sprite": "wizardry-art:gargoyle", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_coyote", "monster": "proving-rules:coyote", "sprite": "wizardry-art:ghoul", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_adept_priest", "monster": "proving-rules:adept_priest", "sprite": "wizardry-art:cultist", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_ronin_samurai", "monster": "proving-rules:ronin_samurai", "sprite": "wizardry-art:dread_knight", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_werebear", "monster": "proving-rules:werebear", "sprite": "wizardry-art:gargoyle", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_dragon_fly", "monster": "proving-rules:dragon_fly", "sprite": "wizardry-art:gargoyle", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_rotting_corpse", "monster": "proving-rules:rotting_corpse", "sprite": "wizardry-art:ghoul", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_ogre", "monster": "proving-rules:ogre", "sprite": "wizardry-art:dread_knight", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_huge_spider", "monster": "proving-rules:huge_spider", "sprite": "wizardry-art:gargoyle", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_wererat", "monster": "proving-rules:wererat", "sprite": "wizardry-art:ghoul", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_gargoyle", "monster": "proving-rules:gargoyle", "sprite": "wizardry-art:gargoyle", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_murphys_shade", "monster": "proving-rules:murphys_shade", "sprite": "wizardry-art:dread_knight", "icon": "wizardry-art:skull_icon" },
-  { "type": "figure", "id": "fig_fire_dragon", "monster": "proving-rules:fire_dragon", "sprite": "wizardry-art:gargoyle", "icon": "wizardry-art:skull_icon" },
-
-  { "type": "figure", "id": "fig_long_sword", "item": "proving-rules:long_sword", "icon": "wizardry-art:broadsword_icon" },
-  { "type": "figure", "id": "fig_long_sword_1", "item": "proving-rules:long_sword_plus_1", "icon": "wizardry-art:broadsword_icon" },
-  { "type": "figure", "id": "fig_short_sword", "item": "proving-rules:short_sword", "icon": "wizardry-art:iron_dagger_icon" },
-  { "type": "figure", "id": "fig_dagger", "item": "proving-rules:dagger", "icon": "wizardry-art:iron_dagger_icon" },
-  { "type": "figure", "id": "fig_mace", "item": "proving-rules:anointed_mace", "icon": "wizardry-art:war_mace_icon" },
-  { "type": "figure", "id": "fig_staff", "item": "proving-rules:staff", "icon": "wizardry-art:oak_staff_icon" },
-  { "type": "figure", "id": "fig_staff_mogref", "item": "proving-rules:staff_of_mogref", "icon": "wizardry-art:oak_staff_icon" },
-  { "type": "figure", "id": "fig_plate_mail", "item": "proving-rules:plate_mail", "icon": "wizardry-art:scale_mail_icon", "wears": { "outfit": "plate" } },
-  { "type": "figure", "id": "fig_chain_mail", "item": "proving-rules:chain_mail", "icon": "wizardry-art:scale_mail_icon", "wears": { "outfit": "plate" } },
-  { "type": "figure", "id": "fig_breast_plate", "item": "proving-rules:breast_plate", "icon": "wizardry-art:scale_mail_icon", "wears": { "outfit": "plate" } },
-  { "type": "figure", "id": "fig_leather_armour", "item": "proving-rules:leather_armour", "icon": "wizardry-art:studded_jerkin_icon", "wears": { "outfit": "leather" } },
-  { "type": "figure", "id": "fig_robes", "item": "proving-rules:robes", "icon": "wizardry-art:starwoven_robe_icon", "wears": { "outfit": "robe" } },
-  { "type": "figure", "id": "fig_potion_dios", "item": "proving-rules:potion_of_dios", "icon": "wizardry-art:tonic_icon" },
-  { "type": "figure", "id": "fig_potion_dial", "item": "proving-rules:potion_of_dial", "icon": "wizardry-art:tonic_icon" },
-  { "type": "figure", "id": "fig_potion_latumofis", "item": "proving-rules:potion_of_latumofis", "icon": "wizardry-art:tonic_icon" },
-  { "type": "figure", "id": "fig_bronze_key", "item": "proving-rules:bronze_key", "icon": "wizardry-art:catacomb_sigil_icon" },
-  { "type": "figure", "id": "fig_silver_key", "item": "proving-rules:silver_key", "icon": "wizardry-art:catacomb_sigil_icon" },
-  { "type": "figure", "id": "fig_gold_key", "item": "proving-rules:gold_key", "icon": "wizardry-art:catacomb_sigil_icon" },
-  { "type": "figure", "id": "fig_bear_statue", "item": "proving-rules:statue_of_bear", "icon": "wizardry-art:catacomb_sigil_icon" },
-  { "type": "figure", "id": "fig_frog_statue", "item": "proving-rules:statue_of_frog", "icon": "wizardry-art:catacomb_sigil_icon" },
-
+  {
+    "type": "variable",
+    "id": "has_visited_maze",
+    "value_type": "boolean",
+    "initial": "false"
+  },
+  {
+    "type": "variable",
+    "id": "took_bronze_key",
+    "value_type": "boolean",
+    "initial": "false"
+  },
+  {
+    "type": "variable",
+    "id": "took_silver_key",
+    "value_type": "boolean",
+    "initial": "false"
+  },
+  {
+    "type": "variable",
+    "id": "took_bear_statue",
+    "value_type": "boolean",
+    "initial": "false"
+  },
+  {
+    "type": "variable",
+    "id": "took_frog_statue",
+    "value_type": "boolean",
+    "initial": "false"
+  },
+  {
+    "type": "variable",
+    "id": "took_gold_key",
+    "value_type": "boolean",
+    "initial": "false"
+  },
+  {
+    "type": "variable",
+    "id": "murphy_bouts",
+    "value_type": "number",
+    "initial": "0"
+  },
+  {
+    "type": "variable",
+    "id": "shop_stock_dios",
+    "value_type": "number",
+    "initial": "6"
+  },
+  {
+    "type": "variable",
+    "id": "shop_stock_dial",
+    "value_type": "number",
+    "initial": "3"
+  },
+  {
+    "type": "variable",
+    "id": "shop_stock_latumofis",
+    "value_type": "number",
+    "initial": "4"
+  },
+  {
+    "type": "variable",
+    "id": "shop_stock_sword1",
+    "value_type": "number",
+    "initial": "1"
+  },
+  {
+    "type": "variable",
+    "id": "shop_stock_shield1",
+    "value_type": "number",
+    "initial": "1"
+  },
+  {
+    "type": "variable",
+    "id": "shop_stock_mogref",
+    "value_type": "number",
+    "initial": "1"
+  },
+  {
+    "type": "figure",
+    "id": "fig_bubbly_slime",
+    "monster": "proving-rules:bubbly_slime",
+    "sprite": "wizardry-art:ghoul",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_orc",
+    "monster": "proving-rules:orc",
+    "sprite": "wizardry-art:bone_guard",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_kobold",
+    "monster": "proving-rules:kobold",
+    "sprite": "wizardry-art:bone_guard",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_undead_kobold",
+    "monster": "proving-rules:undead_kobold",
+    "sprite": "wizardry-art:ghoul",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_rogue",
+    "monster": "proving-rules:rogue",
+    "sprite": "wizardry-art:cultist",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_bushwacker",
+    "monster": "proving-rules:bushwacker",
+    "sprite": "wizardry-art:bone_guard",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_highwayman",
+    "monster": "proving-rules:highwayman",
+    "sprite": "wizardry-art:dread_knight",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_zombie",
+    "monster": "proving-rules:zombie",
+    "sprite": "wizardry-art:ghoul",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_creeping_crud",
+    "monster": "proving-rules:creeping_crud",
+    "sprite": "wizardry-art:ghoul",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_gas_cloud",
+    "monster": "proving-rules:gas_cloud",
+    "sprite": "wizardry-art:cultist",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_apprentice_mage",
+    "monster": "proving-rules:apprentice_mage",
+    "sprite": "wizardry-art:cultist",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_acolyte_priest",
+    "monster": "proving-rules:acolyte_priest",
+    "sprite": "wizardry-art:cultist",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_creeping_coin",
+    "monster": "proving-rules:creeping_coin",
+    "sprite": "wizardry-art:gargoyle",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_initiate_ninja",
+    "monster": "proving-rules:initiate_ninja",
+    "sprite": "wizardry-art:dread_knight",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_vorpal_bunny",
+    "monster": "proving-rules:vorpal_bunny",
+    "sprite": "wizardry-art:gargoyle",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_giant_toad",
+    "monster": "proving-rules:giant_toad",
+    "sprite": "wizardry-art:gargoyle",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_coyote",
+    "monster": "proving-rules:coyote",
+    "sprite": "wizardry-art:ghoul",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_adept_priest",
+    "monster": "proving-rules:adept_priest",
+    "sprite": "wizardry-art:cultist",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_ronin_samurai",
+    "monster": "proving-rules:ronin_samurai",
+    "sprite": "wizardry-art:dread_knight",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_werebear",
+    "monster": "proving-rules:werebear",
+    "sprite": "wizardry-art:gargoyle",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_dragon_fly",
+    "monster": "proving-rules:dragon_fly",
+    "sprite": "wizardry-art:gargoyle",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_rotting_corpse",
+    "monster": "proving-rules:rotting_corpse",
+    "sprite": "wizardry-art:ghoul",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_ogre",
+    "monster": "proving-rules:ogre",
+    "sprite": "wizardry-art:dread_knight",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_huge_spider",
+    "monster": "proving-rules:huge_spider",
+    "sprite": "wizardry-art:gargoyle",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_wererat",
+    "monster": "proving-rules:wererat",
+    "sprite": "wizardry-art:ghoul",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_gargoyle",
+    "monster": "proving-rules:gargoyle",
+    "sprite": "wizardry-art:gargoyle",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_murphys_shade",
+    "monster": "proving-rules:murphys_shade",
+    "sprite": "wizardry-art:dread_knight",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_fire_dragon",
+    "monster": "proving-rules:fire_dragon",
+    "sprite": "wizardry-art:gargoyle",
+    "icon": "wizardry-art:skull_icon",
+    "unknown_sprite": "wizardry-art:ghoul",
+    "unknown_icon": "wizardry-art:skull_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_long_sword",
+    "item": "proving-rules:long_sword",
+    "icon": "wizardry-art:broadsword_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_long_sword_1",
+    "item": "proving-rules:long_sword_plus_1",
+    "icon": "wizardry-art:broadsword_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_short_sword",
+    "item": "proving-rules:short_sword",
+    "icon": "wizardry-art:iron_dagger_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_dagger",
+    "item": "proving-rules:dagger",
+    "icon": "wizardry-art:iron_dagger_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_mace",
+    "item": "proving-rules:anointed_mace",
+    "icon": "wizardry-art:war_mace_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_staff",
+    "item": "proving-rules:staff",
+    "icon": "wizardry-art:oak_staff_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_staff_mogref",
+    "item": "proving-rules:staff_of_mogref",
+    "icon": "wizardry-art:oak_staff_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_plate_mail",
+    "item": "proving-rules:plate_mail",
+    "icon": "wizardry-art:scale_mail_icon",
+    "wears": {
+      "outfit": "plate"
+    }
+  },
+  {
+    "type": "figure",
+    "id": "fig_chain_mail",
+    "item": "proving-rules:chain_mail",
+    "icon": "wizardry-art:scale_mail_icon",
+    "wears": {
+      "outfit": "plate"
+    }
+  },
+  {
+    "type": "figure",
+    "id": "fig_breast_plate",
+    "item": "proving-rules:breast_plate",
+    "icon": "wizardry-art:scale_mail_icon",
+    "wears": {
+      "outfit": "plate"
+    }
+  },
+  {
+    "type": "figure",
+    "id": "fig_leather_armour",
+    "item": "proving-rules:leather_armour",
+    "icon": "wizardry-art:studded_jerkin_icon",
+    "wears": {
+      "outfit": "leather"
+    }
+  },
+  {
+    "type": "figure",
+    "id": "fig_robes",
+    "item": "proving-rules:robes",
+    "icon": "wizardry-art:starwoven_robe_icon",
+    "wears": {
+      "outfit": "robe"
+    }
+  },
+  {
+    "type": "figure",
+    "id": "fig_potion_dios",
+    "item": "proving-rules:potion_of_dios",
+    "icon": "wizardry-art:tonic_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_potion_dial",
+    "item": "proving-rules:potion_of_dial",
+    "icon": "wizardry-art:tonic_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_potion_latumofis",
+    "item": "proving-rules:potion_of_latumofis",
+    "icon": "wizardry-art:tonic_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_bronze_key",
+    "item": "proving-rules:bronze_key",
+    "icon": "wizardry-art:catacomb_sigil_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_silver_key",
+    "item": "proving-rules:silver_key",
+    "icon": "wizardry-art:catacomb_sigil_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_gold_key",
+    "item": "proving-rules:gold_key",
+    "icon": "wizardry-art:catacomb_sigil_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_bear_statue",
+    "item": "proving-rules:statue_of_bear",
+    "icon": "wizardry-art:catacomb_sigil_icon"
+  },
+  {
+    "type": "figure",
+    "id": "fig_frog_statue",
+    "item": "proving-rules:statue_of_frog",
+    "icon": "wizardry-art:catacomb_sigil_icon"
+  },
   {
     "type": "encounter",
     "id": "f1_slimes_and_orcs",
     "name": "Entryway Skirmishers",
     "monsters": [
-      { "monster": "proving-rules:bubbly_slime", "count": "2" },
-      { "monster": "proving-rules:orc", "count": "1d2" }
+      {
+        "monster": "proving-rules:bubbly_slime",
+        "count": "2",
+        "group": 0,
+        "row": 1
+      },
+      {
+        "monster": "proving-rules:orc",
+        "count": "1d2",
+        "group": 1,
+        "row": 1
+      }
     ]
   },
   {
@@ -90,8 +517,18 @@
     "id": "f1_kobold_pack",
     "name": "Kobold Watch",
     "monsters": [
-      { "monster": "proving-rules:kobold", "count": "2" },
-      { "monster": "proving-rules:undead_kobold", "count": "1" }
+      {
+        "monster": "proving-rules:kobold",
+        "count": "2",
+        "group": 0,
+        "row": 1
+      },
+      {
+        "monster": "proving-rules:undead_kobold",
+        "count": "1",
+        "group": 1,
+        "row": 1
+      }
     ]
   },
   {
@@ -99,8 +536,18 @@
     "id": "f1_rogue_coven",
     "name": "Back-Corridor Cutpurses",
     "monsters": [
-      { "monster": "proving-rules:rogue", "count": "2" },
-      { "monster": "proving-rules:apprentice_mage", "count": "1" }
+      {
+        "monster": "proving-rules:rogue",
+        "count": "2",
+        "group": 0,
+        "row": 1
+      },
+      {
+        "monster": "proving-rules:apprentice_mage",
+        "count": "1",
+        "group": 1,
+        "row": 2
+      }
     ]
   },
   {
@@ -108,8 +555,18 @@
     "id": "f1_zombie_patrol",
     "name": "Restless Dead",
     "monsters": [
-      { "monster": "proving-rules:zombie", "count": "2" },
-      { "monster": "proving-rules:acolyte_priest", "count": "1" }
+      {
+        "monster": "proving-rules:zombie",
+        "count": "2",
+        "group": 0,
+        "row": 1
+      },
+      {
+        "monster": "proving-rules:acolyte_priest",
+        "count": "1",
+        "group": 1,
+        "row": 2
+      }
     ]
   },
   {
@@ -117,8 +574,18 @@
     "id": "f1_bronze_guard",
     "name": "Bronze Vault Wardens",
     "monsters": [
-      { "monster": "proving-rules:bushwacker", "count": "1" },
-      { "monster": "proving-rules:kobold", "count": "2" }
+      {
+        "monster": "proving-rules:bushwacker",
+        "count": "1",
+        "group": 0,
+        "row": 1
+      },
+      {
+        "monster": "proving-rules:kobold",
+        "count": "2",
+        "group": 1,
+        "row": 1
+      }
     ]
   },
   {
@@ -126,8 +593,18 @@
     "id": "f1_silver_guard",
     "name": "Silver Alcove Bandits",
     "monsters": [
-      { "monster": "proving-rules:bushwacker", "count": "2" },
-      { "monster": "proving-rules:apprentice_mage", "count": "1" }
+      {
+        "monster": "proving-rules:bushwacker",
+        "count": "2",
+        "group": 0,
+        "row": 1
+      },
+      {
+        "monster": "proving-rules:apprentice_mage",
+        "count": "1",
+        "group": 1,
+        "row": 2
+      }
     ]
   },
   {
@@ -135,7 +612,12 @@
     "id": "f1_murphy_bout",
     "name": "Murphy's Shade",
     "monsters": [
-      { "monster": "proving-rules:murphys_shade", "count": "1" }
+      {
+        "monster": "proving-rules:murphys_shade",
+        "count": "1",
+        "group": 0,
+        "row": 1
+      }
     ]
   },
   {
@@ -143,8 +625,18 @@
     "id": "f2_creeping_horde",
     "name": "Second-Floor Stalkers",
     "monsters": [
-      { "monster": "proving-rules:creeping_crud", "count": "2" },
-      { "monster": "proving-rules:vorpal_bunny", "count": "1" }
+      {
+        "monster": "proving-rules:creeping_crud",
+        "count": "2",
+        "group": 0,
+        "row": 1
+      },
+      {
+        "monster": "proving-rules:vorpal_bunny",
+        "count": "1",
+        "group": 1,
+        "row": 1
+      }
     ]
   },
   {
@@ -152,8 +644,18 @@
     "id": "f2_bear_guardians",
     "name": "Bear Shrine Sentinels",
     "monsters": [
-      { "monster": "proving-rules:werebear", "count": "1" },
-      { "monster": "proving-rules:coyote", "count": "2" }
+      {
+        "monster": "proving-rules:werebear",
+        "count": "1",
+        "group": 0,
+        "row": 1
+      },
+      {
+        "monster": "proving-rules:coyote",
+        "count": "2",
+        "group": 1,
+        "row": 1
+      }
     ]
   },
   {
@@ -161,8 +663,18 @@
     "id": "f2_frog_guardians",
     "name": "Frog Cistern Keepers",
     "monsters": [
-      { "monster": "proving-rules:giant_toad", "count": "2" },
-      { "monster": "proving-rules:adept_priest", "count": "1" }
+      {
+        "monster": "proving-rules:giant_toad",
+        "count": "2",
+        "group": 0,
+        "row": 1
+      },
+      {
+        "monster": "proving-rules:adept_priest",
+        "count": "1",
+        "group": 1,
+        "row": 2
+      }
     ]
   },
   {
@@ -170,9 +682,24 @@
     "id": "f2_gold_vault_boss",
     "name": "Vault of the Gold Key",
     "monsters": [
-      { "monster": "proving-rules:gargoyle", "count": "1" },
-      { "monster": "proving-rules:ogre", "count": "1" },
-      { "monster": "proving-rules:adept_priest", "count": "1" }
+      {
+        "monster": "proving-rules:gargoyle",
+        "count": "1",
+        "group": 0,
+        "row": 1
+      },
+      {
+        "monster": "proving-rules:ogre",
+        "count": "1",
+        "group": 1,
+        "row": 1
+      },
+      {
+        "monster": "proving-rules:adept_priest",
+        "count": "1",
+        "group": 2,
+        "row": 2
+      }
     ]
   }
 ]

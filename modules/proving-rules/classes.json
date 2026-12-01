@@ -149,6 +149,7 @@
     "actions": [
       { "action": "weapon_attack", "from_item": "weapon" },
       { "action": "unarmed_attack", "name": "Crozier", "damage": "1d4" },
+      { "action": "bishop_identify_foe" },
       { "action": "parry" }
     ]
   },
