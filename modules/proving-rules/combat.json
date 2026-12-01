@@ -192,7 +192,7 @@
     "name": "Poisoned",
     "modifiers": [],
     "each_turn": [
-      { "op": "damage", "amount": "1d2", "to": "self" }
+      { "op": "damage", "amount": "1d2", "damage_type": "poison", "to": "self" }
     ]
   },
   {
@@ -221,8 +221,8 @@
     "check": "melee_hit",
     "check_bonus": "use.hit_bonus",
     "outcomes": {
-      "critical": [ { "op": "damage", "amount": "max(1, (use.damage + self.dmg_bonus) * 2)" } ],
-      "success": [ { "op": "damage", "amount": "max(1, use.damage + self.dmg_bonus)" } ]
+      "critical": [ { "op": "damage", "amount": "max(1, (use.damage + self.dmg_bonus) * 2)", "damage_type": "physical" } ],
+      "success": [ { "op": "damage", "amount": "max(1, use.damage + self.dmg_bonus)", "damage_type": "physical" } ]
     }
   },
   {
@@ -234,8 +234,8 @@
     "parameters": ["damage"],
     "check": "melee_hit",
     "outcomes": {
-      "critical": [ { "op": "damage", "amount": "max(1, (use.damage + self.dmg_bonus) * 2)" } ],
-      "success": [ { "op": "damage", "amount": "max(1, use.damage + self.dmg_bonus)" } ]
+      "critical": [ { "op": "damage", "amount": "max(1, (use.damage + self.dmg_bonus) * 2)", "damage_type": "physical" } ],
+      "success": [ { "op": "damage", "amount": "max(1, use.damage + self.dmg_bonus)", "damage_type": "physical" } ]
     }
   },
   {
@@ -262,8 +262,50 @@
         "check": "save_spell",
         "by": "target",
         "outcomes": {
-          "success": [ { "op": "damage", "amount": "max(1, floor(use.damage / 2))" } ],
-          "failure": [ { "op": "damage", "amount": "use.damage" } ]
+          "success": [ { "op": "damage", "amount": "max(1, floor(use.damage / 2))", "damage_type": "magic" } ],
+          "failure": [ { "op": "damage", "amount": "use.damage", "damage_type": "magic" } ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_fire_single",
+    "name": "Cast Flame Bolt",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "available": "not self.condition.silenced",
+    "parameters": ["damage"],
+    "score": "10",
+    "always": [
+      {
+        "op": "check",
+        "check": "save_spell",
+        "by": "target",
+        "outcomes": {
+          "success": [ { "op": "damage", "amount": "max(1, floor(use.damage / 2))", "damage_type": "fire" } ],
+          "failure": [ { "op": "damage", "amount": "use.damage", "damage_type": "fire" } ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_sacred_single",
+    "name": "Cast Sacred Smite",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "available": "not self.condition.silenced",
+    "parameters": ["damage"],
+    "score": "10",
+    "always": [
+      {
+        "op": "check",
+        "check": "save_spell",
+        "by": "target",
+        "outcomes": {
+          "success": [ { "op": "damage", "amount": "max(1, floor(use.damage / 2))", "damage_type": "sacred" } ],
+          "failure": [ { "op": "damage", "amount": "use.damage", "damage_type": "sacred" } ]
         }
       }
     ]
@@ -283,8 +325,50 @@
         "check": "save_spell",
         "by": "target",
         "outcomes": {
-          "success": [ { "op": "damage", "amount": "max(1, floor(use.damage / 2))" } ],
-          "failure": [ { "op": "damage", "amount": "use.damage" } ]
+          "success": [ { "op": "damage", "amount": "max(1, floor(use.damage / 2))", "damage_type": "magic" } ],
+          "failure": [ { "op": "damage", "amount": "use.damage", "damage_type": "magic" } ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_fire_all",
+    "name": "Cast Firestorm",
+    "cost": { "action": 1 },
+    "target": "all_enemies",
+    "available": "not self.condition.silenced",
+    "parameters": ["damage"],
+    "score": "14",
+    "always": [
+      {
+        "op": "check",
+        "check": "save_spell",
+        "by": "target",
+        "outcomes": {
+          "success": [ { "op": "damage", "amount": "max(1, floor(use.damage / 2))", "damage_type": "fire" } ],
+          "failure": [ { "op": "damage", "amount": "use.damage", "damage_type": "fire" } ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_cold_all",
+    "name": "Cast Blizzard",
+    "cost": { "action": 1 },
+    "target": "all_enemies",
+    "available": "not self.condition.silenced",
+    "parameters": ["damage"],
+    "score": "14",
+    "always": [
+      {
+        "op": "check",
+        "check": "save_spell",
+        "by": "target",
+        "outcomes": {
+          "success": [ { "op": "damage", "amount": "max(1, floor(use.damage / 2))", "damage_type": "cold" } ],
+          "failure": [ { "op": "damage", "amount": "use.damage", "damage_type": "cold" } ]
         }
       }
     ]
@@ -494,8 +578,8 @@
     "parameters": ["damage", "attacks"],
     "check": "melee_hit",
     "outcomes": {
-      "critical": [ { "op": "damage", "amount": "use.damage * 2" } ],
-      "success": [ { "op": "damage", "amount": "use.damage" } ]
+      "critical": [ { "op": "damage", "amount": "use.damage * 2", "damage_type": "physical" } ],
+      "success": [ { "op": "damage", "amount": "use.damage", "damage_type": "physical" } ]
     }
   },
   {
@@ -509,11 +593,11 @@
     "check": "melee_hit",
     "outcomes": {
       "critical": [
-        { "op": "damage", "amount": "use.damage * 2" },
+        { "op": "damage", "amount": "use.damage * 2", "damage_type": "physical" },
         { "op": "apply_condition", "condition": "poisoned" }
       ],
       "success": [
-        { "op": "damage", "amount": "use.damage" },
+        { "op": "damage", "amount": "use.damage", "damage_type": "physical" },
         {
           "op": "check",
           "check": "save_status",
@@ -536,11 +620,11 @@
     "check": "melee_hit",
     "outcomes": {
       "critical": [
-        { "op": "damage", "amount": "use.damage * 2" },
+        { "op": "damage", "amount": "use.damage * 2", "damage_type": "physical" },
         { "op": "apply_condition", "condition": "paralyzed", "rounds": "3" }
       ],
       "success": [
-        { "op": "damage", "amount": "use.damage" },
+        { "op": "damage", "amount": "use.damage", "damage_type": "physical" },
         {
           "op": "check",
           "check": "save_status",
@@ -565,8 +649,8 @@
         "check": "save_spell",
         "by": "target",
         "outcomes": {
-          "success": [ { "op": "damage", "amount": "max(1, floor(self.hit_points / 4))" } ],
-          "failure": [ { "op": "damage", "amount": "max(1, floor(self.hit_points / 2))" } ]
+          "success": [ { "op": "damage", "amount": "max(1, floor(self.hit_points / 4))", "damage_type": "fire" } ],
+          "failure": [ { "op": "damage", "amount": "max(1, floor(self.hit_points / 2))", "damage_type": "fire" } ]
         }
       }
     ]

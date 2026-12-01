@@ -9,6 +9,10 @@
   { "type": "currency", "id": "gold", "name": "Gold Pieces" },
   { "type": "economy", "id": "standard", "sell_fraction": 0.5 },
 
+  { "type": "feature", "id": "align_good", "name": "Good", "kind": "alignment", "tags": ["good"], "description": "Sworn to honour and mercy; may wield Good-aligned relics." },
+  { "type": "feature", "id": "align_neutral", "name": "Neutral", "kind": "alignment", "tags": ["neutral"], "description": "Pragmatic and balanced between light and shadow." },
+  { "type": "feature", "id": "align_evil", "name": "Evil", "kind": "alignment", "tags": ["evil"], "description": "Ruthless and ambitious; may wield Evil-aligned relics." },
+
   {
     "type": "resting",
     "id": "inn_royal",
@@ -47,6 +51,7 @@
     "method": "roll",
     "attribute_roll": "3d6",
     "assignment": "arrange",
+    "features": [ { "kind": "alignment" } ],
     "starting": {
       "fighter": { "gold": "90 + 1d100" },
       "mage": { "gold": "90 + 1d100" },

@@ -26,8 +26,8 @@
     "area": "Single target",
     "casting_time": "1 round",
     "cost": { "arcane_1": "1" },
-    "effect": { "action": "spell_damage_single", "damage": "1d8" },
-    "description": "Hurls a dart of flame at one enemy for 1d8 damage."
+    "effect": { "action": "spell_fire_single", "damage": "1d8" },
+    "description": "Hurls a dart of flame at one enemy for 1d8 fire damage."
   },
   {
     "type": "spell",
@@ -91,8 +91,8 @@
     "area": "Enemy group",
     "casting_time": "1 round",
     "cost": { "arcane_3": "1" },
-    "effect": { "action": "spell_damage_all", "damage": "4d6" },
-    "description": "Engulfs enemy ranks in roaring flame for 4d6 damage."
+    "effect": { "action": "spell_fire_all", "damage": "4d6" },
+    "description": "Engulfs enemy ranks in roaring flame for 4d6 fire damage."
   },
   {
     "type": "spell",
@@ -105,7 +105,7 @@
     "casting_time": "1 round",
     "cost": { "arcane_3": "1" },
     "effect": { "action": "spell_damage_all", "damage": "3d6" },
-    "description": "Showers foes with dancing sparks for 3d6 damage."
+    "description": "Showers foes with dancing sparks for 3d6 magic damage."
   },
   {
     "type": "spell",
@@ -117,8 +117,8 @@
     "area": "Enemy group",
     "casting_time": "1 round",
     "cost": { "arcane_4": "1" },
-    "effect": { "action": "spell_damage_all", "damage": "6d6" },
-    "description": "Blasts enemies with freezing sleet for 6d6 damage."
+    "effect": { "action": "spell_cold_all", "damage": "6d6" },
+    "description": "Blasts enemies with freezing sleet for 6d6 cold damage."
   },
   {
     "type": "spell",
@@ -130,8 +130,8 @@
     "area": "Enemy group",
     "casting_time": "1 round",
     "cost": { "arcane_4": "1" },
-    "effect": { "action": "spell_damage_all", "damage": "6d6" },
-    "description": "Unleashes a sweeping firestorm for 6d6 damage."
+    "effect": { "action": "spell_fire_all", "damage": "6d6" },
+    "description": "Unleashes a sweeping firestorm for 6d6 fire damage."
   },
   {
     "type": "spell",
@@ -156,8 +156,8 @@
     "area": "Enemy group",
     "casting_time": "1 round",
     "cost": { "arcane_5": "1" },
-    "effect": { "action": "spell_damage_all", "damage": "8d8" },
-    "description": "Shatters enemies with bitter frost for 8d8 damage."
+    "effect": { "action": "spell_cold_all", "damage": "8d8" },
+    "description": "Shatters enemies with bitter frost for 8d8 cold damage."
   },
   {
     "type": "spell",
@@ -200,7 +200,7 @@
     "area": "Single target",
     "casting_time": "1 round",
     "cost": { "divine_1": "1" },
-    "effect": { "action": "spell_damage_single", "damage": "1d8" },
+    "effect": { "action": "spell_sacred_single", "damage": "1d8" },
     "description": "Smites one enemy for 1d8 sacred damage."
   },
   {
@@ -308,8 +308,8 @@
     "area": "Single target",
     "casting_time": "1 round",
     "cost": { "divine_4": "1" },
-    "effect": { "action": "spell_damage_single", "damage": "2d8" },
-    "description": "Smites one enemy for 2d8 damage."
+    "effect": { "action": "spell_sacred_single", "damage": "2d8" },
+    "description": "Smites one enemy for 2d8 sacred damage."
   },
   {
     "type": "spell",
@@ -356,8 +356,8 @@
     "area": "Enemy group",
     "casting_time": "1 round",
     "cost": { "divine_5": "1" },
-    "effect": { "action": "spell_damage_all", "damage": "3d8" },
-    "description": "Calls down a pillar of sacred fire for 3d8 damage."
+    "effect": { "action": "spell_fire_all", "damage": "3d8" },
+    "description": "Calls down a pillar of sacred fire for 3d8 fire damage."
   },
   {
     "type": "spell",

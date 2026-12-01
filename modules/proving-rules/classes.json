@@ -23,6 +23,8 @@
     "modifiers": [
       { "stat": "to_hit", "value": "floor(class.level / 2)" }
     ],
+    "tags": ["martial"],
+    "equipment": "(not item.tag.evil or self.tag.evil) and (not item.tag.good or self.tag.good)",
     "actions": [
       { "action": "weapon_attack", "from_item": "weapon" },
       { "action": "unarmed_attack", "name": "Gauntlet Strike", "damage": "1d4" },
@@ -50,7 +52,8 @@
       { "xp": 595579, "hp": "max(1, 1d4 + self.vit_hp)" },
       { "xp": 914315, "hp": "max(1, 1d4 + self.vit_hp)" }
     ],
-    "equipment": "item.kind == 'accessory' or item.id == 'dagger' or item.id == 'staff' or item.id == 'staff_of_mogref' or item.id == 'robes'",
+    "tags": ["arcane"],
+    "equipment": "(item.kind == 'accessory' or item.id == 'dagger' or item.id == 'staff' or item.id == 'staff_of_mogref' or item.id == 'robes') and (not item.tag.evil or self.tag.evil) and (not item.tag.good or self.tag.good)",
     "actions": [
       { "action": "weapon_attack", "from_item": "weapon" },
       { "action": "unarmed_attack", "name": "Staff Jab", "damage": "1d3" },
@@ -78,7 +81,8 @@
       { "xp": 568517, "hp": "max(1, 1d8 + self.vit_hp)" },
       { "xp": 872764, "hp": "max(1, 1d8 + self.vit_hp)" }
     ],
-    "equipment": "item.kind == 'armour' or item.kind == 'shield' or item.kind == 'accessory' or item.id == 'staff' or item.id == 'anointed_mace' or item.id == 'anointed_flail' or item.id == 'mace_plus_1'",
+    "tags": ["divine"],
+    "equipment": "(item.kind == 'armour' or item.kind == 'shield' or item.kind == 'accessory' or item.id == 'staff' or item.id == 'anointed_mace' or item.id == 'anointed_flail' or item.id == 'mace_plus_1' or item.id == 'mace_of_unlife') and (not item.tag.evil or self.tag.evil) and (not item.tag.good or self.tag.good)",
     "actions": [
       { "action": "weapon_attack", "from_item": "weapon" },
       { "action": "unarmed_attack", "name": "Cudgel", "damage": "1d4" },
@@ -110,7 +114,8 @@
       { "stat": "trap_skill", "value": "5 + class.level" },
       { "stat": "search_skill", "value": "3" }
     ],
-    "equipment": "item.kind == 'accessory' or item.id == 'dagger' or item.id == 'short_sword' or item.id == 'short_sword_plus_1' or item.id == 'staff' or item.id == 'small_shield' or item.id == 'robes' or item.id == 'leather_armour' or item.id == 'leather_plus_1'",
+    "tags": ["stealth"],
+    "equipment": "(item.kind == 'accessory' or item.id == 'dagger' or item.id == 'short_sword' or item.id == 'short_sword_plus_1' or item.id == 'staff' or item.id == 'small_shield' or item.id == 'robes' or item.id == 'leather_armour' or item.id == 'leather_plus_1') and (not item.tag.evil or self.tag.evil) and (not item.tag.good or self.tag.good)",
     "actions": [
       { "action": "weapon_attack", "from_item": "weapon" },
       { "action": "unarmed_attack", "name": "Quick Jab", "damage": "1d4" },
@@ -138,7 +143,8 @@
       { "xp": 769007, "hp": "max(1, 1d6 + self.vit_hp)" },
       { "xp": 1210485, "hp": "max(1, 1d6 + self.vit_hp)" }
     ],
-    "equipment": "item.kind == 'accessory' or item.id == 'staff' or item.id == 'staff_of_mogref' or item.id == 'anointed_mace' or item.id == 'mace_plus_1' or item.id == 'small_shield' or item.id == 'robes' or item.id == 'leather_armour' or item.id == 'leather_plus_1'",
+    "tags": ["arcane", "divine"],
+    "equipment": "(item.kind == 'accessory' or item.id == 'staff' or item.id == 'staff_of_mogref' or item.id == 'anointed_mace' or item.id == 'mace_plus_1' or item.id == 'mace_of_unlife' or item.id == 'small_shield' or item.id == 'robes' or item.id == 'leather_armour' or item.id == 'leather_plus_1') and (not item.tag.evil or self.tag.evil) and (not item.tag.good or self.tag.good)",
     "actions": [
       { "action": "weapon_attack", "from_item": "weapon" },
       { "action": "unarmed_attack", "name": "Crozier", "damage": "1d4" },
@@ -169,6 +175,8 @@
     "modifiers": [
       { "stat": "to_hit", "value": "floor(class.level / 2)" }
     ],
+    "tags": ["martial", "arcane"],
+    "equipment": "(not item.tag.evil or self.tag.evil) and (not item.tag.good or self.tag.good)",
     "actions": [
       { "action": "weapon_attack", "from_item": "weapon" },
       { "action": "unarmed_attack", "name": "Palm Strike", "damage": "1d4" },
@@ -200,6 +208,8 @@
       { "stat": "to_hit", "value": "floor(class.level / 2)" },
       { "stat": "save_bonus", "value": "1" }
     ],
+    "tags": ["martial", "divine"],
+    "equipment": "(not item.tag.evil or self.tag.evil) and (not item.tag.good or self.tag.good)",
     "actions": [
       { "action": "weapon_attack", "from_item": "weapon" },
       { "action": "unarmed_attack", "name": "Gauntlet Strike", "damage": "1d4" },
@@ -231,6 +241,8 @@
       { "stat": "ac", "value": "if equipped(item.kind == 'armour') == 0 then 0 - (2 + floor(class.level / 3)) else 0" },
       { "stat": "trap_skill", "value": "4 + class.level" }
     ],
+    "tags": ["martial", "stealth"],
+    "equipment": "(not item.tag.evil or self.tag.evil) and (not item.tag.good or self.tag.good)",
     "actions": [
       { "action": "weapon_attack", "from_item": "weapon" },
       { "action": "unarmed_attack", "name": "Shadow Strike", "damage": "2d4" },
