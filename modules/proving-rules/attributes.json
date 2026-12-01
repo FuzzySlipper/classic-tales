@@ -1,0 +1,230 @@
+[
+  { "type": "attribute", "id": "str", "name": "Strength", "min": 3, "max": 18, "default": 10 },
+  { "type": "attribute", "id": "iq", "name": "I.Q.", "min": 3, "max": 18, "default": 10 },
+  { "type": "attribute", "id": "piety", "name": "Piety", "min": 3, "max": 18, "default": 10 },
+  { "type": "attribute", "id": "vitality", "name": "Vitality", "min": 3, "max": 18, "default": 10 },
+  { "type": "attribute", "id": "agility", "name": "Agility", "min": 3, "max": 18, "default": 10 },
+  { "type": "attribute", "id": "luck", "name": "Luck", "min": 3, "max": 18, "default": 10 },
+
+  { "type": "currency", "id": "gold", "name": "Gold Pieces" },
+  { "type": "economy", "id": "standard", "sell_fraction": 0.5 },
+
+  {
+    "type": "resting",
+    "id": "inn_royal",
+    "unit": "days",
+    "restore": [
+      { "track": "hit_points", "amount": "self.max_hit_points" }
+    ]
+  },
+  {
+    "type": "resting",
+    "id": "stables",
+    "unit": "days",
+    "restore": []
+  },
+
+  {
+    "type": "advancement",
+    "id": "classic_levels",
+    "name": "Proving Grounds Levels",
+    "kind": "experience",
+    "experience": "class",
+    "experience_to": "survivors",
+    "training": {
+      "cost": "0",
+      "currency": "gold",
+      "days": "1"
+    }
+  },
+
+  {
+    "type": "character-creation",
+    "id": "standard",
+    "name": "Proving Grounds Roll",
+    "default": true,
+    "attributes": ["str", "iq", "piety", "vitality", "agility", "luck"],
+    "method": "roll",
+    "attribute_roll": "3d6",
+    "assignment": "arrange",
+    "starting": {
+      "fighter": { "gold": "90 + 1d100" },
+      "mage": { "gold": "90 + 1d100" },
+      "priest": { "gold": "90 + 1d100" },
+      "thief": { "gold": "90 + 1d100" },
+      "bishop": { "gold": "90 + 1d100" },
+      "samurai": { "gold": "90 + 1d100" },
+      "lord": { "gold": "90 + 1d100" },
+      "ninja": { "gold": "90 + 1d100" }
+    }
+  },
+
+  {
+    "type": "table",
+    "id": "str_to_hit",
+    "name": "Strength Attack Modifier",
+    "keys": [ { "name": "str", "type": "number" } ],
+    "value": "number",
+    "rows": [
+      ["3", -3],
+      ["4", -2],
+      ["5", -1],
+      ["6-15", 0],
+      ["16", 1],
+      ["17", 2],
+      ["18+", 3]
+    ]
+  },
+  {
+    "type": "table",
+    "id": "str_damage",
+    "name": "Strength Damage Bonus",
+    "keys": [ { "name": "str", "type": "number" } ],
+    "value": "number",
+    "rows": [
+      ["3", -3],
+      ["4", -2],
+      ["5", -1],
+      ["6-15", 0],
+      ["16", 1],
+      ["17", 2],
+      ["18+", 3]
+    ]
+  },
+  {
+    "type": "table",
+    "id": "agi_init",
+    "name": "Agility Initiative Modifier",
+    "keys": [ { "name": "agility", "type": "number" } ],
+    "value": "number",
+    "rows": [
+      ["3", -2],
+      ["4-5", -1],
+      ["6-14", 0],
+      ["15", 1],
+      ["16", 2],
+      ["17", 3],
+      ["18+", 4]
+    ]
+  },
+  {
+    "type": "table",
+    "id": "vit_hp",
+    "name": "Vitality HP Bonus Per Level",
+    "keys": [ { "name": "vitality", "type": "number" } ],
+    "value": "number",
+    "rows": [
+      ["3", -2],
+      ["4-5", -1],
+      ["6-15", 0],
+      ["16", 1],
+      ["17", 2],
+      ["18+", 3]
+    ]
+  },
+  {
+    "type": "table",
+    "id": "arcane_slots",
+    "name": "Arcane Spell Points by Class, Level, and Tier",
+    "keys": [
+      { "name": "class", "type": "text" },
+      { "name": "level", "type": "number" },
+      { "name": "tier", "type": "number" }
+    ],
+    "value": "number",
+    "rows": [
+      ["mage", "1", "1", 2], ["mage", "2", "1", 3], ["mage", "3", "1", 4], ["mage", "4", "1", 5], ["mage", "5-13", "1", 6],
+      ["mage", "1-2", "2", 0], ["mage", "3", "2", 2], ["mage", "4", "2", 3], ["mage", "5", "2", 4], ["mage", "6-13", "2", 5],
+      ["mage", "1-4", "3", 0], ["mage", "5", "3", 2], ["mage", "6", "3", 3], ["mage", "7", "3", 4], ["mage", "8-13", "3", 5],
+      ["mage", "1-6", "4", 0], ["mage", "7", "4", 2], ["mage", "8", "4", 3], ["mage", "9-13", "4", 4],
+      ["mage", "1-8", "5", 0], ["mage", "9", "5", 2], ["mage", "10", "5", 3], ["mage", "11-13", "5", 4],
+      ["mage", "1-10", "6", 0], ["mage", "11", "6", 2], ["mage", "12-13", "6", 3],
+      ["mage", "1-12", "7", 0], ["mage", "13", "7", 2],
+
+      ["bishop", "1", "1", 2], ["bishop", "2", "1", 3], ["bishop", "3-13", "1", 4],
+      ["bishop", "1-3", "2", 0], ["bishop", "4", "2", 2], ["bishop", "5-13", "2", 3],
+      ["bishop", "1-6", "3", 0], ["bishop", "7", "3", 2], ["bishop", "8-13", "3", 3],
+      ["bishop", "1-9", "4", 0], ["bishop", "10-13", "4", 2],
+      ["bishop", "1-12", "5", 0], ["bishop", "13", "5", 1],
+      ["bishop", "1-13", "6", 0],
+      ["bishop", "1-13", "7", 0],
+
+      ["samurai", "1-3", "1", 0], ["samurai", "4", "1", 2], ["samurai", "5-13", "1", 3],
+      ["samurai", "1-6", "2", 0], ["samurai", "7-13", "2", 2],
+      ["samurai", "1-9", "3", 0], ["samurai", "10-13", "3", 2],
+      ["samurai", "1-12", "4", 0], ["samurai", "13", "4", 1],
+      ["samurai", "1-13", "5", 0],
+      ["samurai", "1-13", "6", 0],
+      ["samurai", "1-13", "7", 0],
+
+      ["fighter", "1-13", "1-7", 0],
+      ["priest", "1-13", "1-7", 0],
+      ["thief", "1-13", "1-7", 0],
+      ["lord", "1-13", "1-7", 0],
+      ["ninja", "1-13", "1-7", 0]
+    ]
+  },
+  {
+    "type": "table",
+    "id": "divine_slots",
+    "name": "Divine Spell Points by Class, Level, and Tier",
+    "keys": [
+      { "name": "class", "type": "text" },
+      { "name": "level", "type": "number" },
+      { "name": "tier", "type": "number" }
+    ],
+    "value": "number",
+    "rows": [
+      ["priest", "1", "1", 2], ["priest", "2", "1", 3], ["priest", "3", "1", 4], ["priest", "4", "1", 5], ["priest", "5-13", "1", 6],
+      ["priest", "1-2", "2", 0], ["priest", "3", "2", 2], ["priest", "4", "2", 3], ["priest", "5", "2", 4], ["priest", "6-13", "2", 5],
+      ["priest", "1-4", "3", 0], ["priest", "5", "3", 2], ["priest", "6", "3", 3], ["priest", "7", "3", 4], ["priest", "8-13", "3", 5],
+      ["priest", "1-6", "4", 0], ["priest", "7", "4", 2], ["priest", "8", "4", 3], ["priest", "9-13", "4", 4],
+      ["priest", "1-8", "5", 0], ["priest", "9", "5", 2], ["priest", "10", "5", 3], ["priest", "11-13", "5", 4],
+      ["priest", "1-10", "6", 0], ["priest", "11", "6", 2], ["priest", "12-13", "6", 3],
+      ["priest", "1-12", "7", 0], ["priest", "13", "7", 2],
+
+      ["bishop", "1-2", "1", 0], ["bishop", "3", "1", 2], ["bishop", "4-13", "1", 3],
+      ["bishop", "1-5", "2", 0], ["bishop", "6", "2", 2], ["bishop", "7-13", "2", 3],
+      ["bishop", "1-8", "3", 0], ["bishop", "9-13", "3", 2],
+      ["bishop", "1-11", "4", 0], ["bishop", "12-13", "4", 2],
+      ["bishop", "1-13", "5-7", 0],
+
+      ["lord", "1-3", "1", 0], ["lord", "4", "1", 2], ["lord", "5-13", "1", 3],
+      ["lord", "1-6", "2", 0], ["lord", "7-13", "2", 2],
+      ["lord", "1-9", "3", 0], ["lord", "10-13", "3", 2],
+      ["lord", "1-12", "4", 0], ["lord", "13", "4", 1],
+      ["lord", "1-13", "5-7", 0],
+
+      ["fighter", "1-13", "1-7", 0],
+      ["mage", "1-13", "1-7", 0],
+      ["thief", "1-13", "1-7", 0],
+      ["samurai", "1-13", "1-7", 0],
+      ["ninja", "1-13", "1-7", 0]
+    ]
+  },
+
+  { "type": "track", "id": "hit_points", "name": "Hit Points", "min": "0", "from_levels": true },
+  { "type": "track", "id": "arcane_1", "name": "Mage Lv 1", "min": "0", "max": "table(arcane_slots, self.class, self.level, 1)" },
+  { "type": "track", "id": "arcane_2", "name": "Mage Lv 2", "min": "0", "max": "table(arcane_slots, self.class, self.level, 2)" },
+  { "type": "track", "id": "arcane_3", "name": "Mage Lv 3", "min": "0", "max": "table(arcane_slots, self.class, self.level, 3)" },
+  { "type": "track", "id": "arcane_4", "name": "Mage Lv 4", "min": "0", "max": "table(arcane_slots, self.class, self.level, 4)" },
+  { "type": "track", "id": "arcane_5", "name": "Mage Lv 5", "min": "0", "max": "table(arcane_slots, self.class, self.level, 5)" },
+  { "type": "track", "id": "arcane_6", "name": "Mage Lv 6", "min": "0", "max": "table(arcane_slots, self.class, self.level, 6)" },
+  { "type": "track", "id": "arcane_7", "name": "Mage Lv 7", "min": "0", "max": "table(arcane_slots, self.class, self.level, 7)" },
+  { "type": "track", "id": "divine_1", "name": "Priest Lv 1", "min": "0", "max": "table(divine_slots, self.class, self.level, 1)" },
+  { "type": "track", "id": "divine_2", "name": "Priest Lv 2", "min": "0", "max": "table(divine_slots, self.class, self.level, 2)" },
+  { "type": "track", "id": "divine_3", "name": "Priest Lv 3", "min": "0", "max": "table(divine_slots, self.class, self.level, 3)" },
+  { "type": "track", "id": "divine_4", "name": "Priest Lv 4", "min": "0", "max": "table(divine_slots, self.class, self.level, 4)" },
+  { "type": "track", "id": "divine_5", "name": "Priest Lv 5", "min": "0", "max": "table(divine_slots, self.class, self.level, 5)" },
+  { "type": "track", "id": "divine_6", "name": "Priest Lv 6", "min": "0", "max": "table(divine_slots, self.class, self.level, 6)" },
+  { "type": "track", "id": "divine_7", "name": "Priest Lv 7", "min": "0", "max": "table(divine_slots, self.class, self.level, 7)" },
+
+  { "type": "derived", "id": "ac", "name": "Armour Class", "value": "10", "show_on_sheet": true },
+  { "type": "derived", "id": "to_hit", "name": "Attack Bonus", "value": "table(str_to_hit, self.str) + floor((self.level + 1) / 2)", "show_on_sheet": true },
+  { "type": "derived", "id": "dmg_bonus", "name": "Damage Bonus", "value": "table(str_damage, self.str)" },
+  { "type": "derived", "id": "init_mod", "name": "Initiative", "value": "table(agi_init, self.agility)" },
+  { "type": "derived", "id": "vit_hp", "name": "Vitality HP Bonus", "value": "table(vit_hp, self.vitality)" },
+  { "type": "derived", "id": "save_bonus", "name": "Save Bonus", "value": "floor(self.luck / 6) + floor(self.level / 5)", "show_on_sheet": true },
+  { "type": "derived", "id": "trap_skill", "name": "Trap Skill", "value": "floor(self.agility / 2) + self.level", "show_on_sheet": true },
+  { "type": "derived", "id": "search_skill", "name": "Search Skill", "value": "floor(self.iq / 3) + floor(self.agility / 3)" }
+]

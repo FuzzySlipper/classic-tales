@@ -1,0 +1,37 @@
+[
+  {
+    "type": "race",
+    "id": "human",
+    "name": "Human",
+    "ability_adjustments": { "str": 1, "luck": 1 },
+    "ability_limits": { "str": [8, 18], "iq": [8, 18], "piety": [5, 18], "vitality": [8, 18], "agility": [8, 18], "luck": [9, 18] }
+  },
+  {
+    "type": "race",
+    "id": "elf",
+    "name": "Elf",
+    "ability_adjustments": { "iq": 2, "piety": 1, "vitality": -1, "agility": 1 },
+    "ability_limits": { "str": [7, 17], "iq": [10, 18], "piety": [10, 18], "vitality": [6, 17], "agility": [9, 18], "luck": [6, 18] }
+  },
+  {
+    "type": "race",
+    "id": "dwarf",
+    "name": "Dwarf",
+    "ability_adjustments": { "str": 2, "piety": 1, "vitality": 2, "agility": -1 },
+    "ability_limits": { "str": [10, 18], "iq": [7, 17], "piety": [10, 18], "vitality": [10, 18], "agility": [5, 17], "luck": [6, 18] }
+  },
+  {
+    "type": "race",
+    "id": "gnome",
+    "name": "Gnome",
+    "ability_adjustments": { "piety": 2, "agility": 2 },
+    "ability_limits": { "str": [7, 17], "iq": [7, 18], "piety": [10, 18], "vitality": [8, 18], "agility": [10, 18], "luck": [7, 18] }
+  },
+  {
+    "type": "race",
+    "id": "hobbit",
+    "name": "Hobbit",
+    "ability_adjustments": { "str": -1, "agility": 2, "luck": 3 },
+    "ability_limits": { "str": [5, 16], "iq": [7, 18], "piety": [7, 18], "vitality": [6, 18], "agility": [10, 18], "luck": [12, 18] }
+  }
+]

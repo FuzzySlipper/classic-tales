@@ -1,0 +1,568 @@
+[
+  {
+    "type": "combat",
+    "id": "maze_battle",
+    "name": "Maze Encounter",
+    "surprise": "if 1d20 <= 3 then 1 else 0",
+    "surprise_by": "side",
+    "initiative": "1d10 + self.init_mod",
+    "initiative_by": "creature",
+    "initiative_order": "highest-first",
+    "initiative_each": "round",
+    "round_seconds": 10,
+    "budget": [ { "id": "action", "per_turn": 1 } ],
+    "track": "hit_points",
+    "defeated": "self.hit_points <= 0 or self.condition.stoned or self.condition.dead",
+    "presentation": "first_person"
+  },
+
+  {
+    "type": "check",
+    "id": "melee_hit",
+    "name": "Attack Roll (Descending AC)",
+    "roll": "1d20",
+    "bonus": "self.to_hit + target.ac",
+    "target": "20",
+    "succeeds": "at-least",
+    "tiers": [
+      { "name": "critical", "when": "check.roll == 20" }
+    ]
+  },
+  {
+    "type": "check",
+    "id": "save_spell",
+    "name": "Spell Resistance Save",
+    "roll": "1d20",
+    "bonus": "self.save_bonus",
+    "target": "14",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "save_status",
+    "name": "Status Save",
+    "roll": "1d20",
+    "bonus": "self.save_bonus",
+    "target": "13",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "wake_check",
+    "name": "Wake from Sleep",
+    "roll": "1d20",
+    "bonus": "self.save_bonus",
+    "target": "14",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "search",
+    "name": "Search for Secret Doors",
+    "roll": "1d20",
+    "bonus": "self.search_skill",
+    "target": "14",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "pick_lock",
+    "name": "Pick Lock",
+    "roll": "1d20",
+    "bonus": "self.trap_skill",
+    "target": "15",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "force_door",
+    "name": "Force Door",
+    "roll": "1d20",
+    "bonus": "self.str",
+    "target": "24",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "disarm_trap",
+    "name": "Inspect / Disarm Trap",
+    "roll": "1d20",
+    "bonus": "self.trap_skill",
+    "target": "16",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "avoid_pit",
+    "name": "Avoid Pit Trap",
+    "roll": "1d20",
+    "bonus": "self.agility",
+    "target": "22",
+    "succeeds": "at-least"
+  },
+
+  {
+    "type": "condition",
+    "id": "parrying",
+    "name": "Parrying",
+    "modifiers": [ { "stat": "ac", "value": "-2" } ],
+    "rounds_end": "turn_start"
+  },
+  {
+    "type": "condition",
+    "id": "mogref_shield",
+    "name": "Mogref Shield",
+    "modifiers": [ { "stat": "ac", "value": "-2" } ]
+  },
+  {
+    "type": "condition",
+    "id": "sopic_blur",
+    "name": "Sopic Blur",
+    "modifiers": [ { "stat": "ac", "value": "-4" } ]
+  },
+  {
+    "type": "condition",
+    "id": "kalki_blessed",
+    "name": "Kalki Blessing",
+    "modifiers": [ { "stat": "ac", "value": "-1" } ]
+  },
+  {
+    "type": "condition",
+    "id": "porfic_ward",
+    "name": "Porfic Ward",
+    "modifiers": [ { "stat": "ac", "value": "-4" } ]
+  },
+  {
+    "type": "condition",
+    "id": "bamatu_aegis",
+    "name": "Bamatu Aegis",
+    "modifiers": [ { "stat": "ac", "value": "-4" } ]
+  },
+  {
+    "type": "condition",
+    "id": "dilto_darkened",
+    "name": "Dilto Darkness",
+    "modifiers": [ { "stat": "ac", "value": "2" } ]
+  },
+  {
+    "type": "condition",
+    "id": "asleep",
+    "name": "Asleep",
+    "modifiers": [ { "stat": "ac", "value": "4" } ],
+    "prevents_actions": true,
+    "end_of_turn": [
+      {
+        "op": "check",
+        "check": "wake_check",
+        "by": "self",
+        "outcomes": {
+          "success": [ { "op": "remove_condition", "condition": "asleep", "to": "self" } ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "afraid",
+    "name": "Afraid",
+    "modifiers": [ { "stat": "to_hit", "value": "-3" }, { "stat": "ac", "value": "2" } ]
+  },
+  {
+    "type": "condition",
+    "id": "silenced",
+    "name": "Silenced",
+    "modifiers": []
+  },
+  {
+    "type": "condition",
+    "id": "paralyzed",
+    "name": "Paralyzed",
+    "modifiers": [ { "stat": "ac", "value": "4" } ],
+    "prevents_actions": true
+  },
+  {
+    "type": "condition",
+    "id": "poisoned",
+    "name": "Poisoned",
+    "modifiers": [],
+    "each_turn": [
+      { "op": "damage", "amount": "1d2", "to": "self" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "stoned",
+    "name": "Stoned",
+    "modifiers": [],
+    "prevents_actions": true
+  },
+  {
+    "type": "condition",
+    "id": "dead",
+    "name": "Dead",
+    "modifiers": [],
+    "prevents_actions": true
+  },
+
+  {
+    "type": "action",
+    "id": "weapon_attack",
+    "name": "Fight",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "portions": "use.attacks",
+    "parameters": ["damage", "attacks", "hit_bonus"],
+    "check": "melee_hit",
+    "check_bonus": "use.hit_bonus",
+    "outcomes": {
+      "critical": [ { "op": "damage", "amount": "max(1, (use.damage + self.dmg_bonus) * 2)" } ],
+      "success": [ { "op": "damage", "amount": "max(1, use.damage + self.dmg_bonus)" } ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "unarmed_attack",
+    "name": "Strike",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "parameters": ["damage"],
+    "check": "melee_hit",
+    "outcomes": {
+      "critical": [ { "op": "damage", "amount": "max(1, (use.damage + self.dmg_bonus) * 2)" } ],
+      "success": [ { "op": "damage", "amount": "max(1, use.damage + self.dmg_bonus)" } ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "parry",
+    "name": "Parry",
+    "cost": { "action": 1 },
+    "target": "self",
+    "score": "-5",
+    "always": [ { "op": "apply_condition", "condition": "parrying", "to": "self", "rounds": "1" } ]
+  },
+  {
+    "type": "action",
+    "id": "spell_damage_single",
+    "name": "Cast Bolt",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "available": "not self.condition.silenced",
+    "parameters": ["damage"],
+    "score": "10",
+    "always": [
+      {
+        "op": "check",
+        "check": "save_spell",
+        "by": "target",
+        "outcomes": {
+          "success": [ { "op": "damage", "amount": "max(1, floor(use.damage / 2))" } ],
+          "failure": [ { "op": "damage", "amount": "use.damage" } ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_damage_all",
+    "name": "Cast Area Spell",
+    "cost": { "action": 1 },
+    "target": "all_enemies",
+    "available": "not self.condition.silenced",
+    "parameters": ["damage"],
+    "score": "14",
+    "always": [
+      {
+        "op": "check",
+        "check": "save_spell",
+        "by": "target",
+        "outcomes": {
+          "success": [ { "op": "damage", "amount": "max(1, floor(use.damage / 2))" } ],
+          "failure": [ { "op": "damage", "amount": "use.damage" } ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_sleep",
+    "name": "Cast Katino",
+    "cost": { "action": 1 },
+    "target": "all_enemies",
+    "available": "not self.condition.silenced",
+    "valid_target": "not target.condition.asleep",
+    "score": "12",
+    "always": [
+      {
+        "op": "check",
+        "check": "save_status",
+        "by": "target",
+        "outcomes": {
+          "failure": [ { "op": "apply_condition", "condition": "asleep", "rounds": "4" } ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_silence",
+    "name": "Cast Montino",
+    "cost": { "action": 1 },
+    "target": "all_enemies",
+    "available": "not self.condition.silenced",
+    "valid_target": "not target.condition.silenced",
+    "score": "9",
+    "always": [
+      {
+        "op": "check",
+        "check": "save_status",
+        "by": "target",
+        "outcomes": {
+          "failure": [ { "op": "apply_condition", "condition": "silenced", "rounds": "4" } ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_fear",
+    "name": "Cast Morlis",
+    "cost": { "action": 1 },
+    "target": "all_enemies",
+    "available": "not self.condition.silenced",
+    "valid_target": "not target.condition.afraid",
+    "score": "8",
+    "always": [
+      {
+        "op": "check",
+        "check": "save_status",
+        "by": "target",
+        "outcomes": {
+          "failure": [ { "op": "apply_condition", "condition": "afraid", "rounds": "5" } ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_paralyze",
+    "name": "Cast Manifo",
+    "cost": { "action": 1 },
+    "target": "all_enemies",
+    "available": "not self.condition.silenced",
+    "valid_target": "not target.condition.paralyzed",
+    "score": "11",
+    "always": [
+      {
+        "op": "check",
+        "check": "save_status",
+        "by": "target",
+        "outcomes": {
+          "failure": [ { "op": "apply_condition", "condition": "paralyzed", "rounds": "4" } ]
+        }
+      }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_darken",
+    "name": "Cast Dilto",
+    "cost": { "action": 1 },
+    "target": "all_enemies",
+    "available": "not self.condition.silenced",
+    "valid_target": "not target.condition.dilto_darkened",
+    "score": "7",
+    "always": [
+      { "op": "apply_condition", "condition": "dilto_darkened", "rounds": "6" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_heal",
+    "name": "Cast Heal",
+    "cost": { "action": 1 },
+    "target": "hurt_ally",
+    "available": "not self.condition.silenced",
+    "parameters": ["amount"],
+    "score": "if target.hit_points * 2 < target.max_hit_points then 18 else -2",
+    "always": [ { "op": "heal", "amount": "use.amount" } ]
+  },
+  {
+    "type": "action",
+    "id": "spell_cure_poison",
+    "name": "Cast Latumofis",
+    "cost": { "action": 1 },
+    "target": "ally",
+    "available": "not self.condition.silenced",
+    "valid_target": "target.condition.poisoned",
+    "score": "17",
+    "always": [ { "op": "remove_condition", "condition": "poisoned" } ]
+  },
+  {
+    "type": "action",
+    "id": "spell_cure_status",
+    "name": "Cast Dialko",
+    "cost": { "action": 1 },
+    "target": "ally",
+    "available": "not self.condition.silenced",
+    "valid_target": "target.condition.paralyzed or target.condition.asleep",
+    "score": "16",
+    "always": [
+      { "op": "remove_condition", "condition": "paralyzed" },
+      { "op": "remove_condition", "condition": "asleep" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_full_heal",
+    "name": "Cast Madi",
+    "cost": { "action": 1 },
+    "target": "hurt_ally",
+    "available": "not self.condition.silenced",
+    "score": "20",
+    "always": [
+      { "op": "heal", "amount": "target.max_hit_points" },
+      { "op": "remove_condition", "condition": "poisoned" },
+      { "op": "remove_condition", "condition": "paralyzed" },
+      { "op": "remove_condition", "condition": "asleep" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_mogref",
+    "name": "Cast Mogref",
+    "cost": { "action": 1 },
+    "target": "self",
+    "available": "not self.condition.silenced and not self.condition.mogref_shield",
+    "score": "6",
+    "always": [ { "op": "apply_condition", "condition": "mogref_shield", "to": "self" } ]
+  },
+  {
+    "type": "action",
+    "id": "spell_sopic",
+    "name": "Cast Sopic",
+    "cost": { "action": 1 },
+    "target": "self",
+    "available": "not self.condition.silenced and not self.condition.sopic_blur",
+    "score": "7",
+    "always": [ { "op": "apply_condition", "condition": "sopic_blur", "to": "self" } ]
+  },
+  {
+    "type": "action",
+    "id": "spell_porfic",
+    "name": "Cast Porfic",
+    "cost": { "action": 1 },
+    "target": "self",
+    "available": "not self.condition.silenced and not self.condition.porfic_ward",
+    "score": "6",
+    "always": [ { "op": "apply_condition", "condition": "porfic_ward", "to": "self" } ]
+  },
+  {
+    "type": "action",
+    "id": "spell_kalki",
+    "name": "Cast Kalki",
+    "cost": { "action": 1 },
+    "target": "all_allies",
+    "available": "not self.condition.silenced",
+    "score": "6",
+    "always": [ { "op": "apply_condition", "condition": "kalki_blessed" } ]
+  },
+  {
+    "type": "action",
+    "id": "spell_bamatu",
+    "name": "Cast Bamatu",
+    "cost": { "action": 1 },
+    "target": "all_allies",
+    "available": "not self.condition.silenced",
+    "score": "8",
+    "always": [ { "op": "apply_condition", "condition": "bamatu_aegis" } ]
+  },
+
+  {
+    "type": "action",
+    "id": "monster_attack",
+    "name": "Attack",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "portions": "use.attacks",
+    "parameters": ["damage", "attacks"],
+    "check": "melee_hit",
+    "outcomes": {
+      "critical": [ { "op": "damage", "amount": "use.damage * 2" } ],
+      "success": [ { "op": "damage", "amount": "use.damage" } ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "monster_poison_attack",
+    "name": "Venomous Strike",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "portions": "use.attacks",
+    "parameters": ["damage", "attacks"],
+    "check": "melee_hit",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "amount": "use.damage * 2" },
+        { "op": "apply_condition", "condition": "poisoned" }
+      ],
+      "success": [
+        { "op": "damage", "amount": "use.damage" },
+        {
+          "op": "check",
+          "check": "save_status",
+          "by": "target",
+          "outcomes": {
+            "failure": [ { "op": "apply_condition", "condition": "poisoned" } ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "monster_paralyze_attack",
+    "name": "Numbling Touch",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "portions": "use.attacks",
+    "parameters": ["damage", "attacks"],
+    "check": "melee_hit",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "amount": "use.damage * 2" },
+        { "op": "apply_condition", "condition": "paralyzed", "rounds": "3" }
+      ],
+      "success": [
+        { "op": "damage", "amount": "use.damage" },
+        {
+          "op": "check",
+          "check": "save_status",
+          "by": "target",
+          "outcomes": {
+            "failure": [ { "op": "apply_condition", "condition": "paralyzed", "rounds": "3" } ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "monster_breath",
+    "name": "Breath Weapon",
+    "cost": { "action": 1 },
+    "target": "all_enemies",
+    "score": "15",
+    "always": [
+      {
+        "op": "check",
+        "check": "save_spell",
+        "by": "target",
+        "outcomes": {
+          "success": [ { "op": "damage", "amount": "max(1, floor(self.hit_points / 4))" } ],
+          "failure": [ { "op": "damage", "amount": "max(1, floor(self.hit_points / 2))" } ]
+        }
+      }
+    ]
+  }
+]

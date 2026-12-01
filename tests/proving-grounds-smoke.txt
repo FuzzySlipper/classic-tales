@@ -1,0 +1,76 @@
+# Proving Grounds in a Minor Key — Deterministic Smoke Playtest
+# Covers: Castle Shop -> Maze Floor 1 -> Combat & Loot -> Floor 2 -> Return -> Inn Rest & Status
+status
+west
+north
+buy 15
+leave
+east
+choose 1
+look
+north
+north
+north
+north
+north
+north
+north
+north
+east
+east
+east
+east
+east
+east
+east
+east
+east
+north
+north
+west
+west
+west
+west
+west
+west
+west
+west
+west
+choose 1
+look
+west
+east
+choose 1
+east
+east
+east
+east
+east
+east
+east
+east
+east
+south
+south
+west
+west
+west
+west
+west
+west
+west
+west
+west
+south
+south
+south
+south
+south
+south
+south
+south
+choose 1
+west
+south
+choose 2
+status

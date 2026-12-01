@@ -1,0 +1,20 @@
+# Provenance & Attribution
+
+`classic-tales` is a free, non-commercial open-source collection of **gaming covers** authored in the [Rusty Tales](https://github.com/FuzzySlipper/rusty-tales) module format.
+
+## Creative-Cover Scope
+- Each cover riffs on the *mechanical structures and design vagaries* of classic CRPGs (maze layouts, spell slots, item economies, monster rosters, town/dungeon loops) translated into Rusty Tales' data-driven format.
+- Modules are original creative re-arrangements written for fun, experimentation, and engine capability testing—not source ports, literal remakes, or replacements for commercial games.
+- **No commercial binaries, proprietary artwork, sound files, or verbatim commercial prose are distributed here.** Visual presentation reuses open first-party Rusty Tales art modules (`wizardry-art`, original artwork created for Rusty Tales).
+
+## Open-Source Reference Projects
+
+### `proving-rules` & `proving-cover`
+- **Reference project:** [`davemoore22/sorcery`](https://github.com/davemoore22/sorcery) by Dave Moore, licensed under **GNU GPL v2**.
+- **What was referenced:**
+  - `dat/maps.json` — Grid Cartographer maze wall/door/landmark topology for Floors -1 and -2, converted into Rusty Tales ASCII `AreaMap` grids via `scripts/convert_sorcery_maps.py` and re-voiced as *Proving Grounds in a Minor Key*.
+  - `dat/items.json` — Structural reference for classic dungeon-crawler weapon, armour, shield, helm, gauntlet, consumable, and quest-key progressions.
+  - `dat/monsters.json` — Structural reference for early-to-mid dungeon monster archetypes, HP dice, armour classes, attack counts, spellcasting tiers, and XP curves.
+  - `inc/magic/enum.hpp`, `inc/common/enum.hpp`, `inc/engine/enum.hpp` — Structural reference for arcane/divine spell tiers, races, classes, status conditions, and castle/maze loop features.
+- **Licence:** Because the map topology converter and data adaptations draw directly on `davemoore22/sorcery` (GPL-2.0), this repository carries the GNU GPL v2 licence (`LICENSE`).
+- **Approximations & capability gaps:** See `modules/proving-cover/COVER_NOTES.md` for a detailed list of what runs natively in Rusty Tales today vs. mechanics queued in Rusty Tales Core (`rusty-goldbox` Den campaign `#11293`).

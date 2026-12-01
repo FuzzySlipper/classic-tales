@@ -1,0 +1,574 @@
+[
+  {
+    "type": "npc",
+    "id": "alden",
+    "character": {
+      "name": "Alden",
+      "race": "proving-rules:human",
+      "creation": "proving-rules:standard",
+      "levels": [
+        {
+          "class": "proving-rules:fighter",
+          "gain": 12
+        }
+      ],
+      "experience": 0,
+      "class_experience": {
+        "proving-rules:fighter": 0
+      },
+      "attributes": {
+        "str": 16,
+        "iq": 9,
+        "piety": 9,
+        "vitality": 16,
+        "agility": 12,
+        "luck": 10
+      },
+      "tracks": {
+        "hit_points": {
+          "current": 12,
+          "max": 12
+        },
+        "arcane_1": {
+          "current": 0
+        },
+        "arcane_2": {
+          "current": 0
+        },
+        "arcane_3": {
+          "current": 0
+        },
+        "arcane_4": {
+          "current": 0
+        },
+        "arcane_5": {
+          "current": 0
+        },
+        "arcane_6": {
+          "current": 0
+        },
+        "arcane_7": {
+          "current": 0
+        },
+        "divine_1": {
+          "current": 0
+        },
+        "divine_2": {
+          "current": 0
+        },
+        "divine_3": {
+          "current": 0
+        },
+        "divine_4": {
+          "current": 0
+        },
+        "divine_5": {
+          "current": 0
+        },
+        "divine_6": {
+          "current": 0
+        },
+        "divine_7": {
+          "current": 0
+        }
+      },
+      "balances": {
+        "gold": 150
+      },
+      "equipment": [
+        "proving-rules:long_sword",
+        "proving-rules:chain_mail",
+        "proving-rules:small_shield"
+      ],
+      "pack": [
+        "proving-rules:potion_of_dios"
+      ],
+      "conditions": [],
+      "portrait": "wizardry-art:knight_portrait",
+      "look": {
+        "sprite": "wizardry-art:adventurer_m",
+        "choices": {
+          "head": "braided"
+        }
+      }
+    }
+  },
+  {
+    "type": "npc",
+    "id": "kenji",
+    "character": {
+      "name": "Kenji",
+      "race": "proving-rules:human",
+      "creation": "proving-rules:standard",
+      "levels": [
+        {
+          "class": "proving-rules:samurai",
+          "gain": 14
+        }
+      ],
+      "experience": 0,
+      "class_experience": {
+        "proving-rules:samurai": 0
+      },
+      "attributes": {
+        "str": 16,
+        "iq": 12,
+        "piety": 10,
+        "vitality": 15,
+        "agility": 13,
+        "luck": 10
+      },
+      "tracks": {
+        "hit_points": {
+          "current": 14,
+          "max": 14
+        },
+        "arcane_1": {
+          "current": 0
+        },
+        "arcane_2": {
+          "current": 0
+        },
+        "arcane_3": {
+          "current": 0
+        },
+        "arcane_4": {
+          "current": 0
+        },
+        "arcane_5": {
+          "current": 0
+        },
+        "arcane_6": {
+          "current": 0
+        },
+        "arcane_7": {
+          "current": 0
+        },
+        "divine_1": {
+          "current": 0
+        },
+        "divine_2": {
+          "current": 0
+        },
+        "divine_3": {
+          "current": 0
+        },
+        "divine_4": {
+          "current": 0
+        },
+        "divine_5": {
+          "current": 0
+        },
+        "divine_6": {
+          "current": 0
+        },
+        "divine_7": {
+          "current": 0
+        }
+      },
+      "balances": {
+        "gold": 120
+      },
+      "equipment": [
+        "proving-rules:long_sword",
+        "proving-rules:leather_armour",
+        "proving-rules:helm"
+      ],
+      "pack": [
+        "proving-rules:potion_of_dios"
+      ],
+      "conditions": [],
+      "portrait": "wizardry-art:knight_portrait",
+      "look": {
+        "sprite": "wizardry-art:adventurer_m",
+        "choices": {
+          "head": "redhair"
+        }
+      }
+    }
+  },
+  {
+    "type": "npc",
+    "id": "pip",
+    "character": {
+      "name": "Pip",
+      "race": "proving-rules:hobbit",
+      "creation": "proving-rules:standard",
+      "levels": [
+        {
+          "class": "proving-rules:thief",
+          "gain": 8
+        }
+      ],
+      "experience": 0,
+      "class_experience": {
+        "proving-rules:thief": 0
+      },
+      "attributes": {
+        "str": 10,
+        "iq": 12,
+        "piety": 9,
+        "vitality": 11,
+        "agility": 17,
+        "luck": 16
+      },
+      "tracks": {
+        "hit_points": {
+          "current": 8,
+          "max": 8
+        },
+        "arcane_1": {
+          "current": 0
+        },
+        "arcane_2": {
+          "current": 0
+        },
+        "arcane_3": {
+          "current": 0
+        },
+        "arcane_4": {
+          "current": 0
+        },
+        "arcane_5": {
+          "current": 0
+        },
+        "arcane_6": {
+          "current": 0
+        },
+        "arcane_7": {
+          "current": 0
+        },
+        "divine_1": {
+          "current": 0
+        },
+        "divine_2": {
+          "current": 0
+        },
+        "divine_3": {
+          "current": 0
+        },
+        "divine_4": {
+          "current": 0
+        },
+        "divine_5": {
+          "current": 0
+        },
+        "divine_6": {
+          "current": 0
+        },
+        "divine_7": {
+          "current": 0
+        }
+      },
+      "balances": {
+        "gold": 100
+      },
+      "equipment": [
+        "proving-rules:short_sword",
+        "proving-rules:leather_armour",
+        "proving-rules:small_shield"
+      ],
+      "pack": [
+        "proving-rules:potion_of_latumofis"
+      ],
+      "conditions": [],
+      "portrait": "wizardry-art:rogue_portrait",
+      "look": {
+        "sprite": "wizardry-art:adventurer_m",
+        "choices": {
+          "head": "redhair"
+        }
+      }
+    }
+  },
+  {
+    "type": "npc",
+    "id": "mira",
+    "character": {
+      "name": "Mira",
+      "race": "proving-rules:dwarf",
+      "creation": "proving-rules:standard",
+      "levels": [
+        {
+          "class": "proving-rules:priest",
+          "gain": 10
+        }
+      ],
+      "experience": 0,
+      "class_experience": {
+        "proving-rules:priest": 0
+      },
+      "attributes": {
+        "str": 13,
+        "iq": 10,
+        "piety": 16,
+        "vitality": 15,
+        "agility": 9,
+        "luck": 11
+      },
+      "tracks": {
+        "hit_points": {
+          "current": 10,
+          "max": 10
+        },
+        "divine_1": {
+          "current": 2
+        },
+        "arcane_1": {
+          "current": 0
+        },
+        "arcane_2": {
+          "current": 0
+        },
+        "arcane_3": {
+          "current": 0
+        },
+        "arcane_4": {
+          "current": 0
+        },
+        "arcane_5": {
+          "current": 0
+        },
+        "arcane_6": {
+          "current": 0
+        },
+        "arcane_7": {
+          "current": 0
+        },
+        "divine_2": {
+          "current": 0
+        },
+        "divine_3": {
+          "current": 0
+        },
+        "divine_4": {
+          "current": 0
+        },
+        "divine_5": {
+          "current": 0
+        },
+        "divine_6": {
+          "current": 0
+        },
+        "divine_7": {
+          "current": 0
+        }
+      },
+      "balances": {
+        "gold": 120
+      },
+      "equipment": [
+        "proving-rules:anointed_mace",
+        "proving-rules:chain_mail",
+        "proving-rules:small_shield"
+      ],
+      "pack": [
+        "proving-rules:potion_of_dios"
+      ],
+      "spells": [
+        "proving-rules:dios",
+        "proving-rules:badios",
+        "proving-rules:kalki"
+      ],
+      "conditions": [],
+      "portrait": "wizardry-art:priest_portrait",
+      "look": {
+        "sprite": "wizardry-art:adventurer_f",
+        "choices": {
+          "head": "raven"
+        }
+      }
+    }
+  },
+  {
+    "type": "npc",
+    "id": "orion",
+    "character": {
+      "name": "Orion",
+      "race": "proving-rules:gnome",
+      "creation": "proving-rules:standard",
+      "levels": [
+        {
+          "class": "proving-rules:bishop",
+          "gain": 7
+        }
+      ],
+      "experience": 0,
+      "class_experience": {
+        "proving-rules:bishop": 0
+      },
+      "attributes": {
+        "str": 9,
+        "iq": 15,
+        "piety": 15,
+        "vitality": 11,
+        "agility": 12,
+        "luck": 12
+      },
+      "tracks": {
+        "hit_points": {
+          "current": 7,
+          "max": 7
+        },
+        "arcane_1": {
+          "current": 2
+        },
+        "arcane_2": {
+          "current": 0
+        },
+        "arcane_3": {
+          "current": 0
+        },
+        "arcane_4": {
+          "current": 0
+        },
+        "arcane_5": {
+          "current": 0
+        },
+        "arcane_6": {
+          "current": 0
+        },
+        "arcane_7": {
+          "current": 0
+        },
+        "divine_1": {
+          "current": 0
+        },
+        "divine_2": {
+          "current": 0
+        },
+        "divine_3": {
+          "current": 0
+        },
+        "divine_4": {
+          "current": 0
+        },
+        "divine_5": {
+          "current": 0
+        },
+        "divine_6": {
+          "current": 0
+        },
+        "divine_7": {
+          "current": 0
+        }
+      },
+      "balances": {
+        "gold": 110
+      },
+      "equipment": [
+        "proving-rules:staff",
+        "proving-rules:robes"
+      ],
+      "pack": [],
+      "spells": [
+        "proving-rules:halito",
+        "proving-rules:katino"
+      ],
+      "conditions": [],
+      "portrait": "wizardry-art:mage_portrait",
+      "look": {
+        "sprite": "wizardry-art:adventurer_m",
+        "choices": {
+          "head": "elder"
+        }
+      }
+    }
+  },
+  {
+    "type": "npc",
+    "id": "lyra",
+    "character": {
+      "name": "Lyra",
+      "race": "proving-rules:elf",
+      "creation": "proving-rules:standard",
+      "levels": [
+        {
+          "class": "proving-rules:mage",
+          "gain": 6
+        }
+      ],
+      "experience": 0,
+      "class_experience": {
+        "proving-rules:mage": 0
+      },
+      "attributes": {
+        "str": 8,
+        "iq": 17,
+        "piety": 11,
+        "vitality": 10,
+        "agility": 14,
+        "luck": 11
+      },
+      "tracks": {
+        "hit_points": {
+          "current": 6,
+          "max": 6
+        },
+        "arcane_1": {
+          "current": 2
+        },
+        "arcane_2": {
+          "current": 0
+        },
+        "arcane_3": {
+          "current": 0
+        },
+        "arcane_4": {
+          "current": 0
+        },
+        "arcane_5": {
+          "current": 0
+        },
+        "arcane_6": {
+          "current": 0
+        },
+        "arcane_7": {
+          "current": 0
+        },
+        "divine_1": {
+          "current": 0
+        },
+        "divine_2": {
+          "current": 0
+        },
+        "divine_3": {
+          "current": 0
+        },
+        "divine_4": {
+          "current": 0
+        },
+        "divine_5": {
+          "current": 0
+        },
+        "divine_6": {
+          "current": 0
+        },
+        "divine_7": {
+          "current": 0
+        }
+      },
+      "balances": {
+        "gold": 100
+      },
+      "equipment": [
+        "proving-rules:dagger",
+        "proving-rules:robes"
+      ],
+      "pack": [],
+      "spells": [
+        "proving-rules:halito",
+        "proving-rules:katino",
+        "proving-rules:mogref"
+      ],
+      "conditions": [],
+      "portrait": "wizardry-art:mage_portrait",
+      "look": {
+        "sprite": "wizardry-art:adventurer_f",
+        "choices": {
+          "head": "blonde"
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,332 @@
+[
+  {
+    "type": "monster",
+    "id": "bubbly_slime",
+    "name": "Bubbly Slime",
+    "class": "fighter",
+    "level": 1,
+    "tracks": { "hit_points": "1d3 + 1" },
+    "stats": { "ac": "12", "to_hit": "0", "init_mod": "-1" },
+    "actions": [ { "action": "monster_attack", "name": "ooze slap", "damage": "1d2", "attacks": "1" } ],
+    "xp": 55
+  },
+  {
+    "type": "monster",
+    "id": "orc",
+    "name": "Orc",
+    "class": "fighter",
+    "level": 1,
+    "tracks": { "hit_points": "1d4" },
+    "stats": { "ac": "10", "to_hit": "1", "init_mod": "0" },
+    "actions": [ { "action": "monster_attack", "name": "rusty blade", "damage": "1d4", "attacks": "1" } ],
+    "xp": 235
+  },
+  {
+    "type": "monster",
+    "id": "kobold",
+    "name": "Kobold",
+    "class": "fighter",
+    "level": 2,
+    "tracks": { "hit_points": "2d3 + 1" },
+    "stats": { "ac": "8", "to_hit": "2", "init_mod": "1" },
+    "actions": [ { "action": "monster_attack", "name": "jagged spear", "damage": "1d2 + 1", "attacks": "2" } ],
+    "xp": 415
+  },
+  {
+    "type": "monster",
+    "id": "undead_kobold",
+    "name": "Undead Kobold",
+    "class": "fighter",
+    "level": 2,
+    "tracks": { "hit_points": "2d3 + 2" },
+    "stats": { "ac": "10", "to_hit": "2", "init_mod": "0" },
+    "actions": [ { "action": "monster_attack", "name": "bone claw", "damage": "1d4 + 1", "attacks": "1" } ],
+    "xp": 230
+  },
+  {
+    "type": "monster",
+    "id": "rogue",
+    "name": "Rogue",
+    "class": "thief",
+    "level": 2,
+    "tracks": { "hit_points": "2d5 + 1" },
+    "stats": { "ac": "10", "to_hit": "2", "init_mod": "1" },
+    "actions": [ { "action": "monster_attack", "name": "back-alley dirk", "damage": "1d4 + 1", "attacks": "2" } ],
+    "xp": 380
+  },
+  {
+    "type": "monster",
+    "id": "bushwacker",
+    "name": "Bushwacker",
+    "class": "fighter",
+    "level": 3,
+    "tracks": { "hit_points": "3d6 + 1" },
+    "stats": { "ac": "8", "to_hit": "3", "init_mod": "0" },
+    "actions": [ { "action": "monster_attack", "name": "broad axe", "damage": "1d6 + 1", "attacks": "2" } ],
+    "xp": 620
+  },
+  {
+    "type": "monster",
+    "id": "highwayman",
+    "name": "Highwayman",
+    "class": "fighter",
+    "level": 3,
+    "tracks": { "hit_points": "3d4 + 2" },
+    "stats": { "ac": "6", "to_hit": "3", "init_mod": "2" },
+    "actions": [ { "action": "monster_attack", "name": "rapier flurry", "damage": "1d2 + 1", "attacks": "3" } ],
+    "xp": 840
+  },
+  {
+    "type": "monster",
+    "id": "zombie",
+    "name": "Zombie",
+    "class": "fighter",
+    "level": 1,
+    "tracks": { "hit_points": "1d10 + 1" },
+    "stats": { "ac": "4", "to_hit": "1", "init_mod": "-2" },
+    "actions": [ { "action": "monster_paralyze_attack", "name": "grave clutch", "damage": "1d6", "attacks": "1" } ],
+    "xp": 520
+  },
+  {
+    "type": "monster",
+    "id": "creeping_crud",
+    "name": "Creeping Crud",
+    "class": "fighter",
+    "level": 3,
+    "tracks": { "hit_points": "3d4" },
+    "stats": { "ac": "6", "to_hit": "3", "init_mod": "-1" },
+    "actions": [ { "action": "monster_poison_attack", "name": "acidic mire", "damage": "1d3 + 1", "attacks": "1" } ],
+    "xp": 550
+  },
+  {
+    "type": "monster",
+    "id": "gas_cloud",
+    "name": "Gas Cloud",
+    "class": "mage",
+    "level": 2,
+    "tracks": { "hit_points": "2d4" },
+    "stats": { "ac": "10", "to_hit": "2", "init_mod": "1" },
+    "actions": [ { "action": "monster_paralyze_attack", "name": "choking vapour", "damage": "1d4", "attacks": "1" } ],
+    "xp": 350
+  },
+  {
+    "type": "monster",
+    "id": "apprentice_mage",
+    "name": "Lvl 1 Mage",
+    "class": "mage",
+    "level": 1,
+    "tracks": { "hit_points": "1d4 + 1", "arcane_1": "2" },
+    "stats": { "ac": "4", "to_hit": "1", "init_mod": "1" },
+    "spells": [
+      { "spell": "halito" },
+      { "spell": "katino" }
+    ],
+    "actions": [ { "action": "monster_attack", "name": "staff strike", "damage": "2d2", "attacks": "1" } ],
+    "xp": 475
+  },
+  {
+    "type": "monster",
+    "id": "acolyte_priest",
+    "name": "Lvl 1 Priest",
+    "class": "priest",
+    "level": 1,
+    "tracks": { "hit_points": "1d8", "divine_1": "2" },
+    "stats": { "ac": "5", "to_hit": "1", "init_mod": "0" },
+    "spells": [
+      { "spell": "badios" },
+      { "spell": "dios" }
+    ],
+    "actions": [ { "action": "monster_attack", "name": "iron mace", "damage": "1d8", "attacks": "1" } ],
+    "xp": 515
+  },
+  {
+    "type": "monster",
+    "id": "creeping_coin",
+    "name": "Creeping Coin",
+    "class": "fighter",
+    "level": 1,
+    "tracks": { "hit_points": "1" },
+    "stats": { "ac": "4", "to_hit": "2", "init_mod": "2" },
+    "actions": [ { "action": "monster_attack", "name": "gleaming bite", "damage": "1d2", "attacks": "1" } ],
+    "xp": 920
+  },
+  {
+    "type": "monster",
+    "id": "initiate_ninja",
+    "name": "Lvl 1 Ninja",
+    "class": "ninja",
+    "level": 2,
+    "tracks": { "hit_points": "2d4 + 2" },
+    "stats": { "ac": "5", "to_hit": "3", "init_mod": "3" },
+    "actions": [ { "action": "monster_attack", "name": "shadow flurry", "damage": "1d4", "attacks": "3" } ],
+    "xp": 600
+  },
+  {
+    "type": "monster",
+    "id": "vorpal_bunny",
+    "name": "Vorpal Bunny",
+    "class": "fighter",
+    "level": 3,
+    "tracks": { "hit_points": "3d6 + 2" },
+    "stats": { "ac": "6", "to_hit": "4", "init_mod": "4" },
+    "actions": [ { "action": "monster_attack", "name": "throat leap", "damage": "1d8", "attacks": "2" } ],
+    "xp": 735
+  },
+  {
+    "type": "monster",
+    "id": "giant_toad",
+    "name": "Giant Toad",
+    "class": "fighter",
+    "level": 4,
+    "tracks": { "hit_points": "4d5" },
+    "stats": { "ac": "7", "to_hit": "4", "init_mod": "0" },
+    "actions": [ { "action": "monster_poison_attack", "name": "toxic tongue", "damage": "1d6", "attacks": "2" } ],
+    "xp": 795
+  },
+  {
+    "type": "monster",
+    "id": "coyote",
+    "name": "Coyote",
+    "class": "fighter",
+    "level": 4,
+    "tracks": { "hit_points": "4d6" },
+    "stats": { "ac": "8", "to_hit": "4", "init_mod": "2" },
+    "actions": [ { "action": "monster_attack", "name": "snapping jaws", "damage": "2d4", "attacks": "2" } ],
+    "xp": 780
+  },
+  {
+    "type": "monster",
+    "id": "adept_priest",
+    "name": "Lvl 3 Priest",
+    "class": "priest",
+    "level": 3,
+    "tracks": { "hit_points": "3d8 + 1", "divine_1": "2", "divine_2": "2" },
+    "stats": { "ac": "4", "to_hit": "3", "init_mod": "0" },
+    "spells": [
+      { "spell": "montino" },
+      { "spell": "badios" },
+      { "spell": "dios" }
+    ],
+    "actions": [ { "action": "monster_poison_attack", "name": "aspergillum", "damage": "1d8 + 2", "attacks": "1" } ],
+    "xp": 990
+  },
+  {
+    "type": "monster",
+    "id": "ronin_samurai",
+    "name": "Lvl 3 Samurai",
+    "class": "samurai",
+    "level": 3,
+    "tracks": { "hit_points": "3d6 + 4" },
+    "stats": { "ac": "5", "to_hit": "4", "init_mod": "2" },
+    "actions": [ { "action": "monster_attack", "name": "katana sweep", "damage": "1d6 + 1", "attacks": "3" } ],
+    "xp": 795
+  },
+  {
+    "type": "monster",
+    "id": "werebear",
+    "name": "Werebear",
+    "class": "fighter",
+    "level": 5,
+    "tracks": { "hit_points": "5d8" },
+    "stats": { "ac": "6", "to_hit": "5", "init_mod": "0" },
+    "actions": [ { "action": "monster_paralyze_attack", "name": "rending maul", "damage": "3d6 + 1", "attacks": "1" } ],
+    "xp": 1320
+  },
+  {
+    "type": "monster",
+    "id": "dragon_fly",
+    "name": "Dragon Fly",
+    "class": "fighter",
+    "level": 2,
+    "tracks": { "hit_points": "2d8" },
+    "stats": { "ac": "4", "to_hit": "3", "init_mod": "3" },
+    "actions": [
+      { "action": "monster_breath", "name": "cinder breath" },
+      { "action": "monster_attack", "name": "chitin slash", "damage": "1d6", "attacks": "2" }
+    ],
+    "xp": 1275
+  },
+  {
+    "type": "monster",
+    "id": "rotting_corpse",
+    "name": "Rotting Corpse",
+    "class": "fighter",
+    "level": 2,
+    "tracks": { "hit_points": "2d8" },
+    "stats": { "ac": "6", "to_hit": "2", "init_mod": "-1" },
+    "actions": [ { "action": "monster_paralyze_attack", "name": "grave claw", "damage": "1d6", "attacks": "2" } ],
+    "xp": 680
+  },
+  {
+    "type": "monster",
+    "id": "ogre",
+    "name": "Ogre",
+    "class": "fighter",
+    "level": 4,
+    "tracks": { "hit_points": "4d8 + 1" },
+    "stats": { "ac": "5", "to_hit": "5", "init_mod": "-1" },
+    "actions": [ { "action": "monster_attack", "name": "spiked club", "damage": "2d6", "attacks": "1" } ],
+    "xp": 960
+  },
+  {
+    "type": "monster",
+    "id": "huge_spider",
+    "name": "Huge Spider",
+    "class": "fighter",
+    "level": 4,
+    "tracks": { "hit_points": "4d6" },
+    "stats": { "ac": "6", "to_hit": "4", "init_mod": "2" },
+    "actions": [ { "action": "monster_poison_attack", "name": "venom fang", "damage": "1d8", "attacks": "1" } ],
+    "xp": 875
+  },
+  {
+    "type": "monster",
+    "id": "wererat",
+    "name": "Wererat",
+    "class": "thief",
+    "level": 4,
+    "tracks": { "hit_points": "4d6 + 2" },
+    "stats": { "ac": "6", "to_hit": "4", "init_mod": "2" },
+    "actions": [ { "action": "monster_poison_attack", "name": "plague bite", "damage": "1d6 + 1", "attacks": "2" } ],
+    "xp": 920
+  },
+  {
+    "type": "monster",
+    "id": "gargoyle",
+    "name": "Gargoyle",
+    "class": "fighter",
+    "level": 4,
+    "tracks": { "hit_points": "4d8 + 2" },
+    "stats": { "ac": "3", "to_hit": "5", "init_mod": "1" },
+    "actions": [ { "action": "monster_attack", "name": "stone talon", "damage": "1d8 + 1", "attacks": "2" } ],
+    "xp": 1450
+  },
+  {
+    "type": "monster",
+    "id": "murphys_shade",
+    "name": "Murphy's Shade",
+    "class": "fighter",
+    "level": 10,
+    "tracks": { "hit_points": "10d10 + 10" },
+    "stats": { "ac": "-3", "to_hit": "4", "init_mod": "0" },
+    "actions": [ { "action": "monster_attack", "name": "weary slap", "damage": "1d2", "attacks": "1" } ],
+    "xp": 4450
+  },
+  {
+    "type": "monster",
+    "id": "fire_dragon",
+    "name": "Fire Dragon",
+    "class": "fighter",
+    "level": 10,
+    "tracks": { "hit_points": "10d8 + 10", "arcane_3": "2" },
+    "stats": { "ac": "0", "to_hit": "9", "init_mod": "2" },
+    "spells": [
+      { "spell": "mahalito" }
+    ],
+    "actions": [
+      { "action": "monster_breath", "name": "flame breath" },
+      { "action": "monster_attack", "name": "rending claw", "damage": "2d6 + 2", "attacks": "2" }
+    ],
+    "xp": 5000
+  }
+]

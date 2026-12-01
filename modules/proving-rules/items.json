@@ -1,0 +1,83 @@
+[
+  { "type": "item", "id": "dagger", "name": "Dagger", "kind": "weapon", "cost": 5, "currency": "gold", "weight": 1, "parameters": { "damage": "1d4", "attacks": "1", "hit_bonus": "0" } },
+  { "type": "item", "id": "staff", "name": "Staff", "kind": "weapon", "cost": 10, "currency": "gold", "weight": 2, "parameters": { "damage": "1d5", "attacks": "1", "hit_bonus": "0" } },
+  { "type": "item", "id": "short_sword", "name": "Short Sword", "kind": "weapon", "cost": 15, "currency": "gold", "weight": 2, "parameters": { "damage": "1d6", "attacks": "1", "hit_bonus": "0" } },
+  { "type": "item", "id": "long_sword", "name": "Long Sword", "kind": "weapon", "cost": 25, "currency": "gold", "weight": 3, "parameters": { "damage": "1d8", "attacks": "1", "hit_bonus": "0" } },
+  { "type": "item", "id": "anointed_mace", "name": "Anointed Mace", "kind": "weapon", "cost": 30, "currency": "gold", "weight": 3, "parameters": { "damage": "2d3", "attacks": "1", "hit_bonus": "0" } },
+  { "type": "item", "id": "anointed_flail", "name": "Anointed Flail", "kind": "weapon", "cost": 150, "currency": "gold", "weight": 4, "parameters": { "damage": "1d7", "attacks": "1", "hit_bonus": "0" } },
+  { "type": "item", "id": "long_sword_plus_1", "name": "Long Sword +1", "kind": "weapon", "cost": 1000, "currency": "gold", "weight": 3, "parameters": { "damage": "1d8 + 1", "attacks": "1", "hit_bonus": "1" } },
+  { "type": "item", "id": "short_sword_plus_1", "name": "Short Sword +1", "kind": "weapon", "cost": 1200, "currency": "gold", "weight": 2, "parameters": { "damage": "1d6 + 1", "attacks": "1", "hit_bonus": "1" } },
+  { "type": "item", "id": "mace_plus_1", "name": "Mace +1", "kind": "weapon", "cost": 1100, "currency": "gold", "weight": 3, "parameters": { "damage": "2d4 + 1", "attacks": "1", "hit_bonus": "1" } },
+  { "type": "item", "id": "staff_of_mogref", "name": "Staff of Mogref", "kind": "weapon", "cost": 3000, "currency": "gold", "weight": 2, "parameters": { "damage": "1d6", "attacks": "1", "hit_bonus": "1" }, "modifiers": [ { "stat": "ac", "value": "-1" } ] },
+  { "type": "item", "id": "long_sword_plus_2", "name": "Long Sword +2", "kind": "weapon", "cost": 4000, "currency": "gold", "weight": 3, "parameters": { "damage": "1d8 + 2", "attacks": "2", "hit_bonus": "2" } },
+  { "type": "item", "id": "blade_cusinart", "name": "Blade Cusinart'", "kind": "weapon", "cost": 15000, "currency": "gold", "weight": 3, "parameters": { "damage": "1d3 + 9", "attacks": "3", "hit_bonus": "6" } },
+  { "type": "item", "id": "muramasa_blade", "name": "Muramasa Blade!", "kind": "weapon", "cost": 50000, "currency": "gold", "weight": 3, "parameters": { "damage": "10d5", "attacks": "3", "hit_bonus": "8" } },
+  { "type": "item", "id": "shurikens", "name": "Shurikens", "kind": "weapon", "cost": 50000, "currency": "gold", "weight": 1, "parameters": { "damage": "1d5 + 10", "attacks": "3", "hit_bonus": "7" } },
+
+  { "type": "item", "id": "small_shield", "name": "Small Shield", "kind": "shield", "cost": 20, "currency": "gold", "weight": 2, "modifiers": [ { "stat": "ac", "value": "-2" } ] },
+  { "type": "item", "id": "large_shield", "name": "Large Shield", "kind": "shield", "cost": 40, "currency": "gold", "weight": 4, "modifiers": [ { "stat": "ac", "value": "-3" } ] },
+  { "type": "item", "id": "shield_plus_1", "name": "Shield +1", "kind": "shield", "cost": 1500, "currency": "gold", "weight": 3, "modifiers": [ { "stat": "ac", "value": "-4" } ] },
+  { "type": "item", "id": "shield_plus_2", "name": "Shield +2", "kind": "shield", "cost": 7000, "currency": "gold", "weight": 3, "modifiers": [ { "stat": "ac", "value": "-5" } ] },
+
+  { "type": "item", "id": "robes", "name": "Robes", "kind": "armour", "cost": 15, "currency": "gold", "weight": 1, "modifiers": [ { "stat": "ac", "value": "-1" } ] },
+  { "type": "item", "id": "leather_armour", "name": "Leather Armour", "kind": "armour", "cost": 50, "currency": "gold", "weight": 4, "modifiers": [ { "stat": "ac", "value": "-2" } ] },
+  { "type": "item", "id": "chain_mail", "name": "Chain Mail", "kind": "armour", "cost": 90, "currency": "gold", "weight": 8, "modifiers": [ { "stat": "ac", "value": "-3" } ] },
+  { "type": "item", "id": "breast_plate", "name": "Breast Plate", "kind": "armour", "cost": 200, "currency": "gold", "weight": 10, "modifiers": [ { "stat": "ac", "value": "-4" } ] },
+  { "type": "item", "id": "plate_mail", "name": "Plate Mail", "kind": "armour", "cost": 750, "currency": "gold", "weight": 14, "modifiers": [ { "stat": "ac", "value": "-5" } ] },
+  { "type": "item", "id": "leather_plus_1", "name": "Leather Armour +1", "kind": "armour", "cost": 1500, "currency": "gold", "weight": 4, "modifiers": [ { "stat": "ac", "value": "-3" } ] },
+  { "type": "item", "id": "chain_plus_1", "name": "Chain Mail +1", "kind": "armour", "cost": 1500, "currency": "gold", "weight": 8, "modifiers": [ { "stat": "ac", "value": "-4" } ] },
+  { "type": "item", "id": "plate_plus_1", "name": "Plate Mail +1", "kind": "armour", "cost": 1500, "currency": "gold", "weight": 14, "modifiers": [ { "stat": "ac", "value": "-6" } ] },
+  { "type": "item", "id": "garb_of_lords", "name": "Garb of Lords", "kind": "armour", "cost": 100000, "currency": "gold", "weight": 12, "modifiers": [ { "stat": "ac", "value": "-10" }, { "stat": "save_bonus", "value": "3" } ] },
+
+  { "type": "item", "id": "helm", "name": "Helm", "kind": "helm", "cost": 100, "currency": "gold", "weight": 2, "modifiers": [ { "stat": "ac", "value": "-1" } ] },
+  { "type": "item", "id": "helm_plus_1", "name": "Helm +1", "kind": "helm", "cost": 3000, "currency": "gold", "weight": 2, "modifiers": [ { "stat": "ac", "value": "-2" } ] },
+  { "type": "item", "id": "gloves_of_copper", "name": "Gloves of Copper", "kind": "gauntlets", "cost": 6000, "currency": "gold", "weight": 1, "modifiers": [ { "stat": "ac", "value": "-1" } ] },
+  { "type": "item", "id": "gloves_of_silver", "name": "Gloves of Silver", "kind": "gauntlets", "cost": 60000, "currency": "gold", "weight": 1, "modifiers": [ { "stat": "ac", "value": "-3" } ] },
+  { "type": "item", "id": "ring_of_porfic", "name": "Ring of Porfic", "kind": "accessory", "cost": 10000, "currency": "gold", "weight": 0, "modifiers": [ { "stat": "ac", "value": "-2" } ] },
+  { "type": "item", "id": "ring_of_healing", "name": "Ring of Healing", "kind": "accessory", "cost": 30000, "currency": "gold", "weight": 0, "modifiers": [ { "stat": "save_bonus", "value": "1" } ] },
+
+  {
+    "type": "item",
+    "id": "potion_of_dios",
+    "name": "Potion of Dios",
+    "kind": "consumable",
+    "cost": 500,
+    "currency": "gold",
+    "weight": 1,
+    "use": {
+      "operations": [ { "op": "heal", "track": "hit_points", "amount": "1d8" } ]
+    }
+  },
+  {
+    "type": "item",
+    "id": "potion_of_dial",
+    "name": "Potion of Dial",
+    "kind": "consumable",
+    "cost": 1000,
+    "currency": "gold",
+    "weight": 1,
+    "use": {
+      "operations": [ { "op": "heal", "track": "hit_points", "amount": "2d8" } ]
+    }
+  },
+  {
+    "type": "item",
+    "id": "potion_of_latumofis",
+    "name": "Potion of Latumofis",
+    "kind": "consumable",
+    "cost": 300,
+    "currency": "gold",
+    "weight": 1,
+    "use": {
+      "operations": [ { "op": "remove_condition", "condition": "poisoned" } ]
+    }
+  },
+
+  { "type": "item", "id": "bronze_key", "name": "Bronze Key", "kind": "key", "cost": 0, "currency": "gold", "weight": 0 },
+  { "type": "item", "id": "silver_key", "name": "Silver Key", "kind": "key", "cost": 0, "currency": "gold", "weight": 0 },
+  { "type": "item", "id": "gold_key", "name": "Gold Key", "kind": "key", "cost": 0, "currency": "gold", "weight": 0 },
+  { "type": "item", "id": "statue_of_bear", "name": "Statue of Bear", "kind": "key", "cost": 0, "currency": "gold", "weight": 1 },
+  { "type": "item", "id": "statue_of_frog", "name": "Statue of Frog", "kind": "key", "cost": 0, "currency": "gold", "weight": 1 },
+  { "type": "item", "id": "blue_ribbon", "name": "Blue Ribbon", "kind": "key", "cost": 0, "currency": "gold", "weight": 0 },
+  { "type": "item", "id": "broken_item", "name": "Broken Item", "kind": "misc", "cost": 0, "currency": "gold", "weight": 1 }
+]

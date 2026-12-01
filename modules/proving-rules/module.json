@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "id": "proving-rules",
+  "kind": "ruleset",
+  "version": "0.1.0",
+  "title": "Proving Grounds Ruleset (Wizardry-Keyed Cover)",
+  "requires": [],
+  "provenance": "Wizardry-keyed RPG ruleset cover riffing on davemoore22/sorcery (GPL-2.0) data structures; see PROVENANCE.md."
+}

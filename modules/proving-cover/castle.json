@@ -1,0 +1,28 @@
+[
+  {
+    "type": "area",
+    "id": "castle",
+    "name": "Castle Edge — Llylgamyn Quarter",
+    "wall_set": "wizardry-art:catacomb_wall",
+    "map": [
+      "+--+--+--+",
+      "|  D  D  |",
+      "+DD+  +DD+",
+      "|        |",
+      "+DD+  +DD+",
+      "|  |  |  |",
+      "+--+--+--+"
+    ],
+    "cells": [
+      { "at": [0, 0], "zone": "town", "event": "boltac_shop" },
+      { "at": [1, 0], "zone": "town", "event": "maze_stairs_down" },
+      { "at": [2, 0], "zone": "town", "event": "cant_temple" },
+      { "at": [0, 2], "zone": "town", "event": "adventurers_inn" },
+      { "at": [2, 2], "zone": "town", "event": "training_grounds" }
+    ],
+    "entries": {
+      "courtyard": { "at": [1, 1], "facing": "north" },
+      "from_maze": { "at": [1, 1], "facing": "south" }
+    }
+  }
+]

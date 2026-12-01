@@ -1,0 +1,612 @@
+[
+  {
+    "type": "event",
+    "id": "castle_intro",
+    "kind": "text",
+    "text": "Torchlight flickers across the Castle courtyard. North leads down into the Proving Grounds; Boltac's Trading Post (NW), the Temple of Cant (NE), the Adventurer's Inn (SW), and the Training Grounds (SE) wait off the square.",
+    "picture": "wizardry-art:sanctum"
+  },
+
+  {
+    "type": "event",
+    "id": "boltac_shop",
+    "kind": "shop",
+    "text": "Boltac leans over a scarred counter stacked with blades, shields, and stoppered vials. \"Spend smart, delve deep, and don't die in my leather.\"",
+    "items": [
+      { "item": "proving-rules:dagger" },
+      { "item": "proving-rules:staff" },
+      { "item": "proving-rules:short_sword" },
+      { "item": "proving-rules:long_sword" },
+      { "item": "proving-rules:anointed_mace" },
+      { "item": "proving-rules:anointed_flail" },
+      { "item": "proving-rules:small_shield" },
+      { "item": "proving-rules:large_shield" },
+      { "item": "proving-rules:robes" },
+      { "item": "proving-rules:leather_armour" },
+      { "item": "proving-rules:chain_mail" },
+      { "item": "proving-rules:breast_plate" },
+      { "item": "proving-rules:plate_mail" },
+      { "item": "proving-rules:helm" },
+      { "item": "proving-rules:potion_of_dios", "stock": "shop_stock_dios" },
+      { "item": "proving-rules:potion_of_dial", "stock": "shop_stock_dial" },
+      { "item": "proving-rules:potion_of_latumofis", "stock": "shop_stock_latumofis" },
+      { "item": "proving-rules:long_sword_plus_1", "stock": "shop_stock_sword1" },
+      { "item": "proving-rules:shield_plus_1", "stock": "shop_stock_shield1" },
+      { "item": "proving-rules:staff_of_mogref", "stock": "shop_stock_mogref" }
+    ],
+    "buying": {
+      "currency": "proving-rules:gold",
+      "fraction": 0.5
+    }
+  },
+
+  {
+    "type": "event",
+    "id": "cant_temple",
+    "kind": "temple",
+    "text": "Incense curls beneath the arches of the Temple of Cant. A soft-spoken acolyte asks who needs the temple's grace.",
+    "picture": "wizardry-art:shrine",
+    "services": [
+      {
+        "label": "Mend Wounds (Full HP)",
+        "cost": "25 * self.level",
+        "currency": "proving-rules:gold",
+        "operations": [
+          { "op": "heal", "track": "proving-rules:hit_points", "amount": "self.max_hit_points" }
+        ]
+      },
+      {
+        "label": "Purge Poison",
+        "cost": "50 * self.level",
+        "currency": "proving-rules:gold",
+        "operations": [
+          { "op": "remove_condition", "condition": "proving-rules:poisoned" }
+        ]
+      },
+      {
+        "label": "Unbind Paralysis",
+        "cost": "100 * self.level",
+        "currency": "proving-rules:gold",
+        "operations": [
+          { "op": "remove_condition", "condition": "proving-rules:paralyzed" }
+        ]
+      },
+      {
+        "label": "Restore from Stone or Death",
+        "cost": "250 * self.level",
+        "currency": "proving-rules:gold",
+        "operations": [
+          { "op": "remove_condition", "condition": "proving-rules:stoned" },
+          { "op": "remove_condition", "condition": "proving-rules:dead" },
+          { "op": "heal", "track": "proving-rules:hit_points", "amount": "self.max_hit_points" }
+        ]
+      }
+    ]
+  },
+
+  {
+    "type": "scene",
+    "id": "adventurers_inn",
+    "speaker": "Innkeeper",
+    "start": "welcome",
+    "nodes": {
+      "welcome": {
+        "say": "Welcome to the Adventurer's Inn. The Stables are free if you only need to meditate on spells, or take the Royal Suite to recover every bruise.",
+        "choices": [
+          { "label": "Sleep in the Stables (restore spell slots)", "event": "inn_rest_stables" },
+          { "label": "Take the Royal Suite (restore HP and spell slots)", "event": "inn_rest_royal" },
+          { "label": "Leave the Inn", "say": "Keep your lantern trimmed." }
+        ]
+      }
+    }
+  },
+  {
+    "type": "event",
+    "id": "inn_rest_stables",
+    "kind": "rest",
+    "text": "The party meditates among the hay bales. Arcane and divine spell reserves return.",
+    "resting": "proving-rules:stables",
+    "periods": 1,
+    "tracks": [
+      "proving-rules:arcane_1", "proving-rules:arcane_2", "proving-rules:arcane_3",
+      "proving-rules:arcane_4", "proving-rules:arcane_5", "proving-rules:arcane_6", "proving-rules:arcane_7",
+      "proving-rules:divine_1", "proving-rules:divine_2", "proving-rules:divine_3",
+      "proving-rules:divine_4", "proving-rules:divine_5", "proving-rules:divine_6", "proving-rules:divine_7"
+    ]
+  },
+  {
+    "type": "event",
+    "id": "inn_rest_royal",
+    "kind": "rest",
+    "text": "Warm baths, hot stew, and feather beds mend every ache and refill every spellbook.",
+    "resting": "proving-rules:inn_royal",
+    "periods": 1,
+    "tracks": [
+      "proving-rules:hit_points",
+      "proving-rules:arcane_1", "proving-rules:arcane_2", "proving-rules:arcane_3",
+      "proving-rules:arcane_4", "proving-rules:arcane_5", "proving-rules:arcane_6", "proving-rules:arcane_7",
+      "proving-rules:divine_1", "proving-rules:divine_2", "proving-rules:divine_3",
+      "proving-rules:divine_4", "proving-rules:divine_5", "proving-rules:divine_6", "proving-rules:divine_7"
+    ]
+  },
+
+  {
+    "type": "event",
+    "id": "training_grounds",
+    "kind": "training",
+    "text": "Drillmasters chalk diagrams on the slate floor. Any adventurer who has earned enough experience may advance a level here."
+  },
+
+  {
+    "type": "scene",
+    "id": "maze_stairs_down",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "say": "Broad stone steps spiral down into the chill dark of Maze Floor 1.",
+        "choices": [
+          {
+            "label": "Descend to Maze Floor 1",
+            "set": { "has_visited_maze": "true" },
+            "event": "tp_to_floor1_start"
+          },
+          { "label": "Stay in the Castle" }
+        ]
+      }
+    }
+  },
+  { "type": "event", "id": "tp_to_floor1_start", "kind": "teleport", "area": "floor1", "entry": "stairs_from_castle" },
+
+  {
+    "type": "scene",
+    "id": "f1_stairs_up",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "say": "A worn ladder rises toward daylight and the Castle courtyard.",
+        "choices": [
+          { "label": "Climb up to the Castle", "event": "tp_to_castle" },
+          { "label": "Remain on Floor 1" }
+        ]
+      }
+    }
+  },
+  { "type": "event", "id": "tp_to_castle", "kind": "teleport", "area": "castle", "entry": "from_maze" },
+
+  {
+    "type": "scene",
+    "id": "f1_stairs_down",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "say": "Narrow steps descend deeper into Maze Floor 2.",
+        "choices": [
+          { "label": "Descend to Floor 2", "event": "tp_to_floor2_stairs" },
+          { "label": "Stay on Floor 1" }
+        ]
+      }
+    }
+  },
+  { "type": "event", "id": "tp_to_floor2_stairs", "kind": "teleport", "area": "floor2", "entry": "stairs_from_f1" },
+
+  {
+    "type": "scene",
+    "id": "f2_stairs_up",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "say": "Steps wind back up toward Maze Floor 1.",
+        "choices": [
+          { "label": "Climb up to Floor 1", "event": "tp_to_floor1_from_f2" },
+          { "label": "Remain on Floor 2" }
+        ]
+      }
+    }
+  },
+  { "type": "event", "id": "tp_to_floor1_from_f2", "kind": "teleport", "area": "floor1", "entry": "from_floor2_stairs" },
+
+  {
+    "type": "scene",
+    "id": "f1_elevator",
+    "start": "panel",
+    "nodes": {
+      "panel": {
+        "say": "A bronze cage hums on taut chains. Four rune buttons glow on the wall: A (Floor 1), B (Floor 2), C (sealed), D (sealed).",
+        "choices": [
+          { "label": "Press B — Descend to Floor 2", "event": "tp_elev_to_f2" },
+          { "label": "Step back out onto Floor 1" }
+        ]
+      }
+    }
+  },
+  { "type": "event", "id": "tp_elev_to_f2", "kind": "teleport", "area": "floor2", "entry": "elevator_landing" },
+
+  {
+    "type": "scene",
+    "id": "f2_elevator",
+    "start": "panel",
+    "nodes": {
+      "panel": {
+        "say": "The bronze elevator cage waits on Floor 2. Only button A (Floor 1) answers your touch.",
+        "choices": [
+          { "label": "Press A — Ride back up to Floor 1", "event": "tp_elev_to_f1" },
+          { "label": "Step into the Floor 2 elevator lobby" }
+        ]
+      }
+    }
+  },
+  { "type": "event", "id": "tp_elev_to_f1", "kind": "teleport", "area": "floor1", "entry": "elevator_landing" },
+
+  {
+    "type": "event",
+    "id": "f2_elevator_decoy_note",
+    "kind": "text",
+    "text": "Chiseled into the stone alcove: \"To test the curiosity of delvers, this shaft opens nowhere on the second tier. Take the stairs to earn the Bear, the Frog, and the Gold.\""
+  },
+
+  { "type": "event", "id": "f1_wrap_n_to_s", "kind": "teleport", "area": "floor1", "entry": "wrap_south" },
+  { "type": "event", "id": "f1_wrap_s_to_n", "kind": "teleport", "area": "floor1", "entry": "wrap_north" },
+  { "type": "event", "id": "f1_chute_teleport", "kind": "teleport", "area": "floor1", "entry": "teleport_dest", "next": "f1_chute_msg" },
+  { "type": "event", "id": "f1_chute_msg", "kind": "text", "text": "The flagstones flash with cold violet light—when your eyes clear, the corridors have shifted around you!" },
+
+  { "type": "event", "id": "f2_wrap_17_w", "kind": "teleport", "area": "floor2", "entry": "wrap_17_east" },
+  { "type": "event", "id": "f2_wrap_17_e", "kind": "teleport", "area": "floor2", "entry": "wrap_17_west" },
+  { "type": "event", "id": "f2_wrap_16_w", "kind": "teleport", "area": "floor2", "entry": "wrap_16_east" },
+  { "type": "event", "id": "f2_wrap_16_e", "kind": "teleport", "area": "floor2", "entry": "wrap_16_west" },
+  { "type": "event", "id": "f2_wrap_9_w", "kind": "teleport", "area": "floor2", "entry": "wrap_9_east" },
+  { "type": "event", "id": "f2_wrap_9_e", "kind": "teleport", "area": "floor2", "entry": "wrap_9_west" },
+
+  {
+    "type": "event",
+    "id": "f1_out_of_bounds",
+    "kind": "text",
+    "text": "A rusted iron placard reads: \"AREA OUT OF BOUNDS — BY ORDER OF THE MAD ARCHITECT. Turn back or pay the toll in steel.\""
+  },
+  {
+    "type": "scene",
+    "id": "f1_wandering_mage",
+    "speaker": "Hooded Conjurer",
+    "start": "greet",
+    "nodes": {
+      "greet": {
+        "say": "A weary conjurer leans against the north wall. \"Lost your bearings in the dark? I have one Malor left in me if you want a lift straight back to the Castle.\"",
+        "choices": [
+          { "label": "Accept teleport back to the Castle", "event": "tp_to_castle" },
+          { "label": "Decline and keep mapping", "say": "\"Bold choice. Watch the eastern wing.\"" }
+        ]
+      }
+    }
+  },
+
+  {
+    "type": "scene",
+    "id": "f1_bronze_key_room",
+    "start": "check_done",
+    "nodes": {
+      "check_done": {
+        "branch": [
+          { "when": "campaign.var.took_bronze_key", "goto": "empty" }
+        ],
+        "say": "A tarnished bronze key rests on an iron lectern—guarded by rough figures lurking in the corner!",
+        "combat": {
+          "encounter": "f1_bronze_guard",
+          "on_win": "claim"
+        }
+      },
+      "claim": {
+        "say": "With the wardens defeated, you take the Bronze Key and pocket their coin pouch.",
+        "set": { "took_bronze_key": "true" },
+        "treasure": { "currency": "proving-rules:gold", "amount": "120", "items": ["proving-rules:bronze_key"] }
+      },
+      "empty": {
+        "say": "Only an empty iron lectern remains where the Bronze Key once sat."
+      }
+    }
+  },
+
+  {
+    "type": "scene",
+    "id": "f1_silver_key_room",
+    "start": "check_done",
+    "nodes": {
+      "check_done": {
+        "branch": [
+          { "when": "campaign.var.took_silver_key", "goto": "empty" }
+        ],
+        "say": "On a velvet cushion gleams the Silver Key, watched over by bandits and a hedge-mage!",
+        "combat": {
+          "encounter": "f1_silver_guard",
+          "on_win": "claim"
+        }
+      },
+      "claim": {
+        "say": "You claim the Silver Key and gather a handful of silver-stamped coins.",
+        "set": { "took_silver_key": "true" },
+        "treasure": { "currency": "proving-rules:gold", "amount": "180", "items": ["proving-rules:silver_key"] }
+      },
+      "empty": {
+        "say": "The velvet cushion is empty."
+      }
+    }
+  },
+
+  {
+    "type": "scene",
+    "id": "f1_murphys_shrine",
+    "picture": "wizardry-art:shrine",
+    "start": "altar",
+    "nodes": {
+      "altar": {
+        "say": "An eerie marble effigy hums with stubborn, unhurried malice. Every veteran delver knows this shrine: Murphy's Shade rises whenever challenged.",
+        "choices": [
+          { "label": "Challenge Murphy's Shade", "goto": "fight" },
+          { "label": "Leave the effigy in peace" }
+        ]
+      },
+      "fight": {
+        "combat": {
+          "encounter": "f1_murphy_bout",
+          "on_win": "after_bout"
+        }
+      },
+      "after_bout": {
+        "say": "The pale figure bows, dissolves into cold mist, and leaves your blades sharper for the practice.",
+        "set": { "murphy_bouts": "campaign.var.murphy_bouts + 1" },
+        "treasure": { "currency": "proving-rules:gold", "amount": "100" }
+      }
+    }
+  },
+
+  {
+    "type": "event",
+    "id": "f1_enc_entry",
+    "kind": "combat",
+    "encounter": "f1_slimes_and_orcs",
+    "on_win": "f1_loot_small"
+  },
+  {
+    "type": "event",
+    "id": "f1_enc_kobolds",
+    "kind": "combat",
+    "encounter": "f1_kobold_pack",
+    "on_win": "f1_loot_medium"
+  },
+  {
+    "type": "event",
+    "id": "f1_enc_rogues",
+    "kind": "combat",
+    "encounter": "f1_rogue_coven",
+    "on_win": "f1_loot_medium"
+  },
+  {
+    "type": "event",
+    "id": "f1_enc_zombies",
+    "kind": "combat",
+    "encounter": "f1_zombie_patrol",
+    "on_win": "f1_loot_potion"
+  },
+  {
+    "type": "event",
+    "id": "f1_loot_small",
+    "kind": "treasure",
+    "currency": "proving-rules:gold",
+    "amount": "3d20 + 25"
+  },
+  {
+    "type": "event",
+    "id": "f1_loot_medium",
+    "kind": "treasure",
+    "currency": "proving-rules:gold",
+    "amount": "4d25 + 50",
+    "items": ["proving-rules:potion_of_dios"]
+  },
+  {
+    "type": "event",
+    "id": "f1_loot_potion",
+    "kind": "treasure",
+    "currency": "proving-rules:gold",
+    "amount": "4d20 + 40",
+    "items": ["proving-rules:potion_of_latumofis"]
+  },
+
+  {
+    "type": "scene",
+    "id": "f2_need_bronze",
+    "start": "check",
+    "nodes": {
+      "check": {
+        "branch": [
+          { "when": "carried(item.id == 'bronze_key') >= 1", "goto": "passed" }
+        ],
+        "say": "A bronze-inlaid archway bars the inner ward. Its glyph demands the Bronze Key from Floor 1.",
+        "event": "tp_to_floor2_stairs"
+      },
+      "passed": {
+        "say": "Your Bronze Key chimes warmly against the arch and the ward parts."
+      }
+    }
+  },
+  {
+    "type": "scene",
+    "id": "f2_need_silver",
+    "start": "check",
+    "nodes": {
+      "check": {
+        "branch": [
+          { "when": "carried(item.id == 'silver_key') >= 1", "goto": "passed" }
+        ],
+        "say": "A silver-veined seal hums across the passage. Without the Silver Key from Floor 1, you are turned back to the stairs.",
+        "event": "tp_to_floor2_stairs"
+      },
+      "passed": {
+        "say": "Your Silver Key answers the seal with a clear chime and the passage opens."
+      }
+    }
+  },
+  {
+    "type": "scene",
+    "id": "f2_bear_statue_room",
+    "start": "check_done",
+    "nodes": {
+      "check_done": {
+        "branch": [
+          { "when": "campaign.var.took_bear_statue", "goto": "empty" }
+        ],
+        "say": "A carved obsidian Bear Statue crowns a mossy dais—and its feral keepers lunge from the dark!",
+        "combat": {
+          "encounter": "f2_bear_guardians",
+          "on_win": "claim"
+        }
+      },
+      "claim": {
+        "say": "You lift the heavy Statue of Bear from the dais.",
+        "set": { "took_bear_statue": "true" },
+        "treasure": { "currency": "proving-rules:gold", "amount": "250", "items": ["proving-rules:statue_of_bear"] }
+      },
+      "empty": {
+        "say": "The mossy dais stands empty."
+      }
+    }
+  },
+  {
+    "type": "scene",
+    "id": "f2_frog_statue_room",
+    "start": "check_done",
+    "nodes": {
+      "check_done": {
+        "branch": [
+          { "when": "campaign.var.took_frog_statue", "goto": "empty" }
+        ],
+        "say": "Beside a sunken cistern gleams a jade Frog Statue, defended by bloated toads and their priest!",
+        "combat": {
+          "encounter": "f2_frog_guardians",
+          "on_win": "claim"
+        }
+      },
+      "claim": {
+        "say": "You retrieve the Statue of Frog from the cistern rim.",
+        "set": { "took_frog_statue": "true" },
+        "treasure": { "currency": "proving-rules:gold", "amount": "250", "items": ["proving-rules:statue_of_frog"] }
+      },
+      "empty": {
+        "say": "Only dark water ripples in the cistern."
+      }
+    }
+  },
+  {
+    "type": "scene",
+    "id": "f2_need_bear",
+    "start": "check",
+    "nodes": {
+      "check": {
+        "branch": [
+          { "when": "carried(item.id == 'statue_of_bear') >= 1", "goto": "passed" }
+        ],
+        "say": "A bear-crested barrier forces you back toward the stairs. You need the Statue of Bear.",
+        "event": "tp_to_floor2_stairs"
+      },
+      "passed": {
+        "say": "The Bear Statue resonates with the crest and the barrier fades."
+      }
+    }
+  },
+  {
+    "type": "scene",
+    "id": "f2_need_frog",
+    "start": "check",
+    "nodes": {
+      "check": {
+        "branch": [
+          { "when": "carried(item.id == 'statue_of_frog') >= 1", "goto": "passed" }
+        ],
+        "say": "A frog-carved lintel repels your party back toward the stairs. You need the Statue of Frog.",
+        "event": "tp_to_floor2_stairs"
+      },
+      "passed": {
+        "say": "The Frog Statue settles the ward and lets you pass."
+      }
+    }
+  },
+  {
+    "type": "scene",
+    "id": "f2_gold_key_vault",
+    "start": "check_done",
+    "nodes": {
+      "check_done": {
+        "branch": [
+          { "when": "campaign.var.took_gold_key", "goto": "empty" }
+        ],
+        "say": "Inside the inner vault shines the Gold Key of the lower tiers—guarded by a Gargoyle, an Ogre, and a dark Priest!",
+        "combat": {
+          "encounter": "f2_gold_vault_boss",
+          "on_win": "claim"
+        }
+      },
+      "claim": {
+        "say": "Victory! You claim the Gold Key and a finely tempered Long Sword +1 from the vault.",
+        "set": { "took_gold_key": "true" },
+        "treasure": {
+          "currency": "proving-rules:gold",
+          "amount": "500",
+          "items": ["proving-rules:gold_key", "proving-rules:long_sword_plus_1"]
+        }
+      },
+      "empty": {
+        "say": "The Gold Key's pedestal is bare."
+      }
+    }
+  },
+
+  { "type": "event", "id": "f2_placard_1", "kind": "text", "text": "A wooden sign warns: \"CAREFUL — PIT AHEAD!\"" },
+  { "type": "event", "id": "f2_placard_2", "kind": "text", "text": "Another sign reads: \"SERIOUSLY — BIG PIT JUST WEST OF HERE!\"" },
+  { "type": "event", "id": "f2_placard_3", "kind": "text", "text": "A final placard is nailed right beside the drop: \"LAST CHANCE.\"" },
+  {
+    "type": "event",
+    "id": "f2_pit_trap",
+    "kind": "check",
+    "check": "proving-rules:avoid_pit",
+    "member": 1,
+    "on_success": "f2_pit_saved",
+    "on_failure": "f2_pit_hurt"
+  },
+  { "type": "event", "id": "f2_pit_saved", "kind": "text", "text": "The floorboards give way—but your lead catches the stone lip and hauls everyone clear!" },
+  {
+    "type": "event",
+    "id": "f2_pit_hurt",
+    "kind": "effect",
+    "operations": [
+      { "op": "damage", "track": "proving-rules:hit_points", "amount": "1d4" }
+    ],
+    "next": "f2_pit_hurt_msg"
+  },
+  { "type": "event", "id": "f2_pit_hurt_msg", "kind": "text", "text": "You tumble into the pit trap, bruised and dusted with lime, before scrambling back out." },
+
+  {
+    "type": "event",
+    "id": "f2_enc_stalkers",
+    "kind": "combat",
+    "encounter": "f2_creeping_horde",
+    "on_win": "f1_loot_medium"
+  },
+
+  {
+    "type": "scene",
+    "id": "f2_stairs_down",
+    "start": "gate",
+    "nodes": {
+      "gate": {
+        "branch": [
+          { "when": "carried(item.id == 'gold_key') >= 1", "goto": "unlocked" }
+        ],
+        "say": "A heavy iron grate seals the stairs to Floor 3. Its lock calls for the Gold Key."
+      },
+      "unlocked": {
+        "say": "Your Gold Key turns cleanly in the grate, opening the way to the deeper tiers of the Proving Grounds! (Floors 3-10 expand as Rusty Tales' classic CRPG capabilities land under #11293.)",
+        "choices": [
+          { "label": "Claim victory for this cover milestone", "end": "With the Gold Key in hand and Floors 1-2 charted, your party stands ready for the deeper labyrinth." },
+          { "label": "Keep exploring Floors 1 and 2" }
+        ]
+      }
+    }
+  }
+]

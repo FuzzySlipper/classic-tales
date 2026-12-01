@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "proving-cover",
+  "kind": "campaign",
+  "version": "0.1.0",
+  "title": "Proving Grounds in a Minor Key",
+  "requires": [
+    { "id": "proving-rules", "version": "^0.1.0" },
+    { "id": "wizardry-art", "version": "^0.1.0" }
+  ],
+  "provenance": "Wizardry-keyed dungeon crawler cover riffing on davemoore22/sorcery (GPL-2.0) Floors 1-2, items, spells, and monsters; see PROVENANCE.md and COVER_NOTES.md."
+}
