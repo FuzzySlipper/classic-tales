@@ -1,6 +1,23 @@
 [
   {
     "type": "spell",
+    "id": "dumapic",
+    "name": "Dumapic (Clarity)",
+    "lists": { "mage": 1, "bishop": 1, "samurai": 1 },
+    "range": "Party",
+    "duration": "Instantaneous",
+    "area": "Dungeon",
+    "casting_time": "Field",
+    "cost": { "arcane_1": "1" },
+    "field": {
+      "target": "none",
+      "locate": true,
+      "text": "Arcane lines snap into focus, revealing your exact bearings in the maze."
+    },
+    "description": "Reveals the party's current floor, coordinates, facing, and surrounding walls."
+  },
+  {
+    "type": "spell",
     "id": "halito",
     "name": "Halito (Little Fire)",
     "lists": { "mage": 1, "bishop": 1, "samurai": 1 },
@@ -167,7 +184,11 @@
     "casting_time": "1 round",
     "cost": { "divine_1": "1" },
     "effect": { "action": "spell_heal", "amount": "1d8" },
-    "description": "Mends 1d8 hit points on a wounded companion."
+    "field": {
+      "target": "ally",
+      "operations": [ { "op": "heal", "track": "hit_points", "amount": "1d8" } ]
+    },
+    "description": "Mends 1d8 hit points on a wounded companion, in combat or while exploring."
   },
   {
     "type": "spell",
@@ -271,7 +292,11 @@
     "casting_time": "1 round",
     "cost": { "divine_4": "1" },
     "effect": { "action": "spell_heal", "amount": "2d8" },
-    "description": "Restores 2d8 hit points to a companion."
+    "field": {
+      "target": "ally",
+      "operations": [ { "op": "heal", "track": "hit_points", "amount": "2d8" } ]
+    },
+    "description": "Restores 2d8 hit points to a companion, in combat or while exploring."
   },
   {
     "type": "spell",
@@ -297,7 +322,29 @@
     "casting_time": "1 round",
     "cost": { "divine_4": "1" },
     "effect": { "action": "spell_cure_poison" },
-    "description": "Purges poison from an ally's blood."
+    "field": {
+      "target": "ally",
+      "operations": [ { "op": "remove_condition", "condition": "poisoned" } ]
+    },
+    "description": "Purges poison from an ally's blood, in combat or while exploring."
+  },
+  {
+    "type": "spell",
+    "id": "maporfic",
+    "name": "Maporfic (Big Shield)",
+    "lists": { "priest": 4, "bishop": 4, "lord": 4 },
+    "range": "Party",
+    "duration": "Expedition (1 day)",
+    "area": "All allies",
+    "casting_time": "Field",
+    "cost": { "divine_4": "1" },
+    "field": {
+      "target": "party",
+      "duration_days": "1",
+      "operations": [ { "op": "apply_condition", "condition": "maporfic_shield" } ],
+      "text": "A steady silver ward settles over the entire party (-2 AC)."
+    },
+    "description": "Surrounds the entire party with a lasting protective ward (-2 AC) while exploring."
   },
   {
     "type": "spell",
@@ -314,6 +361,23 @@
   },
   {
     "type": "spell",
+    "id": "loktofeit",
+    "name": "Loktofeit (Recall)",
+    "lists": { "priest": 6 },
+    "range": "Party",
+    "duration": "Instantaneous",
+    "area": "All allies",
+    "casting_time": "Field",
+    "cost": { "divine_6": "1" },
+    "field": {
+      "target": "none",
+      "return_to_start": true,
+      "text": "The dungeon dissolves in white light and the Castle stones appear beneath your boots."
+    },
+    "description": "Instantly recalls the entire party back to the Castle courtyard."
+  },
+  {
+    "type": "spell",
     "id": "madi",
     "name": "Madi (Healing)",
     "lists": { "priest": 6 },
@@ -323,6 +387,15 @@
     "casting_time": "1 round",
     "cost": { "divine_6": "1" },
     "effect": { "action": "spell_full_heal" },
+    "field": {
+      "target": "ally",
+      "operations": [
+        { "op": "heal", "track": "hit_points", "amount": "target.max_hit_points" },
+        { "op": "remove_condition", "condition": "poisoned" },
+        { "op": "remove_condition", "condition": "paralyzed" },
+        { "op": "remove_condition", "condition": "asleep" }
+      ]
+    },
     "description": "Completely restores an ally's hit points and cures poison or paralysis."
   }
 ]

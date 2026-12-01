@@ -7,10 +7,11 @@ buy 15
 leave
 east
 choose 1
-look
+cast 6 dumapic
 north
 north
 north
+cast 4 dios 6
 north
 north
 north

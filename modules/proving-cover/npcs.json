@@ -557,6 +557,7 @@
       ],
       "pack": [],
       "spells": [
+        "proving-rules:dumapic",
         "proving-rules:halito",
         "proving-rules:katino",
         "proving-rules:mogref"
