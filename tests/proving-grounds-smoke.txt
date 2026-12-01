@@ -74,4 +74,8 @@ choose 1
 west
 south
 choose 2
+north
+north
+identify 3
+leave
 status

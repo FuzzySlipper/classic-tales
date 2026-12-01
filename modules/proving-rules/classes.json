@@ -53,7 +53,7 @@
       { "xp": 914315, "hp": "max(1, 1d4 + self.vit_hp)" }
     ],
     "tags": ["arcane"],
-    "equipment": "(item.kind == 'accessory' or item.id == 'dagger' or item.id == 'staff' or item.id == 'staff_of_mogref' or item.id == 'robes') and (not item.tag.evil or self.tag.evil) and (not item.tag.good or self.tag.good)",
+    "equipment": "(item.kind == 'accessory' or item.id == 'dagger' or item.id == 'staff' or item.id == 'staff_of_mogref' or item.id == 'staff_of_montino' or item.id == 'robes') and (not item.tag.evil or self.tag.evil) and (not item.tag.good or self.tag.good)",
     "actions": [
       { "action": "weapon_attack", "from_item": "weapon" },
       { "action": "unarmed_attack", "name": "Staff Jab", "damage": "1d3" },
@@ -82,7 +82,7 @@
       { "xp": 872764, "hp": "max(1, 1d8 + self.vit_hp)" }
     ],
     "tags": ["divine"],
-    "equipment": "(item.kind == 'armour' or item.kind == 'shield' or item.kind == 'accessory' or item.id == 'staff' or item.id == 'anointed_mace' or item.id == 'anointed_flail' or item.id == 'mace_plus_1' or item.id == 'mace_of_unlife') and (not item.tag.evil or self.tag.evil) and (not item.tag.good or self.tag.good)",
+    "equipment": "(item.kind == 'armour' or item.kind == 'shield' or item.kind == 'accessory' or item.id == 'staff' or item.id == 'staff_of_montino' or item.id == 'anointed_mace' or item.id == 'anointed_flail' or item.id == 'mace_plus_1' or item.id == 'mace_of_unlife') and (not item.tag.evil or self.tag.evil) and (not item.tag.good or self.tag.good)",
     "actions": [
       { "action": "weapon_attack", "from_item": "weapon" },
       { "action": "unarmed_attack", "name": "Cudgel", "damage": "1d4" },
@@ -144,7 +144,8 @@
       { "xp": 1210485, "hp": "max(1, 1d6 + self.vit_hp)" }
     ],
     "tags": ["arcane", "divine"],
-    "equipment": "(item.kind == 'accessory' or item.id == 'staff' or item.id == 'staff_of_mogref' or item.id == 'anointed_mace' or item.id == 'mace_plus_1' or item.id == 'mace_of_unlife' or item.id == 'small_shield' or item.id == 'robes' or item.id == 'leather_armour' or item.id == 'leather_plus_1') and (not item.tag.evil or self.tag.evil) and (not item.tag.good or self.tag.good)",
+    "identify": "identify_item",
+    "equipment": "(item.kind == 'accessory' or item.id == 'staff' or item.id == 'staff_of_mogref' or item.id == 'staff_of_montino' or item.id == 'anointed_mace' or item.id == 'mace_plus_1' or item.id == 'mace_of_unlife' or item.id == 'small_shield' or item.id == 'robes' or item.id == 'leather_armour' or item.id == 'leather_plus_1') and (not item.tag.evil or self.tag.evil) and (not item.tag.good or self.tag.good)",
     "actions": [
       { "action": "weapon_attack", "from_item": "weapon" },
       { "action": "unarmed_attack", "name": "Crozier", "damage": "1d4" },

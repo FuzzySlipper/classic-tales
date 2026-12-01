@@ -5,17 +5,18 @@
   { "type": "item", "id": "long_sword", "name": "Long Sword", "kind": "weapon", "cost": 25, "currency": "gold", "weight": 3, "parameters": { "damage": "1d8", "attacks": "1", "hit_bonus": "0" } },
   { "type": "item", "id": "anointed_mace", "name": "Anointed Mace", "kind": "weapon", "cost": 30, "currency": "gold", "weight": 3, "parameters": { "damage": "2d3", "attacks": "1", "hit_bonus": "0" } },
   { "type": "item", "id": "anointed_flail", "name": "Anointed Flail", "kind": "weapon", "cost": 150, "currency": "gold", "weight": 4, "parameters": { "damage": "1d7", "attacks": "1", "hit_bonus": "0" } },
-  { "type": "item", "id": "long_sword_plus_1", "name": "Long Sword +1", "kind": "weapon", "cost": 1000, "currency": "gold", "weight": 3, "parameters": { "damage": "1d8 + 1", "attacks": "1", "hit_bonus": "1" } },
-  { "type": "item", "id": "short_sword_plus_1", "name": "Short Sword +1", "kind": "weapon", "cost": 1200, "currency": "gold", "weight": 2, "parameters": { "damage": "1d6 + 1", "attacks": "1", "hit_bonus": "1" } },
-  { "type": "item", "id": "mace_plus_1", "name": "Mace +1", "kind": "weapon", "cost": 1100, "currency": "gold", "weight": 3, "parameters": { "damage": "2d4 + 1", "attacks": "1", "hit_bonus": "1" } },
-  { "type": "item", "id": "staff_of_mogref", "name": "Staff of Mogref", "kind": "weapon", "cost": 3000, "currency": "gold", "weight": 2, "parameters": { "damage": "1d6", "attacks": "1", "hit_bonus": "1" }, "modifiers": [ { "stat": "ac", "value": "-1" } ] },
-  { "type": "item", "id": "long_sword_plus_2", "name": "Long Sword +2", "kind": "weapon", "cost": 4000, "currency": "gold", "weight": 3, "parameters": { "damage": "1d8 + 2", "attacks": "2", "hit_bonus": "2" } },
-  { "type": "item", "id": "dragon_slayer", "name": "Dragon Slayer", "kind": "weapon", "cost": 10000, "currency": "gold", "weight": 3, "tags": ["slayer"], "parameters": { "damage": "if target.tag.dragon then 2d8 + 4 else 1d8 + 2", "attacks": "2", "hit_bonus": "2" } },
-  { "type": "item", "id": "were_slayer", "name": "Were Slayer", "kind": "weapon", "cost": 10000, "currency": "gold", "weight": 3, "tags": ["slayer"], "parameters": { "damage": "if target.tag.were then 2d8 + 4 else 1d8 + 2", "attacks": "2", "hit_bonus": "2" } },
-  { "type": "item", "id": "mace_of_unlife", "name": "Mace of Unlife", "kind": "weapon", "cost": 12000, "currency": "gold", "weight": 3, "tags": ["slayer", "good"], "parameters": { "damage": "if target.tag.undead then 2d6 + 4 else 1d6 + 2", "attacks": "1", "hit_bonus": "2" } },
-  { "type": "item", "id": "blade_cusinart", "name": "Blade Cusinart'", "kind": "weapon", "cost": 15000, "currency": "gold", "weight": 3, "parameters": { "damage": "1d3 + 9", "attacks": "3", "hit_bonus": "6" } },
-  { "type": "item", "id": "muramasa_blade", "name": "Muramasa Blade!", "kind": "weapon", "cost": 50000, "currency": "gold", "weight": 3, "parameters": { "damage": "10d5", "attacks": "3", "hit_bonus": "8" } },
-  { "type": "item", "id": "shurikens", "name": "Shurikens", "kind": "weapon", "cost": 50000, "currency": "gold", "weight": 1, "tags": ["evil"], "parameters": { "damage": "1d5 + 10", "attacks": "3", "hit_bonus": "7" } },
+  { "type": "item", "id": "long_sword_plus_1", "name": "Long Sword +1", "unknown_name": "?Sword", "kind": "weapon", "cost": 1000, "currency": "gold", "weight": 3, "parameters": { "damage": "1d8 + 1", "attacks": "1", "hit_bonus": "1" } },
+  { "type": "item", "id": "short_sword_plus_1", "name": "Short Sword +1", "unknown_name": "?Sword", "kind": "weapon", "cost": 1200, "currency": "gold", "weight": 2, "parameters": { "damage": "1d6 + 1", "attacks": "1", "hit_bonus": "1" } },
+  { "type": "item", "id": "mace_plus_1", "name": "Mace +1", "unknown_name": "?Mace", "kind": "weapon", "cost": 1100, "currency": "gold", "weight": 3, "parameters": { "damage": "2d4 + 1", "attacks": "1", "hit_bonus": "1" } },
+  { "type": "item", "id": "staff_of_mogref", "name": "Staff of Mogref", "unknown_name": "?Staff", "kind": "weapon", "cost": 3000, "currency": "gold", "weight": 2, "parameters": { "damage": "1d6", "attacks": "1", "hit_bonus": "1" }, "modifiers": [ { "stat": "ac", "value": "-1" } ] },
+  { "type": "item", "id": "staff_of_montino", "name": "Staff of Montino", "unknown_name": "?Staff", "kind": "weapon", "cost": 15000, "currency": "gold", "weight": 2, "parameters": { "damage": "1d5", "attacks": "1", "hit_bonus": "0" }, "decay_chance": 0.25, "decay_to": "staff", "combat_use": { "spell": "montino" } },
+  { "type": "item", "id": "long_sword_plus_2", "name": "Long Sword +2", "unknown_name": "?Sword", "kind": "weapon", "cost": 4000, "currency": "gold", "weight": 3, "parameters": { "damage": "1d8 + 2", "attacks": "2", "hit_bonus": "2" } },
+  { "type": "item", "id": "dragon_slayer", "name": "Dragon Slayer", "unknown_name": "?Sword", "kind": "weapon", "cost": 10000, "currency": "gold", "weight": 3, "tags": ["slayer"], "parameters": { "damage": "if target.tag.dragon then 2d8 + 4 else 1d8 + 2", "attacks": "2", "hit_bonus": "2" } },
+  { "type": "item", "id": "were_slayer", "name": "Were Slayer", "unknown_name": "?Sword", "kind": "weapon", "cost": 10000, "currency": "gold", "weight": 3, "tags": ["slayer"], "parameters": { "damage": "if target.tag.were then 2d8 + 4 else 1d8 + 2", "attacks": "2", "hit_bonus": "2" } },
+  { "type": "item", "id": "mace_of_unlife", "name": "Mace of Unlife", "unknown_name": "?Mace", "kind": "weapon", "cost": 12000, "currency": "gold", "weight": 3, "tags": ["slayer", "good"], "parameters": { "damage": "if target.tag.undead then 2d6 + 4 else 1d6 + 2", "attacks": "1", "hit_bonus": "2" } },
+  { "type": "item", "id": "blade_cusinart", "name": "Blade Cusinart'", "unknown_name": "?Sword", "kind": "weapon", "cost": 15000, "currency": "gold", "weight": 3, "parameters": { "damage": "1d3 + 9", "attacks": "3", "hit_bonus": "6" } },
+  { "type": "item", "id": "muramasa_blade", "name": "Muramasa Blade!", "unknown_name": "?Blade", "kind": "weapon", "cost": 50000, "currency": "gold", "weight": 3, "parameters": { "damage": "10d5", "attacks": "3", "hit_bonus": "8" } },
+  { "type": "item", "id": "shurikens", "name": "Shurikens", "unknown_name": "?Weapon", "kind": "weapon", "cost": 50000, "currency": "gold", "weight": 1, "tags": ["evil"], "parameters": { "damage": "1d5 + 10", "attacks": "3", "hit_bonus": "7" } },
 
   { "type": "item", "id": "small_shield", "name": "Small Shield", "kind": "shield", "cost": 20, "currency": "gold", "weight": 2, "modifiers": [ { "stat": "ac", "value": "-2" } ] },
   { "type": "item", "id": "large_shield", "name": "Large Shield", "kind": "shield", "cost": 40, "currency": "gold", "weight": 4, "modifiers": [ { "stat": "ac", "value": "-3" } ] },
@@ -39,17 +40,21 @@
   { "type": "item", "id": "helm_plus_2_evil", "name": "Helm +2 (Evil)", "kind": "helm", "cost": 8000, "currency": "gold", "weight": 2, "tags": ["evil"], "modifiers": [ { "stat": "ac", "value": "-3" } ] },
   { "type": "item", "id": "gloves_of_copper", "name": "Gloves of Copper", "kind": "gauntlets", "cost": 6000, "currency": "gold", "weight": 1, "modifiers": [ { "stat": "ac", "value": "-1" } ] },
   { "type": "item", "id": "gloves_of_silver", "name": "Gloves of Silver", "kind": "gauntlets", "cost": 60000, "currency": "gold", "weight": 1, "modifiers": [ { "stat": "ac", "value": "-3" } ] },
-  { "type": "item", "id": "ring_of_porfic", "name": "Ring of Porfic", "kind": "accessory", "cost": 10000, "currency": "gold", "weight": 0, "modifiers": [ { "stat": "ac", "value": "-2" } ] },
-  { "type": "item", "id": "ring_of_healing", "name": "Ring of Healing", "kind": "accessory", "cost": 30000, "currency": "gold", "weight": 0, "modifiers": [ { "stat": "save_bonus", "value": "1" } ] },
+  { "type": "item", "id": "ring_of_porfic", "name": "Ring of Porfic", "unknown_name": "?Ring", "kind": "accessory", "cost": 10000, "currency": "gold", "weight": 0, "modifiers": [ { "stat": "ac", "value": "-2" } ] },
+  { "type": "item", "id": "ring_of_healing", "name": "Ring of Healing", "unknown_name": "?Ring", "kind": "accessory", "cost": 30000, "currency": "gold", "weight": 0, "modifiers": [ { "stat": "save_bonus", "value": "1" } ] },
+  { "type": "item", "id": "deadly_ring", "name": "Deadly Ring", "unknown_name": "?Ring", "kind": "accessory", "cost": 50000, "currency": "gold", "weight": 0, "cursed": true, "modifiers": [ { "stat": "ac", "value": "3" } ] },
+  { "type": "item", "id": "armour_of_cursed_minus_2", "name": "Armour -2 (Cursed)", "unknown_name": "?Armour", "kind": "armour", "cost": 1000, "currency": "gold", "weight": 8, "cursed": true, "modifiers": [ { "stat": "ac", "value": "2" } ] },
 
   {
     "type": "item",
     "id": "potion_of_dios",
     "name": "Potion of Dios",
+    "unknown_name": "?Potion",
     "kind": "consumable",
     "cost": 500,
     "currency": "gold",
     "weight": 1,
+    "combat_use": { "spell": "dios" },
     "use": {
       "operations": [ { "op": "heal", "track": "hit_points", "amount": "1d8" } ]
     }
@@ -58,10 +63,12 @@
     "type": "item",
     "id": "potion_of_dial",
     "name": "Potion of Dial",
+    "unknown_name": "?Potion",
     "kind": "consumable",
     "cost": 1000,
     "currency": "gold",
     "weight": 1,
+    "combat_use": { "spell": "dial" },
     "use": {
       "operations": [ { "op": "heal", "track": "hit_points", "amount": "2d8" } ]
     }
@@ -70,13 +77,27 @@
     "type": "item",
     "id": "potion_of_latumofis",
     "name": "Potion of Latumofis",
+    "unknown_name": "?Potion",
     "kind": "consumable",
     "cost": 300,
     "currency": "gold",
     "weight": 1,
+    "combat_use": { "spell": "latumofis" },
     "use": {
       "operations": [ { "op": "remove_condition", "condition": "poisoned" } ]
     }
+  },
+  {
+    "type": "item",
+    "id": "scroll_of_katino",
+    "name": "Scroll of Katino",
+    "unknown_name": "?Scroll",
+    "kind": "consumable",
+    "cost": 500,
+    "currency": "gold",
+    "weight": 0.5,
+    "charges": 1,
+    "combat_use": { "spell": "katino" }
   },
 
   { "type": "item", "id": "bronze_key", "name": "Bronze Key", "kind": "key", "cost": 0, "currency": "gold", "weight": 0 },
