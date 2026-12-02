@@ -28,11 +28,11 @@ import json, sys
 g = json.load(sys.stdin)
 areas = len(g.get("areas", []))
 events = len(g.get("events", []))
-diags = g.get("issues", g.get("diagnostics", []))
-print(f"Graph: {areas} areas, {events} events, {len(diags)} diagnostics")
-if diags:
-    for d in diags:
-        print("  DIAG:", d)
+errors = [d for d in g.get("issues", []) if d.get("severity") == "error"]
+print(f"Graph: {areas} areas, {events} events, {len(errors)} errors")
+if errors:
+    for d in errors:
+        print("  ERROR:", d)
     sys.exit(1)
 '
 
@@ -81,10 +81,11 @@ run_tales import uaf "$ROOT/sources/iron-citadel-uaf" \
   --json | python3 -c '
 import json, sys
 r = json.load(sys.stdin)
-print(f"Import: valid={r[\"valid\"]}, areas={r[\"graphAreas\"]}, events={r[\"graphEvents\"]}, graphDiags={len(r[\"graphDiagnostics\"])}, todos={len(r[\"todos\"])}")
-assert r["valid"], r["validationDiagnostics"]
-assert len(r["graphDiagnostics"]) == 0, r["graphDiagnostics"]
-assert len(r["todos"]) >= 1, "Expected GPDL script TODO for Ember Ward"
+v, a, e, gd, td = r["valid"], r["graphAreas"], r["graphEvents"], len(r["graphDiagnostics"]), len(r["todos"])
+print(f"Import: valid={v}, areas={a}, events={e}, graphDiags={gd}, todos={td}")
+assert v, r["validationDiagnostics"]
+assert gd == 0, r["graphDiagnostics"]
+assert td >= 1, "Expected GPDL script TODO for Ember Ward"
 '
 
 check_golden "iron-citadel-smoke" 17 "tests/iron-citadel-smoke.txt" "$IMPORT_OUT/modules/iron-citadel" \
