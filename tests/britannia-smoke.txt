@@ -1,0 +1,104 @@
+choose 2
+choose 1
+recipes
+mix mix_fireball
+mix mix_cure
+mix mix_light
+east
+north
+west
+talk iolo
+ask name
+ask mantra
+ask join
+east
+north
+north
+north
+north
+talk lord_british
+ask quest
+ask heal
+bye
+west
+west
+talk apothecary
+buy 1
+leave
+east
+east
+south
+south
+south
+south
+south
+south
+north
+north
+west
+west
+west
+north
+north
+north
+west
+look
+talk shamino
+ask moongate
+ask join
+north
+north
+talk druid_elder
+ask name
+ask rune
+bye
+south
+south
+east
+south
+south
+south
+east
+east
+east
+south
+south
+south
+south
+south
+west
+use 1 mixture_cure
+use 2 mixture_cure
+east
+north
+north
+east
+east
+choose 1
+north
+east
+choose 1
+east
+east
+east
+east
+east
+north
+choose 1
+south
+south
+south
+south
+south
+east
+cast 1 light
+forward
+forward
+forward
+around
+forward
+left
+forward
+left
+forward
+status

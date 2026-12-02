@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "britannia-cover",
+  "kind": "campaign",
+  "version": "0.1.0",
+  "title": "Quest of the Avatar (in a Minor Key)",
+  "requires": [
+    { "id": "britannia-rules", "version": "^0.1.0" },
+    { "id": "britannia-art", "version": "^0.1.0" }
+  ],
+  "provenance": "Ultima IV-keyed gaming cover campaign riffing on xu4 (GPL-2.0) and MagerValp/u4talk conventions; original cover prose, scaled maps, and procedural pixel art. See PROVENANCE.md and COVER_NOTES.md."
+}

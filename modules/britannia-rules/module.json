@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "id": "britannia-rules",
+  "kind": "ruleset",
+  "version": "0.1.0",
+  "title": "Britannia Ruleset (Ultima IV-Keyed Cover)",
+  "requires": [],
+  "provenance": "Ultima IV-keyed RPG ruleset cover riffing on xu4 (GPL-2.0) and MagerValp/u4talk data structures; original cover prose and formulas. See PROVENANCE.md."
+}

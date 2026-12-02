@@ -1,0 +1,141 @@
+[
+  {
+    "type": "spell",
+    "id": "cure",
+    "name": "Cure",
+    "lists": { "mage": 1, "druid": 1, "bard": 1, "paladin": 1, "ranger": 1 },
+    "range": "Ally",
+    "duration": "Instantaneous",
+    "area": "One companion",
+    "casting_time": "Field",
+    "cost": { "mp": "5" },
+    "field": {
+      "target": "ally",
+      "operations": [
+        { "op": "remove_condition", "condition": "poisoned" }
+      ],
+      "text": "Clean light washes over your companion, purging every trace of poison."
+    },
+    "description": "Cures Poisoned on one party member (5 MP)."
+  },
+  {
+    "type": "spell",
+    "id": "heal",
+    "name": "Heal",
+    "lists": { "mage": 1, "druid": 1, "bard": 1, "paladin": 1, "ranger": 1, "tinker": 1 },
+    "range": "Ally",
+    "duration": "Instantaneous",
+    "area": "One companion",
+    "casting_time": "1 action",
+    "cost": { "mp": "5" },
+    "effect": { "action": "spell_heal_combat" },
+    "field": {
+      "target": "ally",
+      "operations": [
+        { "op": "heal", "track": "hp", "amount": "2d8 + 6" }
+      ],
+      "text": "Gentle healing light closes your companion's wounds."
+    },
+    "description": "Restores 2d8+6 HP in combat or exploration (5 MP)."
+  },
+  {
+    "type": "spell",
+    "id": "light",
+    "name": "Light",
+    "lists": { "mage": 1, "druid": 1, "bard": 1, "paladin": 1, "ranger": 1, "tinker": 1 },
+    "range": "Party",
+    "duration": "40 steps",
+    "area": "Party",
+    "casting_time": "Field",
+    "cost": { "mp": "3" },
+    "field": {
+      "target": "party",
+      "duration_steps": 40,
+      "operations": [
+        { "op": "apply_condition", "condition": "light_aura" }
+      ],
+      "text": "A warm lantern-orb blooms above the party, illuminating dark dungeon halls."
+    },
+    "description": "Illuminates dark dungeon corridors for 40 steps (3 MP)."
+  },
+  {
+    "type": "spell",
+    "id": "peer",
+    "name": "Peer",
+    "lists": { "mage": 2, "druid": 2, "ranger": 2 },
+    "range": "Area",
+    "duration": "Instantaneous",
+    "area": "Party",
+    "casting_time": "Field",
+    "cost": { "mp": "6" },
+    "field": {
+      "target": "none",
+      "locate": true,
+      "text": "Your spirit rises above the realm, taking in every road, wall, and bearing."
+    },
+    "description": "Reveals current area, coordinates, facing, and surrounding features (6 MP)."
+  },
+  {
+    "type": "spell",
+    "id": "blink",
+    "name": "Blink",
+    "lists": { "mage": 2, "druid": 2, "bard": 2, "ranger": 2 },
+    "range": "Self",
+    "duration": "Instantaneous",
+    "area": "Caster",
+    "casting_time": "1 action",
+    "cost": { "mp": "6" },
+    "effect": { "action": "spell_blink_step" },
+    "description": "Shifts the caster swiftly across a tactical battlefield (6 MP)."
+  },
+  {
+    "type": "spell",
+    "id": "fireball",
+    "name": "Fireball",
+    "lists": { "mage": 1, "druid": 2, "bard": 2, "paladin": 2, "ranger": 2 },
+    "range": "5 squares",
+    "duration": "Instantaneous",
+    "area": "One foe",
+    "casting_time": "1 action",
+    "cost": { "mp": "8" },
+    "effect": { "action": "spell_fireball" },
+    "description": "Hurls a blazing sphere of fire at a foe for 2d8 + spellcraft fire damage (8 MP)."
+  },
+  {
+    "type": "spell",
+    "id": "gate_travel",
+    "name": "Gate Travel",
+    "lists": { "mage": 3, "druid": 3 },
+    "range": "Realm",
+    "duration": "Instantaneous",
+    "area": "Party",
+    "casting_time": "Field",
+    "cost": { "mp": "12" },
+    "field": {
+      "target": "none",
+      "return_to_start": true,
+      "text": "A cobalt moongate opens before you and returns the party to Castle Britannia."
+    },
+    "description": "Opens a blue moongate returning the party to Britannia's hub (12 MP)."
+  },
+  {
+    "type": "spell",
+    "id": "resurrect",
+    "name": "Resurrect",
+    "lists": { "mage": 3, "druid": 3, "paladin": 3 },
+    "range": "Ally",
+    "duration": "Instantaneous",
+    "area": "One companion",
+    "casting_time": "Field",
+    "cost": { "mp": "15" },
+    "field": {
+      "target": "ally",
+      "operations": [
+        { "op": "remove_condition", "condition": "dead" },
+        { "op": "heal", "track": "hp", "amount": "20" }
+      ],
+      "text": "Radiant power recalls your fallen companion from the brink of death."
+    },
+    "description": "Revives a fallen companion with 20 HP (15 MP)."
+  }
+]

@@ -1,0 +1,140 @@
+[
+  {
+    "type": "npc",
+    "id": "avatar",
+    "character": {
+      "name": "Stranger",
+      "creation": "britannia-rules:standard",
+      "levels": [{ "class": "britannia-rules:mage", "gain": 42, "features": ["britannia-rules:virtue_honesty"] }],
+      "experience": 100,
+      "attributes": { "str": 16, "dex": 17, "int": 22 },
+      "tracks": {
+        "hp": { "current": 42, "max": 42 },
+        "mp": { "current": 44, "max": 44 }
+      },
+      "balances": { "gold": 250 },
+      "equipment": [
+        "britannia-rules:magic_wand",
+        "britannia-rules:cloth_armour"
+      ],
+      "pack": [
+        "britannia-rules:sulfurous_ash",
+        "britannia-rules:sulfurous_ash",
+        "britannia-rules:sulfurous_ash",
+        "britannia-rules:black_pearl",
+        "britannia-rules:black_pearl",
+        "britannia-rules:ginseng",
+        "britannia-rules:ginseng",
+        "britannia-rules:garlic",
+        "britannia-rules:garlic",
+        "britannia-rules:spider_silk",
+        "britannia-rules:spider_silk",
+        "britannia-rules:blood_moss",
+        "britannia-rules:nightshade",
+        "britannia-rules:mandrake_root",
+        "britannia-rules:torch",
+        "britannia-rules:torch"
+      ],
+      "spells": [
+        "britannia-rules:cure",
+        "britannia-rules:heal",
+        "britannia-rules:light",
+        "britannia-rules:peer",
+        "britannia-rules:blink",
+        "britannia-rules:fireball",
+        "britannia-rules:gate_travel",
+        "britannia-rules:resurrect"
+      ],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "iolo_npc",
+    "character": {
+      "name": "Iolo",
+      "creation": "britannia-rules:standard",
+      "levels": [{ "class": "britannia-rules:bard", "gain": 38, "features": ["britannia-rules:virtue_compassion"] }],
+      "experience": 100,
+      "attributes": { "str": 16, "dex": 20, "int": 18 },
+      "tracks": {
+        "hp": { "current": 38, "max": 38 },
+        "mp": { "current": 18, "max": 18 }
+      },
+      "balances": { "gold": 80 },
+      "equipment": [
+        "britannia-rules:bow",
+        "britannia-rules:leather_armour"
+      ],
+      "pack": [
+        "britannia-rules:ginseng",
+        "britannia-rules:garlic"
+      ],
+      "spells": [
+        "britannia-rules:cure",
+        "britannia-rules:heal",
+        "britannia-rules:light",
+        "britannia-rules:blink"
+      ],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "shamino_npc",
+    "character": {
+      "name": "Shamino",
+      "creation": "britannia-rules:standard",
+      "levels": [{ "class": "britannia-rules:ranger", "gain": 42, "features": ["britannia-rules:virtue_spirituality"] }],
+      "experience": 100,
+      "attributes": { "str": 18, "dex": 21, "int": 17 },
+      "tracks": {
+        "hp": { "current": 42, "max": 42 },
+        "mp": { "current": 17, "max": 17 }
+      },
+      "balances": { "gold": 90 },
+      "equipment": [
+        "britannia-rules:sword",
+        "britannia-rules:leather_armour"
+      ],
+      "pack": [
+        "britannia-rules:torch"
+      ],
+      "spells": [
+        "britannia-rules:cure",
+        "britannia-rules:heal",
+        "britannia-rules:light",
+        "britannia-rules:peer"
+      ],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "dupre_npc",
+    "character": {
+      "name": "Dupre",
+      "creation": "britannia-rules:standard",
+      "levels": [{ "class": "britannia-rules:paladin", "gain": 48, "features": ["britannia-rules:virtue_honor"] }],
+      "experience": 100,
+      "attributes": { "str": 22, "dex": 17, "int": 16 },
+      "tracks": {
+        "hp": { "current": 48, "max": 48 },
+        "mp": { "current": 16, "max": 16 }
+      },
+      "balances": { "gold": 120 },
+      "equipment": [
+        "britannia-rules:sword",
+        "britannia-rules:chain_mail"
+      ],
+      "pack": [],
+      "spells": [
+        "britannia-rules:cure",
+        "britannia-rules:heal",
+        "britannia-rules:light",
+        "britannia-rules:fireball"
+      ],
+      "conditions": []
+    }
+  }
+]

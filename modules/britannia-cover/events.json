@@ -1,0 +1,697 @@
+[
+  {
+    "type": "scene",
+    "id": "gypsy_wagon",
+    "speaker": "Gypsy",
+    "start": "welcome",
+    "nodes": {
+      "welcome": {
+        "say": "Lantern-light flickers inside the Gypsy's wagon. She turns two painted virtue cards upon the table: Honesty and Compassion. 'A hungry beggar asks for bread, yet the merchant's scales are false. Which deed calls to thy heart?'",
+        "choices": [
+          { "label": "Expose the false scales (Honesty)", "goto": "pick_honesty" },
+          { "label": "Feed the beggar first (Compassion)", "goto": "pick_compassion" }
+        ]
+      },
+      "pick_honesty": {
+        "set": { "virtue_honesty": "campaign.var.virtue_honesty + 10" },
+        "say": "The Gypsy nods. 'Truth clears the path.' She flips two more cards: Valor and Spirituality.",
+        "goto": "second_card"
+      },
+      "pick_compassion": {
+        "set": { "virtue_compassion": "campaign.var.virtue_compassion + 10" },
+        "say": "The Gypsy smiles warmly. 'Mercy binds the realm.' She flips two more cards: Valor and Spirituality.",
+        "goto": "second_card"
+      },
+      "second_card": {
+        "say": "'When darkness gathers in the dungeons below, dost thou meet it with steel or inner contemplation?'",
+        "choices": [
+          { "label": "Meet the foe with steel (Valor)", "goto": "pick_valor" },
+          { "label": "Seek wisdom at the Shrines (Spirituality)", "goto": "pick_spirituality" }
+        ]
+      },
+      "pick_valor": {
+        "set": { "virtue_valor": "campaign.var.virtue_valor + 10" },
+        "say": "The wagon fades into morning mist. You stand upon the King's Road west of Castle Britannia. Seek Lord British and Iolo in Britain, gather reagents to mix spells, sail or pass through the twin-moon Moongates to the Shrine of Compassion, and brave Dungeon Hythloth!"
+      },
+      "pick_spirituality": {
+        "set": { "virtue_spirituality": "campaign.var.virtue_spirituality + 10" },
+        "say": "The wagon fades into morning mist. You stand upon the King's Road west of Castle Britannia. Seek Lord British and Iolo in Britain, gather reagents to mix spells, sail or pass through the twin-moon Moongates to the Shrine of Compassion, and brave Dungeon Hythloth!"
+      }
+    }
+  },
+
+  {
+    "type": "event",
+    "id": "food_upkeep",
+    "kind": "branch",
+    "branches": [
+      { "when": "campaign.var.food > 0", "next": "food_eat" }
+    ],
+    "otherwise": "food_starve"
+  },
+  {
+    "type": "event",
+    "id": "food_eat",
+    "kind": "set",
+    "variable": "food",
+    "value": "campaign.var.food - 1"
+  },
+  {
+    "type": "event",
+    "id": "food_starve",
+    "kind": "effect",
+    "operations": [
+      { "op": "damage", "track": "britannia-rules:hp", "amount": "1" }
+    ],
+    "next": "food_starve_text"
+  },
+  {
+    "type": "event",
+    "id": "food_starve_text",
+    "kind": "text",
+    "text": "Your provisions are exhausted! Hunger saps the party's strength."
+  },
+
+  {
+    "type": "event",
+    "id": "enter_britain",
+    "kind": "teleport",
+    "area": "britain",
+    "entry": "gate"
+  },
+  {
+    "type": "event",
+    "id": "exit_britain",
+    "kind": "teleport",
+    "area": "britannia_overworld",
+    "entry": "britain_road"
+  },
+  {
+    "type": "event",
+    "id": "enter_yew",
+    "kind": "teleport",
+    "area": "yew",
+    "entry": "gate"
+  },
+  {
+    "type": "event",
+    "id": "exit_yew",
+    "kind": "teleport",
+    "area": "britannia_overworld",
+    "entry": "yew_gate"
+  },
+  {
+    "type": "event",
+    "id": "enter_trinsic",
+    "kind": "teleport",
+    "area": "trinsic",
+    "entry": "gate"
+  },
+  {
+    "type": "event",
+    "id": "exit_trinsic",
+    "kind": "teleport",
+    "area": "britannia_overworld",
+    "entry": "trinsic_gate"
+  },
+  {
+    "type": "event",
+    "id": "enter_hythloth",
+    "kind": "teleport",
+    "area": "hythloth_l1",
+    "entry": "stairs"
+  },
+  {
+    "type": "event",
+    "id": "exit_hythloth",
+    "kind": "teleport",
+    "area": "britannia_overworld",
+    "entry": "hythloth_gate"
+  },
+
+  {
+    "type": "scene",
+    "id": "harbor_ship_menu",
+    "speaker": "Harbor Master",
+    "start": "dock",
+    "nodes": {
+      "dock": {
+        "say": "A timber Britannia Frigate rocks gently beside the wharf. 'Will ye board the ship to sail the eastern shoals, or step ashore?'",
+        "choices": [
+          { "label": "Board the Frigate (sail water)", "goto": "board_ship" },
+          { "label": "Disembark on foot", "goto": "leave_ship" },
+          { "label": "Stay as you are", "goto": "cancel" }
+        ]
+      },
+      "board_ship": {
+        "set": { "transport": "'ship'" },
+        "say": "Canvas snaps full in the east wind! You take the helm of the Frigate."
+      },
+      "leave_ship": {
+        "set": { "transport": "'foot'" },
+        "say": "You moor the Frigate to the wharf and step ashore on foot."
+      },
+      "cancel": {
+        "say": "The Harbor Master tips his cap."
+      }
+    }
+  },
+  {
+    "type": "scene",
+    "id": "stables_horse_menu",
+    "speaker": "Stablehand",
+    "start": "stables",
+    "nodes": {
+      "stables": {
+        "say": "Chestnut steeds stamp inside the Britain paddock. 'Mount a swift horse for the King's Road, or dismount?'",
+        "choices": [
+          { "label": "Mount a Steed (ride horse)", "goto": "mount_horse" },
+          { "label": "Dismount on foot", "goto": "dismount" },
+          { "label": "Leave stables", "goto": "cancel" }
+        ]
+      },
+      "mount_horse": {
+        "set": { "transport": "'horse'" },
+        "say": "You swing into the saddle — Britannia's roads stretch open before you."
+      },
+      "dismount": {
+        "set": { "transport": "'foot'" },
+        "say": "You hitch the steed and continue on foot."
+      },
+      "cancel": {
+        "say": "The stablehand returns to brushing the mares."
+      }
+    }
+  },
+  {
+    "type": "scene",
+    "id": "plateau_balloon_menu",
+    "speaker": "Balloon",
+    "start": "plateau",
+    "nodes": {
+      "plateau": {
+        "say": "A bright silk hot-air balloon rests moored in the mountain basin. Ascend above peaks, swamps, and lava, or land?",
+        "choices": [
+          { "label": "Ascend in the Balloon (fly over mountains & hazards)", "goto": "ascend" },
+          { "label": "Land on foot", "goto": "land" },
+          { "label": "Leave it moored", "goto": "cancel" }
+        ]
+      },
+      "ascend": {
+        "set": { "transport": "'balloon'" },
+        "say": "Hot air fills the striped canopy and the wicker basket lifts smoothly into the clouds!"
+      },
+      "land": {
+        "set": { "transport": "'foot'" },
+        "say": "You vent the balloon and touch down cleanly onto solid ground."
+      },
+      "cancel": {
+        "say": "The balloon tugs gently against its anchor ropes."
+      }
+    }
+  },
+
+  {
+    "type": "event",
+    "id": "moongate_britain_to_shrine",
+    "kind": "text",
+    "text": "Trammel and Felucca align! You step into the shimmering blue Moongate and emerge upon the Isle of Compassion.",
+    "next": "moongate_britain_tp"
+  },
+  {
+    "type": "event",
+    "id": "moongate_britain_tp",
+    "kind": "teleport",
+    "area": "britannia_overworld",
+    "entry": "shrine_landing"
+  },
+  {
+    "type": "event",
+    "id": "moongate_north_to_trinsic",
+    "kind": "text",
+    "text": "The northern Moongate hums with twin-moon light and carries you south to the gates of Trinsic!",
+    "next": "moongate_north_tp"
+  },
+  {
+    "type": "event",
+    "id": "moongate_north_tp",
+    "kind": "teleport",
+    "area": "britannia_overworld",
+    "entry": "trinsic_gate"
+  },
+  {
+    "type": "event",
+    "id": "moongate_south_to_britain",
+    "kind": "text",
+    "text": "The southern Moongate folds space and returns you to the road before Castle Britannia!",
+    "next": "moongate_south_tp"
+  },
+  {
+    "type": "event",
+    "id": "moongate_south_tp",
+    "kind": "teleport",
+    "area": "britannia_overworld",
+    "entry": "britain_road"
+  },
+
+  {
+    "type": "scene",
+    "id": "shrine_compassion_scene",
+    "speaker": "Shrine of Compassion",
+    "start": "altar",
+    "nodes": {
+      "altar": {
+        "say": "Before the golden Ankh of the Shrine of Compassion, soft waves lap the eastern shore. A serene voice asks: 'Hast thou brought the Rune and learned the Mantra of Compassion?'",
+        "choices": [
+          {
+            "label": "Meditate upon the mantra 'MU' with the Rune of Compassion",
+            "when": "carried(item.id == 'rune_compassion') > 0 and campaign.var.heard_mantra",
+            "goto": "meditate_success"
+          },
+          {
+            "label": "Reflect quietly and depart",
+            "goto": "reflect_only"
+          }
+        ]
+      },
+      "meditate_success": {
+        "set": {
+          "has_compassion_avatar": "true",
+          "virtue_compassion": "campaign.var.virtue_compassion + 20"
+        },
+        "say": "As you hold aloft the Rune and intone 'MU', golden warmth fills the shrine! You have attained partial Avatarhood in Compassion!",
+        "event": "shrine_blessing_heal"
+      },
+      "reflect_only": {
+        "say": "Seek the Rune of Compassion from the Elder Druid in Yew, and ask Iolo in Britain of the [mantra], then return to meditate."
+      }
+    }
+  },
+  {
+    "type": "event",
+    "id": "shrine_blessing_heal",
+    "kind": "effect",
+    "operations": [
+      { "op": "remove_condition", "condition": "britannia-rules:poisoned" },
+      { "op": "heal", "track": "britannia-rules:hp", "amount": "20" },
+      { "op": "heal", "track": "britannia-rules:mp", "amount": "20" }
+    ]
+  },
+
+  {
+    "type": "scene",
+    "id": "lord_british_talk",
+    "speaker": "Lord British",
+    "start": "greet",
+    "nodes": {
+      "greet": {
+        "ask": {
+          "prompt": "Lord British rises from his throne. 'Welcome, friend! Ask of what concerns thee — [name], [job], [health], [quest], or [heal].'",
+          "suggested": ["name", "job", "health", "quest", "heal"],
+          "keywords": {
+            "name": {
+              "say": "I am Lord British, sovereign of Britannia, ever glad to counsel seekers of [virtue]."
+            },
+            "job": {
+              "aliases": ["work", "rule"],
+              "say": "I strive to guide this realm toward the Eight Virtues, and to aid those who undertake the [quest] of the Avatar."
+            },
+            "health": {
+              "say": "I am well, though my heart weighs heavy until a true exemplar rises. Ask me to [heal] if thy wounds trouble thee."
+            },
+            "virtue": {
+              "say": "Honesty, Compassion, Valor, Justice, Sacrifice, Honor, Spirituality, and Humility! Speak with Hawkwind to weigh thy standing, or seek the [shrine] of Compassion across the eastern bay."
+            },
+            "quest": {
+              "say": "Seek companions in Britain, Yew, and Trinsic. Gather [reagents] to mix spells, visit the [shrine] of Compassion, and recover the Bell of Courage from Dungeon [hythloth]!"
+            },
+            "reagents": {
+              "say": "Our Apothecary in the western hall sells Sulfurous Ash, Black Pearl, Ginseng, Garlic, and rarer roots. Use 'recipes' and 'mix' to prepare potent spell mixtures!"
+            },
+            "shrine": {
+              "say": "The Shrine of Compassion stands upon the eastern isle. Sail a Frigate from Britain Harbor, fly the northern Balloon, or step through the Britain Moongate when the moons align."
+            },
+            "hythloth": {
+              "say": "Dungeon Hythloth lies beyond the southeastern bridge and lava ridge. Carry Light, and watch for concealed floor switches within its sanctum!"
+            },
+            "heal": {
+              "say": "Let my blessing restore thy vigour and cleanse every venom!",
+              "event": "lord_british_heal"
+            }
+          },
+          "_default": {
+            "say": "I cannot help thee with that, friend. Try asking of [quest], [virtue], [shrine], [hythloth], or [heal]."
+          },
+          "bye": {
+            "say": "Fare thee well, Stranger. May the Virtues light thy road."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "event",
+    "id": "lord_british_heal",
+    "kind": "effect",
+    "operations": [
+      { "op": "remove_condition", "condition": "britannia-rules:poisoned" },
+      { "op": "heal", "track": "britannia-rules:hp", "amount": "50" },
+      { "op": "heal", "track": "britannia-rules:mp", "amount": "50" }
+    ]
+  },
+
+  {
+    "type": "scene",
+    "id": "iolo_talk",
+    "speaker": "Iolo",
+    "start": "greet",
+    "nodes": {
+      "greet": {
+        "ask": {
+          "prompt": "Iolo tunes his lute beside the square. 'Hail, friend! What wouldst thou ask?'",
+          "suggested": ["name", "job", "health"],
+          "keywords": {
+            "name": {
+              "say": "I am Iolo the Bard! I know the old songs of the [mantra] and the [rune] of Compassion."
+            },
+            "job": {
+              "aliases": ["work", "lute", "song"],
+              "say": "I craft bows and ballads in Britain — yet my bow is ever ready if thou wouldst have me [join] thy fellowship!"
+            },
+            "health": {
+              "say": "Fit as a freshly strung yew bow!"
+            },
+            "rune": {
+              "say": "The Elder Druid in Yew keeps the Rune of Compassion safe beneath the oaks. Carry it with the [mantra] to the eastern Shrine."
+            },
+            "mantra": {
+              "say": "The Mantra of Compassion is MU! Meditate upon MU at the Shrine of Compassion once thou holdest the Rune.",
+              "set": { "heard_mantra": "true" }
+            },
+            "join": {
+              "say": "Gladly! A quest of virtue deserves a bard at thy side!",
+              "exit": true,
+              "event": "iolo_join_event"
+            }
+          },
+          "_default": {
+            "say": "That's a verse I haven't heard! Ask me of [mantra], [rune], or [join]."
+          },
+          "bye": {
+            "say": "Safe travels, my friend!"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "event",
+    "id": "iolo_join_event",
+    "kind": "join",
+    "npc": "iolo_npc",
+    "next": "iolo_mark_joined"
+  },
+  {
+    "type": "event",
+    "id": "iolo_mark_joined",
+    "kind": "set",
+    "variable": "iolo_joined",
+    "value": "true"
+  },
+
+  {
+    "type": "scene",
+    "id": "hawkwind_talk",
+    "speaker": "Hawkwind",
+    "start": "greet",
+    "nodes": {
+      "greet": {
+        "ask": {
+          "prompt": "Hawkwind gazes into starlight. 'Speak thy inquiry: [name], [job], [virtue], or [shrine].'",
+          "suggested": ["name", "job", "health", "virtue"],
+          "keywords": {
+            "name": {
+              "say": "I am Hawkwind, Seer of Souls."
+            },
+            "job": {
+              "say": "I read the balance of the Eight Virtues within thy spirit."
+            },
+            "health": {
+              "say": "My body endures while the stars turn."
+            },
+            "virtue": {
+              "say": "Seek Honesty in speech, Compassion at the eastern [shrine], and Valor within the stone halls of Hythloth!"
+            },
+            "shrine": {
+              "say": "Carry the Rune from Yew and Iolo's mantra 'MU' to the Shrine of Compassion to advance upon the path of the Avatar."
+            }
+          },
+          "_default": {
+            "say": "Focus thy mind upon [virtue] or [shrine]."
+          },
+          "bye": {
+            "say": "Go forth and walk the eightfold path."
+          }
+        }
+      }
+    }
+  },
+
+  {
+    "type": "scene",
+    "id": "druid_talk",
+    "speaker": "Elder Druid",
+    "start": "greet",
+    "nodes": {
+      "greet": {
+        "ask": {
+          "prompt": "The Elder Druid bows beneath the oaks of Yew. 'What dost thou seek?'",
+          "suggested": ["name", "job", "health", "rune"],
+          "keywords": {
+            "name": {
+              "say": "I am Calum, Elder Druid of the High Court of Yew."
+            },
+            "job": {
+              "say": "I guard the groves of Justice and keep the sacred [rune] for one who walks with Compassion."
+            },
+            "health": {
+              "say": "The forest renews me each dawn."
+            },
+            "justice": {
+              "say": "Justice tempers truth with mercy. Take the [rune] if thy quest calls thee to the Shrine."
+            },
+            "rune": {
+              "when": "carried(item.id == 'rune_compassion') == 0",
+              "say": "Thou hast earned our trust. Take this silver Rune of Compassion to the eastern Shrine!",
+              "give": [{ "item": "britannia-rules:rune_compassion" }],
+              "set": { "virtue_justice": "campaign.var.virtue_justice + 10" }
+            }
+          },
+          "_default": {
+            "say": "Ask of [rune] or [justice], traveller."
+          },
+          "bye": {
+            "say": "May the oaks shelter thee."
+          }
+        }
+      }
+    }
+  },
+
+  {
+    "type": "scene",
+    "id": "shamino_talk",
+    "speaker": "Shamino",
+    "start": "greet",
+    "nodes": {
+      "greet": {
+        "ask": {
+          "prompt": "Shamino leans upon his longbow in Yew's glade. 'Well met, Stranger!'",
+          "suggested": ["name", "job", "health", "moongate"],
+          "keywords": {
+            "name": {
+              "say": "I am Shamino the Ranger, watcher of Britannia's wilds and [moongate] circles."
+            },
+            "job": {
+              "say": "I scout the forests and tracks of Britannia. Say [join] if thou needest a keen ranger!"
+            },
+            "health": {
+              "say": "Strong as seasoned ash."
+            },
+            "moongate": {
+              "say": "Watch the twin moons as thou walkest! Every four steps the Moongates shift phase — the Britain meadow gate opens straight to the Isle of Compassion!"
+            },
+            "join": {
+              "say": "I'll walk the wilds with thee! Lead on!",
+              "exit": true,
+              "event": "shamino_join_event"
+            }
+          },
+          "_default": {
+            "say": "Ask me of the [moongate] cycle or invite me to [join]."
+          },
+          "bye": {
+            "say": "Keep an eye on the moons, friend."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "event",
+    "id": "shamino_join_event",
+    "kind": "join",
+    "npc": "shamino_npc",
+    "next": "shamino_mark_joined"
+  },
+  {
+    "type": "event",
+    "id": "shamino_mark_joined",
+    "kind": "set",
+    "variable": "shamino_joined",
+    "value": "true"
+  },
+
+  {
+    "type": "scene",
+    "id": "dupre_talk",
+    "speaker": "Dupre",
+    "start": "greet",
+    "nodes": {
+      "greet": {
+        "ask": {
+          "prompt": "Sir Dupre salutes in Trinsic's courtyard. 'Well met! Care to speak of [hythloth] or ask me to [join]?'",
+          "suggested": ["name", "job", "health", "hythloth"],
+          "keywords": {
+            "name": {
+              "say": "Sir Dupre, Paladin of Trinsic, sworn to [honor] and camaraderie!"
+            },
+            "job": {
+              "say": "I uphold Trinsic's honour — and I'm always ready to [join] a worthy expedition!"
+            },
+            "health": {
+              "say": "Hearty, though a good tankard wouldn't go amiss!"
+            },
+            "honor": {
+              "say": "Honor means keeping thy word and standing firm when the stone walls close in."
+            },
+            "hythloth": {
+              "say": "In Dungeon Hythloth's sanctum, a solid wall shields the Daemon. Step onto the golden floor switch on the western floor to grind the barrier open!"
+            },
+            "join": {
+              "say": "My sword is thine! Let us march on Hythloth!",
+              "exit": true,
+              "event": "dupre_join_event"
+            }
+          },
+          "_default": {
+            "say": "Ask of [hythloth], [honor], or [join]!"
+          },
+          "bye": {
+            "say": "Walk with honour!"
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "event",
+    "id": "dupre_join_event",
+    "kind": "join",
+    "npc": "dupre_npc",
+    "next": "dupre_mark_joined"
+  },
+  {
+    "type": "event",
+    "id": "dupre_mark_joined",
+    "kind": "set",
+    "variable": "dupre_joined",
+    "value": "true"
+  },
+
+  {
+    "type": "event",
+    "id": "britain_reagent_shop",
+    "kind": "shop",
+    "text": "The Britain Apothecary displays glass jars of rare reagents and provisions.",
+    "items": [
+      { "item": "britannia-rules:sulfurous_ash" },
+      { "item": "britannia-rules:black_pearl" },
+      { "item": "britannia-rules:ginseng" },
+      { "item": "britannia-rules:garlic" },
+      { "item": "britannia-rules:spider_silk" },
+      { "item": "britannia-rules:blood_moss" },
+      { "item": "britannia-rules:nightshade" },
+      { "item": "britannia-rules:mandrake_root" },
+      { "item": "britannia-rules:torch" },
+      { "item": "britannia-rules:rations" }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "trinsic_armoury",
+    "kind": "shop",
+    "text": "The Trinsic Armourer polishes blades and steel mail.",
+    "items": [
+      { "item": "britannia-rules:sword" },
+      { "item": "britannia-rules:bow" },
+      { "item": "britannia-rules:halberd" },
+      { "item": "britannia-rules:chain_mail" },
+      { "item": "britannia-rules:plate_mail" },
+      { "item": "britannia-rules:ankh_amulet" }
+    ]
+  },
+
+  {
+    "type": "event",
+    "id": "overworld_skirmish",
+    "kind": "combat",
+    "combat": "britannia-rules:britannia_battle",
+    "encounter": "overworld_orcs"
+  },
+  {
+    "type": "event",
+    "id": "hythloth_puzzle_battle",
+    "kind": "combat",
+    "combat": "britannia-rules:britannia_battle",
+    "encounter": "hythloth_puzzle_room",
+    "party_start": [1, 3],
+    "monsters_start": [7, 3],
+    "on_win": "hythloth_victory_note"
+  },
+  {
+    "type": "event",
+    "id": "hythloth_sanctum_victory",
+    "kind": "text",
+    "text": "Beyond the shattered barrier, you lift the ancient Bell of Courage from its obsidian dais!",
+    "next": "hythloth_grant_bell"
+  },
+  {
+    "type": "event",
+    "id": "hythloth_grant_bell",
+    "kind": "treasure",
+    "items": ["britannia-rules:bell_of_courage"],
+    "next": "hythloth_mark_bell"
+  },
+  {
+    "type": "event",
+    "id": "hythloth_mark_bell",
+    "kind": "set",
+    "variable": "bell_recovered",
+    "value": "true",
+    "next": "hythloth_valor_boost"
+  },
+  {
+    "type": "event",
+    "id": "hythloth_valor_boost",
+    "kind": "set",
+    "variable": "virtue_valor",
+    "value": "campaign.var.virtue_valor + 20"
+  },
+  {
+    "type": "event",
+    "id": "hythloth_victory_note",
+    "kind": "text",
+    "text": "Silence returns to the Hall of the Switch. The path out of Dungeon Hythloth stands clear."
+  }
+]

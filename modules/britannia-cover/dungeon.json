@@ -1,0 +1,89 @@
+[
+  {
+    "type": "area",
+    "id": "hythloth_l1",
+    "name": "Dungeon Hythloth — First Descent (3D)",
+    "view": "first_person",
+    "wall_set": "britannia-art:stone_dungeon_wall",
+    "map": [
+      "+--+--+--+--+",
+      "|           |",
+      "+  +--+DD+--+",
+      "|  |        |",
+      "+--+--+--+--+"
+    ],
+    "entries": {
+      "stairs": { "at": [0, 0], "facing": "east" }
+    },
+    "doors": [
+      {
+        "id": "sanctum_door",
+        "at": [2, 0],
+        "facing": "south",
+        "locked": true,
+        "pick": "britannia-rules:pick_lock",
+        "force": "britannia-rules:force_door"
+      }
+    ],
+    "cells": [
+      { "at": [0, 1], "event": "exit_hythloth" },
+      { "at": [1, 0], "darkness": true },
+      { "at": [2, 0], "darkness": true },
+      { "at": [3, 0], "darkness": true },
+      { "at": [2, 1], "darkness": true },
+      { "at": [3, 1], "prop": { "sprite": "britannia-art:shrine_ankh" }, "event": "hythloth_puzzle_battle", "once": true }
+    ],
+    "triggers": [
+      {
+        "id": "hythloth_counterweight",
+        "at": [3, 0],
+        "once": true,
+        "text": "A recessed flagstone sinks beneath your boots! Deep stone counterweights rumble, unlocking the sanctum door to the west.",
+        "open": "sanctum_door"
+      }
+    ]
+  },
+  {
+    "type": "encounter",
+    "id": "overworld_orcs",
+    "name": "Britannia Orc Band",
+    "monsters": [
+      { "monster": "britannia-rules:orc", "count": "2" }
+    ]
+  },
+  {
+    "type": "encounter",
+    "id": "hythloth_puzzle_room",
+    "name": "Hythloth Hall of the Switch",
+    "monsters": [
+      { "monster": "britannia-rules:daemon", "count": "1" },
+      { "monster": "britannia-rules:skeleton", "count": "1" }
+    ],
+    "tilemap": {
+      "tileset": "hythloth_room_tiles",
+      "layers": [
+        [
+          ".........",
+          ".^^.#..^.",
+          "..^.#....",
+          "..P.#....",
+          "..^.#....",
+          ".^^.#..^.",
+          "....#...."
+        ]
+      ]
+    },
+    "triggers": [
+      {
+        "id": "hall_switch_plate",
+        "at": [2, 3],
+        "side": "party",
+        "once": true,
+        "text": "The golden floor switch clicks home — the central stone wall grinds open, exposing the sanctum guardians!",
+        "open": [[4, 2], [4, 3], [4, 4]],
+        "set": { "hythloth_seal_broken": "true" },
+        "event": "hythloth_sanctum_victory"
+      }
+    ]
+  }
+]

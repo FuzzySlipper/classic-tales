@@ -1,0 +1,210 @@
+[
+  {
+    "type": "combat",
+    "id": "britannia_battle",
+    "name": "Tactical Skirmish",
+    "initiative": "1d10 + floor(self.dex / 3)",
+    "initiative_by": "creature",
+    "initiative_order": "highest-first",
+    "initiative_each": "combat",
+    "round_seconds": 6,
+    "round_limit": 25,
+    "budget": [
+      { "id": "move", "per_turn": 1 },
+      { "id": "action", "per_turn": 1 }
+    ],
+    "track": "hp",
+    "defeated": "self.hp <= 0 or self.condition.dead",
+    "presentation": "tactical",
+    "actions": [
+      { "action": "move_step" }
+    ],
+    "field": {
+      "width": 9,
+      "height": 7,
+      "metric": "manhattan",
+      "terrain": {
+        "#": { "name": "Stone Wall", "passable": false, "blocks_sight": true },
+        "~": { "name": "Deep Water", "passable": false, "blocks_sight": false },
+        "^": { "name": "Lava Rift", "passable": false, "blocks_sight": false }
+      }
+    }
+  },
+
+  {
+    "type": "check",
+    "id": "attack_roll",
+    "name": "Attack Roll",
+    "roll": "1d20",
+    "bonus": "self.to_hit",
+    "target": "target.defense",
+    "succeeds": "at-least",
+    "tiers": [
+      { "name": "critical", "when": "check.roll == 20" }
+    ]
+  },
+  {
+    "type": "check",
+    "id": "search_secret",
+    "name": "Search Wall",
+    "roll": "1d20",
+    "bonus": "floor(self.int / 4)",
+    "target": "12",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "pick_lock",
+    "name": "Pick Lock",
+    "roll": "1d20",
+    "bonus": "floor(self.dex / 3)",
+    "target": "14",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "force_door",
+    "name": "Force Door",
+    "roll": "1d20",
+    "bonus": "floor(self.str / 3)",
+    "target": "15",
+    "succeeds": "at-least"
+  },
+
+  {
+    "type": "action",
+    "id": "move_step",
+    "name": "Move",
+    "cost": { "move": 1 },
+    "target": "enemy",
+    "prefer": "0 - combat.distance",
+    "always": [
+      { "op": "move", "distance": "self.move_speed" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "weapon_attack",
+    "name": "Strike",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "use.range",
+    "parameters": ["damage", "range"],
+    "check": "attack_roll",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "max(1, use.damage + use.damage + self.damage_bonus)", "damage_type": "physical" }
+      ],
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(1, use.damage + self.damage_bonus)", "damage_type": "physical" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "unarmed_strike",
+    "name": "Strike",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "1",
+    "check": "attack_roll",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "max(1, 2d4 + self.damage_bonus)", "damage_type": "physical" }
+      ],
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(1, 1d4 + self.damage_bonus)", "damage_type": "physical" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "spell_fireball",
+    "name": "Fireball",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "5",
+    "always": [
+      { "op": "damage", "track": "hp", "amount": "max(4, 2d8 + self.spell_bonus)", "damage_type": "fire" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_heal_combat",
+    "name": "Heal",
+    "cost": { "action": 1 },
+    "target": "ally",
+    "range": "5",
+    "valid_target": "target.hp < target.max_hp",
+    "always": [
+      { "op": "heal", "track": "hp", "amount": "2d8 + 6" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_blink_step",
+    "name": "Blink",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "always": [
+      { "op": "move", "distance": "6" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "monster_claw",
+    "name": "Strike",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "1",
+    "parameters": ["damage"],
+    "check": "attack_roll",
+    "outcomes": {
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(1, use.damage)", "damage_type": "physical" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "monster_fire_bolt",
+    "name": "Flame Bolt",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "4",
+    "parameters": ["damage"],
+    "always": [
+      { "op": "damage", "track": "hp", "amount": "max(2, use.damage)", "damage_type": "fire" }
+    ]
+  },
+
+  {
+    "type": "loot-table",
+    "id": "britannia_spoils",
+    "name": "Britannia Chest",
+    "amount": "2d10 + 10",
+    "currency": "gold",
+    "rolls": 1,
+    "entries": [
+      { "weight": 3, "item": "sulfurous_ash" },
+      { "weight": 3, "item": "ginseng" },
+      { "weight": 2, "item": "garlic" },
+      { "weight": 2, "item": "black_pearl" },
+      { "weight": 1, "item": "torch" }
+    ]
+  },
+  {
+    "type": "loot-table",
+    "id": "dungeon_vault_spoils",
+    "name": "Hythloth Sanctum Chest",
+    "amount": "5d10 + 40",
+    "currency": "gold",
+    "rolls": 2,
+    "entries": [
+      { "weight": 3, "item": "mandrake_root" },
+      { "weight": 3, "item": "nightshade" },
+      { "weight": 2, "item": "gem" },
+      { "weight": 2, "item": "mixture_fireball" }
+    ]
+  }
+]

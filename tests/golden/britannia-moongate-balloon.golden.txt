@@ -1,0 +1,118 @@
+seed 77
+  The party is in Britannia at [7, 7], facing east.
+  Gypsy: Lantern-light flickers inside the Gypsy's wagon. She turns two painted virtue cards upon the table: Honesty and Compassion. 'A hungry beggar asks for bread, yet the merchant's scales are false. Which deed calls to thy heart?' [1] Expose the false scales (Honesty)  [2] Feed the beggar first (Compassion)
+> choose 1
+  The party chooses 1: Expose the false scales (Honesty).
+  Gypsy: The Gypsy nods. 'Truth clears the path.' She flips two more cards: Valor and Spirituality.
+  virtue_honesty is now 60.
+  Gypsy: 'When darkness gathers in the dungeons below, dost thou meet it with steel or inner contemplation?' [1] Meet the foe with steel (Valor)  [2] Seek wisdom at the Shrines (Spirituality)
+> choose 2
+  The party chooses 2: Seek wisdom at the Shrines (Spirituality).
+  Gypsy: The wagon fades into morning mist. You stand upon the King's Road west of Castle Britannia. Seek Lord British and Iolo in Britain, gather reagents to mix spells, sail or pass through the twin-moon Moongates to the Shrine of Compassion, and brave Dungeon Hythloth!
+  virtue_spirituality is now 60.
+> north
+  The party moves to [7, 6], facing north.
+> north
+  The party moves to [7, 5], facing north.
+> north
+  The party moves to [7, 4], facing north.
+> north
+  The party moves to [7, 3], facing north.
+> east
+  The party moves to [8, 3], facing east.
+> east
+  The party moves to [9, 3], facing east.
+  food is now 13.
+> east
+  The party moves to [10, 3], facing east.
+> north
+  The party moves to [10, 2], facing north.
+  Balloon: A bright silk hot-air balloon rests moored in the mountain basin. Ascend above peaks, swamps, and lava, or land? [1] Ascend in the Balloon (fly over mountains & hazards)  [2] Land on foot  [3] Leave it moored
+> choose 1
+  The party chooses 1: Ascend in the Balloon (fly over mountains & hazards).
+  Balloon: Hot air fills the striped canopy and the wicker basket lifts smoothly into the clouds!
+  transport is now balloon.
+> north
+  The party moves to [10, 1], facing north.
+> north
+  The party moves to [10, 0], facing north.
+> north
+  The party moves to [10, 15], facing north.
+> north
+  The party moves to [10, 14], facing north.
+  food is now 12.
+> north
+  The party moves to [10, 13], facing north.
+> west
+  The party moves to [9, 13], facing west.
+> west
+  The party moves to [8, 13], facing west.
+> west
+  The party moves to [7, 13], facing west.
+  The party is in Trinsic — City of Honor at [4, 5], facing north.
+> north
+  The party moves to [4, 4], facing north.
+> west
+  The party moves to [3, 4], facing west.
+  food is now 11.
+> talk dupre
+  Sir Dupre salutes in Trinsic's courtyard. 'Well met! Care to speak of [hythloth] or ask me to [join]?' (topics: name, job, health, hythloth, join; or bye)
+> ask hythloth
+  Dupre: In Dungeon Hythloth's sanctum, a solid wall shields the Daemon. Step onto the golden floor switch on the western floor to grind the barrier open!
+> ask join
+  Dupre: My sword is thine! Let us march on Hythloth!
+  Dupre joins the party (2 members).
+  dupre_joined is now true.
+> east
+  The party moves to [4, 4], facing east.
+> east
+  The party moves to [5, 4], facing east.
+> east
+  The party moves to [6, 4], facing east.
+> north
+  The party moves to [6, 3], facing north.
+> talk armourer
+  The Trinsic Armourer polishes blades and steel mail. Balances: 370 gold pieces. Buy: [1] Long Sword 150 gold pieces  [2] Long Bow 180 gold pieces  [3] Halberd 300 gold pieces  [4] Chain Mail 250 gold pieces  [5] Plate Mail 450 gold pieces  [6] Ankh of Virtue 100 gold pieces. Sell: [1] Sulfurous Ash 1 gold pieces  [2] Sulfurous Ash 1 gold pieces  [3] Sulfurous Ash 1 gold pieces  [4] Black Pearl 3 gold pieces  [5] Black Pearl 3 gold pieces  [6] Ginseng 2 gold pieces  [7] Ginseng 2 gold pieces  [8] Garlic 2 gold pieces  [9] Garlic 2 gold pieces  [10] Spider Silk 2.5 gold pieces  [11] Spider Silk 2.5 gold pieces  [12] Blood Moss 3 gold pieces  [13] Nightshade 4.5 gold pieces  [14] Mandrake Root 5 gold pieces  [15] Pitch Torch 6 gold pieces  [16] Pitch Torch 6 gold pieces  [17] Magic Wand (Stranger) 175 gold pieces  [18] Cloth Robes (Stranger) 15 gold pieces  [19] Long Sword (Dupre) 75 gold pieces  [20] Chain Mail (Dupre) 125 gold pieces. Commands: buy <n>, sell <n>, leave.
+> buy 1
+  The party buys Long Sword for 150 gold pieces.
+  The Trinsic Armourer polishes blades and steel mail. Balances: 220 gold pieces. Buy: [1] Long Sword 150 gold pieces  [2] Long Bow 180 gold pieces  [3] Halberd 300 gold pieces  [4] Chain Mail 250 gold pieces  [5] Plate Mail 450 gold pieces  [6] Ankh of Virtue 100 gold pieces. Sell: [1] Sulfurous Ash 1 gold pieces  [2] Sulfurous Ash 1 gold pieces  [3] Sulfurous Ash 1 gold pieces  [4] Black Pearl 3 gold pieces  [5] Black Pearl 3 gold pieces  [6] Ginseng 2 gold pieces  [7] Ginseng 2 gold pieces  [8] Garlic 2 gold pieces  [9] Garlic 2 gold pieces  [10] Spider Silk 2.5 gold pieces  [11] Spider Silk 2.5 gold pieces  [12] Blood Moss 3 gold pieces  [13] Nightshade 4.5 gold pieces  [14] Mandrake Root 5 gold pieces  [15] Pitch Torch 6 gold pieces  [16] Pitch Torch 6 gold pieces  [17] Long Sword 75 gold pieces  [18] Magic Wand (Stranger) 175 gold pieces  [19] Cloth Robes (Stranger) 15 gold pieces  [20] Long Sword (Dupre) 75 gold pieces  [21] Chain Mail (Dupre) 125 gold pieces. Commands: buy <n>, sell <n>, leave.
+> leave
+  The party leaves the shop.
+> south
+  The party moves to [6, 4], facing south.
+> south
+  The party moves to [6, 5], facing south.
+  food is now 10.
+> west
+  The party moves to [5, 5], facing west.
+> west
+  The party moves to [4, 5], facing west.
+> south
+  The party moves to [4, 6], facing south.
+  The party is in Britannia at [6, 13], facing west.
+> north
+  The party moves to [6, 12], facing north.
+> north
+  The party moves to [6, 11], facing north.
+> north
+  The party moves to [6, 10], facing north.
+  food is now 9.
+> north
+  The party moves to [6, 9], facing north.
+> north
+  The party moves to [6, 8], facing north.
+> west
+  The party moves to [5, 8], facing west.
+> east
+  The party moves to [6, 8], facing east.
+> west
+  The party moves to [5, 8], facing west.
+> west
+  The party moves to [4, 8], facing west.
+  food is now 8.
+  Trammel and Felucca align! You step into the shimmering blue Moongate and emerge upon the Isle of Compassion.
+  The party is in Britannia at [14, 7], facing east.
+> look
+  Britannia [14, 7], facing east. east: open; south: open; west: open; north: open.
+> status
+  Stranger (hit points 42/42, magic points 44/44, 100 xp, level ready) | Dupre (hit points 48/48, magic points 16/16, 100 xp, level ready) | gold pieces 100 + 120 | carrying Sulfurous Ash, Sulfurous Ash, Sulfurous Ash, Black Pearl, Black Pearl, Ginseng, Ginseng, Garlic, Garlic, Spider Silk, Spider Silk, Blood Moss, Nightshade, Mandrake Root, Pitch Torch (1 chg), Pitch Torch (1 chg), Long Sword

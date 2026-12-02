@@ -18,3 +18,8 @@
   - `inc/magic/enum.hpp`, `inc/common/enum.hpp`, `inc/engine/enum.hpp` — Structural reference for arcane/divine spell tiers, races, classes, status conditions, and castle/maze loop features.
 - **Licence:** Because the map topology converter and data adaptations draw directly on `davemoore22/sorcery` (GPL-2.0), this repository carries the GNU GPL v2 licence (`LICENSE`).
 - **Approximations & capability gaps:** See `modules/proving-cover/COVER_NOTES.md` for a detailed list of what runs natively in Rusty Tales today vs. mechanics queued in Rusty Tales Core (`rusty-goldbox` Den campaign `#11293`).
+
+### `britannia-rules`, `britannia-art` & `britannia-cover`
+- **Reference inspirations:** Open-source Ultima IV references (`xu4`, GPL-2.0; `MagerValp/u4talk`) for the 8-Virtue, 8-class (`Mage`–`Shepherd`), 8-reagent spell-mixing, overworld transport/hazard, twin-moon Moongate, keyword town-dialogue, and 3D-dungeon-to-2D-tactical-room design structure.
+- **Content & artwork:** All maps, dialogue prose, formulas, and pixel art (`modules/britannia-art/source/generate_britannia_art.py`) are 100% original cover content authored for Rusty Tales.
+- **Cover notes:** See `modules/britannia-cover/COVER_NOTES.md`.

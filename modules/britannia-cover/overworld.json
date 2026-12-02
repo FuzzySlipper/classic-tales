@@ -1,0 +1,77 @@
+[
+  {
+    "type": "area",
+    "id": "britannia_overworld",
+    "name": "Britannia",
+    "view": "overhead",
+    "wrap": true,
+    "tilemap": {
+      "tileset": "britannia_overworld_tiles",
+      "zoom": 10,
+      "layers": [
+        [
+          "~~~~~~~~~~~~~~~~~~~~",
+          "~~===...^^^^^..===~~",
+          "~=..ttt.^...^tt...=~",
+          "~=.tVtt.R.h..ttM..=~",
+          "~=..R...R.h..tt...=~",
+          "~=..RRRRR.h..====.=~",
+          "~=..tt..R...=..S..=~",
+          "~=..tt.RCRK==....==~",
+          "~=.tM..R.R..===..==~",
+          "~=..t..R.R...==...=~",
+          "~=..%%%R.h..==.!.==~",
+          "~=..%%.R.h.B..!.D.=~",
+          "~==...RRR..===.!!==~",
+          "~~==..RVR..===M..==~",
+          "~~~===...=====..===~",
+          "~~~~~~~~~~~~~~~~~~~~"
+        ]
+      ]
+    },
+    "entries": {
+      "britain_road": { "at": [7, 7], "facing": "east" },
+      "yew_gate": { "at": [4, 4], "facing": "south" },
+      "trinsic_gate": { "at": [6, 13], "facing": "west" },
+      "shrine_landing": { "at": [14, 7], "facing": "east" },
+      "hythloth_gate": { "at": [15, 11], "facing": "west" }
+    },
+    "cells": [
+      { "at": [8, 7], "event": "enter_britain" },
+      { "at": [4, 3], "event": "enter_yew" },
+      { "at": [7, 13], "event": "enter_trinsic" },
+      { "at": [16, 11], "event": "enter_hythloth" },
+      { "at": [15, 6], "prop": { "sprite": "britannia-art:shrine_ankh" }, "event": "shrine_compassion_scene" },
+
+      { "at": [10, 7], "event": "harbor_ship_menu" },
+      { "at": [9, 8], "event": "stables_horse_menu" },
+      { "at": [10, 2], "event": "plateau_balloon_menu" },
+      { "at": [11, 11], "event": "overworld_skirmish", "once": true },
+
+      {
+        "at": [4, 8],
+        "when": "floor(campaign.steps / 4) % 3 == 0",
+        "prop": { "sprite": "britannia-art:moongate_prop", "when": "floor(campaign.steps / 4) % 3 == 0" },
+        "event": "moongate_britain_to_shrine"
+      },
+      {
+        "at": [15, 3],
+        "when": "floor(campaign.steps / 4) % 3 == 1",
+        "prop": { "sprite": "britannia-art:moongate_prop", "when": "floor(campaign.steps / 4) % 3 == 1" },
+        "event": "moongate_north_to_trinsic"
+      },
+      {
+        "at": [14, 13],
+        "when": "floor(campaign.steps / 4) % 3 == 2",
+        "prop": { "sprite": "britannia-art:moongate_prop", "when": "floor(campaign.steps / 4) % 3 == 2" },
+        "event": "moongate_south_to_britain"
+      }
+    ],
+    "wandering": {
+      "every": 8,
+      "chance": 0.25,
+      "when": "campaign.var.transport != 'balloon'",
+      "event": "overworld_skirmish"
+    }
+  }
+]

@@ -1,0 +1,66 @@
+[
+  { "type": "asset", "id": "overworld_sheet", "media": "sheet", "file": "tiles/overworld.png", "frame_size": [16, 16] },
+  { "type": "asset", "id": "town_sheet", "media": "sheet", "file": "tiles/town.png", "frame_size": [16, 16] },
+  {
+    "type": "asset",
+    "id": "stone_dungeon_wall",
+    "media": "image",
+    "file": "walls/hythloth_stone.png",
+    "regions": {
+      "wall": [0, 0, 128, 128],
+      "door": [128, 0, 128, 128],
+      "floor": [256, 0, 128, 128],
+      "ceiling": [384, 0, 128, 128]
+    }
+  },
+
+  { "type": "asset", "id": "avatar_foot", "media": "sheet", "file": "sprites/avatar_foot.png", "frame_size": [16, 16], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "ship_sprite", "media": "sheet", "file": "sprites/ship.png", "frame_size": [16, 16], "faces": "right", "height": 1.0 },
+  { "type": "asset", "id": "horse_sprite", "media": "sheet", "file": "sprites/horse.png", "frame_size": [16, 16], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "balloon_sprite", "media": "sheet", "file": "sprites/balloon.png", "frame_size": [16, 16], "faces": "right", "height": 1.1 },
+
+  { "type": "asset", "id": "lord_british", "media": "sheet", "file": "sprites/lord_british.png", "frame_size": [16, 16], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "iolo", "media": "sheet", "file": "sprites/iolo.png", "frame_size": [16, 16], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "shamino", "media": "sheet", "file": "sprites/shamino.png", "frame_size": [16, 16], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "dupre", "media": "sheet", "file": "sprites/dupre.png", "frame_size": [16, 16], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "hawkwind", "media": "sheet", "file": "sprites/hawkwind.png", "frame_size": [16, 16], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "druid_elder", "media": "sheet", "file": "sprites/druid_elder.png", "frame_size": [16, 16], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "shopkeeper", "media": "sheet", "file": "sprites/shopkeeper.png", "frame_size": [16, 16], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "moongate_prop", "media": "sheet", "file": "sprites/moongate_prop.png", "frame_size": [16, 16], "faces": "right", "height": 1.0 },
+  { "type": "asset", "id": "shrine_ankh", "media": "sheet", "file": "sprites/shrine_ankh.png", "frame_size": [16, 16], "faces": "right", "height": 1.0 },
+
+  { "type": "asset", "id": "orc_sprite", "media": "sheet", "file": "sprites/orc.png", "frame_size": [16, 16], "faces": "left", "height": 0.95 },
+  { "type": "asset", "id": "skeleton_sprite", "media": "sheet", "file": "sprites/skeleton.png", "frame_size": [16, 16], "faces": "left", "height": 0.95 },
+  { "type": "asset", "id": "headless_sprite", "media": "sheet", "file": "sprites/headless.png", "frame_size": [16, 16], "faces": "left", "height": 0.95 },
+  { "type": "asset", "id": "troll_sprite", "media": "sheet", "file": "sprites/troll.png", "frame_size": [16, 16], "faces": "left", "height": 1.1 },
+  { "type": "asset", "id": "ettin_sprite", "media": "sheet", "file": "sprites/ettin.png", "frame_size": [16, 16], "faces": "left", "height": 1.15 },
+  { "type": "asset", "id": "sea_serpent_sprite", "media": "sheet", "file": "sprites/sea_serpent.png", "frame_size": [16, 16], "faces": "left", "height": 1.05 },
+  { "type": "asset", "id": "daemon_sprite", "media": "sheet", "file": "sprites/daemon.png", "frame_size": [16, 16], "faces": "left", "height": 1.2 },
+
+  { "type": "asset", "id": "britannia_panel", "media": "image", "file": "skins/britannia_panel.png" },
+  { "type": "asset", "id": "britannia_frame", "media": "image", "file": "skins/britannia_frame.png" },
+  { "type": "asset", "id": "britannia_button", "media": "image", "file": "skins/britannia_button.png" },
+
+  {
+    "type": "skin",
+    "id": "britannia_skin",
+    "name": "Britannia Royal Blue",
+    "colors": {
+      "background": "#101834f0",
+      "text": "#f4ecd8",
+      "muted": "#a8b8dc",
+      "accent": "#f6cc3e",
+      "border": "#c49c34",
+      "inset": "#ffffff12",
+      "button": "#1e306600",
+      "button_text": "#f8f0dc"
+    },
+    "panel": "britannia_panel",
+    "frame": { "picture": "britannia_frame", "slice": 8 },
+    "button": { "picture": "britannia_button", "slice": 4 },
+    "layout": {
+      "log_share": 0.36,
+      "text_scale": 1.0
+    }
+  }
+]

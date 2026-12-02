@@ -1,0 +1,158 @@
+[
+  {
+    "type": "area",
+    "id": "britain",
+    "name": "Castle Britannia & Britain",
+    "view": "overhead",
+    "tilemap": {
+      "tileset": "britannia_town_tiles",
+      "zoom": 10,
+      "layers": [
+        [
+          "#####A#####",
+          "#fff.r.fff#",
+          "#f.f.r.f.f#",
+          "#c#D#r#D#c#",
+          "~~B~~B~~B~~",
+          ",..F...F..,",
+          ",T.......T,",
+          ",.........,",
+          "#####.#####"
+        ]
+      ]
+    },
+    "entries": {
+      "gate": { "at": [5, 7], "facing": "north" }
+    },
+    "cells": [
+      { "at": [5, 8], "event": "exit_britain" }
+    ],
+    "actors": [
+      {
+        "id": "lord_british",
+        "name": "Lord British",
+        "at": [5, 1],
+        "sprite": "britannia-art:lord_british",
+        "movement": "still",
+        "scene": "lord_british_talk"
+      },
+      {
+        "id": "hawkwind",
+        "name": "Hawkwind the Seer",
+        "at": [8, 2],
+        "sprite": "britannia-art:hawkwind",
+        "movement": "still",
+        "scene": "hawkwind_talk"
+      },
+      {
+        "id": "apothecary",
+        "name": "Britain Apothecary",
+        "at": [2, 2],
+        "sprite": "britannia-art:shopkeeper",
+        "movement": "still",
+        "event": "britain_reagent_shop"
+      },
+      {
+        "id": "iolo",
+        "name": "Iolo the Bard",
+        "at": [4, 6],
+        "sprite": "britannia-art:iolo",
+        "movement": "wander",
+        "when": "not campaign.var.iolo_joined",
+        "scene": "iolo_talk"
+      }
+    ]
+  },
+  {
+    "type": "area",
+    "id": "yew",
+    "name": "Yew — City of Justice",
+    "view": "overhead",
+    "tilemap": {
+      "tileset": "britannia_town_tiles",
+      "zoom": 9,
+      "layers": [
+        [
+          "#########",
+          "#T,,A,,T#",
+          "#,,...,,#",
+          "#,..F..,#",
+          "#,,...,,#",
+          "#T,....T#",
+          "####.####"
+        ]
+      ]
+    },
+    "entries": {
+      "gate": { "at": [4, 5], "facing": "north" }
+    },
+    "cells": [
+      { "at": [4, 6], "event": "exit_yew" }
+    ],
+    "actors": [
+      {
+        "id": "druid_elder",
+        "name": "Elder Druid",
+        "at": [4, 2],
+        "sprite": "britannia-art:druid_elder",
+        "movement": "still",
+        "scene": "druid_talk"
+      },
+      {
+        "id": "shamino",
+        "name": "Shamino the Ranger",
+        "at": [3, 4],
+        "sprite": "britannia-art:shamino",
+        "movement": "wander",
+        "when": "not campaign.var.shamino_joined",
+        "scene": "shamino_talk"
+      }
+    ]
+  },
+  {
+    "type": "area",
+    "id": "trinsic",
+    "name": "Trinsic — City of Honor",
+    "view": "overhead",
+    "tilemap": {
+      "tileset": "britannia_town_tiles",
+      "zoom": 9,
+      "layers": [
+        [
+          "#########",
+          "#fff.fff#",
+          "#f.D.D.f#",
+          "#...F...#",
+          "#.......#",
+          "#,.....,#",
+          "####.####"
+        ]
+      ]
+    },
+    "entries": {
+      "gate": { "at": [4, 5], "facing": "north" }
+    },
+    "cells": [
+      { "at": [4, 6], "event": "exit_trinsic" }
+    ],
+    "actors": [
+      {
+        "id": "armourer",
+        "name": "Trinsic Armourer",
+        "at": [6, 2],
+        "sprite": "britannia-art:shopkeeper",
+        "movement": "still",
+        "event": "trinsic_armoury"
+      },
+      {
+        "id": "dupre",
+        "name": "Dupre the Paladin",
+        "at": [3, 4],
+        "sprite": "britannia-art:dupre",
+        "movement": "wander",
+        "when": "not campaign.var.dupre_joined",
+        "scene": "dupre_talk"
+      }
+    ]
+  }
+]

@@ -1,0 +1,612 @@
+seed 42
+  The party is in Britannia at [7, 7], facing east.
+  Gypsy: Lantern-light flickers inside the Gypsy's wagon. She turns two painted virtue cards upon the table: Honesty and Compassion. 'A hungry beggar asks for bread, yet the merchant's scales are false. Which deed calls to thy heart?' [1] Expose the false scales (Honesty)  [2] Feed the beggar first (Compassion)
+> choose 2
+  The party chooses 2: Feed the beggar first (Compassion).
+  Gypsy: The Gypsy smiles warmly. 'Mercy binds the realm.' She flips two more cards: Valor and Spirituality.
+  virtue_compassion is now 60.
+  Gypsy: 'When darkness gathers in the dungeons below, dost thou meet it with steel or inner contemplation?' [1] Meet the foe with steel (Valor)  [2] Seek wisdom at the Shrines (Spirituality)
+> choose 1
+  The party chooses 1: Meet the foe with steel (Valor).
+  Gypsy: The wagon fades into morning mist. You stand upon the King's Road west of Castle Britannia. Seek Lord British and Iolo in Britain, gather reagents to mix spells, sail or pass through the twin-moon Moongates to the Shrine of Compassion, and brave Dungeon Hythloth!
+  virtue_valor is now 60.
+> recipes
+  Recipes: Mix Cure (mix_cure): Ginseng + Garlic -> Cure Mixture [ready]; Mix Heal (mix_heal): Ginseng + Spider Silk -> Heal Mixture [ready]; Mix Light (mix_light): Sulfurous Ash -> Light Mixture [ready]; Mix Fireball (mix_fireball): Sulfurous Ash + Black Pearl -> Fireball Mixture [ready]; Mix Blink (mix_blink): Blood Moss + Spider Silk -> Blink Mixture [ready]; Mix Peer (mix_peer): Nightshade + Mandrake Root -> Peer Mixture [ready]; Mix Gate Travel (mix_gate_travel): Sulfurous Ash + Black Pearl + Mandrake Root -> Gate Travel Mixture [ready]; Mix Resurrect (mix_resurrect): Sulfurous Ash + Ginseng + Garlic + Spider Silk + Blood Moss + Mandrake Root -> Resurrect Mixture [ready].
+> mix mix_fireball
+  Stranger crafts Mix Fireball: Fireball Mixture.
+  Sulfurous ash and crushed black pearl flare briefly into a ready Fireball Mixture.
+> mix mix_cure
+  Stranger crafts Mix Cure: Cure Mixture.
+  You crush ginseng and garlic together into a clear Cure Mixture.
+> mix mix_light
+  Stranger crafts Mix Light: Light Mixture.
+  You seal a pinch of sulfurous ash into a luminous Light Mixture.
+> east
+  The party moves to [8, 7], facing east.
+  The party is in Castle Britannia & Britain at [5, 7], facing north.
+> north
+  The party moves to [5, 6], facing north.
+> west
+  The party moves to [4, 6], facing west.
+> talk iolo
+  Iolo tunes his lute beside the square. 'Hail, friend! What wouldst thou ask?' (topics: name, job, health; or bye)
+> ask name
+  Iolo: I am Iolo the Bard! I know the old songs of the [mantra] and the [rune] of Compassion.
+> ask mantra
+  Iolo: The Mantra of Compassion is MU! Meditate upon MU at the Shrine of Compassion once thou holdest the Rune.
+  heard_mantra is now true.
+> ask join
+  Iolo: Gladly! A quest of virtue deserves a bard at thy side!
+  Iolo joins the party (2 members).
+  iolo_joined is now true.
+> east
+  The party moves to [5, 6], facing east.
+> north
+  The party moves to [5, 5], facing north.
+> north
+  The party moves to [5, 4], facing north.
+  food is now 13.
+> north
+  The party moves to [5, 3], facing north.
+> north
+  The party moves to [5, 2], facing north.
+> talk lord_british
+  Lord British rises from his throne. 'Welcome, friend! Ask of what concerns thee — [name], [job], [health], [quest], or [heal].' (topics: name, job, health, quest, heal; or bye)
+> ask quest
+  Lord British: Seek companions in Britain, Yew, and Trinsic. Gather [reagents] to mix spells, visit the [shrine] of Compassion, and recover the Bell of Courage from Dungeon [hythloth]!
+> ask heal
+  Lord British: Let my blessing restore thy vigour and cleanse every venom!
+  Stranger regains 0 hit points (42).
+  Stranger regains 0 magic points (44).
+  Iolo regains 0 hit points (38).
+  Iolo regains 0 magic points (18).
+> bye
+  Lord British: Fare thee well, Stranger. May the Virtues light thy road.
+> west
+  The party moves to [4, 2], facing west.
+> west
+  The party moves to [3, 2], facing west.
+> talk apothecary
+  The Britain Apothecary displays glass jars of rare reagents and provisions. Balances: 330 gold pieces. Buy: [1] Sulfurous Ash 2 gold pieces  [2] Black Pearl 6 gold pieces  [3] Ginseng 4 gold pieces  [4] Garlic 4 gold pieces  [5] Spider Silk 5 gold pieces  [6] Blood Moss 6 gold pieces  [7] Nightshade 9 gold pieces  [8] Mandrake Root 10 gold pieces  [9] Pitch Torch 12 gold pieces  [10] Food Rations 10 gold pieces. Sell: [1] Fireball Mixture 10 gold pieces  [2] Light Mixture 3 gold pieces  [3] Sulfurous Ash 1 gold pieces  [4] Cure Mixture 6 gold pieces  [5] Black Pearl 3 gold pieces  [6] Ginseng 2 gold pieces  [7] Ginseng 2 gold pieces  [8] Garlic 2 gold pieces  [9] Garlic 2 gold pieces  [10] Spider Silk 2.5 gold pieces  [11] Spider Silk 2.5 gold pieces  [12] Blood Moss 3 gold pieces  [13] Nightshade 4.5 gold pieces  [14] Mandrake Root 5 gold pieces  [15] Pitch Torch 6 gold pieces  [16] Pitch Torch 6 gold pieces  [17] Magic Wand (Stranger) 175 gold pieces  [18] Cloth Robes (Stranger) 15 gold pieces  [19] Long Bow (Iolo) 90 gold pieces  [20] Leather Armour (Iolo) 50 gold pieces. Commands: buy <n>, sell <n>, leave.
+> buy 1
+  The party buys Sulfurous Ash for 2 gold pieces.
+  The Britain Apothecary displays glass jars of rare reagents and provisions. Balances: 328 gold pieces. Buy: [1] Sulfurous Ash 2 gold pieces  [2] Black Pearl 6 gold pieces  [3] Ginseng 4 gold pieces  [4] Garlic 4 gold pieces  [5] Spider Silk 5 gold pieces  [6] Blood Moss 6 gold pieces  [7] Nightshade 9 gold pieces  [8] Mandrake Root 10 gold pieces  [9] Pitch Torch 12 gold pieces  [10] Food Rations 10 gold pieces. Sell: [1] Fireball Mixture 10 gold pieces  [2] Light Mixture 3 gold pieces  [3] Sulfurous Ash 1 gold pieces  [4] Cure Mixture 6 gold pieces  [5] Black Pearl 3 gold pieces  [6] Ginseng 2 gold pieces  [7] Ginseng 2 gold pieces  [8] Garlic 2 gold pieces  [9] Garlic 2 gold pieces  [10] Spider Silk 2.5 gold pieces  [11] Spider Silk 2.5 gold pieces  [12] Blood Moss 3 gold pieces  [13] Nightshade 4.5 gold pieces  [14] Mandrake Root 5 gold pieces  [15] Pitch Torch 6 gold pieces  [16] Pitch Torch 6 gold pieces  [17] Sulfurous Ash 1 gold pieces  [18] Magic Wand (Stranger) 175 gold pieces  [19] Cloth Robes (Stranger) 15 gold pieces  [20] Long Bow (Iolo) 90 gold pieces  [21] Leather Armour (Iolo) 50 gold pieces. Commands: buy <n>, sell <n>, leave.
+> leave
+  The party leaves the shop.
+> east
+  The party moves to [4, 2], facing east.
+> east
+  The party moves to [5, 2], facing east.
+  food is now 12.
+> south
+  The party moves to [5, 3], facing south.
+> south
+  The party moves to [5, 4], facing south.
+> south
+  The party moves to [5, 5], facing south.
+> south
+  The party moves to [5, 6], facing south.
+> south
+  The party moves to [5, 7], facing south.
+> south
+  The party moves to [5, 8], facing south.
+  food is now 11.
+  The party is in Britannia at [7, 7], facing east.
+> north
+  The party moves to [7, 6], facing north.
+> north
+  The party moves to [7, 5], facing north.
+> west
+  The party moves to [6, 5], facing west.
+> west
+  The party moves to [5, 5], facing west.
+> west
+  The party moves to [4, 5], facing west.
+> north
+  The party moves to [4, 4], facing north.
+  food is now 10.
+    Round 1.
+    Stranger rolls 12 for initiative.  [1d10: 7 = 7]
+    Iolo rolls 13 for initiative.  [1d10: 7 = 7]
+    Orc 1 rolls 8 for initiative.  [1d10: 4 = 4]
+    Orc 2 rolls 10 for initiative.  [1d10: 6 = 6]
+    Iolo uses Blink on Orc 1.
+    Iolo spends 6 magic points (12 left).
+    Iolo moves 6 cells to (6, 2).
+    Iolo uses Move on Orc 2.
+    Iolo moves 1 cell to (7, 2).
+    Stranger uses Blink on Orc 1.
+    Stranger spends 6 magic points (38 left).
+    Stranger moves 6 cells to (6, 3).
+    Stranger uses Move on Orc 1.
+    Stranger moves 1 cell to (7, 3).
+    Orc 2 uses Cleaver on Iolo.
+    Orc 2 rolls Attack Roll: 8 + 1 = 9 against 14: failure.  [1d20: 8 = 8]
+    Orc 2 uses Move on Iolo.
+    Orc 1 uses Cleaver on Stranger.
+    Orc 1 rolls Attack Roll: 10 + 1 = 11 against 12: failure.  [1d20: 10 = 10]
+    Orc 1 uses Move on Stranger.
+    Round 2.
+    Iolo uses Blink on Orc 1.
+    Iolo spends 6 magic points (6 left).
+    Iolo moves 5 cells to (8, 4).
+    Iolo uses Move on Orc 1.
+    Stranger uses Blink on Orc 1.
+    Stranger spends 6 magic points (32 left).
+    Stranger uses Move on Orc 1.
+    Orc 2 uses Move on Stranger.
+    Orc 2 moves 1 cell to (7, 2).
+    Orc 2 uses Cleaver on Stranger.
+    Orc 2 rolls Attack Roll: 20 + 1 = 21 against 12: critical.  [1d20: 20 = 20]
+    Orc 1 uses Cleaver on Iolo.
+    Orc 1 rolls Attack Roll: 13 + 1 = 14 against 14: success.  [1d20: 13 = 13]
+    Iolo loses 6 hit points (physical, 32 left).  [1d6: 5 = 5]
+    Orc 1 uses Move on Stranger.
+    Round 3.
+    Iolo uses Heal on Iolo.
+    Iolo spends 5 magic points (1 left).
+    Iolo regains 6 hit points (38).  [2d8: 7+4 = 11]
+    Iolo uses Move on Orc 1.
+    Stranger uses Blink on Orc 1.
+    Stranger spends 6 magic points (26 left).
+    Stranger uses Move on Orc 1.
+    Orc 2 uses Cleaver on Stranger.
+    Orc 2 rolls Attack Roll: 5 + 1 = 6 against 12: failure.  [1d20: 5 = 5]
+    Orc 2 uses Move on Stranger.
+    Orc 1 uses Cleaver on Iolo.
+    Orc 1 rolls Attack Roll: 9 + 1 = 10 against 14: failure.  [1d20: 9 = 9]
+    Orc 1 uses Move on Stranger.
+    Round 4.
+    Iolo uses Strike (Long Bow) on Orc 1.
+    Iolo rolls Attack Roll: 20 + 3 = 23 against 10: critical.  [1d20: 20 = 20]
+    Orc 1 loses 10 hit points (physical, 4 left).  [1d8: 1 = 1; 1d8: 4 = 4]
+    Iolo uses Move on Orc 1.
+    Stranger uses Blink on Orc 1.
+    Stranger spends 6 magic points (20 left).
+    Stranger uses Move on Orc 1.
+    Orc 2 uses Cleaver on Stranger.
+    Orc 2 rolls Attack Roll: 3 + 1 = 4 against 12: failure.  [1d20: 3 = 3]
+    Orc 2 uses Move on Stranger.
+    Orc 1 uses Cleaver on Iolo.
+    Orc 1 rolls Attack Roll: 11 + 1 = 12 against 14: failure.  [1d20: 11 = 11]
+    Orc 1 uses Move on Stranger.
+    Round 5.
+    Iolo uses Strike (Long Bow) on Orc 1.
+    Iolo rolls Attack Roll: 20 + 3 = 23 against 10: critical.  [1d20: 20 = 20]
+    Orc 1 loses 14 hit points (physical, -10 left).  [1d8: 5 = 5; 1d8: 4 = 4]
+    Orc 1 is out of the fight.
+    Iolo uses Move on Orc 2.
+    Iolo moves 2 cells to (8, 2).
+    Stranger uses Blink on Orc 2.
+    Stranger spends 6 magic points (14 left).
+    Stranger uses Move on Orc 2.
+    Orc 2 uses Cleaver on Iolo.
+    Orc 2 rolls Attack Roll: 13 + 1 = 14 against 14: success.  [1d20: 13 = 13]
+    Iolo loses 3 hit points (physical, 35 left).  [1d6: 2 = 2]
+    Orc 2 uses Move on Stranger.
+    Round 6.
+    Iolo uses Strike (Long Bow) on Orc 2.
+    Iolo rolls Attack Roll: 15 + 3 = 18 against 10: success.  [1d20: 15 = 15]
+    Orc 2 loses 11 hit points (physical, 3 left).  [1d8: 8 = 8]
+    Iolo uses Move on Orc 2.
+    Stranger uses Heal on Iolo.
+    Stranger spends 5 magic points (9 left).
+    Iolo regains 3 hit points (38).  [2d8: 8+5 = 13]
+    Stranger uses Move on Orc 2.
+    Orc 2 uses Cleaver on Iolo.
+    Orc 2 rolls Attack Roll: 4 + 1 = 5 against 14: failure.  [1d20: 4 = 4]
+    Orc 2 uses Move on Stranger.
+    Round 7.
+    Iolo uses Strike (Long Bow) on Orc 2.
+    Iolo rolls Attack Roll: 13 + 3 = 16 against 10: success.  [1d20: 13 = 13]
+    Orc 2 loses 8 hit points (physical, -5 left).  [1d8: 5 = 5]
+    Orc 2 is out of the fight.
+    Party wins after 7 rounds.
+  Combat with Britannia Orc Band: the party wins.
+  Experience: Stranger 15, Iolo 15.
+  Stranger has the experience for a new level; use train 1 at a training event.
+  Iolo has the experience for a new level; use train 2 at a training event.
+  The party finds 32 gold pieces, Garlic, Sulfurous Ash.  [2d10: 3+3 = 6; 1d11: 7 = 7; 2d10: 5+1 = 6; 1d11: 2 = 2]
+> north
+  The party moves to [4, 3], facing north.
+  The party is in Yew — City of Justice at [4, 5], facing north.
+> north
+  The party moves to [4, 4], facing north.
+> west
+  The party moves to [3, 4], facing west.
+> look
+  Yew — City of Justice [3, 4], facing west. west: open; north: open; east: open; south: open; Nearby: Shamino the Ranger (west) (use talk).
+> talk shamino
+  Shamino leans upon his longbow in Yew's glade. 'Well met, Stranger!' (topics: name, job, health, moongate; or bye)
+> ask moongate
+  Shamino: Watch the twin moons as thou walkest! Every four steps the Moongates shift phase — the Britain meadow gate opens straight to the Isle of Compassion!
+> ask join
+  Shamino: I'll walk the wilds with thee! Lead on!
+  Shamino joins the party (3 members).
+  shamino_joined is now true.
+> north
+  The party moves to [3, 3], facing north.
+> north
+  The party moves to [3, 2], facing north.
+> talk druid_elder
+  The Elder Druid bows beneath the oaks of Yew. 'What dost thou seek?' (topics: name, job, health, rune; or bye)
+> ask name
+  Elder Druid: I am Calum, Elder Druid of the High Court of Yew.
+> ask rune
+  Elder Druid: Thou hast earned our trust. Take this silver Rune of Compassion to the eastern Shrine!
+  virtue_justice is now 60.
+  The party receives 1 × Rune of Compassion.
+> bye
+  Elder Druid: May the oaks shelter thee.
+> south
+  The party moves to [3, 3], facing south.
+  food is now 9.
+> south
+  The party moves to [3, 4], facing south.
+> east
+  The party moves to [4, 4], facing east.
+> south
+  The party moves to [4, 5], facing south.
+> south
+  The party moves to [4, 6], facing south.
+  The party is in Britannia at [4, 4], facing south.
+> south
+  The party moves to [4, 5], facing south.
+> east
+  The party moves to [5, 5], facing east.
+  food is now 8.
+> east
+  The party moves to [6, 5], facing east.
+> east
+  The party moves to [7, 5], facing east.
+> south
+  The party moves to [7, 6], facing south.
+> south
+  The party moves to [7, 7], facing south.
+    Round 1.
+    Stranger rolls 14 for initiative.  [1d10: 9 = 9]
+    Iolo rolls 11 for initiative.  [1d10: 5 = 5]
+    Shamino rolls 12 for initiative.  [1d10: 5 = 5]
+    Orc 1 rolls 12 for initiative.  [1d10: 8 = 8]
+    Orc 2 rolls 12 for initiative.  [1d10: 8 = 8]
+    Stranger uses Blink on Orc 1.
+    Stranger spends 6 magic points (3 left).
+    Stranger moves 6 cells to (6, 3).
+    Stranger uses Move on Orc 1.
+    Stranger moves 1 cell to (7, 3).
+    Shamino uses Move on Orc 1.
+    Shamino moves 5 cells to (5, 4).
+    Shamino uses Fireball Mixture on Orc 1.
+    Orc 1 loses 5 hit points (fire, 9 left).  [2d8: 2+1 = 3]
+    Orc 1 uses Cleaver on Stranger.
+    Orc 1 rolls Attack Roll: 2 + 1 = 3 against 12: failure.  [1d20: 2 = 2]
+    Orc 1 uses Move on Stranger.
+    Orc 2 uses Move on Stranger.
+    Orc 2 moves 1 cell to (7, 2).
+    Orc 2 uses Cleaver on Stranger.
+    Orc 2 rolls Attack Roll: 17 + 1 = 18 against 12: success.  [1d20: 17 = 17]
+    Stranger loses 2 hit points (physical, 40 left).  [1d6: 1 = 1]
+    Iolo uses Move on Orc 2.
+    Iolo moves 4 cells to (4, 2).
+    Iolo uses Strike (Long Bow) on Orc 1.
+    Iolo rolls Attack Roll: 5 + 3 = 8 against 10: failure.  [1d20: 5 = 5]
+    Round 2.
+    Stranger uses Strike (Magic Wand) on Orc 1.
+    Stranger rolls Attack Roll: 8 + 2 = 10 against 10: success.  [1d20: 8 = 8]
+    Orc 1 loses 11 hit points (physical, -2 left).  [2d6: 3+5 = 8]
+    Orc 1 is out of the fight.
+    Stranger uses Move on Orc 2.
+    Shamino uses Heal on Stranger.
+    Shamino spends 5 magic points (12 left).
+    Stranger regains 2 hit points (42).  [2d8: 3+3 = 6]
+    Shamino uses Move on Orc 2.
+    Shamino moves 3 cells to (6, 2).
+    Orc 2 uses Cleaver on Stranger.
+    Orc 2 rolls Attack Roll: 20 + 1 = 21 against 12: critical.  [1d20: 20 = 20]
+    Orc 2 uses Move on Stranger.
+    Iolo uses Strike (Long Bow) on Orc 2.
+    Iolo rolls Attack Roll: 13 + 3 = 16 against 10: success.  [1d20: 13 = 13]
+    Orc 2 loses 5 hit points (physical, 9 left).  [1d8: 2 = 2]
+    Iolo uses Move on Orc 2.
+    Iolo moves 4 cells to (7, 1).
+    Round 3.
+    Stranger uses Strike (Magic Wand) on Orc 2.
+    Stranger rolls Attack Roll: 1 + 2 = 3 against 10: failure.  [1d20: 1 = 1]
+    Stranger uses Move on Orc 2.
+    Shamino uses Strike (Long Sword) on Orc 2.
+    Shamino rolls Attack Roll: 14 + 3 = 17 against 10: success.  [1d20: 14 = 14]
+    Orc 2 loses 10 hit points (physical, -1 left).  [1d10: 5 = 5]
+    Orc 2 is out of the fight.
+    Party wins after 3 rounds.
+  Combat with Britannia Orc Band: the party wins.
+  Experience: Stranger 10, Iolo 10, Shamino 10.
+  Stranger has the experience for a new level; use train 1 at a training event.
+  Iolo has the experience for a new level; use train 2 at a training event.
+  Shamino has the experience for a new level; use train 3 at a training event.
+  The party finds 49 gold pieces, Ginseng, Black Pearl.  [2d10: 4+7 = 11; 1d11: 6 = 6; 2d10: 8+10 = 18; 1d11: 10 = 10]
+> south
+  The party moves to [7, 8], facing south.
+> south
+  The party moves to [7, 9], facing south.
+  food is now 7.
+> south
+  The party moves to [7, 10], facing south.
+> west
+  The party moves to [6, 10], facing west.
+  Noxious marsh fumes rise from the bog — the party is poisoned!
+  Stranger is Poisoned.
+  Iolo is Poisoned.
+  Shamino is Poisoned.
+> use 1 mixture_cure
+  Stranger uses Cure Mixture.
+  Stranger is no longer Poisoned.
+> use 2 mixture_cure
+  Iolo uses Cure Mixture.
+  Iolo's Cure Mixture is spent.
+  Iolo is no longer Poisoned.
+> east
+  The party moves to [7, 10], facing east.
+  Shamino loses 1 hit points (poison, 41 left).
+> north
+  The party moves to [7, 9], facing north.
+  Shamino loses 1 hit points (poison, 40 left).
+> north
+  The party moves to [7, 8], facing north.
+  Shamino loses 1 hit points (poison, 39 left).
+> east
+  The party moves to [8, 8], facing east.
+  Shamino loses 1 hit points (poison, 38 left).
+  food is now 6.
+> east
+  The party moves to [9, 8], facing east.
+  Shamino loses 1 hit points (poison, 37 left).
+  Stablehand: Chestnut steeds stamp inside the Britain paddock. 'Mount a swift horse for the King's Road, or dismount?' [1] Mount a Steed (ride horse)  [2] Dismount on foot  [3] Leave stables
+> choose 1
+  The party chooses 1: Mount a Steed (ride horse).
+  Stablehand: You swing into the saddle — Britannia's roads stretch open before you.
+  transport is now horse.
+> north
+  The party moves to [9, 7], facing north.
+  Shamino loses 1 hit points (poison, 36 left).
+> east
+  The party moves to [10, 7], facing east.
+  Shamino loses 1 hit points (poison, 35 left).
+  Harbor Master: A timber Britannia Frigate rocks gently beside the wharf. 'Will ye board the ship to sail the eastern shoals, or step ashore?' [1] Board the Frigate (sail water)  [2] Disembark on foot  [3] Stay as you are
+> choose 1
+  The party chooses 1: Board the Frigate (sail water).
+  Harbor Master: Canvas snaps full in the east wind! You take the helm of the Frigate.
+  transport is now ship.
+> east
+  The party moves to [11, 7], facing east.
+  Shamino loses 1 hit points (poison, 34 left).
+> east
+  The party moves to [12, 7], facing east.
+  Shamino loses 1 hit points (poison, 33 left).
+> east
+  The party moves to [13, 7], facing east.
+  Shamino loses 1 hit points (poison, 32 left).
+  food is now 5.
+> east
+  The party moves to [14, 7], facing east.
+  Shamino loses 1 hit points (poison, 31 left).
+> east
+  The party moves to [15, 7], facing east.
+  Shamino loses 1 hit points (poison, 30 left).
+> north
+  The party moves to [15, 6], facing north.
+  Shamino loses 1 hit points (poison, 29 left).
+  Shrine of Compassion: Before the golden Ankh of the Shrine of Compassion, soft waves lap the eastern shore. A serene voice asks: 'Hast thou brought the Rune and learned the Mantra of Compassion?' [1] Meditate upon the mantra 'MU' with the Rune of Compassion  [2] Reflect quietly and depart
+> choose 1
+  The party chooses 1: Meditate upon the mantra 'MU' with the Rune of Compassion.
+  Shrine of Compassion: As you hold aloft the Rune and intone 'MU', golden warmth fills the shrine! You have attained partial Avatarhood in Compassion!
+  has_compassion_avatar is now true.
+  virtue_compassion is now 80.
+  Stranger regains 0 hit points (42).
+  Stranger regains 20 magic points (23).
+  Iolo regains 0 hit points (38).
+  Iolo regains 17 magic points (18).
+  Shamino is no longer Poisoned.
+  Shamino regains 13 hit points (42).
+  Shamino regains 5 magic points (17).
+> south
+  The party moves to [15, 7], facing south.
+> south
+  The party moves to [15, 8], facing south.
+> south
+  The party moves to [15, 9], facing south.
+  food is now 4.
+> south
+  The party moves to [15, 10], facing south.
+  Searing heat from the volcanic fissure scorches the party!
+  Stranger loses 3 hit points (fire, 39 left).
+  Iolo loses 3 hit points (fire, 35 left).
+  Shamino loses 3 hit points (fire, 39 left).
+> south
+  The party moves to [15, 11], facing south.
+> east
+  The party moves to [16, 11], facing east.
+  The party is in Dungeon Hythloth — First Descent (3D) at [0, 0], facing east.
+> cast 1 light
+  Stranger casts Light on the party (3 magic points, 20 left).
+  A warm lantern-orb blooms above the party, illuminating dark dungeon halls.
+  Stranger is Torchlight.
+  Iolo is Torchlight.
+  Shamino is Torchlight.
+> forward
+  The party moves to [1, 0], facing east.
+> forward
+  The party moves to [2, 0], facing east.
+> forward
+  The party moves to [3, 0], facing east.
+  food is now 3.
+  A recessed flagstone sinks beneath your boots! Deep stone counterweights rumble, unlocking the sanctum door to the west.
+  The party opens the door south (event).
+> around
+  The party faces west.
+> forward
+  The party moves to [2, 0], facing west.
+> left
+  The party faces south.
+> forward
+  The party moves to [2, 1], facing south.
+> left
+  The party faces east.
+> forward
+  The party moves to [3, 1], facing east.
+    Round 1.
+    Stranger rolls 15 for initiative.  [1d10: 10 = 10]
+    Iolo rolls 9 for initiative.  [1d10: 3 = 3]
+    Shamino rolls 16 for initiative.  [1d10: 9 = 9]
+    Hythloth Daemon rolls 8 for initiative.  [1d10: 3 = 3]
+    Skeleton rolls 14 for initiative.  [1d10: 10 = 10]
+    Shamino uses Heal on Stranger.
+    Shamino spends 5 magic points (12 left).
+    Stranger regains 3 hit points (42).  [2d8: 2+3 = 5]
+    Shamino uses Move on Hythloth Daemon.
+    Shamino moves 5 cells to (2, 0).
+    Stranger uses Heal on Iolo.
+    Stranger spends 5 magic points (15 left).
+    Iolo regains 3 hit points (38).  [2d8: 5+8 = 13]
+    Stranger uses Move on Hythloth Daemon.
+    The golden floor switch clicks home — the central stone wall grinds open, exposing the sanctum guardians!
+    Stranger moves 4 cells to (3, 1).
+    Skeleton uses Move on Stranger.
+    Skeleton moves 3 cells to (4, 2).
+    Iolo uses Heal on Shamino.
+    Iolo spends 5 magic points (13 left).
+    Shamino regains 3 hit points (42).  [2d8: 4+6 = 10]
+    Iolo uses Move on Skeleton.
+    Iolo moves 4 cells to (4, 3).
+    Hythloth Daemon uses Hellfire on Iolo.
+    Iolo loses 4 hit points (fire, 34 left).  [2d6: 1+2 = 3]
+    Hythloth Daemon uses Move on Iolo.
+    Hythloth Daemon moves 2 cells to (5, 3).
+    Round 2.
+    Shamino uses Heal on Iolo.
+    Shamino spends 5 magic points (7 left).
+    Iolo regains 4 hit points (38).  [2d8: 2+8 = 10]
+    Shamino uses Move on Skeleton.
+    Shamino moves 5 cells to (5, 2).
+    Stranger uses Blink on Skeleton.
+    Stranger spends 6 magic points (9 left).
+    Stranger moves 1 cell to (3, 2).
+    Stranger uses Move on Skeleton.
+    Skeleton uses Rusted Blade on Iolo.
+    Skeleton rolls Attack Roll: 9 + 1 = 10 against 14: failure.  [1d20: 9 = 9]
+    Skeleton uses Move on Stranger.
+    Iolo uses Blink on Skeleton.
+    Iolo spends 6 magic points (7 left).
+    Iolo uses Move on Hythloth Daemon.
+    Hythloth Daemon uses Hellfire on Iolo.
+    Iolo loses 8 hit points (fire, 30 left).  [2d6: 1+6 = 7]
+    Hythloth Daemon uses Move on Iolo.
+    Round 3.
+    Shamino uses Heal on Iolo.
+    Shamino spends 5 magic points (2 left).
+    Iolo regains 8 hit points (38).  [2d8: 5+6 = 11]
+    Shamino uses Move on Hythloth Daemon.
+    Stranger uses Blink on Skeleton.
+    Stranger spends 6 magic points (3 left).
+    Stranger uses Move on Skeleton.
+    Skeleton uses Rusted Blade on Iolo.
+    Skeleton rolls Attack Roll: 16 + 1 = 17 against 14: success.  [1d20: 16 = 16]
+    Iolo loses 5 hit points (physical, 33 left).  [1d6: 3 = 3]
+    Skeleton uses Move on Stranger.
+    Iolo uses Heal on Iolo.
+    Iolo spends 5 magic points (2 left).
+    Iolo regains 5 hit points (38).  [2d8: 8+7 = 15]
+    Iolo uses Move on Hythloth Daemon.
+    Hythloth Daemon uses Hellfire on Iolo.
+    Iolo loses 9 hit points (fire, 29 left).  [2d6: 6+2 = 8]
+    Hythloth Daemon uses Move on Iolo.
+    Round 4.
+    Shamino uses Strike (Long Sword) on Skeleton.
+    Shamino rolls Attack Roll: 16 + 3 = 19 against 11: success.  [1d20: 16 = 16]
+    Skeleton loses 12 hit points (physical, 4 left).  [1d10: 7 = 7]
+    Shamino uses Move on Hythloth Daemon.
+    Stranger uses Strike (Magic Wand) on Skeleton.
+    Stranger rolls Attack Roll: 4 + 2 = 6 against 11: failure.  [1d20: 4 = 4]
+    Stranger uses Move on Skeleton.
+    Skeleton uses Rusted Blade on Iolo.
+    Skeleton rolls Attack Roll: 19 + 1 = 20 against 14: success.  [1d20: 19 = 19]
+    Iolo loses 8 hit points (physical, 21 left).  [1d6: 6 = 6]
+    Skeleton uses Move on Stranger.
+    Iolo uses Strike (Long Bow) on Skeleton.
+    Iolo rolls Attack Roll: 19 + 3 = 22 against 11: success.  [1d20: 19 = 19]
+    Skeleton loses 5 hit points (physical, -1 left).  [1d8: 2 = 2]
+    Skeleton is out of the fight.
+    Iolo uses Move on Hythloth Daemon.
+    Hythloth Daemon uses Hellfire on Iolo.
+    Iolo loses 7 hit points (fire, 14 left).  [2d6: 1+5 = 6]
+    Hythloth Daemon uses Move on Iolo.
+    Round 5.
+    Shamino uses Strike (Long Sword) on Hythloth Daemon.
+    Shamino rolls Attack Roll: 8 + 3 = 11 against 13: failure.  [1d20: 8 = 8]
+    Shamino uses Move on Hythloth Daemon.
+    Stranger uses Strike (Magic Wand) on Hythloth Daemon.
+    Stranger rolls Attack Roll: 10 + 2 = 12 against 13: failure.  [1d20: 10 = 10]
+    Stranger uses Move on Hythloth Daemon.
+    Stranger moves 4 cells to (5, 4).
+    Iolo uses Strike (Long Bow) on Hythloth Daemon.
+    Iolo rolls Attack Roll: 3 + 3 = 6 against 13: failure.  [1d20: 3 = 3]
+    Iolo uses Move on Hythloth Daemon.
+    Hythloth Daemon uses Hellfire on Iolo.
+    Iolo loses 10 hit points (fire, 4 left).  [2d6: 6+3 = 9]
+    Hythloth Daemon uses Move on Stranger.
+    Round 6.
+    Shamino uses Strike (Long Sword) on Hythloth Daemon.
+    Shamino rolls Attack Roll: 7 + 3 = 10 against 13: failure.  [1d20: 7 = 7]
+    Shamino uses Move on Hythloth Daemon.
+    Stranger uses Strike (Magic Wand) on Hythloth Daemon.
+    Stranger rolls Attack Roll: 18 + 2 = 20 against 13: success.  [1d20: 18 = 18]
+    Hythloth Daemon loses 10 hit points (physical, 32 left).  [2d6: 6+1 = 7]
+    Stranger uses Move on Hythloth Daemon.
+    Iolo uses Strike (Long Bow) on Hythloth Daemon.
+    Iolo rolls Attack Roll: 11 + 3 = 14 against 13: success.  [1d20: 11 = 11]
+    Hythloth Daemon loses 9 hit points (physical, 23 left).  [1d8: 6 = 6]
+    Iolo uses Move on Hythloth Daemon.
+    Hythloth Daemon uses Hellfire on Iolo.
+    Iolo loses 13 hit points (fire, -9 left).  [2d6: 6+6 = 12]
+    Iolo is out of the fight.
+    Hythloth Daemon uses Move on Stranger.
+    Round 7.
+    Shamino uses Strike (Long Sword) on Hythloth Daemon.
+    Shamino rolls Attack Roll: 15 + 3 = 18 against 13: success.  [1d20: 15 = 15]
+    Hythloth Daemon loses 10 hit points (physical, 13 left).  [1d10: 5 = 5]
+    Shamino uses Move on Hythloth Daemon.
+    Stranger uses Strike (Magic Wand) on Hythloth Daemon.
+    Stranger rolls Attack Roll: 9 + 2 = 11 against 13: failure.  [1d20: 9 = 9]
+    Stranger uses Move on Hythloth Daemon.
+    Hythloth Daemon uses Hellfire on Stranger.
+    Stranger loses 10 hit points (fire, 32 left).  [2d6: 5+4 = 9]
+    Hythloth Daemon uses Move on Stranger.
+    Round 8.
+    Shamino uses Strike (Long Sword) on Hythloth Daemon.
+    Shamino rolls Attack Roll: 15 + 3 = 18 against 13: success.  [1d20: 15 = 15]
+    Hythloth Daemon loses 12 hit points (physical, 1 left).  [1d10: 7 = 7]
+    Shamino uses Move on Hythloth Daemon.
+    Stranger uses Strike (Magic Wand) on Hythloth Daemon.
+    Stranger rolls Attack Roll: 5 + 2 = 7 against 13: failure.  [1d20: 5 = 5]
+    Stranger uses Move on Hythloth Daemon.
+    Hythloth Daemon uses Hellfire on Stranger.
+    Stranger loses 9 hit points (fire, 23 left).  [2d6: 6+2 = 8]
+    Hythloth Daemon uses Move on Stranger.
+    Round 9.
+    Shamino uses Strike (Long Sword) on Hythloth Daemon.
+    Shamino rolls Attack Roll: 11 + 3 = 14 against 13: success.  [1d20: 11 = 11]
+    Hythloth Daemon loses 8 hit points (physical, -7 left).  [1d10: 3 = 3]
+    Hythloth Daemon is out of the fight.
+    Party wins after 9 rounds.
+  Combat with Hythloth Hall of the Switch: the party wins.
+  hythloth_seal_broken is now true.
+  Experience: Stranger 46, Shamino 46.
+  Stranger has the experience for a new level; use train 1 at a training event.
+  Shamino has the experience for a new level; use train 3 at a training event.
+  The party finds 94 gold pieces, Mandrake Root, Mandrake Root, Ginseng.  [5d10: 10+1+8+6+5 = 30; 1d10: 1 = 1; 1d10: 2 = 2; 2d10: 5+9 = 14; 1d11: 4 = 4]
+  Beyond the shattered barrier, you lift the ancient Bell of Courage from its obsidian dais!
+  The party finds Bell of Courage.
+  bell_recovered is now true.
+  virtue_valor is now 80.
+  Silence returns to the Hall of the Switch. The path out of Dungeon Hythloth stands clear.
+> status
+  Stranger (hit points 23/42, magic points 3/44, 171 xp, level ready) | Iolo (hit points -9/38, magic points 2/18, 125 xp, level ready) | Shamino (hit points 42/42, magic points 2/17, 156 xp, level ready) | gold pieces 313 + 143 + 137 | carrying Fireball Mixture (1 chg), Light Mixture (3 chg), Sulfurous Ash, Mandrake Root, Black Pearl, Ginseng, Ginseng, Garlic, Garlic, Spider Silk, Spider Silk, Blood Moss, Nightshade, Mandrake Root, Pitch Torch (1 chg), Pitch Torch (1 chg), Sulfurous Ash, Garlic, Sulfurous Ash, Pitch Torch (1 chg), Rune of Compassion, Ginseng, Black Pearl, Mandrake Root, Ginseng, Bell of Courage

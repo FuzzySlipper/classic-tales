@@ -1,0 +1,110 @@
+[
+  { "type": "attribute", "id": "str", "name": "Strength", "min": 5, "max": 50, "default": 15 },
+  { "type": "attribute", "id": "dex", "name": "Dexterity", "min": 5, "max": 50, "default": 15 },
+  { "type": "attribute", "id": "int", "name": "Intelligence", "min": 5, "max": 50, "default": 15 },
+
+  { "type": "currency", "id": "gold", "name": "Gold Pieces" },
+  { "type": "economy", "id": "standard", "sell_fraction": 0.5 },
+
+  { "type": "derived", "id": "to_hit", "name": "Attack Bonus", "value": "floor((self.dex - 10) / 3)" },
+  { "type": "derived", "id": "damage_bonus", "name": "Damage Bonus", "value": "floor((self.str - 10) / 4)" },
+  { "type": "derived", "id": "defense", "name": "Defense", "value": "10 + floor((self.dex - 10) / 4)" },
+  { "type": "derived", "id": "mp_scale", "name": "Arcane Affinity", "value": "100" },
+  { "type": "derived", "id": "move_speed", "name": "Movement", "value": "4" },
+  { "type": "derived", "id": "spell_bonus", "name": "Spellcraft", "value": "floor((self.int - 10) / 3)" },
+
+  { "type": "track", "id": "hp", "name": "Hit Points", "from_levels": true },
+  { "type": "track", "id": "mp", "name": "Magic Points", "max": "max(0, floor(self.int * self.mp_scale / 100))" },
+
+  { "type": "feature", "id": "virtue_honesty", "name": "Path of Honesty", "kind": "virtue", "tags": ["honesty"], "description": "Drawn to truth and clarity of mind." },
+  { "type": "feature", "id": "virtue_compassion", "name": "Path of Compassion", "kind": "virtue", "tags": ["compassion"], "description": "Drawn to mercy and fellowship." },
+  { "type": "feature", "id": "virtue_valor", "name": "Path of Valor", "kind": "virtue", "tags": ["valor"], "description": "Drawn to courage in the face of peril." },
+  { "type": "feature", "id": "virtue_justice", "name": "Path of Justice", "kind": "virtue", "tags": ["justice"], "description": "Drawn to balance and fair judgment." },
+  { "type": "feature", "id": "virtue_sacrifice", "name": "Path of Sacrifice", "kind": "virtue", "tags": ["sacrifice"], "description": "Drawn to giving of oneself for others." },
+  { "type": "feature", "id": "virtue_honor", "name": "Path of Honor", "kind": "virtue", "tags": ["honor"], "description": "Drawn to sworn duty and noble deeds." },
+  { "type": "feature", "id": "virtue_spirituality", "name": "Path of Spirituality", "kind": "virtue", "tags": ["spirituality"], "description": "Drawn to inner harmony and the shrines." },
+  { "type": "feature", "id": "virtue_humility", "name": "Path of Humility", "kind": "virtue", "tags": ["humility"], "description": "Drawn to quiet service without pride." },
+
+  {
+    "type": "condition",
+    "id": "poisoned",
+    "name": "Poisoned",
+    "tags": ["poison"],
+    "modifiers": [],
+    "each_step": [
+      { "op": "damage", "track": "hp", "amount": "1", "damage_type": "poison" }
+    ],
+    "each_turn": [
+      { "op": "damage", "track": "hp", "amount": "1", "damage_type": "poison" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "light_aura",
+    "name": "Torchlight",
+    "tags": ["light", "magic"],
+    "modifiers": []
+  },
+  {
+    "type": "condition",
+    "id": "dead",
+    "name": "Fallen",
+    "tags": ["dead"],
+    "modifiers": []
+  },
+
+  {
+    "type": "resting",
+    "id": "inn_rest",
+    "unit": "days",
+    "restore": [
+      { "track": "hp", "amount": "self.max_hp" },
+      { "track": "mp", "amount": "self.max_mp" }
+    ]
+  },
+  {
+    "type": "resting",
+    "id": "camp_rest",
+    "unit": "days",
+    "restore": [
+      { "track": "hp", "amount": "floor(self.max_hp / 2)" },
+      { "track": "mp", "amount": "self.max_mp" }
+    ]
+  },
+
+  {
+    "type": "advancement",
+    "id": "britannia_levels",
+    "name": "Britannia Experience",
+    "kind": "experience",
+    "experience": "class",
+    "experience_to": "survivors",
+    "training": {
+      "cost": "0",
+      "currency": "gold",
+      "days": "1"
+    }
+  },
+
+  {
+    "type": "character-creation",
+    "id": "standard",
+    "name": "Wayfarer of Britannia",
+    "default": true,
+    "attributes": ["str", "dex", "int"],
+    "method": "roll",
+    "attribute_roll": "2d6 + 10",
+    "assignment": "arrange",
+    "features": [{ "kind": "virtue" }],
+    "starting": {
+      "mage": { "gold": "200" },
+      "bard": { "gold": "200" },
+      "fighter": { "gold": "200" },
+      "druid": { "gold": "200" },
+      "tinker": { "gold": "200" },
+      "paladin": { "gold": "200" },
+      "ranger": { "gold": "200" },
+      "shepherd": { "gold": "200" }
+    }
+  }
+]

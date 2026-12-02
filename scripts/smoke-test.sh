@@ -92,4 +92,30 @@ assert td >= 1, "Expected GPDL script TODO for Ember Ward"
 check_golden "iron-citadel-smoke" 17 "tests/iron-citadel-smoke.txt" "$IMPORT_OUT/modules/iron-citadel" \
   --modules "$IMPORT_OUT/modules" --modules "$RUSTY_TALES_MODULES"
 
+echo "==> Validating britannia-rules"
+run_tales module validate modules/britannia-rules
+
+echo "==> Validating britannia-art"
+run_tales module validate modules/britannia-art
+
+echo "==> Validating britannia-cover"
+run_tales module validate modules/britannia-cover
+
+echo "==> Checking britannia-cover module graph diagnostics"
+run_tales module graph modules/britannia-cover --json | python3 -c '
+import json, sys
+g = json.load(sys.stdin)
+areas = len(g.get("areas", []))
+events = len(g.get("events", []))
+issues = g.get("issues", [])
+print(f"Graph: {areas} areas, {events} events, {len(issues)} issues")
+if issues:
+    for d in issues:
+        print("  ISSUE:", d)
+    sys.exit(1)
+'
+
+check_golden "britannia-smoke" 42 "tests/britannia-smoke.txt" "modules/britannia-cover"
+check_golden "britannia-moongate-balloon" 77 "tests/britannia-moongate-balloon.txt" "modules/britannia-cover"
+
 echo "==> All classic-tales checks passed."

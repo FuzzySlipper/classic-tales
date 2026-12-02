@@ -1,0 +1,120 @@
+[
+  {
+    "type": "tileset",
+    "id": "britannia_overworld_tiles",
+    "name": "Britannia Overworld Tiles",
+    "sheet": "britannia-art:overworld_sheet",
+    "tiles": {
+      "~": {
+        "name": "Deep Ocean",
+        "tile": 0,
+        "passable": false,
+        "passable_when": "campaign.var.transport == 'ship' or campaign.var.transport == 'balloon'",
+        "color": "#12348a"
+      },
+      "=": {
+        "name": "Coastal Shoals",
+        "tile": 1,
+        "passable": false,
+        "passable_when": "campaign.var.transport == 'ship' or campaign.var.transport == 'balloon'",
+        "color": "#247cba"
+      },
+      ".": { "name": "Grasslands", "tile": 2, "passable": true, "color": "#2c7e34" },
+      "t": { "name": "Deep Forest", "tile": 3, "passable": true, "blocks_sight": true, "color": "#1e5e26" },
+      "h": { "name": "Highlands", "tile": 4, "passable": true, "color": "#8a7a3e" },
+      "^": {
+        "name": "High Mountains",
+        "tile": 5,
+        "passable": false,
+        "blocks_sight": true,
+        "passable_when": "campaign.var.transport == 'balloon'",
+        "color": "#747886"
+      },
+      "%": {
+        "name": "Fens Swamp",
+        "tile": 6,
+        "passable": true,
+        "color": "#385830",
+        "on_step": {
+          "when": "campaign.var.transport != 'balloon'",
+          "member": "party",
+          "text": "Noxious marsh fumes rise from the bog — the party is poisoned!",
+          "operations": [
+            { "op": "apply_condition", "condition": "britannia-rules:poisoned" }
+          ]
+        }
+      },
+      "!": {
+        "name": "Volcanic Lava",
+        "tile": 7,
+        "passable": true,
+        "color": "#b02412",
+        "on_step": {
+          "when": "campaign.var.transport != 'balloon'",
+          "member": "party",
+          "text": "Searing heat from the volcanic fissure scorches the party!",
+          "operations": [
+            { "op": "damage", "track": "britannia-rules:hp", "amount": "3", "damage_type": "fire" }
+          ]
+        }
+      },
+      "R": { "name": "King's Road", "tile": 8, "passable": true, "color": "#9e8862" },
+      "B": { "name": "Timber Bridge", "tile": 9, "passable": true, "color": "#84562c" },
+      "C": { "name": "Castle Britannia", "tile": 10, "passable": true, "color": "#e8ecf4" },
+      "V": { "name": "Virtue Town", "tile": 11, "passable": true, "color": "#d65c3e" },
+      "S": { "name": "Shrine of Virtue", "tile": 12, "passable": true, "color": "#f8ce3a" },
+      "D": { "name": "Dungeon Hythloth", "tile": 13, "passable": true, "color": "#767a86" },
+      "M": { "name": "Moongate Circle", "tile": 14, "passable": true, "color": "#4086e0" },
+      "K": { "name": "Harbor Wharf", "tile": 15, "passable": true, "color": "#946234" }
+    }
+  },
+  {
+    "type": "tileset",
+    "id": "britannia_town_tiles",
+    "name": "Britannia Town Tiles",
+    "sheet": "britannia-art:town_sheet",
+    "tiles": {
+      ".": { "name": "Cobblestone", "tile": 0, "passable": true, "color": "#7c7c86" },
+      ",": { "name": "Town Lawn", "tile": 1, "passable": true, "color": "#34883a" },
+      "#": { "name": "Brick Wall", "tile": 2, "passable": false, "blocks_sight": true, "color": "#94887c" },
+      "D": { "name": "Oak Door", "tile": 3, "passable": true, "door": true, "color": "#764822" },
+      "~": { "name": "Castle Moat", "tile": 4, "passable": false, "color": "#1c54a8" },
+      "B": { "name": "Stone Bridge", "tile": 5, "passable": true, "color": "#a29a8a" },
+      "r": { "name": "Royal Carpet", "tile": 6, "passable": true, "color": "#a81c26" },
+      "c": { "name": "Shop Counter", "tile": 7, "passable": false, "color": "#986636" },
+      "f": { "name": "Timber Floor", "tile": 8, "passable": true, "color": "#845c34" },
+      "A": { "name": "Throne", "tile": 9, "passable": false, "color": "#e2b630" },
+      "F": { "name": "Fountain", "tile": 10, "passable": false, "color": "#3a94e0" },
+      "T": { "name": "Oak Tree", "tile": 11, "passable": false, "blocks_sight": true, "color": "#308430" }
+    }
+  },
+  {
+    "type": "tileset",
+    "id": "hythloth_room_tiles",
+    "name": "Hythloth Puzzle Chamber Tiles",
+    "sheet": "britannia-art:town_sheet",
+    "tiles": {
+      ".": { "name": "Dungeon Flagstone", "tile": 13, "passable": true, "color": "#3a3c46" },
+      "P": { "name": "Floor Pressure Plate", "tile": 12, "passable": true, "color": "#f2ce52" },
+      "#": { "name": "Sliding Stone Wall", "tile": 14, "passable": false, "blocks_sight": true, "color": "#585c6a" },
+      "^": { "name": "Lava Pit", "tile": 15, "passable": false, "color": "#d63e14" }
+    }
+  },
+
+  { "type": "figure", "id": "fig_mage", "class": "britannia-rules:mage", "sprite": "britannia-art:avatar_foot" },
+  { "type": "figure", "id": "fig_bard", "class": "britannia-rules:bard", "sprite": "britannia-art:iolo" },
+  { "type": "figure", "id": "fig_fighter", "class": "britannia-rules:fighter", "sprite": "britannia-art:dupre" },
+  { "type": "figure", "id": "fig_druid", "class": "britannia-rules:druid", "sprite": "britannia-art:druid_elder" },
+  { "type": "figure", "id": "fig_tinker", "class": "britannia-rules:tinker", "sprite": "britannia-art:shopkeeper" },
+  { "type": "figure", "id": "fig_paladin", "class": "britannia-rules:paladin", "sprite": "britannia-art:dupre" },
+  { "type": "figure", "id": "fig_ranger", "class": "britannia-rules:ranger", "sprite": "britannia-art:shamino" },
+  { "type": "figure", "id": "fig_shepherd", "class": "britannia-rules:shepherd", "sprite": "britannia-art:avatar_foot" },
+
+  { "type": "figure", "id": "fig_orc", "monster": "britannia-rules:orc", "sprite": "britannia-art:orc_sprite" },
+  { "type": "figure", "id": "fig_skeleton", "monster": "britannia-rules:skeleton", "sprite": "britannia-art:skeleton_sprite" },
+  { "type": "figure", "id": "fig_headless", "monster": "britannia-rules:headless", "sprite": "britannia-art:headless_sprite" },
+  { "type": "figure", "id": "fig_troll", "monster": "britannia-rules:troll", "sprite": "britannia-art:troll_sprite" },
+  { "type": "figure", "id": "fig_ettin", "monster": "britannia-rules:ettin", "sprite": "britannia-art:ettin_sprite" },
+  { "type": "figure", "id": "fig_sea_serpent", "monster": "britannia-rules:sea_serpent", "sprite": "britannia-art:sea_serpent_sprite" },
+  { "type": "figure", "id": "fig_daemon", "monster": "britannia-rules:daemon", "sprite": "britannia-art:daemon_sprite" }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "type": "monster",
+    "id": "orc",
+    "name": "Orc",
+    "xp": 15,
+    "tracks": { "hp": "14", "mp": "0" },
+    "stats": { "str": 14, "dex": 12, "int": 8, "defense": 10, "move_speed": 3, "to_hit": 1 },
+    "tags": ["humanoid"],
+    "loot_table": "britannia_spoils",
+    "actions": [
+      { "action": "monster_claw", "name": "Cleaver", "damage": "1d6 + 1" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "skeleton",
+    "name": "Skeleton",
+    "xp": 18,
+    "tracks": { "hp": "16", "mp": "0" },
+    "stats": { "str": 13, "dex": 13, "int": 6, "defense": 11, "move_speed": 3, "to_hit": 1 },
+    "tags": ["undead"],
+    "modifiers": [
+      { "damage_type": "poison", "multiplier": 0 }
+    ],
+    "loot_table": "britannia_spoils",
+    "actions": [
+      { "action": "monster_claw", "name": "Rusted Blade", "damage": "1d6 + 2" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "headless",
+    "name": "Headless",
+    "xp": 22,
+    "tracks": { "hp": "20", "mp": "0" },
+    "stats": { "str": 16, "dex": 11, "int": 4, "defense": 10, "move_speed": 3, "to_hit": 2 },
+    "tags": ["aberration"],
+    "loot_table": "britannia_spoils",
+    "actions": [
+      { "action": "monster_claw", "name": "Heavy Club", "damage": "1d8 + 2" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "troll",
+    "name": "Bridge Troll",
+    "xp": 35,
+    "tracks": { "hp": "28", "mp": "0" },
+    "stats": { "str": 20, "dex": 11, "int": 6, "defense": 11, "move_speed": 3, "to_hit": 3 },
+    "tags": ["giant"],
+    "modifiers": [
+      { "damage_type": "fire", "multiplier": 1.5 }
+    ],
+    "loot_table": "britannia_spoils",
+    "actions": [
+      { "action": "monster_claw", "name": "Claw Swipe", "damage": "1d8 + 3" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "ettin",
+    "name": "Ettin",
+    "xp": 45,
+    "tracks": { "hp": "36", "mp": "0" },
+    "stats": { "str": 22, "dex": 10, "int": 8, "defense": 12, "move_speed": 3, "to_hit": 3 },
+    "tags": ["giant"],
+    "loot_table": "dungeon_vault_spoils",
+    "actions": [
+      { "action": "monster_claw", "name": "Twin Clubs", "damage": "2d6 + 2" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "sea_serpent",
+    "name": "Sea Serpent",
+    "xp": 40,
+    "tracks": { "hp": "30", "mp": "0" },
+    "stats": { "str": 18, "dex": 14, "int": 6, "defense": 12, "move_speed": 3, "to_hit": 3 },
+    "tags": ["aquatic"],
+    "loot_table": "britannia_spoils",
+    "actions": [
+      { "action": "monster_fire_bolt", "name": "Scalding Spray", "damage": "1d8 + 2" },
+      { "action": "monster_claw", "name": "Fangs", "damage": "1d8 + 2" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "daemon",
+    "name": "Hythloth Daemon",
+    "xp": 75,
+    "tracks": { "hp": "42", "mp": "12" },
+    "stats": { "str": 22, "dex": 15, "int": 16, "defense": 13, "move_speed": 4, "to_hit": 4 },
+    "tags": ["fiend"],
+    "modifiers": [
+      { "damage_type": "fire", "multiplier": 0.5 }
+    ],
+    "loot_table": "dungeon_vault_spoils",
+    "actions": [
+      { "action": "monster_fire_bolt", "name": "Hellfire", "damage": "2d6 + 1" },
+      { "action": "monster_claw", "name": "Obsidian Blade", "damage": "1d10 + 3" }
+    ]
+  }
+]

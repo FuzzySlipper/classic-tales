@@ -1,0 +1,198 @@
+[
+  {
+    "type": "class",
+    "id": "mage",
+    "name": "Mage",
+    "prime_requisites": ["int"],
+    "levels": [
+      { "xp": 0, "hp": "30" },
+      { "xp": 100, "hp": "10" },
+      { "xp": 200, "hp": "10" },
+      { "xp": 400, "hp": "10" },
+      { "xp": 800, "hp": "10" },
+      { "xp": 1600, "hp": "10" },
+      { "xp": 3200, "hp": "10" },
+      { "xp": 6400, "hp": "10" }
+    ],
+    "modifiers": [
+      { "stat": "mp_scale", "value": "100" }
+    ],
+    "tags": ["arcane", "honesty"],
+    "actions": [
+      { "action": "weapon_attack", "from_item": "weapon" },
+      { "action": "unarmed_strike" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "bard",
+    "name": "Bard",
+    "prime_requisites": ["dex", "int"],
+    "levels": [
+      { "xp": 0, "hp": "35" },
+      { "xp": 100, "hp": "12" },
+      { "xp": 200, "hp": "12" },
+      { "xp": 400, "hp": "12" },
+      { "xp": 800, "hp": "12" },
+      { "xp": 1600, "hp": "12" },
+      { "xp": 3200, "hp": "12" },
+      { "xp": 6400, "hp": "12" }
+    ],
+    "modifiers": [
+      { "stat": "mp_scale", "value": "0" }
+    ],
+    "tags": ["compassion", "skirmisher"],
+    "actions": [
+      { "action": "weapon_attack", "from_item": "weapon" },
+      { "action": "unarmed_strike" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "fighter",
+    "name": "Fighter",
+    "prime_requisites": ["str"],
+    "levels": [
+      { "xp": 0, "hp": "45" },
+      { "xp": 100, "hp": "16" },
+      { "xp": 200, "hp": "16" },
+      { "xp": 400, "hp": "16" },
+      { "xp": 800, "hp": "16" },
+      { "xp": 1600, "hp": "16" },
+      { "xp": 3200, "hp": "16" },
+      { "xp": 6400, "hp": "16" }
+    ],
+    "modifiers": [
+      { "stat": "mp_scale", "value": "-100" },
+      { "stat": "to_hit", "value": "2" }
+    ],
+    "tags": ["martial", "valor"],
+    "actions": [
+      { "action": "weapon_attack", "from_item": "weapon" },
+      { "action": "unarmed_strike" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "druid",
+    "name": "Druid",
+    "prime_requisites": ["int", "dex"],
+    "levels": [
+      { "xp": 0, "hp": "34" },
+      { "xp": 100, "hp": "11" },
+      { "xp": 200, "hp": "11" },
+      { "xp": 400, "hp": "11" },
+      { "xp": 800, "hp": "11" },
+      { "xp": 1600, "hp": "11" },
+      { "xp": 3200, "hp": "11" },
+      { "xp": 6400, "hp": "11" }
+    ],
+    "modifiers": [
+      { "stat": "mp_scale", "value": "50" }
+    ],
+    "tags": ["arcane", "justice"],
+    "actions": [
+      { "action": "weapon_attack", "from_item": "weapon" },
+      { "action": "unarmed_strike" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "tinker",
+    "name": "Tinker",
+    "prime_requisites": ["str", "dex"],
+    "levels": [
+      { "xp": 0, "hp": "38" },
+      { "xp": 100, "hp": "13" },
+      { "xp": 200, "hp": "13" },
+      { "xp": 400, "hp": "13" },
+      { "xp": 800, "hp": "13" },
+      { "xp": 1600, "hp": "13" },
+      { "xp": 3200, "hp": "13" },
+      { "xp": 6400, "hp": "13" }
+    ],
+    "modifiers": [
+      { "stat": "mp_scale", "value": "-50" }
+    ],
+    "tags": ["martial", "sacrifice"],
+    "actions": [
+      { "action": "weapon_attack", "from_item": "weapon" },
+      { "action": "unarmed_strike" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "paladin",
+    "name": "Paladin",
+    "prime_requisites": ["str", "int"],
+    "levels": [
+      { "xp": 0, "hp": "42" },
+      { "xp": 100, "hp": "14" },
+      { "xp": 200, "hp": "14" },
+      { "xp": 400, "hp": "14" },
+      { "xp": 800, "hp": "14" },
+      { "xp": 1600, "hp": "14" },
+      { "xp": 3200, "hp": "14" },
+      { "xp": 6400, "hp": "14" }
+    ],
+    "modifiers": [
+      { "stat": "mp_scale", "value": "0" },
+      { "stat": "to_hit", "value": "1" }
+    ],
+    "tags": ["martial", "honor"],
+    "actions": [
+      { "action": "weapon_attack", "from_item": "weapon" },
+      { "action": "unarmed_strike" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "ranger",
+    "name": "Ranger",
+    "prime_requisites": ["dex"],
+    "levels": [
+      { "xp": 0, "hp": "38" },
+      { "xp": 100, "hp": "13" },
+      { "xp": 200, "hp": "13" },
+      { "xp": 400, "hp": "13" },
+      { "xp": 800, "hp": "13" },
+      { "xp": 1600, "hp": "13" },
+      { "xp": 3200, "hp": "13" },
+      { "xp": 6400, "hp": "13" }
+    ],
+    "modifiers": [
+      { "stat": "mp_scale", "value": "0" },
+      { "stat": "move_speed", "value": "1" }
+    ],
+    "tags": ["skirmisher", "spirituality"],
+    "actions": [
+      { "action": "weapon_attack", "from_item": "weapon" },
+      { "action": "unarmed_strike" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "shepherd",
+    "name": "Shepherd",
+    "prime_requisites": ["str", "dex"],
+    "levels": [
+      { "xp": 0, "hp": "34" },
+      { "xp": 100, "hp": "11" },
+      { "xp": 200, "hp": "11" },
+      { "xp": 400, "hp": "11" },
+      { "xp": 800, "hp": "11" },
+      { "xp": 1600, "hp": "11" },
+      { "xp": 3200, "hp": "11" },
+      { "xp": 6400, "hp": "11" }
+    ],
+    "modifiers": [
+      { "stat": "mp_scale", "value": "-100" },
+      { "stat": "defense", "value": "1" }
+    ],
+    "tags": ["humility"],
+    "actions": [
+      { "action": "weapon_attack", "from_item": "weapon" },
+      { "action": "unarmed_strike" }
+    ]
+  }
+]

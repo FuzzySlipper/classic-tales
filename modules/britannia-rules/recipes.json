@@ -1,0 +1,118 @@
+[
+  {
+    "type": "recipe",
+    "id": "mix_cure",
+    "name": "Mix Cure",
+    "description": "Ginseng + Garlic -> Cure Mixture (2 charges)",
+    "inputs": [
+      { "item": "ginseng", "count": 1 },
+      { "item": "garlic", "count": 1 }
+    ],
+    "outputs": [
+      { "item": "mixture_cure", "count": 1, "charges": 2 }
+    ],
+    "text": "You crush ginseng and garlic together into a clear Cure Mixture."
+  },
+  {
+    "type": "recipe",
+    "id": "mix_heal",
+    "name": "Mix Heal",
+    "description": "Ginseng + Spider Silk -> Heal Mixture (2 charges)",
+    "inputs": [
+      { "item": "ginseng", "count": 1 },
+      { "item": "spider_silk", "count": 1 }
+    ],
+    "outputs": [
+      { "item": "mixture_heal", "count": 1, "charges": 2 }
+    ],
+    "text": "You bind ginseng with silver spider silk into a soothing Heal Mixture."
+  },
+  {
+    "type": "recipe",
+    "id": "mix_light",
+    "name": "Mix Light",
+    "description": "Sulfurous Ash -> Light Mixture (3 charges)",
+    "inputs": [
+      { "item": "sulfurous_ash", "count": 1 }
+    ],
+    "outputs": [
+      { "item": "mixture_light", "count": 1, "charges": 3 }
+    ],
+    "text": "You seal a pinch of sulfurous ash into a luminous Light Mixture."
+  },
+  {
+    "type": "recipe",
+    "id": "mix_fireball",
+    "name": "Mix Fireball",
+    "description": "Sulfurous Ash + Black Pearl -> Fireball Mixture (2 charges)",
+    "inputs": [
+      { "item": "sulfurous_ash", "count": 1 },
+      { "item": "black_pearl", "count": 1 }
+    ],
+    "outputs": [
+      { "item": "mixture_fireball", "count": 1, "charges": 2 }
+    ],
+    "text": "Sulfurous ash and crushed black pearl flare briefly into a ready Fireball Mixture."
+  },
+  {
+    "type": "recipe",
+    "id": "mix_blink",
+    "name": "Mix Blink",
+    "description": "Blood Moss + Spider Silk -> Blink Mixture (1 charge)",
+    "inputs": [
+      { "item": "blood_moss", "count": 1 },
+      { "item": "spider_silk", "count": 1 }
+    ],
+    "outputs": [
+      { "item": "mixture_blink", "count": 1, "charges": 1 }
+    ],
+    "text": "Blood moss and spider silk shimmer into a swift Blink Mixture."
+  },
+  {
+    "type": "recipe",
+    "id": "mix_peer",
+    "name": "Mix Peer",
+    "description": "Nightshade + Mandrake Root -> Peer Mixture (1 charge)",
+    "inputs": [
+      { "item": "nightshade", "count": 1 },
+      { "item": "mandrake_root", "count": 1 }
+    ],
+    "outputs": [
+      { "item": "mixture_peer", "count": 1, "charges": 1 }
+    ],
+    "text": "Nightshade and mandrake root distill into a crystalline Peer Mixture."
+  },
+  {
+    "type": "recipe",
+    "id": "mix_gate_travel",
+    "name": "Mix Gate Travel",
+    "description": "Sulfurous Ash + Black Pearl + Mandrake Root -> Gate Travel Mixture",
+    "inputs": [
+      { "item": "sulfurous_ash", "count": 1 },
+      { "item": "black_pearl", "count": 1 },
+      { "item": "mandrake_root", "count": 1 }
+    ],
+    "outputs": [
+      { "item": "mixture_gate", "count": 1, "charges": 1 }
+    ],
+    "text": "Blue starlight dances inside the newly mixed Gate Travel phial."
+  },
+  {
+    "type": "recipe",
+    "id": "mix_resurrect",
+    "name": "Mix Resurrect",
+    "description": "Six Virtuous Reagents -> Resurrect Mixture",
+    "inputs": [
+      { "item": "sulfurous_ash", "count": 1 },
+      { "item": "ginseng", "count": 1 },
+      { "item": "garlic", "count": 1 },
+      { "item": "spider_silk", "count": 1 },
+      { "item": "blood_moss", "count": 1 },
+      { "item": "mandrake_root", "count": 1 }
+    ],
+    "outputs": [
+      { "item": "mixture_resurrect", "count": 1, "charges": 1 }
+    ],
+    "text": "All six reagents fuse in golden radiance: a Resurrect Mixture is prepared."
+  }
+]

@@ -1,0 +1,41 @@
+[
+  { "type": "variable", "id": "virtue_honesty", "value_type": "number", "initial": "50" },
+  { "type": "variable", "id": "virtue_compassion", "value_type": "number", "initial": "50" },
+  { "type": "variable", "id": "virtue_valor", "value_type": "number", "initial": "50" },
+  { "type": "variable", "id": "virtue_justice", "value_type": "number", "initial": "50" },
+  { "type": "variable", "id": "virtue_sacrifice", "value_type": "number", "initial": "50" },
+  { "type": "variable", "id": "virtue_honor", "value_type": "number", "initial": "50" },
+  { "type": "variable", "id": "virtue_spirituality", "value_type": "number", "initial": "50" },
+  { "type": "variable", "id": "virtue_humility", "value_type": "number", "initial": "50" },
+
+  { "type": "variable", "id": "food", "value_type": "number", "initial": "14" },
+  { "type": "variable", "id": "transport", "value_type": "text", "initial": "'foot'" },
+  { "type": "variable", "id": "heard_mantra", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "has_compassion_avatar", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "hythloth_seal_broken", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "bell_recovered", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "iolo_joined", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "shamino_joined", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "dupre_joined", "value_type": "boolean", "initial": "false" },
+
+  {
+    "type": "campaign",
+    "id": "main",
+    "name": "Quest of the Avatar (in a Minor Key)",
+    "intro": "gypsy_wagon",
+    "start": { "area": "britannia_overworld", "entry": "britain_road" },
+    "party": { "min": 1, "max": 4 },
+    "starting_party": ["avatar"],
+    "inventory": { "shared": true, "spaces": 32, "columns": 8 },
+    "skin": "britannia-art:britannia_skin",
+    "step_events": [
+      { "every": 6, "event": "food_upkeep" }
+    ],
+    "party_sprites": [
+      { "when": "campaign.var.transport == 'ship'", "sprite": "britannia-art:ship_sprite" },
+      { "when": "campaign.var.transport == 'horse'", "sprite": "britannia-art:horse_sprite" },
+      { "when": "campaign.var.transport == 'balloon'", "sprite": "britannia-art:balloon_sprite" },
+      { "sprite": "britannia-art:avatar_foot" }
+    ]
+  }
+]

@@ -1,0 +1,47 @@
+choose 1
+choose 2
+north
+north
+north
+north
+east
+east
+east
+north
+choose 1
+north
+north
+north
+north
+north
+west
+west
+west
+north
+west
+talk dupre
+ask hythloth
+ask join
+east
+east
+east
+north
+talk armourer
+buy 1
+leave
+south
+south
+west
+west
+south
+north
+north
+north
+north
+north
+west
+east
+west
+west
+look
+status
