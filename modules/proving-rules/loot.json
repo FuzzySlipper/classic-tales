@@ -1,0 +1,77 @@
+[
+  {
+    "type": "loot-table",
+    "id": "reward_consumables",
+    "name": "Dungeon Consumables",
+    "unidentified": true,
+    "rolls": "1",
+    "entries": [
+      { "item": "potion_of_dios", "weight": 4 },
+      { "item": "potion_of_latumofis", "weight": 3 },
+      { "item": "potion_of_dial", "weight": 2 },
+      { "item": "scroll_of_katino", "weight": 1 }
+    ]
+  },
+  {
+    "type": "loot-table",
+    "id": "reward_tier_1",
+    "name": "Floor 1 Chest Spoils",
+    "currency": "gold",
+    "amount": "3d20 + 25",
+    "unidentified": true,
+    "rolls": "1",
+    "entries": [
+      { "table": "reward_consumables", "weight": 5 },
+      { "item": "short_sword_plus_1", "weight": 1 },
+      { "item": "shield_plus_1", "weight": 1 },
+      { "nothing": true, "weight": 3 }
+    ]
+  },
+  {
+    "type": "loot-table",
+    "id": "reward_undead",
+    "name": "Crypt Undead Spoils",
+    "currency": "gold",
+    "amount": "3d20 + 30",
+    "unidentified": true,
+    "rolls": "1",
+    "entries": [
+      { "item": "potion_of_latumofis", "weight": 4 },
+      { "item": "potion_of_dios", "weight": 3 },
+      { "item": "mace_plus_1", "weight": 1 },
+      { "nothing": true, "weight": 2 }
+    ]
+  },
+  {
+    "type": "loot-table",
+    "id": "reward_tier_2",
+    "name": "Floor 2 Chest Spoils",
+    "currency": "gold",
+    "amount": "4d25 + 60",
+    "unidentified": true,
+    "rolls": "1",
+    "entries": [
+      { "table": "reward_consumables", "weight": 4 },
+      { "item": "long_sword_plus_1", "weight": 2 },
+      { "item": "mace_plus_1", "weight": 2 },
+      { "item": "staff_of_mogref", "weight": 1 },
+      { "item": "armour_of_cursed_minus_2", "weight": 1 }
+    ]
+  },
+  {
+    "type": "loot-table",
+    "id": "reward_vault",
+    "name": "Inner Vault Treasure",
+    "currency": "gold",
+    "amount": "6d25 + 150",
+    "unidentified": true,
+    "rolls": "2",
+    "entries": [
+      { "item": "long_sword_plus_1", "weight": 3 },
+      { "item": "shield_plus_1", "weight": 3 },
+      { "item": "staff_of_mogref", "weight": 2 },
+      { "item": "staff_of_montino", "weight": 1 },
+      { "item": "ring_of_porfic", "weight": 1 }
+    ]
+  }
+]

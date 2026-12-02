@@ -85,12 +85,29 @@
   },
   {
     "type": "check",
-    "id": "disarm_trap",
-    "name": "Inspect / Disarm Trap",
+    "id": "inspect_trap",
+    "name": "Inspect Chest Trap",
     "roll": "1d20",
     "bonus": "self.trap_skill",
-    "target": "16",
+    "target": "13",
     "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "disarm_trap",
+    "name": "Disarm Chest Trap",
+    "roll": "1d20",
+    "bonus": "self.trap_skill",
+    "target": "15",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "calfo_check",
+    "name": "Calfo Trap Divination",
+    "roll": "1d100",
+    "target": "95",
+    "succeeds": "at-most"
   },
   {
     "type": "check",

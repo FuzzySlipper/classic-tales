@@ -62,7 +62,8 @@
       "count": "1d2",
       "chance": 0.25,
       "row": 2
-    }
+    },
+    "loot_table": "reward_tier_1"
   },
   {
     "type": "monster",
@@ -99,7 +100,8 @@
       "count": "1",
       "chance": 0.25,
       "row": 2
-    }
+    },
+    "loot_table": "reward_tier_1"
   },
   {
     "type": "monster",
@@ -165,7 +167,8 @@
     "tags": [
       "thief"
     ],
-    "unknown_name": "Man in Leather"
+    "unknown_name": "Man in Leather",
+    "loot_table": "reward_tier_1"
   },
   {
     "type": "monster",
@@ -199,7 +202,8 @@
       "count": "1",
       "chance": 0.35,
       "row": 2
-    }
+    },
+    "loot_table": "reward_tier_2"
   },
   {
     "type": "monster",
@@ -265,7 +269,8 @@
         "multiplier": "1.5"
       }
     ],
-    "unknown_name": "Rotting Corpse"
+    "unknown_name": "Rotting Corpse",
+    "loot_table": "reward_undead"
   },
   {
     "type": "monster",
@@ -740,7 +745,8 @@
         "multiplier": "1.5"
       }
     ],
-    "unknown_name": "Undead Figure"
+    "unknown_name": "Undead Figure",
+    "loot_table": "reward_undead"
   },
   {
     "type": "monster",
@@ -768,7 +774,8 @@
     "tags": [
       "giant"
     ],
-    "unknown_name": "Large Humanoid"
+    "unknown_name": "Large Humanoid",
+    "loot_table": "reward_tier_2"
   },
   {
     "type": "monster",
@@ -858,7 +865,8 @@
         "value": "-1"
       }
     ],
-    "unknown_name": "Winged Statue"
+    "unknown_name": "Winged Statue",
+    "loot_table": "reward_vault"
   },
   {
     "type": "monster",

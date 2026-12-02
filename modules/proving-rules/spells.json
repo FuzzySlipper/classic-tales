@@ -507,6 +507,22 @@
   },
   {
     "type": "spell",
+    "id": "calfo",
+    "name": "Calfo (X-Ray)",
+    "lists": { "priest": 2, "bishop": 2, "lord": 2 },
+    "range": "Touch",
+    "duration": "Instantaneous",
+    "area": "One chest",
+    "casting_time": "Field",
+    "cost": { "divine_2": "1" },
+    "field": {
+      "target": "none",
+      "text": "Divine clarity traces the springs and vials hidden beneath a chest lid."
+    },
+    "description": "Divines the true trap inside a treasure chest with 95% accuracy."
+  },
+  {
+    "type": "spell",
     "id": "kadorto",
     "name": "Kadorto (Resurrection)",
     "lists": { "priest": 7 },

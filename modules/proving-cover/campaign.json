@@ -82,6 +82,18 @@
   },
   {
     "type": "variable",
+    "id": "chest_trap",
+    "value_type": "number",
+    "initial": "0"
+  },
+  {
+    "type": "variable",
+    "id": "chest_read",
+    "value_type": "number",
+    "initial": "-1"
+  },
+  {
+    "type": "variable",
     "id": "shop_stock_dios",
     "value_type": "number",
     "initial": "6"
@@ -520,7 +532,8 @@
         "group": 1,
         "row": 1
       }
-    ]
+    ],
+    "loot_table": "proving-rules:reward_tier_1"
   },
   {
     "type": "encounter",
@@ -539,7 +552,8 @@
         "group": 1,
         "row": 1
       }
-    ]
+    ],
+    "loot_table": "proving-rules:reward_tier_1"
   },
   {
     "type": "encounter",
@@ -558,7 +572,8 @@
         "group": 1,
         "row": 2
       }
-    ]
+    ],
+    "loot_table": "proving-rules:reward_tier_2"
   },
   {
     "type": "encounter",
@@ -577,7 +592,8 @@
         "group": 1,
         "row": 2
       }
-    ]
+    ],
+    "loot_table": "proving-rules:reward_undead"
   },
   {
     "type": "encounter",
@@ -647,7 +663,8 @@
         "group": 1,
         "row": 1
       }
-    ]
+    ],
+    "loot_table": "proving-rules:reward_tier_2"
   },
   {
     "type": "encounter",

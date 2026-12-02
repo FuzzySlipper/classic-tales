@@ -430,53 +430,222 @@
     "id": "f1_enc_entry",
     "kind": "combat",
     "encounter": "f1_slimes_and_orcs",
-    "on_win": "f1_loot_small"
+    "defer_loot": true,
+    "on_win": "trapped_chest"
   },
   {
     "type": "event",
     "id": "f1_enc_kobolds",
     "kind": "combat",
     "encounter": "f1_kobold_pack",
-    "on_win": "f1_loot_medium"
+    "defer_loot": true,
+    "on_win": "trapped_chest"
   },
   {
     "type": "event",
     "id": "f1_enc_rogues",
     "kind": "combat",
     "encounter": "f1_rogue_coven",
-    "on_win": "f1_loot_medium"
+    "defer_loot": true,
+    "on_win": "trapped_chest"
   },
   {
     "type": "event",
     "id": "f1_enc_zombies",
     "kind": "combat",
     "encounter": "f1_zombie_patrol",
-    "on_win": "f1_loot_potion"
+    "defer_loot": true,
+    "on_win": "trapped_chest"
+  },
+
+  {
+    "type": "event",
+    "id": "trap_poison_needle",
+    "kind": "effect",
+    "member": "selected",
+    "operations": [
+      { "op": "damage", "track": "proving-rules:hit_points", "amount": "1d4" },
+      { "op": "apply_condition", "condition": "proving-rules:poisoned" }
+    ],
+    "next": "chest_claim_loot"
   },
   {
     "type": "event",
-    "id": "f1_loot_small",
-    "kind": "treasure",
-    "currency": "proving-rules:gold",
-    "amount": "3d20 + 25"
+    "id": "trap_gas_bomb",
+    "kind": "effect",
+    "operations": [
+      { "op": "damage", "track": "proving-rules:hit_points", "amount": "1d3" },
+      { "op": "apply_condition", "condition": "proving-rules:poisoned" }
+    ],
+    "next": "chest_claim_loot"
   },
   {
     "type": "event",
-    "id": "f1_loot_medium",
-    "kind": "treasure",
-    "currency": "proving-rules:gold",
-    "amount": "4d25 + 50",
-    "items": ["proving-rules:potion_of_dios"],
-    "unidentified": true
+    "id": "trap_exploding_box",
+    "kind": "effect",
+    "operations": [
+      { "op": "damage", "track": "proving-rules:hit_points", "amount": "1d6" }
+    ],
+    "next": "chest_claim_loot"
   },
   {
     "type": "event",
-    "id": "f1_loot_potion",
+    "id": "trap_teleporter",
+    "kind": "teleport",
+    "area": "floor1",
+    "entry": "teleport_dest"
+  },
+  {
+    "type": "event",
+    "id": "chest_claim_loot",
     "kind": "treasure",
-    "currency": "proving-rules:gold",
-    "amount": "4d20 + 40",
-    "items": ["proving-rules:potion_of_latumofis"],
-    "unidentified": true
+    "from_combat": true
+  },
+
+  {
+    "type": "scene",
+    "id": "trapped_chest",
+    "start": "roll_trap",
+    "nodes": {
+      "roll_trap": {
+        "set": {
+          "chest_trap": "1d5",
+          "chest_read": "-1"
+        },
+        "goto": "menu"
+      },
+      "menu": {
+        "say": "Among the fallen foes sits an ironbound treasure chest.",
+        "choices": [
+          { "label": "Inspect for traps", "goto": "inspect" },
+          { "label": "Cast Calfo (Priest rank 2)", "goto": "calfo" },
+          { "label": "Disarm trap", "goto": "disarm" },
+          { "label": "Open the chest", "goto": "open" },
+          { "label": "Leave it untouched", "goto": "leave" }
+        ]
+      },
+      "inspect": {
+        "check": {
+          "member": "choose",
+          "prompt": "Who inspects the chest?",
+          "check": "proving-rules:inspect_trap",
+          "on_success": "inspect_true",
+          "on_failure": "inspect_misread"
+        }
+      },
+      "inspect_true": {
+        "set": { "chest_read": "campaign.var.chest_trap" },
+        "goto": "announce_read"
+      },
+      "inspect_misread": {
+        "set": { "chest_read": "if campaign.var.chest_trap >= 5 then 1 else campaign.var.chest_trap + 1" },
+        "goto": "announce_read"
+      },
+      "calfo": {
+        "check": {
+          "member": "choose",
+          "prompt": "Who casts Calfo?",
+          "spell": "proving-rules:calfo",
+          "check": "proving-rules:calfo_check",
+          "on_success": "inspect_true",
+          "on_failure": "calfo_unclear"
+        }
+      },
+      "calfo_unclear": {
+        "say": "The divination blurs; the chest's mechanism remains hidden.",
+        "goto": "menu"
+      },
+      "announce_read": {
+        "branch": [
+          { "when": "campaign.var.chest_read == 0", "goto": "read_disarmed" },
+          { "when": "campaign.var.chest_read == 1", "goto": "read_needle" },
+          { "when": "campaign.var.chest_read == 2", "goto": "read_gas" },
+          { "when": "campaign.var.chest_read == 3", "goto": "read_bomb" },
+          { "when": "campaign.var.chest_read == 4", "goto": "read_teleport" }
+        ],
+        "say": "The clasp looks plain—it appears to be untrapped.",
+        "goto": "menu"
+      },
+      "read_disarmed": {
+        "say": "The spring hangs slack; this chest has already been disarmed.",
+        "goto": "menu"
+      },
+      "read_needle": {
+        "say": "You suspect a Poison Needle hidden in the keyhole.",
+        "goto": "menu"
+      },
+      "read_gas": {
+        "say": "You suspect a Gas Bomb vial wedged beneath the rim.",
+        "goto": "menu"
+      },
+      "read_bomb": {
+        "say": "You suspect an Exploding Box rigged to the hinges.",
+        "goto": "menu"
+      },
+      "read_teleport": {
+        "say": "You suspect a Teleporter rune etched under the latch.",
+        "goto": "menu"
+      },
+      "disarm": {
+        "branch": [
+          { "when": "campaign.var.chest_trap == 0 or campaign.var.chest_trap == 5", "goto": "disarm_none" }
+        ],
+        "check": {
+          "member": "choose",
+          "prompt": "Who attempts to disarm the trap?",
+          "check": "proving-rules:disarm_trap",
+          "on_success": "disarmed",
+          "on_failure": "spring_trap"
+        }
+      },
+      "disarm_none": {
+        "say": "You probe the latch and find no active trap to disarm.",
+        "goto": "menu"
+      },
+      "disarmed": {
+        "say": "A clean metallic click—the trap is disarmed!",
+        "set": {
+          "chest_trap": "0",
+          "chest_read": "0"
+        },
+        "goto": "menu"
+      },
+      "open": {
+        "branch": [
+          { "when": "campaign.var.chest_trap >= 1 and campaign.var.chest_trap <= 4", "goto": "spring_trap" }
+        ],
+        "say": "You lift the iron lid and gather the spoils inside.",
+        "treasure": { "from_combat": true }
+      },
+      "spring_trap": {
+        "branch": [
+          { "when": "campaign.var.chest_trap == 1", "goto": "fire_needle" },
+          { "when": "campaign.var.chest_trap == 2", "goto": "fire_gas" },
+          { "when": "campaign.var.chest_trap == 3", "goto": "fire_bomb" }
+        ],
+        "say": "A blinding flash! The chest's Teleporter rune hurls the party across the labyrinth!",
+        "set": { "chest_trap": "0" },
+        "event": "trap_teleporter"
+      },
+      "fire_needle": {
+        "say": "Snap! A Poison Needle jabs the hand reaching for the clasp!",
+        "set": { "chest_trap": "0" },
+        "event": "trap_poison_needle"
+      },
+      "fire_gas": {
+        "say": "Hiss! A Gas Bomb bursts across the party in acrid green fumes!",
+        "set": { "chest_trap": "0" },
+        "event": "trap_gas_bomb"
+      },
+      "fire_bomb": {
+        "say": "BOOM! An Exploding Box blasts shrapnel across the party!",
+        "set": { "chest_trap": "0" },
+        "event": "trap_exploding_box"
+      },
+      "leave": {
+        "say": "You step back and leave the ironbound chest behind."
+      }
+    }
   },
 
   {
@@ -656,7 +825,8 @@
     "id": "f2_enc_stalkers",
     "kind": "combat",
     "encounter": "f2_creeping_horde",
-    "on_win": "f1_loot_medium"
+    "defer_loot": true,
+    "on_win": "trapped_chest"
   },
 
   {
