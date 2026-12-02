@@ -427,7 +427,7 @@
       "operations": [
         {
           "op": "if",
-          "when": "target.condition.dead",
+          "when": "(target.condition.dead or target.hit_points <= 0) and not target.condition.ashes and not target.condition.lost",
           "then": [
             {
               "op": "check",
@@ -536,7 +536,7 @@
       "operations": [
         {
           "op": "if",
-          "when": "target.condition.dead or target.condition.ashes",
+          "when": "(target.condition.dead or target.condition.ashes or target.hit_points <= 0) and not target.condition.lost",
           "then": [
             {
               "op": "check",

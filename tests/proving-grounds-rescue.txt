@@ -1,0 +1,42 @@
+# Proving Grounds in a Minor Key — Deterministic Wipe, Rescue & Temple Resurrection Playtest
+# Covers: Tavern Solo Scout Setup -> Maze Defeat & Wipe -> Stranded Persistence -> Tavern Reserve Rescue Squad -> Maze Recovery -> Temple of Cant Resurrection -> Final Tavern Roster & Party Status
+south
+remove 1
+remove 1
+remove 1
+remove 1
+remove 1
+leave
+north
+north
+choose 1
+north
+north
+north
+add 1
+add 1
+add 1
+add 1
+add 1
+leave
+north
+choose 1
+north
+north
+north
+look
+recover
+status
+south
+south
+south
+choose 1
+east
+north
+serve 5 6
+leave
+south
+west
+south
+leave
+status

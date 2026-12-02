@@ -68,6 +68,7 @@ check_golden() {
 
 check_golden "proving-grounds-smoke" 42 "tests/proving-grounds-smoke.txt" "modules/proving-cover"
 check_golden "proving-grounds-deep" 77 "tests/proving-grounds-deep.txt" "modules/proving-cover"
+check_golden "proving-grounds-rescue" 101 "tests/proving-grounds-rescue.txt" "modules/proving-cover"
 
 echo "==> Importing Iron Citadel (Dungeon Craft UAF sample) -> validated modules"
 IMPORT_OUT="$ROOT/imported/iron-citadel"

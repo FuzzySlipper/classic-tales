@@ -88,7 +88,7 @@
         "operations": [
           {
             "op": "if",
-            "when": "self.condition.dead",
+            "when": "(self.condition.dead or self.hit_points <= 0) and not self.condition.ashes and not self.condition.lost",
             "then": [
               {
                 "op": "check",
