@@ -10,6 +10,7 @@
 
   { "type": "variable", "id": "food", "value_type": "number", "initial": "14" },
   { "type": "variable", "id": "transport", "value_type": "text", "initial": "'foot'" },
+  { "type": "variable", "id": "ship_parked", "value_type": "boolean", "initial": "false" },
   { "type": "variable", "id": "heard_mantra", "value_type": "boolean", "initial": "false" },
   { "type": "variable", "id": "has_compassion_avatar", "value_type": "boolean", "initial": "false" },
   { "type": "variable", "id": "hythloth_seal_broken", "value_type": "boolean", "initial": "false" },
@@ -30,6 +31,31 @@
     "skin": "britannia-art:britannia_skin",
     "step_events": [
       { "every": 6, "event": "food_upkeep" }
+    ],
+    "hud": [
+      {
+        "id": "moongate_phase",
+        "label": "Gate",
+        "value": "if floor(campaign.steps / 4) % 3 == 0 then 'Britain' else if floor(campaign.steps / 4) % 3 == 1 then 'North' else 'South'",
+        "slot": "top"
+      },
+      {
+        "id": "transport_mode",
+        "label": "Travel",
+        "value": "if campaign.var.transport == 'ship' then 'Frigate' else if campaign.var.transport == 'horse' then 'Horse' else if campaign.var.transport == 'balloon' then 'Balloon' else 'Foot'",
+        "slot": "top"
+      },
+      { "id": "food", "label": "Food", "value": "campaign.var.food" },
+      { "id": "compassion", "label": "Compassion", "value": "campaign.var.virtue_compassion" },
+      { "id": "valor", "label": "Valor", "value": "campaign.var.virtue_valor" },
+      { "id": "honesty", "label": "Honesty", "value": "campaign.var.virtue_honesty" },
+      { "id": "shrine_avatar", "label": "Shrine", "value": "'Avatar'", "when": "campaign.var.has_compassion_avatar" },
+      { "id": "bell_relic", "label": "Relic", "value": "'Bell'", "when": "campaign.var.bell_recovered" }
+    ],
+    "actions": [
+      { "id": "disembark", "label": "Disembark", "when": "campaign.var.transport != 'foot'", "event": "disembark_vehicle" },
+      { "id": "camp", "label": "Make Camp", "when": "campaign.var.food > 0", "event": "field_camp" },
+      { "id": "virtues", "label": "Virtues", "event": "virtue_scroll" }
     ],
     "party_sprites": [
       { "when": "campaign.var.transport == 'ship'", "sprite": "britannia-art:ship_sprite" },

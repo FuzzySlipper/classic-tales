@@ -67,6 +67,16 @@
         "event": "moongate_south_to_britain"
       }
     ],
+    "actors": [
+      {
+        "id": "parked_ship",
+        "name": "Moored Frigate",
+        "at": [10, 7],
+        "sprite": "britannia-art:ship_sprite",
+        "when": "campaign.var.ship_parked",
+        "event": "reboard_parked_ship"
+      }
+    ],
     "wandering": {
       "every": 8,
       "chance": 0.25,

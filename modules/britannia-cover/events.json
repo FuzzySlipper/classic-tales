@@ -693,5 +693,86 @@
     "id": "hythloth_victory_note",
     "kind": "text",
     "text": "Silence returns to the Hall of the Switch. The path out of Dungeon Hythloth stands clear."
+  },
+  {
+    "type": "event",
+    "id": "disembark_vehicle",
+    "kind": "branch",
+    "branches": [
+      { "when": "campaign.var.transport == 'ship'", "next": "disembark_park_ship" }
+    ],
+    "otherwise": "disembark_clear_transport"
+  },
+  {
+    "type": "event",
+    "id": "disembark_park_ship",
+    "kind": "move_actor",
+    "actor": "parked_ship",
+    "next": "disembark_set_parked"
+  },
+  {
+    "type": "event",
+    "id": "disembark_set_parked",
+    "kind": "set",
+    "variable": "ship_parked",
+    "value": "true",
+    "next": "disembark_clear_transport"
+  },
+  {
+    "type": "event",
+    "id": "disembark_clear_transport",
+    "kind": "set",
+    "variable": "transport",
+    "value": "'foot'",
+    "next": "disembark_msg"
+  },
+  {
+    "type": "event",
+    "id": "disembark_msg",
+    "kind": "text",
+    "text": "You leave your conveyance moored at this spot and continue on foot."
+  },
+  {
+    "type": "event",
+    "id": "reboard_parked_ship",
+    "kind": "set",
+    "variable": "transport",
+    "value": "'ship'",
+    "next": "reboard_clear_parked"
+  },
+  {
+    "type": "event",
+    "id": "reboard_clear_parked",
+    "kind": "set",
+    "variable": "ship_parked",
+    "value": "false",
+    "next": "reboard_msg"
+  },
+  {
+    "type": "event",
+    "id": "reboard_msg",
+    "kind": "text",
+    "text": "You climb back aboard your moored frigate and unfurl the sails."
+  },
+  {
+    "type": "event",
+    "id": "field_camp",
+    "kind": "set",
+    "variable": "food",
+    "value": "campaign.var.food - 1",
+    "next": "field_camp_rest"
+  },
+  {
+    "type": "event",
+    "id": "field_camp_rest",
+    "kind": "rest",
+    "text": "You kindle a small campfire, share rations, and recover your strength under the twin moons.",
+    "tracks": ["britannia-rules:hp", "britannia-rules:mp"]
+  },
+  {
+    "type": "event",
+    "id": "virtue_scroll",
+    "kind": "text",
+    "text": "You consult your codex of the Eight Virtues: seek the Rune of Compassion in Britain, learn its mantra from Iolo, meditate at the eastern Shrine, and claim the Bell of Courage from Dungeon Hythloth."
   }
 ]

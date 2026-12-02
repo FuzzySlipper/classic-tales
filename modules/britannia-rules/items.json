@@ -28,7 +28,7 @@
 
   { "type": "item", "id": "rations", "name": "Food Rations", "kind": "trinket", "cost": 10, "currency": "gold", "weight": 1 },
   { "type": "item", "id": "torch", "name": "Pitch Torch", "kind": "trinket", "cost": 12, "currency": "gold", "weight": 1, "charges": 1, "use": { "duration_steps": 30, "operations": [{ "op": "apply_condition", "condition": "light_aura" }] } },
-  { "type": "item", "id": "gem", "name": "Peer Gem", "kind": "trinket", "cost": 30, "currency": "gold", "weight": 0.2, "charges": 1, "use": { "operations": [{ "op": "heal", "track": "mp", "amount": "6" }] } },
+  { "type": "item", "id": "gem", "name": "Peer Gem", "kind": "trinket", "cost": 30, "currency": "gold", "weight": 0.2, "charges": 1, "use": { "target": "none", "locate": true, "text": "The peer gem flares with astral light, revealing your bearings across Britannia." } },
   { "type": "item", "id": "rune_compassion", "name": "Rune of Compassion", "kind": "trinket", "cost": 0, "currency": "gold", "weight": 0.1, "tags": ["quest", "virtue"] },
   { "type": "item", "id": "bell_of_courage", "name": "Bell of Courage", "kind": "trinket", "cost": 0, "currency": "gold", "weight": 2, "tags": ["quest", "virtue"] },
 
@@ -37,7 +37,7 @@
   { "type": "item", "id": "mixture_light", "name": "Light Mixture", "kind": "trinket", "cost": 6, "currency": "gold", "weight": 0.2, "charges": 3, "use": { "duration_steps": 40, "operations": [{ "op": "apply_condition", "condition": "light_aura" }] } },
   { "type": "item", "id": "mixture_fireball", "name": "Fireball Mixture", "kind": "trinket", "cost": 20, "currency": "gold", "weight": 0.2, "charges": 2, "combat_use": { "action": { "action": "spell_fireball" } } },
   { "type": "item", "id": "mixture_blink", "name": "Blink Mixture", "kind": "trinket", "cost": 18, "currency": "gold", "weight": 0.2, "charges": 1, "combat_use": { "action": { "action": "spell_blink_step" } } },
-  { "type": "item", "id": "mixture_peer", "name": "Peer Mixture", "kind": "trinket", "cost": 24, "currency": "gold", "weight": 0.2, "charges": 1, "use": { "operations": [{ "op": "heal", "track": "mp", "amount": "6" }] } },
-  { "type": "item", "id": "mixture_gate", "name": "Gate Travel Mixture", "kind": "trinket", "cost": 30, "currency": "gold", "weight": 0.2, "charges": 1, "use": { "operations": [{ "op": "heal", "track": "mp", "amount": "12" }] } },
+  { "type": "item", "id": "mixture_peer", "name": "Peer Mixture", "kind": "trinket", "cost": 24, "currency": "gold", "weight": 0.2, "charges": 1, "use": { "target": "none", "locate": true, "text": "A clear vision unfolds around you, showing your exact bearings." } },
+  { "type": "item", "id": "mixture_gate", "name": "Gate Travel Mixture", "kind": "trinket", "cost": 30, "currency": "gold", "weight": 0.2, "charges": 1, "use": { "target": "none", "return_to_start": true, "text": "A shimmering blue moongate folds around the party, returning you to Britain's road." } },
   { "type": "item", "id": "mixture_resurrect", "name": "Resurrect Mixture", "kind": "trinket", "cost": 60, "currency": "gold", "weight": 0.2, "charges": 1, "use": { "operations": [{ "op": "remove_condition", "condition": "dead" }, { "op": "heal", "track": "hp", "amount": "15" }] } }
 ]

@@ -469,144 +469,117 @@ seed 42
     Iolo regains 3 hit points (38).  [2d8: 5+8 = 13]
     Stranger uses Move on Hythloth Daemon.
     The golden floor switch clicks home — the central stone wall grinds open, exposing the sanctum guardians!
-    Stranger moves 4 cells to (3, 1).
+    Stranger moves 4 cells to (5, 3).
     Skeleton uses Move on Stranger.
-    Skeleton moves 3 cells to (4, 2).
-    Iolo uses Heal on Shamino.
+    Skeleton moves 2 cells to (5, 2).
+    Skeleton uses Rusted Blade on Stranger.
+    Skeleton rolls Attack Roll: 12 + 1 = 13 against 12: success.  [1d20: 12 = 12]
+    Stranger loses 4 hit points (physical, 38 left).  [1d6: 2 = 2]
+    Iolo uses Heal on Stranger.
     Iolo spends 5 magic points (13 left).
-    Shamino regains 3 hit points (42).  [2d8: 4+6 = 10]
+    Stranger regains 4 hit points (42).  [2d8: 1+2 = 3]
     Iolo uses Move on Skeleton.
     Iolo moves 4 cells to (4, 3).
     Hythloth Daemon uses Hellfire on Iolo.
-    Iolo loses 4 hit points (fire, 34 left).  [2d6: 1+2 = 3]
-    Hythloth Daemon uses Move on Iolo.
-    Hythloth Daemon moves 2 cells to (5, 3).
+    Iolo loses 9 hit points (fire, 29 left).  [2d6: 2+6 = 8]
+    Hythloth Daemon uses Move on Stranger.
+    Hythloth Daemon moves 1 cell to (6, 3).
     Round 2.
     Shamino uses Heal on Iolo.
     Shamino spends 5 magic points (7 left).
-    Iolo regains 4 hit points (38).  [2d8: 2+8 = 10]
+    Iolo regains 9 hit points (38).  [2d8: 5+1 = 6]
     Shamino uses Move on Skeleton.
-    Shamino moves 5 cells to (5, 2).
-    Stranger uses Blink on Skeleton.
-    Stranger spends 6 magic points (9 left).
-    Stranger moves 1 cell to (3, 2).
-    Stranger uses Move on Skeleton.
-    Skeleton uses Rusted Blade on Iolo.
-    Skeleton rolls Attack Roll: 9 + 1 = 10 against 14: failure.  [1d20: 9 = 9]
+    Shamino moves 4 cells to (5, 1).
+    Stranger uses Heal on Shamino.
+    Stranger spends 5 magic points (10 left).
+    Shamino regains 3 hit points (42).  [2d8: 4+5 = 9]
+    Stranger uses Move on Hythloth Daemon.
+    Skeleton uses Rusted Blade on Stranger.
+    Skeleton rolls Attack Roll: 10 + 1 = 11 against 12: failure.  [1d20: 10 = 10]
     Skeleton uses Move on Stranger.
     Iolo uses Blink on Skeleton.
     Iolo spends 6 magic points (7 left).
-    Iolo uses Move on Hythloth Daemon.
+    Iolo moves 1 cell to (4, 2).
+    Iolo uses Move on Skeleton.
     Hythloth Daemon uses Hellfire on Iolo.
-    Iolo loses 8 hit points (fire, 30 left).  [2d6: 1+6 = 7]
-    Hythloth Daemon uses Move on Iolo.
+    Iolo loses 10 hit points (fire, 28 left).  [2d6: 6+3 = 9]
+    Hythloth Daemon uses Move on Stranger.
     Round 3.
     Shamino uses Heal on Iolo.
     Shamino spends 5 magic points (2 left).
-    Iolo regains 8 hit points (38).  [2d8: 5+6 = 11]
-    Shamino uses Move on Hythloth Daemon.
+    Iolo regains 10 hit points (38).  [2d8: 8+7 = 15]
+    Shamino uses Move on Skeleton.
     Stranger uses Blink on Skeleton.
-    Stranger spends 6 magic points (3 left).
-    Stranger uses Move on Skeleton.
+    Stranger spends 6 magic points (4 left).
+    Stranger uses Move on Hythloth Daemon.
     Skeleton uses Rusted Blade on Iolo.
-    Skeleton rolls Attack Roll: 16 + 1 = 17 against 14: success.  [1d20: 16 = 16]
-    Iolo loses 5 hit points (physical, 33 left).  [1d6: 3 = 3]
+    Skeleton rolls Attack Roll: 20 + 1 = 21 against 14: critical.  [1d20: 20 = 20]
     Skeleton uses Move on Stranger.
-    Iolo uses Heal on Iolo.
-    Iolo spends 5 magic points (2 left).
-    Iolo regains 5 hit points (38).  [2d8: 8+7 = 15]
-    Iolo uses Move on Hythloth Daemon.
+    Iolo uses Blink on Skeleton.
+    Iolo spends 6 magic points (1 left).
+    Iolo uses Move on Skeleton.
     Hythloth Daemon uses Hellfire on Iolo.
-    Iolo loses 9 hit points (fire, 29 left).  [2d6: 6+2 = 8]
-    Hythloth Daemon uses Move on Iolo.
+    Iolo loses 7 hit points (fire, 31 left).  [2d6: 2+4 = 6]
+    Hythloth Daemon uses Move on Stranger.
     Round 4.
     Shamino uses Strike (Long Sword) on Skeleton.
-    Shamino rolls Attack Roll: 16 + 3 = 19 against 11: success.  [1d20: 16 = 16]
-    Skeleton loses 12 hit points (physical, 4 left).  [1d10: 7 = 7]
-    Shamino uses Move on Hythloth Daemon.
+    Shamino rolls Attack Roll: 17 + 3 = 20 against 11: success.  [1d20: 17 = 17]
+    Skeleton loses 9 hit points (physical, 7 left).  [1d10: 4 = 4]
+    Shamino uses Move on Skeleton.
     Stranger uses Strike (Magic Wand) on Skeleton.
-    Stranger rolls Attack Roll: 4 + 2 = 6 against 11: failure.  [1d20: 4 = 4]
-    Stranger uses Move on Skeleton.
-    Skeleton uses Rusted Blade on Iolo.
-    Skeleton rolls Attack Roll: 19 + 1 = 20 against 14: success.  [1d20: 19 = 19]
-    Iolo loses 8 hit points (physical, 21 left).  [1d6: 6 = 6]
-    Skeleton uses Move on Stranger.
-    Iolo uses Strike (Long Bow) on Skeleton.
-    Iolo rolls Attack Roll: 19 + 3 = 22 against 11: success.  [1d20: 19 = 19]
-    Skeleton loses 5 hit points (physical, -1 left).  [1d8: 2 = 2]
+    Stranger rolls Attack Roll: 19 + 2 = 21 against 11: success.  [1d20: 19 = 19]
+    Skeleton loses 14 hit points (physical, -7 left).  [2d6: 6+5 = 11]
     Skeleton is out of the fight.
-    Iolo uses Move on Hythloth Daemon.
-    Hythloth Daemon uses Hellfire on Iolo.
-    Iolo loses 7 hit points (fire, 14 left).  [2d6: 1+5 = 6]
-    Hythloth Daemon uses Move on Iolo.
-    Round 5.
-    Shamino uses Strike (Long Sword) on Hythloth Daemon.
-    Shamino rolls Attack Roll: 8 + 3 = 11 against 13: failure.  [1d20: 8 = 8]
-    Shamino uses Move on Hythloth Daemon.
-    Stranger uses Strike (Magic Wand) on Hythloth Daemon.
-    Stranger rolls Attack Roll: 10 + 2 = 12 against 13: failure.  [1d20: 10 = 10]
     Stranger uses Move on Hythloth Daemon.
-    Stranger moves 4 cells to (5, 4).
     Iolo uses Strike (Long Bow) on Hythloth Daemon.
-    Iolo rolls Attack Roll: 3 + 3 = 6 against 13: failure.  [1d20: 3 = 3]
+    Iolo rolls Attack Roll: 10 + 3 = 13 against 13: success.  [1d20: 10 = 10]
+    Hythloth Daemon loses 6 hit points (physical, 36 left).  [1d8: 3 = 3]
+    Iolo uses Move on Hythloth Daemon.
+    Iolo moves 2 cells to (6, 2).
+    Hythloth Daemon uses Hellfire on Iolo.
+    Iolo loses 10 hit points (fire, 21 left).  [2d6: 5+4 = 9]
+    Hythloth Daemon uses Move on Stranger.
+    Round 5.
+    Shamino uses Fireball Mixture on Hythloth Daemon.
+    Shamino's Fireball Mixture is spent.
+    Hythloth Daemon loses 5 hit points (fire, 31 left).  [2d8: 6+3 = 9]
+    Shamino uses Move on Hythloth Daemon.
+    Shamino moves 5 cells to (5, 4).
+    Stranger uses Strike (Magic Wand) on Hythloth Daemon.
+    Stranger rolls Attack Roll: 2 + 2 = 4 against 13: failure.  [1d20: 2 = 2]
+    Stranger uses Move on Hythloth Daemon.
+    Iolo uses Strike (Long Bow) on Hythloth Daemon.
+    Iolo rolls Attack Roll: 7 + 3 = 10 against 13: failure.  [1d20: 7 = 7]
     Iolo uses Move on Hythloth Daemon.
     Hythloth Daemon uses Hellfire on Iolo.
-    Iolo loses 10 hit points (fire, 4 left).  [2d6: 6+3 = 9]
+    Iolo loses 12 hit points (fire, 9 left).  [2d6: 5+6 = 11]
     Hythloth Daemon uses Move on Stranger.
     Round 6.
-    Shamino uses Strike (Long Sword) on Hythloth Daemon.
-    Shamino rolls Attack Roll: 7 + 3 = 10 against 13: failure.  [1d20: 7 = 7]
     Shamino uses Move on Hythloth Daemon.
+    Shamino moves 1 cell to (6, 4).
+    Shamino uses Strike (Long Sword) on Hythloth Daemon.
+    Shamino rolls Attack Roll: 18 + 3 = 21 against 13: success.  [1d20: 18 = 18]
+    Hythloth Daemon loses 6 hit points (physical, 25 left).  [1d10: 1 = 1]
     Stranger uses Strike (Magic Wand) on Hythloth Daemon.
-    Stranger rolls Attack Roll: 18 + 2 = 20 against 13: success.  [1d20: 18 = 18]
-    Hythloth Daemon loses 10 hit points (physical, 32 left).  [2d6: 6+1 = 7]
+    Stranger rolls Attack Roll: 11 + 2 = 13 against 13: success.  [1d20: 11 = 11]
+    Hythloth Daemon loses 15 hit points (physical, 10 left).  [2d6: 6+6 = 12]
     Stranger uses Move on Hythloth Daemon.
     Iolo uses Strike (Long Bow) on Hythloth Daemon.
-    Iolo rolls Attack Roll: 11 + 3 = 14 against 13: success.  [1d20: 11 = 11]
-    Hythloth Daemon loses 9 hit points (physical, 23 left).  [1d8: 6 = 6]
-    Iolo uses Move on Hythloth Daemon.
-    Hythloth Daemon uses Hellfire on Iolo.
-    Iolo loses 13 hit points (fire, -9 left).  [2d6: 6+6 = 12]
-    Iolo is out of the fight.
-    Hythloth Daemon uses Move on Stranger.
-    Round 7.
-    Shamino uses Strike (Long Sword) on Hythloth Daemon.
-    Shamino rolls Attack Roll: 15 + 3 = 18 against 13: success.  [1d20: 15 = 15]
-    Hythloth Daemon loses 10 hit points (physical, 13 left).  [1d10: 5 = 5]
-    Shamino uses Move on Hythloth Daemon.
-    Stranger uses Strike (Magic Wand) on Hythloth Daemon.
-    Stranger rolls Attack Roll: 9 + 2 = 11 against 13: failure.  [1d20: 9 = 9]
-    Stranger uses Move on Hythloth Daemon.
-    Hythloth Daemon uses Hellfire on Stranger.
-    Stranger loses 10 hit points (fire, 32 left).  [2d6: 5+4 = 9]
-    Hythloth Daemon uses Move on Stranger.
-    Round 8.
-    Shamino uses Strike (Long Sword) on Hythloth Daemon.
-    Shamino rolls Attack Roll: 15 + 3 = 18 against 13: success.  [1d20: 15 = 15]
-    Hythloth Daemon loses 12 hit points (physical, 1 left).  [1d10: 7 = 7]
-    Shamino uses Move on Hythloth Daemon.
-    Stranger uses Strike (Magic Wand) on Hythloth Daemon.
-    Stranger rolls Attack Roll: 5 + 2 = 7 against 13: failure.  [1d20: 5 = 5]
-    Stranger uses Move on Hythloth Daemon.
-    Hythloth Daemon uses Hellfire on Stranger.
-    Stranger loses 9 hit points (fire, 23 left).  [2d6: 6+2 = 8]
-    Hythloth Daemon uses Move on Stranger.
-    Round 9.
-    Shamino uses Strike (Long Sword) on Hythloth Daemon.
-    Shamino rolls Attack Roll: 11 + 3 = 14 against 13: success.  [1d20: 11 = 11]
-    Hythloth Daemon loses 8 hit points (physical, -7 left).  [1d10: 3 = 3]
+    Iolo rolls Attack Roll: 14 + 3 = 17 against 13: success.  [1d20: 14 = 14]
+    Hythloth Daemon loses 10 hit points (physical, 0 left).  [1d8: 7 = 7]
     Hythloth Daemon is out of the fight.
-    Party wins after 9 rounds.
+    Party wins after 6 rounds.
   Combat with Hythloth Hall of the Switch: the party wins.
   hythloth_seal_broken is now true.
-  Experience: Stranger 46, Shamino 46.
+  Experience: Stranger 31, Iolo 31, Shamino 31.
   Stranger has the experience for a new level; use train 1 at a training event.
+  Iolo has the experience for a new level; use train 2 at a training event.
   Shamino has the experience for a new level; use train 3 at a training event.
-  The party finds 94 gold pieces, Mandrake Root, Mandrake Root, Ginseng.  [5d10: 10+1+8+6+5 = 30; 1d10: 1 = 1; 1d10: 2 = 2; 2d10: 5+9 = 14; 1d11: 4 = 4]
+  The party finds 88 gold pieces, Peer Gem, Nightshade, Garlic.  [5d10: 5+9+5+2+5 = 26; 1d10: 7 = 7; 1d10: 5 = 5; 2d10: 4+8 = 12; 1d11: 8 = 8]
   Beyond the shattered barrier, you lift the ancient Bell of Courage from its obsidian dais!
   The party finds Bell of Courage.
   bell_recovered is now true.
   virtue_valor is now 80.
   Silence returns to the Hall of the Switch. The path out of Dungeon Hythloth stands clear.
 > status
-  Stranger (hit points 23/42, magic points 3/44, 171 xp, level ready) | Iolo (hit points -9/38, magic points 2/18, 125 xp, level ready) | Shamino (hit points 42/42, magic points 2/17, 156 xp, level ready) | gold pieces 313 + 143 + 137 | carrying Fireball Mixture (1 chg), Light Mixture (3 chg), Sulfurous Ash, Mandrake Root, Black Pearl, Ginseng, Ginseng, Garlic, Garlic, Spider Silk, Spider Silk, Blood Moss, Nightshade, Mandrake Root, Pitch Torch (1 chg), Pitch Torch (1 chg), Sulfurous Ash, Garlic, Sulfurous Ash, Pitch Torch (1 chg), Rune of Compassion, Ginseng, Black Pearl, Mandrake Root, Ginseng, Bell of Courage
+  Stranger (hit points 42/42, magic points 4/44, 156 xp, level ready) | Iolo (hit points 9/38, magic points 1/18, 156 xp, level ready) | Shamino (hit points 42/42, magic points 2/17, 141 xp, level ready) | gold pieces 311 + 141 + 135 | carrying Peer Gem (1 chg), Light Mixture (3 chg), Sulfurous Ash, Nightshade, Black Pearl, Ginseng, Ginseng, Garlic, Garlic, Spider Silk, Spider Silk, Blood Moss, Nightshade, Mandrake Root, Pitch Torch (1 chg), Pitch Torch (1 chg), Sulfurous Ash, Garlic, Sulfurous Ash, Pitch Torch (1 chg), Rune of Compassion, Ginseng, Black Pearl, Garlic, Bell of Courage
