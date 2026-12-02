@@ -13,6 +13,7 @@ Beyond being fun free open-source exploration, each cover serves as a living str
 | Modules | Key / Inspiration | Reference Source | Status |
 | --- | --- | --- | --- |
 | `proving-rules` + `proving-cover` | *Proving Grounds in a Minor Key* — Wizardry-keyed first-person dungeon crawler | [`davemoore22/sorcery`](https://github.com/davemoore22/sorcery) (GPL-2.0) | Complete (20×20 Floors 1–2, Castle hub, field spells, item state, maze hazards, ranks/groups, trapped chests, tavern/rescue) |
+| `sources/iron-citadel-uaf/` → `iron-citadel` | *Iron Citadel* — Original Gold Box / Dungeon Craft (UAF) flat-text mini-dungeon | Original sample (MIT) | Complete (`tales import uaf --base classic` proof: Who Pays, Vault, Shop/Temple/Tavern/Camp, Logic Block, Iron Sentinel combat + loot table, 2D overland transition, golden transcript) |
 
 More covers (e.g. Ultima-keyed overworld/towns, Gold Box tactical adventures) are planned as Rusty Tales grows.
 

@@ -1,0 +1,173 @@
+// Original Iron Citadel UAF event chains
+\(BEGIN)
+id = gate_toll
+event_type = Who Pays
+text = A bronze toll-box blocks the inner arch. Who drops 10 gold to raise the portcullis?
+amount = 10
+on_success = gate_opened
+on_failure = gate_denied
+\(END)
+
+\(BEGIN)
+id = gate_opened
+event_type = Text Statement
+text = Chains groan inside the stonework and the iron portcullis lifts clear.
+picture = pic_gatehouse.bmp
+next = mark_gate_open
+\(END)
+
+\(BEGIN)
+id = mark_gate_open
+event_type = Quest Stage
+quest = citadel_gate
+stage = 1
+\(END)
+
+\(BEGIN)
+id = gate_denied
+event_type = Text Statement
+text = The portcullis remains shut until someone pays the 10 gold toll.
+\(END)
+
+\(BEGIN)
+id = citadel_vault
+event_type = Vault
+text = Iron strongboxes line the garrison treasury. Store surplus gear or coin here.
+\(END)
+
+\(BEGIN)
+id = garrison_menu
+event_type = Question List
+text = The citadel courtyard offers supply stalls, a chapel, a quiet camp alcove, and the outer trail.
+option = Quartermaster Shop|garrison_shop
+option = Chapel of Renewal|garrison_temple
+option = Garrison Tavern|garrison_tavern
+option = Make Camp|garrison_camp
+option = Inspect Banner|banner_logic
+option = Step Out to Citadel Wilds|exit_to_wilds
+option = Leave
+\(END)
+
+\(BEGIN)
+id = garrison_shop
+event_type = Shop
+text = The quartermaster lays out tempered blades and sunleaf tonics.
+item = Citadel Longsword
+item = Runed Chain Mail
+item = Sunleaf Tonic
+identify = yes
+\(END)
+
+\(BEGIN)
+id = garrison_temple
+event_type = Temple
+text = Warm candle smoke fills the chapel alcove.
+service = Mend Wounds|10|1D8 + 1
+\(END)
+
+\(BEGIN)
+id = garrison_tavern
+event_type = Tavern
+text = Adventurers trade rumors and pool their coin by the hearth.
+\(END)
+
+\(BEGIN)
+id = garrison_camp
+event_type = Camp
+text = You set watch in the dry guardroom alcove and recover your strength.
+periods = 1
+ambush_chance = 20
+ambush_monster = Cinder Stalker,1
+\(END)
+
+\(BEGIN)
+id = banner_logic
+event_type = Logic Block
+variable = citadel_gate
+equals = 1
+on_true = banner_honored
+on_false = banner_sealed
+\(END)
+
+\(BEGIN)
+id = banner_honored
+event_type = Text Statement
+text = The citadel banner bears the raised-portcullis crest. You have earned passage through the inner hall.
+\(END)
+
+\(BEGIN)
+id = banner_sealed
+event_type = Text Statement
+text = The banner hangs faded and still; the inner gate toll has not yet been paid.
+\(END)
+
+\(BEGIN)
+id = sentinel_fight
+event_type = Combat
+monster = Iron Sentinel,1
+on_win = sentinel_treasure
+\(END)
+
+\(BEGIN)
+id = sentinel_treasure
+event_type = Give Treasure
+gold = 2d6 * 10
+loot_entry = Sunleaf Tonic,70
+loot_entry = nothing,30
+next = sentinel_xp
+\(END)
+
+\(BEGIN)
+id = sentinel_xp
+event_type = Experience
+amount = 100
+text = The Iron Sentinel collapses in a shower of sparks, clearing the inner gallery!
+next = grant_sigil
+\(END)
+
+\(BEGIN)
+id = grant_sigil
+event_type = Give Item
+item = Gatekeeper Sigil
+\(END)
+
+\(BEGIN)
+id = exit_to_wilds
+event_type = Transfer Module
+area = citadel_wilds
+entry = trailhead
+\(END)
+
+\(BEGIN)
+id = return_to_hall
+event_type = Transfer Module
+area = citadel_hall
+entry = main_gate
+\(END)
+
+\(BEGIN)
+id = wilds_shrine
+event_type = Who Tries
+text = A weathered obelisk hums along the mountain road. Who tests its carved runes?
+on_success = shrine_blessing
+on_failure = shrine_spark
+\(END)
+
+\(BEGIN)
+id = shrine_blessing
+event_type = Heal
+amount = 1D8 + 2
+next = shrine_victory
+\(END)
+
+\(BEGIN)
+id = shrine_spark
+event_type = Damage
+amount = 1D4
+\(END)
+
+\(BEGIN)
+id = shrine_victory
+event_type = Text Statement
+text = Golden light washes over the party and restores your vigor along the citadel road.
+\(END)

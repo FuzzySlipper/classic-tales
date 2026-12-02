@@ -1,4 +1,5 @@
 .tales/
+imported/
 *.rpak
 *.save.json
 __pycache__/

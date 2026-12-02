@@ -1,0 +1,18 @@
+// Iron Citadel — Overland approach (2D overhead tilemap)
+\(BEGIN)
+type = level
+id = citadel_wilds
+name = Citadel Wilds
+overland = yes
+width = 8
+height = 6
+entry = trailhead,1,2,east
+row = ########
+row = #..++..#
+row = #++++++#
+row = #..++..#
+row = #~~++~~#
+row = ########
+cell_event = 1,2,event=return_to_hall,zone=citadel_arch
+cell_event = 5,2,event=wilds_shrine,zone=obelisk,once=true
+\(END)

@@ -1,0 +1,26 @@
+// Original Iron Citadel UAF monster database
+\(BEGIN)
+name = Iron Sentinel
+icon file = icon_iron_sentinel.bmp,0,1,32,48
+armor class = 6
+THAC0 = 18
+hit dice = 1.000000
+hit dice bonus = 3
+experience point value = 65
+attack = 6,1,1,cleaves,
+immunity = poison
+size = medium
+\(END)
+
+\(BEGIN)
+name = Cinder Stalker
+icon file = icon_cinder_stalker.bmp,0,1,32,48
+armor class = 7
+THAC0 = 19
+hit dice = 1.000000
+hit dice bonus = 1
+experience point value = 45
+attack = 4,1,0,claws,
+immunity = fire
+size = small
+\(END)

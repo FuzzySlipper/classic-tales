@@ -1,0 +1,32 @@
+# Iron Citadel (imported from Dungeon Craft UAF flat-text design) deterministic smoke playtest
+look
+# Step east into (1,1): Who Pays gate toll (10 gold)
+forward
+choose 1
+# Turn north into (1,0): Citadel Vault — deposit 20 gold and leave
+left
+forward
+deposit-coin 20 gold
+leave
+# Turn around, walk south through (1,1) into (1,2): Garrison Courtyard menu
+around
+forward
+forward
+# Inspect Banner (option 5 -> Logic Block checks citadel_gate == 1)
+choose 5
+# Walk back north to (1,1), then east through (2,1) into (3,1): Iron Sentinel combat + loot + XP + sigil
+around
+forward
+right
+forward
+forward
+# Step east into (4,1): Transfer Module out to Citadel Wilds (2D overhead overland tilemap)
+forward
+look
+# Walk east along the mountain road into (5,2): Who Tries weathered obelisk
+east
+east
+east
+east
+choose 1
+status

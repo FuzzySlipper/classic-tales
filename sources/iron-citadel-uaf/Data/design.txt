@@ -1,0 +1,9 @@
+\(BEGIN)
+name = Iron Citadel
+start_area = citadel_hall
+start_entry = main_gate
+party_min = 1
+party_max = 6
+starting_party = Rowan
+starting_party = Lira
+\(END)

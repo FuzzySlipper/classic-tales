@@ -1,0 +1,43 @@
+// Original Iron Citadel UAF item database (CC0 / MIT sample for Rusty Tales importer proof)
+\(BEGIN)
+name = template
+cost = 0
+\(END)
+
+\(BEGIN)
+name = Citadel Longsword|Tempered
+id name = Gleaming Longsword
+cost = 45
+encumbrance = 5
+readied location = WEAPON
+small/medium damage dice = 1D8 + 1
+large damage dice = 1D12 + 1
+attack bonus = 1
+Special Ability = item_WeaponType,slashing
+\(END)
+
+\(BEGIN)
+name = Runed Chain Mail
+cost = 90
+encumbrance = 18
+readied location = ARMOR
+AC base = 5
+AC bonus = 1
+\(END)
+
+\(BEGIN)
+name = Sunleaf Tonic
+cost = 20
+encumbrance = 1
+readied location = NONE
+usable = yes
+number of charges = 3
+spell effect = Mend Wounds
+\(END)
+
+\(BEGIN)
+name = Gatekeeper Sigil
+cost = 0
+encumbrance = 0
+readied location = NONE
+\(END)

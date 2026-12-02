@@ -1,0 +1,112 @@
+seed 17
+  The party is in Iron Citadel Hall at [0, 1], facing east.
+> look
+  Iron Citadel Hall [0, 1], facing east. east: open; south: wall; west: wall; north: open.
+> forward
+  The party moves to [1, 1], facing east.
+  A bronze toll-box blocks the inner arch. Who drops 10 gold to raise the portcullis? [1] Rowan (Fighter 1) (can pay)  [2] Lira (Cleric 1) (can pay)
+> choose 1
+  The party chooses 1: Rowan.
+  Rowan pays 10 gold.
+  [picture iron-citadel-art:pic_gatehouse]
+  Chains groan inside the stonework and the iron portcullis lifts clear.
+  citadel_gate is now 1.
+> left
+  The party faces north.
+> forward
+  The party moves to [1, 0], facing north.
+  Iron strongboxes line the garrison treasury. Store surplus gear or coin here. Vault balances: 0 gold. Party balances: 170 gold. Stored: (empty). Commands: deposit <member> <place>, withdraw <slot> [member], deposit-coin <amount> [currency], withdraw-coin <amount> [currency], leave.
+> deposit-coin 20 gold
+  Deposited 20 gold into the vault.
+  Iron strongboxes line the garrison treasury. Store surplus gear or coin here. Vault balances: 20 gold. Party balances: 150 gold. Stored: (empty). Commands: deposit <member> <place>, withdraw <slot> [member], deposit-coin <amount> [currency], withdraw-coin <amount> [currency], leave.
+> leave
+  The party leaves the vault.
+> around
+  The party faces south.
+> forward
+  The party moves to [1, 1], facing south.
+> forward
+  The party moves to [1, 2], facing south.
+  The citadel courtyard offers supply stalls, a chapel, a quiet camp alcove, and the outer trail. [1] Quartermaster Shop  [2] Chapel of Renewal  [3] Garrison Tavern  [4] Make Camp  [5] Inspect Banner  [6] Step Out to Citadel Wilds  [7] Leave
+> choose 5
+  The party chooses 5: Inspect Banner.
+  The citadel banner bears the raised-portcullis crest. You have earned passage through the inner hall.
+> around
+  The party faces north.
+> forward
+  The party moves to [1, 1], facing north.
+> right
+  The party faces east.
+> forward
+  The party moves to [2, 1], facing east.
+> forward
+  The party moves to [3, 1], facing east.
+    Party is surprised for 1 round.  [1d6: 1 = 1]
+    Sentinel Fight is surprised for 1 round.  [1d6: 2 = 2]
+    Round 1.
+    Party rolls 1 for initiative.  [1d6: 1 = 1]
+    Sentinel Fight rolls 5 for initiative.  [1d6: 5 = 5]
+    Iron Sentinel doesn't act (surprised).
+    Rowan doesn't act (surprised).
+    Lira doesn't act (surprised).
+    Round 2.
+    Party rolls 1 for initiative.  [1d6: 1 = 1]
+    Sentinel Fight rolls 4 for initiative.  [1d6: 4 = 4]
+    Iron Sentinel uses Close on Rowan.
+    Iron Sentinel moves 8 cells to (1, 2).
+    Rowan uses Melee attack (Citadel Longsword) on Iron Sentinel.
+    Rowan rolls Melee attack: 19 + 1 modifiers = 20 against 14: success.  [1d20: 19 = 19]
+    Iron Sentinel loses 6 hit points (4 left).  [1d8: 4 = 4]
+    Lira uses Punch on Iron Sentinel.
+    Lira rolls Melee attack: 10 against 14: failure.  [1d20: 10 = 10]
+    Round 3.
+    Party rolls 1 for initiative.  [1d6: 1 = 1]
+    Sentinel Fight rolls 4 for initiative.  [1d6: 4 = 4]
+    Iron Sentinel uses cleaves on Lira.
+    Iron Sentinel rolls Melee attack: 8 against 8: success.  [1d20: 8 = 8]
+    Lira loses 2 hit points (13 left).  [1d6: 1 = 1]
+    Rowan uses Melee attack (Citadel Longsword) on Iron Sentinel.
+    Rowan rolls Melee attack: 3 + 1 modifiers = 4 against 14: failure.  [1d20: 3 = 3]
+    Lira uses Punch on Iron Sentinel.
+    Lira rolls Melee attack: 16 against 14: success.  [1d20: 16 = 16]
+    Iron Sentinel loses 2 hit points (2 left).  [1d2: 2 = 2]
+    Round 4.
+    Party rolls 5 for initiative.  [1d6: 5 = 5]
+    Sentinel Fight rolls 6 for initiative.  [1d6: 6 = 6]
+    Iron Sentinel uses cleaves on Lira.
+    Iron Sentinel rolls Melee attack: 17 against 8: success.  [1d20: 17 = 17]
+    Lira loses 4 hit points (9 left).  [1d6: 3 = 3]
+    Rowan uses Melee attack (Citadel Longsword) on Iron Sentinel.
+    Rowan rolls Melee attack: 12 + 1 modifiers = 13 against 14: failure.  [1d20: 12 = 12]
+    Lira uses Punch on Iron Sentinel.
+    Lira rolls Melee attack: 18 against 14: success.  [1d20: 18 = 18]
+    Iron Sentinel loses 2 hit points (0 left).  [1d2: 2 = 2]
+    Iron Sentinel is out of the fight.
+    Party wins after 4 rounds.
+  Combat with Sentinel Fight: the party wins.
+  Experience: Rowan 32, Lira 32.
+  The party finds 10 gold, Sunleaf Tonic.  [1d100: 1 = 1]
+  The Iron Sentinel collapses in a shower of sparks, clearing the inner gallery!
+  Experience: Rowan 50, Lira 50.
+  The party receives 1 × Gatekeeper Sigil.
+> forward
+  The party moves to [4, 1], facing east.
+  The party is in Citadel Wilds at [1, 2], facing east.
+> look
+  Citadel Wilds [1, 2] (citadel_arch), facing east. east: open; south: open; west: wall; north: open.
+> east
+  The party moves to [2, 2], facing east.
+> east
+  The party moves to [3, 2], facing east.
+> east
+  The party moves to [4, 2], facing east.
+> east
+  The party moves to [5, 2], facing east.
+  A weathered obelisk hums along the mountain road. Who tests its carved runes? [1] Rowan (Fighter 1)  [2] Lira (Cleric 1)
+> choose 1
+  The party chooses 1: Rowan.
+  Rowan rolls Saving throw against death, paralysis and poison (member 1): 9 + 0 + 0 = 9, needs 14: failure.  [1d20: 9 = 9]
+  Rowan loses 4 hit points (16 left).  [1d4: 4 = 4]
+  Lira loses 1 hit points (8 left).  [1d4: 1 = 1]
+> status
+  Rowan (hit points 16/20, 82 xp) | Lira (hit points 8/15, 82 xp) | gold 95 + 65 | carrying Sunleaf Tonic (3 chg), Gatekeeper Sigil
