@@ -35,12 +35,34 @@ if diags:
     sys.exit(1)
 '
 
-echo "==> Running deterministic smoke playtest (seed 42)"
-run_tales play \
-  --campaign modules/proving-cover \
-  --seed 42 \
-  --combat-control auto \
-  --script tests/proving-grounds-smoke.txt \
-  --fail-on-refusal
+check_golden() {
+  local name="$1"
+  local seed="$2"
+  local script="$3"
+  local golden="tests/golden/${name}.golden.txt"
+  local tmp
+  tmp="$(mktemp)"
+  trap 'rm -f "$tmp"' RETURN
+
+  echo "==> Running deterministic playtest: ${name} (seed ${seed})"
+  run_tales play \
+    --campaign modules/proving-cover \
+    --seed "$seed" \
+    --combat-control auto \
+    --script "$script" \
+    --fail-on-refusal > "$tmp"
+
+  if [[ "${UPDATE_GOLDEN:-0}" == "1" || ! -f "$golden" ]]; then
+    mkdir -p "$(dirname "$golden")"
+    cp "$tmp" "$golden"
+    echo "    wrote golden: $golden ($(wc -l < "$golden") lines)"
+  else
+    diff -u "$golden" "$tmp"
+    echo "    matched golden: $golden ($(wc -l < "$golden") lines)"
+  fi
+}
+
+check_golden "proving-grounds-smoke" 42 "tests/proving-grounds-smoke.txt"
+check_golden "proving-grounds-deep" 77 "tests/proving-grounds-deep.txt"
 
 echo "==> All classic-tales checks passed."

@@ -647,7 +647,7 @@
       "name": "Seraphina",
       "race": "proving-rules:human",
       "creation": "proving-rules:standard",
-      "age": 21,
+      "age": 23,
       "levels": [
         {
           "class": "proving-rules:priest",
@@ -655,11 +655,19 @@
           "features": [
             "proving-rules:align_good"
           ]
+        },
+        {
+          "class": "proving-rules:priest",
+          "gain": 7
+        },
+        {
+          "class": "proving-rules:priest",
+          "gain": 6
         }
       ],
-      "experience": 0,
+      "experience": 3000,
       "class_experience": {
-        "proving-rules:priest": 0
+        "proving-rules:priest": 3000
       },
       "attributes": {
         "str": 12,
@@ -670,10 +678,11 @@
         "luck": 12
       },
       "tracks": {
-        "hit_points": { "current": 10, "max": 10 },
-        "divine_1": { "current": 2 },
+        "hit_points": { "current": 23, "max": 23 },
+        "divine_1": { "current": 3 },
+        "divine_2": { "current": 2 },
         "arcane_1": { "current": 0 }, "arcane_2": { "current": 0 }, "arcane_3": { "current": 0 }, "arcane_4": { "current": 0 }, "arcane_5": { "current": 0 }, "arcane_6": { "current": 0 }, "arcane_7": { "current": 0 },
-        "divine_2": { "current": 0 }, "divine_3": { "current": 0 }, "divine_4": { "current": 0 }, "divine_5": { "current": 0 }, "divine_6": { "current": 0 }, "divine_7": { "current": 0 }
+        "divine_3": { "current": 0 }, "divine_4": { "current": 0 }, "divine_5": { "current": 0 }, "divine_6": { "current": 0 }, "divine_7": { "current": 0 }
       },
       "balances": { "gold": 120 },
       "equipment": [
@@ -686,7 +695,9 @@
         "proving-rules:milwa",
         "proving-rules:dios",
         "proving-rules:badios",
-        "proving-rules:kalki"
+        "proving-rules:kalki",
+        "proving-rules:calfo",
+        "proving-rules:latumofis"
       ],
       "conditions": [],
       "portrait": "wizardry-art:priest_portrait",

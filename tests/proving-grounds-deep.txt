@@ -1,0 +1,28 @@
+# Proving Grounds in a Minor Key — Deep Feature Playtest
+# Covers: Tavern Veteran Swap -> Training Reclass -> Temple -> Maze -> Calfo Trap Divination -> Disarm & Loot -> Bishop Identify -> Search
+south
+swap 4 2
+leave
+north
+east
+south
+reclass 1 thief
+leave
+north
+north
+leave
+west
+choose 1
+cast 6 dumapic
+north
+north
+north
+choose 2
+choose 4
+choose 3
+choose 3
+choose 4
+identify 5
+cast 4 milwa
+search
+status

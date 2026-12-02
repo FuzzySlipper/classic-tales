@@ -1,0 +1,484 @@
+seed 42
+  The party is in Castle Edge — Llylgamyn Quarter at [1, 1], facing north.
+  [picture wizardry-art:sanctum]
+  Torchlight flickers across the Castle courtyard. North leads down into the Proving Grounds; Boltac's Trading Post (NW), the Temple of Cant (NE), the Adventurer's Inn (SW), Gilgamesh's Tavern (S), and the Training Grounds (SE) wait off the square.
+> status
+  Alden (hit points 12/12, 0 xp) | Kenji (hit points 14/14, 0 xp) | Pip (hit points 8/8, 0 xp) | Mira (hit points 10/10, priest lv 1 2/2, 0 xp) | Orion (hit points 7/7, mage lv 1 2/2, 0 xp) | Lyra (hit points 6/6, mage lv 1 2/2, 0 xp) | gold pieces 150 + 120 + 100 + 120 + 110 + 100 | Alden carrying Potion of Dios | Kenji carrying Potion of Dios | Pip carrying Potion of Latumofis | Mira carrying Potion of Dios
+> reorder 1 2
+  Party order: Kenji, Alden, Pip, Mira, Orion, Lyra.
+> reorder 1 2
+  Party order: Alden, Kenji, Pip, Mira, Orion, Lyra.
+> south
+  The party moves to [1, 2], facing south.
+  Hearth-smoke and clinking tankards fill Gilgamesh's Tavern. Assemble your expedition, swap in reserve adventurers, or pool and divvy your coin. Party: [1] Alden (Fighter 1); [2] Kenji (Samurai 1); [3] Pip (Thief 1); [4] Mira (Priest 1); [5] Orion (Bishop 1); [6] Lyra (Mage 1). Roster: [1] Garrick (Fighter 1); [2] Seraphina (Priest 3). Commands: add <roster>, remove <member>, swap <member> <roster>, pool [member], divvy, leave.
+> pool 1
+  The party pools 700 gold pieces onto Alden.
+  Hearth-smoke and clinking tankards fill Gilgamesh's Tavern. Assemble your expedition, swap in reserve adventurers, or pool and divvy your coin. Party: [1] Alden (Fighter 1); [2] Kenji (Samurai 1); [3] Pip (Thief 1); [4] Mira (Priest 1); [5] Orion (Bishop 1); [6] Lyra (Mage 1). Roster: [1] Garrick (Fighter 1); [2] Seraphina (Priest 3). Commands: add <roster>, remove <member>, swap <member> <roster>, pool [member], divvy, leave.
+> divvy
+  The party divides 700 gold pieces evenly among the active members.
+  Hearth-smoke and clinking tankards fill Gilgamesh's Tavern. Assemble your expedition, swap in reserve adventurers, or pool and divvy your coin. Party: [1] Alden (Fighter 1); [2] Kenji (Samurai 1); [3] Pip (Thief 1); [4] Mira (Priest 1); [5] Orion (Bishop 1); [6] Lyra (Mage 1). Roster: [1] Garrick (Fighter 1); [2] Seraphina (Priest 3). Commands: add <roster>, remove <member>, swap <member> <roster>, pool [member], divvy, leave.
+> swap 6 1
+  Party roster swapped: Lyra <-> Garrick.
+  Hearth-smoke and clinking tankards fill Gilgamesh's Tavern. Assemble your expedition, swap in reserve adventurers, or pool and divvy your coin. Party: [1] Alden (Fighter 1); [2] Kenji (Samurai 1); [3] Pip (Thief 1); [4] Mira (Priest 1); [5] Orion (Bishop 1); [6] Garrick (Fighter 1). Roster: [1] Lyra (Mage 1); [2] Seraphina (Priest 3). Commands: add <roster>, remove <member>, swap <member> <roster>, pool [member], divvy, leave.
+> swap 6 1
+  Party roster swapped: Garrick <-> Lyra.
+  Hearth-smoke and clinking tankards fill Gilgamesh's Tavern. Assemble your expedition, swap in reserve adventurers, or pool and divvy your coin. Party: [1] Alden (Fighter 1); [2] Kenji (Samurai 1); [3] Pip (Thief 1); [4] Mira (Priest 1); [5] Orion (Bishop 1); [6] Lyra (Mage 1). Roster: [1] Garrick (Fighter 1); [2] Seraphina (Priest 3). Commands: add <roster>, remove <member>, swap <member> <roster>, pool [member], divvy, leave.
+> leave
+  The party leaves the tavern.
+> north
+  The party moves to [1, 1], facing north.
+> west
+  The party moves to [0, 1], facing west.
+> north
+  The party moves to [0, 0], facing north.
+  Boltac leans over a scarred counter stacked with blades, shields, and stoppered vials. "Spend smart, delve deep, and don't die in my leather." Balances: 700 gold pieces. Buy: [1] Dagger 5 gold pieces  [2] Staff 10 gold pieces  [3] Short Sword 15 gold pieces  [4] Long Sword 25 gold pieces  [5] Anointed Mace 30 gold pieces  [6] Anointed Flail 150 gold pieces  [7] Small Shield 20 gold pieces  [8] Large Shield 40 gold pieces  [9] Robes 15 gold pieces  [10] Leather Armour 50 gold pieces  [11] Chain Mail 90 gold pieces  [12] Breast Plate 200 gold pieces  [13] Plate Mail 750 gold pieces  [14] Helm 100 gold pieces  [15] Potion of Dios (6 left) 500 gold pieces  [16] Potion of Dial (3 left) 1000 gold pieces  [17] Potion of Latumofis (4 left) 300 gold pieces  [18] Long Sword +1 (1 left) 1000 gold pieces  [19] Shield +1 (1 left) 1500 gold pieces  [20] Staff of Mogref (1 left) 3000 gold pieces. Sell: [1] Potion of Dios (Alden) 250 gold pieces  [2] Long Sword (Alden) 12.5 gold pieces  [3] Chain Mail (Alden) 45 gold pieces  [4] Small Shield (Alden) 10 gold pieces  [5] Potion of Dios (Kenji) 250 gold pieces  [6] Long Sword (Kenji) 12.5 gold pieces  [7] Leather Armour (Kenji) 25 gold pieces  [8] Helm (Kenji) 50 gold pieces  [9] Potion of Latumofis (Pip) 150 gold pieces  [10] Short Sword (Pip) 7.5 gold pieces  [11] Leather Armour (Pip) 25 gold pieces  [12] Small Shield (Pip) 10 gold pieces  [13] Potion of Dios (Mira) 250 gold pieces  [14] Anointed Mace (Mira) 15 gold pieces  [15] Chain Mail (Mira) 45 gold pieces  [16] Small Shield (Mira) 10 gold pieces  [17] Staff (Orion) 5 gold pieces  [18] Robes (Orion) 7.5 gold pieces  [19] Dagger (Lyra) 2.5 gold pieces  [20] Robes (Lyra) 7.5 gold pieces. Commands: buy <n>, sell <n>, identify <n>, uncurse <n>, leave.
+> buy 15
+  The party buys Potion of Dios for 500 gold pieces.
+  Boltac leans over a scarred counter stacked with blades, shields, and stoppered vials. "Spend smart, delve deep, and don't die in my leather." Balances: 200 gold pieces. Buy: [1] Dagger 5 gold pieces  [2] Staff 10 gold pieces  [3] Short Sword 15 gold pieces  [4] Long Sword 25 gold pieces  [5] Anointed Mace 30 gold pieces  [6] Anointed Flail 150 gold pieces  [7] Small Shield 20 gold pieces  [8] Large Shield 40 gold pieces  [9] Robes 15 gold pieces  [10] Leather Armour 50 gold pieces  [11] Chain Mail 90 gold pieces  [12] Breast Plate 200 gold pieces  [13] Plate Mail 750 gold pieces  [14] Helm 100 gold pieces  [15] Potion of Dios (5 left) 500 gold pieces  [16] Potion of Dial (3 left) 1000 gold pieces  [17] Potion of Latumofis (4 left) 300 gold pieces  [18] Long Sword +1 (1 left) 1000 gold pieces  [19] Shield +1 (1 left) 1500 gold pieces  [20] Staff of Mogref (1 left) 3000 gold pieces. Sell: [1] Potion of Dios (Alden) 250 gold pieces  [2] Potion of Dios (Alden) 250 gold pieces  [3] Long Sword (Alden) 12.5 gold pieces  [4] Chain Mail (Alden) 45 gold pieces  [5] Small Shield (Alden) 10 gold pieces  [6] Potion of Dios (Kenji) 250 gold pieces  [7] Long Sword (Kenji) 12.5 gold pieces  [8] Leather Armour (Kenji) 25 gold pieces  [9] Helm (Kenji) 50 gold pieces  [10] Potion of Latumofis (Pip) 150 gold pieces  [11] Short Sword (Pip) 7.5 gold pieces  [12] Leather Armour (Pip) 25 gold pieces  [13] Small Shield (Pip) 10 gold pieces  [14] Potion of Dios (Mira) 250 gold pieces  [15] Anointed Mace (Mira) 15 gold pieces  [16] Chain Mail (Mira) 45 gold pieces  [17] Small Shield (Mira) 10 gold pieces  [18] Staff (Orion) 5 gold pieces  [19] Robes (Orion) 7.5 gold pieces  [20] Dagger (Lyra) 2.5 gold pieces  [21] Robes (Lyra) 7.5 gold pieces. Commands: buy <n>, sell <n>, identify <n>, uncurse <n>, leave.
+> leave
+  The party leaves the shop.
+> east
+  The party moves to [1, 0], facing east.
+  Broad stone steps spiral down into the chill dark of Maze Floor 1. [1] Descend to Maze Floor 1  [2] Stay in the Castle
+> choose 1
+  The party chooses 1: Descend to Maze Floor 1.
+  has_visited_maze is now true.
+  The party is in Proving Grounds — Floor 1 at [0, 19], facing north.
+> cast 6 dumapic
+  Lyra casts Dumapic (Clarity) (1 mage lv 1, 1 left).
+  Arcane lines snap into focus, revealing your exact bearings in the maze.
+  Proving Grounds — Floor 1 [0, 19] (f1_entry), facing north. north: open; east: open; south: wall; west: wall.
+> north
+  The party moves to [0, 18], facing north.
+> north
+  The party moves to [0, 17], facing north.
+> north
+  The party moves to [0, 16], facing north.
+    Round 1.
+    Alden rolls 8 for initiative.  [1d10: 8 = 8]
+    Kenji rolls 1 for initiative.  [1d10: 1 = 1]
+    Pip rolls 4 for initiative.  [1d10: 1 = 1]
+    Mira rolls 4 for initiative.  [1d10: 4 = 4]
+    Orion rolls 6 for initiative.  [1d10: 6 = 6]
+    Lyra rolls 9 for initiative.  [1d10: 9 = 9]
+    Slime 1 rolls 1 for initiative.  [1d10: 2 = 2]
+    Slime 2 rolls 3 for initiative.  [1d10: 4 = 4]
+    Small Humanoid 1 rolls 5 for initiative.  [1d10: 5 = 5]
+    Small Humanoid 2 rolls 8 for initiative.  [1d10: 8 = 8]
+    Lyra uses Katino (Bad Air) on Small Humanoid 1, Small Humanoid 2.
+    Lyra spends 1 mage lv 1 (0 left).
+    Small Humanoid 1 rolls Status Save: 3 + 1 = 4 against 13: failure.  [1d20: 3 = 3]
+    Small Humanoid 1 is Asleep for 4 rounds.
+    Small Humanoid 2 rolls Status Save: 20 + 1 = 21 against 13: success.  [1d20: 20 = 20]
+    Alden uses Fight (Long Sword) on Small Humanoid 1.
+    Alden rolls Attack Roll (Descending AC): 2 + 16 = 18 against 20: failure.  [1d20: 2 = 2]
+    Small Humanoid 2 uses rusty blade on Pip.
+    Small Humanoid 2 rolls Attack Roll (Descending AC): 19 + 7 = 26 against 20: success.  [1d20: 19 = 19]
+    Pip loses 2 hit points (physical, 6 left).  [1d4: 2 = 2]
+    Orion uses Katino (Bad Air) on Slime 1, Slime 2.
+    Orion spends 1 mage lv 1 (1 left).
+    Slime 1 rolls Status Save: 14 + 1 = 15 against 13: success.  [1d20: 14 = 14]
+    Slime 2 rolls Status Save: 9 + 1 = 10 against 13: failure.  [1d20: 9 = 9]
+    Slime 2 is Asleep for 4 rounds.
+    Small Humanoid 1 doesn't act (asleep).
+    Small Humanoid 1 rolls Wake from Sleep: 17 + 1 = 18 against 14: success.  [1d20: 17 = 17]
+    Small Humanoid 1 is no longer Asleep.
+    Pip uses Fight (Short Sword) on Small Humanoid 1.
+    Pip rolls Attack Roll (Descending AC): 10 + 11 = 21 against 20: success.  [1d20: 10 = 10]
+    Small Humanoid 1 loses 2 hit points (physical, 0 left).  [1d6: 3 = 3]
+    Small Humanoid 1 is out of the fight.
+    Mira uses Badios (Harm) on Slime 2.
+    Mira spends 1 priest lv 1 (1 left).
+    Slime 2 rolls Spell Resistance Save: 1 + 1 = 2 against 14: failure.  [1d20: 1 = 1]
+    Slime 2 loses 3 hit points (sacred, 0 left).  [1d8: 8 = 8]
+    Slime 2 is out of the fight.
+    Kenji uses Fight (Long Sword) on Slime 1.
+    Kenji rolls Attack Roll (Descending AC): 19 + 14 = 33 against 20: success.  [1d20: 19 = 19]
+    Slime 1 loses 2 hit points (physical, 2 left).  [1d8: 1 = 1]
+    Slime 1 uses ooze slap on Pip.
+    Slime 1 rolls Attack Roll (Descending AC): 11 + 6 = 17 against 20: failure.  [1d20: 11 = 11]
+    Round 2.
+    Alden rolls 7 for initiative.  [1d10: 7 = 7]
+    Kenji rolls 7 for initiative.  [1d10: 7 = 7]
+    Pip rolls 5 for initiative.  [1d10: 2 = 2]
+    Mira rolls 2 for initiative.  [1d10: 2 = 2]
+    Orion rolls 7 for initiative.  [1d10: 7 = 7]
+    Lyra rolls 10 for initiative.  [1d10: 10 = 10]
+    Slime 1 rolls 8 for initiative.  [1d10: 9 = 9]
+    Small Humanoid 2 rolls 7 for initiative.  [1d10: 7 = 7]
+    Lyra uses Parry on Lyra.
+    Lyra is Parrying for 1 round.
+    Slime 1 uses ooze slap on Pip.
+    Slime 1 rolls Attack Roll (Descending AC): 4 + 6 = 10 against 20: failure.  [1d20: 4 = 4]
+    Alden uses Fight (Long Sword) on Slime 1.
+    Alden rolls Attack Roll (Descending AC): 11 + 14 = 25 against 20: success.  [1d20: 11 = 11]
+    Slime 1 loses 2 hit points (physical, 0 left).  [1d8: 7 = 7]
+    Slime 1 is out of the fight.
+    Kenji uses Fight (Long Sword) on Small Humanoid 2.
+    Kenji rolls Attack Roll (Descending AC): 14 + 12 = 26 against 20: success.  [1d20: 14 = 14]
+    Small Humanoid 2 loses 4 hit points (physical, 0 left).  [1d8: 7 = 7]
+    Small Humanoid 2 is out of the fight.
+    Party wins after 2 rounds.
+  Combat with Entryway Skirmishers: the party wins.
+  Experience: Alden 96, Kenji 96, Pip 96, Mira 96, Orion 96, Lyra 96.
+  chest_trap is now 3.
+  chest_read is now -1.
+  Among the fallen foes sits an ironbound treasure chest. [1] Inspect for traps  [2] Cast Calfo (Priest rank 2)  [3] Disarm trap  [4] Open the chest  [5] Leave it untouched
+> choose 1
+  The party chooses 1: Inspect for traps.
+  Who inspects the chest? [1] Alden (Fighter 1)  [2] Kenji (Samurai 1)  [3] Pip (Thief 1)  [4] Mira (Priest 1)  [5] Orion (Bishop 1)  [6] Lyra (Mage 1)
+> choose 3
+  The party chooses 3: Pip.
+  Pip rolls Inspect Chest Trap (member 3): 17 + 15 + 0 = 32, needs 13: success.  [1d20: 17 = 17]
+  chest_read is now 3.
+  You suspect an Exploding Box rigged to the hinges.
+  Among the fallen foes sits an ironbound treasure chest. [1] Inspect for traps  [2] Cast Calfo (Priest rank 2)  [3] Disarm trap  [4] Open the chest  [5] Leave it untouched
+> choose 3
+  The party chooses 3: Disarm trap.
+  Who attempts to disarm the trap? [1] Alden (Fighter 1)  [2] Kenji (Samurai 1)  [3] Pip (Thief 1)  [4] Mira (Priest 1)  [5] Orion (Bishop 1)  [6] Lyra (Mage 1)
+> choose 3
+  The party chooses 3: Pip.
+  Pip rolls Disarm Chest Trap (member 3): 11 + 15 + 0 = 26, needs 15: success.  [1d20: 11 = 11]
+  A clean metallic click—the trap is disarmed!
+  chest_trap is now 0.
+  chest_read is now 0.
+  Among the fallen foes sits an ironbound treasure chest. [1] Inspect for traps  [2] Cast Calfo (Priest rank 2)  [3] Disarm trap  [4] Open the chest  [5] Leave it untouched
+> choose 4
+  The party chooses 4: Open the chest.
+  You lift the iron lid and gather the spoils inside.
+  The party finds 163 gold pieces, ?Shield, ?Potion, ?Potion.  [3d20: 3+12+13 = 28; 1d10: 7 = 7; 3d20: 9+16+14 = 39; 1d10: 1 = 1; 1d10: 8 = 8; 3d20: 16+2+3 = 21; 1d10: 4 = 4; 1d10: 7 = 7]
+> cast 4 milwa
+  Mira casts Milwa (Light) on the party (1 priest lv 1, 0 left).
+  A soft silver lantern-glow blooms around the party, piercing maze darkness.
+  Alden is Arcane Light.
+  Kenji is Arcane Light.
+  Pip is Arcane Light.
+  Mira is Arcane Light.
+  Orion is Arcane Light.
+  Lyra is Arcane Light.
+> north
+  The party moves to [0, 15], facing north.
+> north
+  The party moves to [0, 14], facing north.
+> north
+  The party moves to [0, 13], facing north.
+> north
+  The party moves to [0, 12], facing north.
+> north
+  The party moves to [0, 11], facing north.
+> east
+  The party moves to [1, 11], facing east.
+> east
+  The party moves to [2, 11], facing east.
+> east
+  The party moves to [3, 11], facing east.
+> east
+  The party moves to [4, 11], facing east.
+> east
+  The party moves to [5, 11], facing east.
+    Party is surprised for 1 round.  [1d20: 1 = 1]
+    Round 1.
+    Alden rolls 2 for initiative.  [1d10: 2 = 2]
+    Kenji rolls 6 for initiative.  [1d10: 6 = 6]
+    Pip rolls 4 for initiative.  [1d10: 1 = 1]
+    Mira rolls 10 for initiative.  [1d10: 10 = 10]
+    Orion rolls 8 for initiative.  [1d10: 8 = 8]
+    Lyra rolls 3 for initiative.  [1d10: 3 = 3]
+    Small Humanoid 1 rolls 7 for initiative.  [1d10: 6 = 6]
+    Small Humanoid 2 rolls 8 for initiative.  [1d10: 7 = 7]
+    Skeleton rolls 6 for initiative.  [1d10: 6 = 6]
+    Mira doesn't act (surprised).
+    Orion doesn't act (surprised).
+    Small Humanoid 2 uses jagged spear on Pip.
+    jagged spear 1 of 2 goes to Pip.
+    Small Humanoid 2 rolls Attack Roll (Descending AC): 16 + 9 = 25 against 20: success.  [1d20: 16 = 16]
+    Pip loses 3 hit points (physical, 3 left).  [1d2: 2 = 2]
+    jagged spear 2 of 2 goes to Pip.
+    Small Humanoid 2 rolls Attack Roll (Descending AC): 4 + 9 = 13 against 20: failure.  [1d20: 4 = 4]
+    Small Humanoid 1 uses jagged spear on Pip.
+    jagged spear 1 of 2 goes to Pip.
+    Small Humanoid 1 rolls Attack Roll (Descending AC): 2 + 9 = 11 against 20: failure.  [1d20: 2 = 2]
+    jagged spear 2 of 2 goes to Pip.
+    Small Humanoid 1 rolls Attack Roll (Descending AC): 16 + 9 = 25 against 20: success.  [1d20: 16 = 16]
+    Pip loses 3 hit points (physical, 0 left).  [1d2: 2 = 2]
+    Pip is out of the fight.
+    Kenji doesn't act (surprised).
+    Skeleton uses bone claw on Alden.
+    Skeleton rolls Attack Roll (Descending AC): 15 + 8 = 23 against 20: success.  [1d20: 15 = 15]
+    Alden loses 4 hit points (physical, 8 left).  [1d4: 3 = 3]
+    Lyra doesn't act (surprised).
+    Alden doesn't act (surprised).
+    Round 2.
+    Alden rolls 9 for initiative.  [1d10: 9 = 9]
+    Kenji rolls 9 for initiative.  [1d10: 9 = 9]
+    Mira rolls 5 for initiative.  [1d10: 5 = 5]
+    Orion rolls 2 for initiative.  [1d10: 2 = 2]
+    Lyra rolls 7 for initiative.  [1d10: 7 = 7]
+    Small Humanoid 1 rolls 5 for initiative.  [1d10: 4 = 4]
+    Small Humanoid 2 rolls 10 for initiative.  [1d10: 9 = 9]
+    Skeleton rolls 10 for initiative.  [1d10: 10 = 10]
+    Small Humanoid 2 uses jagged spear on Alden.
+    jagged spear 1 of 2 goes to Alden.
+    Small Humanoid 2 rolls Attack Roll (Descending AC): 2 + 8 = 10 against 20: failure.  [1d20: 2 = 2]
+    jagged spear 2 of 2 goes to Alden.
+    Small Humanoid 2 rolls Attack Roll (Descending AC): 3 + 8 = 11 against 20: failure.  [1d20: 3 = 3]
+    Skeleton uses bone claw on Alden.
+    Skeleton rolls Attack Roll (Descending AC): 1 + 8 = 9 against 20: failure.  [1d20: 1 = 1]
+    Alden uses Fight (Long Sword) on Small Humanoid 1.
+    Alden rolls Attack Roll (Descending AC): 9 + 10 = 19 against 20: failure.  [1d20: 9 = 9]
+    Kenji uses Fight (Long Sword) on Small Humanoid 1.
+    Kenji rolls Attack Roll (Descending AC): 18 + 10 = 28 against 20: success.  [1d20: 18 = 18]
+    Small Humanoid 1 loses 2 hit points (physical, 2 left).  [1d8: 1 = 1]
+    Lyra uses Parry on Lyra.
+    Lyra is Parrying for 1 round.
+    Mira uses Potion of Dios on Alden.
+    Alden regains 2 hit points (10).  [1d8: 2 = 2]
+    Small Humanoid 1 uses Call Reinforcements on Small Humanoid 1.
+    Small Humanoid 1 calls for help, but none answer.  [1d10000: 6635 = 6635]
+    Orion uses Katino (Bad Air) on Small Humanoid 1, Small Humanoid 2.
+    Orion spends 1 mage lv 1 (0 left).
+    Small Humanoid 1 rolls Status Save: 7 + 1 = 8 against 13: failure.  [1d20: 7 = 7]
+    Small Humanoid 1 is Asleep for 4 rounds.
+    Small Humanoid 2 rolls Status Save: 4 + 1 = 5 against 13: failure.  [1d20: 4 = 4]
+    Small Humanoid 2 is Asleep for 4 rounds.
+    Round 3.
+    Alden rolls 4 for initiative.  [1d10: 4 = 4]
+    Kenji rolls 5 for initiative.  [1d10: 5 = 5]
+    Mira rolls 6 for initiative.  [1d10: 6 = 6]
+    Orion rolls 2 for initiative.  [1d10: 2 = 2]
+    Lyra rolls 6 for initiative.  [1d10: 6 = 6]
+    Small Humanoid 1 rolls 8 for initiative.  [1d10: 7 = 7]
+    Small Humanoid 2 rolls 6 for initiative.  [1d10: 5 = 5]
+    Skeleton rolls 8 for initiative.  [1d10: 8 = 8]
+    Small Humanoid 1 doesn't act (asleep).
+    Small Humanoid 1 rolls Wake from Sleep: 20 + 1 = 21 against 14: success.  [1d20: 20 = 20]
+    Small Humanoid 1 is no longer Asleep.
+    Skeleton uses bone claw on Alden.
+    Skeleton rolls Attack Roll (Descending AC): 11 + 8 = 19 against 20: failure.  [1d20: 11 = 11]
+    Mira uses Parry on Mira.
+    Mira is Parrying for 1 round.
+    Lyra is no longer Parrying.
+    Lyra uses Parry on Lyra.
+    Lyra is Parrying for 1 round.
+    Small Humanoid 2 doesn't act (asleep).
+    Small Humanoid 2 rolls Wake from Sleep: 12 + 1 = 13 against 14: failure.  [1d20: 12 = 12]
+    Kenji uses Fight (Long Sword) on Small Humanoid 1.
+    Kenji rolls Attack Roll (Descending AC): 14 + 10 = 24 against 20: success.  [1d20: 14 = 14]
+    Small Humanoid 1 loses 2 hit points (physical, 0 left).  [1d8: 6 = 6]
+    Small Humanoid 1 is out of the fight.
+    Alden uses Fight (Long Sword) on Skeleton.
+    Alden rolls Attack Roll (Descending AC): 10 + 12 = 22 against 20: success.  [1d20: 10 = 10]
+    Skeleton loses 4 hit points (physical, 2 left).  [1d8: 3 = 3]
+    Orion uses Parry on Orion.
+    Orion is Parrying for 1 round.
+    Round 4.
+    Alden rolls 4 for initiative.  [1d10: 4 = 4]
+    Kenji rolls 5 for initiative.  [1d10: 5 = 5]
+    Mira rolls 7 for initiative.  [1d10: 7 = 7]
+    Orion rolls 1 for initiative.  [1d10: 1 = 1]
+    Lyra rolls 8 for initiative.  [1d10: 8 = 8]
+    Small Humanoid 2 rolls 11 for initiative.  [1d10: 10 = 10]
+    Skeleton rolls 7 for initiative.  [1d10: 7 = 7]
+    Small Humanoid 2 doesn't act (asleep).
+    Small Humanoid 2 rolls Wake from Sleep: 5 + 1 = 6 against 14: failure.  [1d20: 5 = 5]
+    Lyra is no longer Parrying.
+    Lyra uses Parry on Lyra.
+    Lyra is Parrying for 1 round.
+    Mira is no longer Parrying.
+    Mira uses Parry on Mira.
+    Mira is Parrying for 1 round.
+    Skeleton uses bone claw on Alden.
+    Skeleton rolls Attack Roll (Descending AC): 13 + 8 = 21 against 20: success.  [1d20: 13 = 13]
+    Alden loses 4 hit points (physical, 6 left).  [1d4: 3 = 3]
+    Kenji uses Fight (Long Sword) on Skeleton.
+    Kenji rolls Attack Roll (Descending AC): 16 + 12 = 28 against 20: success.  [1d20: 16 = 16]
+    Skeleton loses 2 hit points (physical, 0 left).  [1d8: 2 = 2]
+    Skeleton is out of the fight.
+    Alden uses Fight (Long Sword) on Small Humanoid 2.
+    Alden rolls Attack Roll (Descending AC): 2 + 14 = 16 against 20: failure.  [1d20: 2 = 2]
+    Orion is no longer Parrying.
+    Orion uses Parry on Orion.
+    Orion is Parrying for 1 round.
+    Round 5.
+    Alden rolls 6 for initiative.  [1d10: 6 = 6]
+    Kenji rolls 1 for initiative.  [1d10: 1 = 1]
+    Mira rolls 1 for initiative.  [1d10: 1 = 1]
+    Orion rolls 3 for initiative.  [1d10: 3 = 3]
+    Lyra rolls 1 for initiative.  [1d10: 1 = 1]
+    Small Humanoid 2 rolls 10 for initiative.  [1d10: 9 = 9]
+    Small Humanoid 2 doesn't act (asleep).
+    Small Humanoid 2 rolls Wake from Sleep: 12 + 1 = 13 against 14: failure.  [1d20: 12 = 12]
+    Alden uses Fight (Long Sword) on Small Humanoid 2.
+    Alden rolls Attack Roll (Descending AC): 6 + 14 = 20 against 20: success.  [1d20: 6 = 6]
+    Small Humanoid 2 loses 3 hit points (physical, 4 left).  [1d8: 2 = 2]
+    Orion is no longer Parrying.
+    Orion uses Parry on Orion.
+    Orion is Parrying for 1 round.
+    Kenji uses Fight (Long Sword) on Small Humanoid 2.
+    Kenji rolls Attack Roll (Descending AC): 19 + 14 = 33 against 20: success.  [1d20: 19 = 19]
+    Small Humanoid 2 loses 2 hit points (physical, 2 left).  [1d8: 1 = 1]
+    Mira is no longer Parrying.
+    Mira uses Parry on Mira.
+    Mira is Parrying for 1 round.
+    Lyra is no longer Parrying.
+    Lyra uses Parry on Lyra.
+    Lyra is Parrying for 1 round.
+    Round 6.
+    Alden rolls 10 for initiative.  [1d10: 10 = 10]
+    Kenji rolls 10 for initiative.  [1d10: 10 = 10]
+    Mira rolls 10 for initiative.  [1d10: 10 = 10]
+    Orion rolls 9 for initiative.  [1d10: 9 = 9]
+    Lyra rolls 5 for initiative.  [1d10: 5 = 5]
+    Small Humanoid 2 rolls 2 for initiative.  [1d10: 1 = 1]
+    Alden uses Fight (Long Sword) on Small Humanoid 2.
+    Alden rolls Attack Roll (Descending AC): 4 + 14 = 18 against 20: failure.  [1d20: 4 = 4]
+    Kenji uses Fight (Long Sword) on Small Humanoid 2.
+    Kenji rolls Attack Roll (Descending AC): 6 + 14 = 20 against 20: success.  [1d20: 6 = 6]
+    Small Humanoid 2 loses 2 hit points (physical, 0 left).  [1d8: 2 = 2]
+    Small Humanoid 2 is out of the fight.
+    Party wins after 6 rounds.
+  Combat with Kobold Watch: the party wins.
+  Experience: Alden 212, Kenji 212, Mira 212, Orion 212, Lyra 212.
+  chest_trap is now 3.
+  chest_read is now -1.
+  Among the fallen foes sits an ironbound treasure chest. [1] Inspect for traps  [2] Cast Calfo (Priest rank 2)  [3] Disarm trap  [4] Open the chest  [5] Leave it untouched
+> choose 5
+  The party chooses 5: Leave it untouched.
+  You step back and leave the ironbound chest behind.
+> east
+  The party moves to [6, 11], facing east.
+> east
+  The party moves to [7, 11], facing east.
+> east
+  The party moves to [8, 11], facing east.
+> east
+  The party moves to [9, 11], facing east.
+> north
+  The party moves to [9, 10], facing north.
+> north
+  The party moves to [9, 9], facing north.
+> west
+  The party moves to [8, 9], facing west.
+> west
+  The party moves to [7, 9], facing west.
+> west
+  The party moves to [6, 9], facing west.
+> west
+  The party moves to [5, 9], facing west.
+> west
+  The party moves to [4, 9], facing west.
+> west
+  The party moves to [3, 9], facing west.
+> west
+  The party moves to [2, 9], facing west.
+> west
+  The party moves to [1, 9], facing west.
+> west
+  The party moves to [0, 9], facing west.
+  Narrow steps descend deeper into Maze Floor 2. [1] Descend to Floor 2  [2] Stay on Floor 1
+> choose 1
+  The party chooses 1: Descend to Floor 2.
+  The party is in Proving Grounds — Floor 2 at [12, 12], facing west.
+> look
+  Proving Grounds — Floor 2 [12, 12] (f2_center), facing west. west: open; north: open; east: wall; south: wall.
+> west
+  The party moves to [11, 12], facing west.
+> east
+  The party moves to [12, 12], facing east.
+  Steps wind back up toward Maze Floor 1. [1] Climb up to Floor 1  [2] Remain on Floor 2
+> choose 1
+  The party chooses 1: Climb up to Floor 1.
+  The party is in Proving Grounds — Floor 1 at [0, 9], facing east.
+> east
+  The party moves to [1, 9], facing east.
+> east
+  The party moves to [2, 9], facing east.
+> east
+  The party moves to [3, 9], facing east.
+  Alden is no longer Arcane Light.
+  Kenji is no longer Arcane Light.
+  Pip is no longer Arcane Light.
+  Mira is no longer Arcane Light.
+  Orion is no longer Arcane Light.
+  Lyra is no longer Arcane Light.
+> east
+  The party moves to [4, 9], facing east.
+> east
+  The party moves to [5, 9], facing east.
+> east
+  The party moves to [6, 9], facing east.
+> east
+  The party moves to [7, 9], facing east.
+> east
+  The party moves to [8, 9], facing east.
+> east
+  The party moves to [9, 9], facing east.
+> south
+  The party moves to [9, 10], facing south.
+> south
+  The party moves to [9, 11], facing south.
+> west
+  The party moves to [8, 11], facing west.
+> west
+  The party moves to [7, 11], facing west.
+> west
+  The party moves to [6, 11], facing west.
+> west
+  The party moves to [5, 11], facing west.
+> west
+  The party moves to [4, 11], facing west.
+> west
+  The party moves to [3, 11], facing west.
+> west
+  The party moves to [2, 11], facing west.
+> west
+  The party moves to [1, 11], facing west.
+> west
+  The party moves to [0, 11], facing west.
+> south
+  The party moves to [0, 12], facing south.
+> south
+  The party moves to [0, 13], facing south.
+> south
+  The party moves to [0, 14], facing south.
+> south
+  The party moves to [0, 15], facing south.
+> south
+  The party moves to [0, 16], facing south.
+> south
+  The party moves to [0, 17], facing south.
+> south
+  The party moves to [0, 18], facing south.
+> south
+  The party moves to [0, 19], facing south.
+  A worn ladder rises toward daylight and the Castle courtyard. [1] Climb up to the Castle  [2] Remain on Floor 1
+> choose 1
+  The party chooses 1: Climb up to the Castle.
+  The party is in Castle Edge — Llylgamyn Quarter at [1, 1], facing south.
+> west
+  The party moves to [0, 1], facing west.
+> south
+  The party moves to [0, 2], facing south.
+  Innkeeper: Welcome to the Adventurer's Inn. The Stables are free if you only need to meditate on spells, or take the Royal Suite to recover every bruise. [1] Sleep in the Stables (restore spell slots)  [2] Take the Royal Suite (restore HP and spell slots)  [3] Leave the Inn
+> choose 2
+  The party chooses 2: Take the Royal Suite (restore HP and spell slots).
+  Warm baths, hot stew, and feather beds mend every ache and refill every spellbook.
+  Rest period 1/1 (days); campaign time: 1 days.
+  Alden recovers 6 hit points.
+  Kenji recovers 0 hit points.
+  Pip recovers 8 hit points.
+  Mira recovers 0 hit points.
+  Orion recovers 0 hit points.
+  Lyra recovers 0 hit points.
+> north
+  The party moves to [0, 1], facing north.
+> north
+  The party moves to [0, 0], facing north.
+  Boltac leans over a scarred counter stacked with blades, shields, and stoppered vials. "Spend smart, delve deep, and don't die in my leather." Balances: 363 gold pieces. Buy: [1] Dagger 5 gold pieces  [2] Staff 10 gold pieces  [3] Short Sword 15 gold pieces  [4] Long Sword 25 gold pieces  [5] Anointed Mace 30 gold pieces  [6] Anointed Flail 150 gold pieces  [7] Small Shield 20 gold pieces  [8] Large Shield 40 gold pieces  [9] Robes 15 gold pieces  [10] Leather Armour 50 gold pieces  [11] Chain Mail 90 gold pieces  [12] Breast Plate 200 gold pieces  [13] Plate Mail 750 gold pieces  [14] Helm 100 gold pieces  [15] Potion of Dios (5 left) 500 gold pieces  [16] Potion of Dial (3 left) 1000 gold pieces  [17] Potion of Latumofis (4 left) 300 gold pieces  [18] Long Sword +1 (1 left) 1000 gold pieces  [19] Shield +1 (1 left) 1500 gold pieces  [20] Staff of Mogref (1 left) 3000 gold pieces. Sell: [1] Potion of Dios (Alden) 250 gold pieces  [2] Potion of Dios (Alden) 250 gold pieces  [3] ?Shield (Alden) 750 gold pieces  [4] ?Potion (Alden) 500 gold pieces  [5] ?Potion (Alden) 150 gold pieces  [6] Long Sword (Alden) 12.5 gold pieces  [7] Chain Mail (Alden) 45 gold pieces  [8] Small Shield (Alden) 10 gold pieces  [9] Potion of Dios (Kenji) 250 gold pieces  [10] Long Sword (Kenji) 12.5 gold pieces  [11] Leather Armour (Kenji) 25 gold pieces  [12] Helm (Kenji) 50 gold pieces  [13] Potion of Latumofis (Pip) 150 gold pieces  [14] Short Sword (Pip) 7.5 gold pieces  [15] Leather Armour (Pip) 25 gold pieces  [16] Small Shield (Pip) 10 gold pieces  [17] Anointed Mace (Mira) 15 gold pieces  [18] Chain Mail (Mira) 45 gold pieces  [19] Small Shield (Mira) 10 gold pieces  [20] Staff (Orion) 5 gold pieces  [21] Robes (Orion) 7.5 gold pieces  [22] Dagger (Lyra) 2.5 gold pieces  [23] Robes (Lyra) 7.5 gold pieces. Commands: buy <n>, sell <n>, identify <n>, uncurse <n>, leave.
+> identify 5
+  The shop identifies ?Potion as Potion of Latumofis.
+  Boltac leans over a scarred counter stacked with blades, shields, and stoppered vials. "Spend smart, delve deep, and don't die in my leather." Balances: 213 gold pieces. Buy: [1] Dagger 5 gold pieces  [2] Staff 10 gold pieces  [3] Short Sword 15 gold pieces  [4] Long Sword 25 gold pieces  [5] Anointed Mace 30 gold pieces  [6] Anointed Flail 150 gold pieces  [7] Small Shield 20 gold pieces  [8] Large Shield 40 gold pieces  [9] Robes 15 gold pieces  [10] Leather Armour 50 gold pieces  [11] Chain Mail 90 gold pieces  [12] Breast Plate 200 gold pieces  [13] Plate Mail 750 gold pieces  [14] Helm 100 gold pieces  [15] Potion of Dios (5 left) 500 gold pieces  [16] Potion of Dial (3 left) 1000 gold pieces  [17] Potion of Latumofis (4 left) 300 gold pieces  [18] Long Sword +1 (1 left) 1000 gold pieces  [19] Shield +1 (1 left) 1500 gold pieces  [20] Staff of Mogref (1 left) 3000 gold pieces. Sell: [1] Potion of Dios (Alden) 250 gold pieces  [2] Potion of Dios (Alden) 250 gold pieces  [3] ?Shield (Alden) 750 gold pieces  [4] ?Potion (Alden) 500 gold pieces  [5] Potion of Latumofis (Alden) 150 gold pieces  [6] Long Sword (Alden) 12.5 gold pieces  [7] Chain Mail (Alden) 45 gold pieces  [8] Small Shield (Alden) 10 gold pieces  [9] Potion of Dios (Kenji) 250 gold pieces  [10] Long Sword (Kenji) 12.5 gold pieces  [11] Leather Armour (Kenji) 25 gold pieces  [12] Helm (Kenji) 50 gold pieces  [13] Potion of Latumofis (Pip) 150 gold pieces  [14] Short Sword (Pip) 7.5 gold pieces  [15] Leather Armour (Pip) 25 gold pieces  [16] Small Shield (Pip) 10 gold pieces  [17] Anointed Mace (Mira) 15 gold pieces  [18] Chain Mail (Mira) 45 gold pieces  [19] Small Shield (Mira) 10 gold pieces  [20] Staff (Orion) 5 gold pieces  [21] Robes (Orion) 7.5 gold pieces  [22] Dagger (Lyra) 2.5 gold pieces  [23] Robes (Lyra) 7.5 gold pieces. Commands: buy <n>, sell <n>, identify <n>, uncurse <n>, leave.
+> leave
+  The party leaves the shop.
+> status
+  Alden (hit points 12/12, 308 xp) | Kenji (hit points 14/14, 308 xp) | Pip (hit points 8/8, 96 xp) | Mira (hit points 10/10, priest lv 1 2/2, 308 xp) | Orion (hit points 7/7, mage lv 1 2/2, 308 xp) | Lyra (hit points 6/6, mage lv 1 2/2, 308 xp) | gold pieces 0 + 0 + 0 + 0 + 70 + 143 | Alden carrying Potion of Dios, Potion of Dios, ?Shield, ?Potion, Potion of Latumofis | Kenji carrying Potion of Dios | Pip carrying Potion of Latumofis
