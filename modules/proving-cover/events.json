@@ -3,7 +3,7 @@
     "type": "event",
     "id": "castle_intro",
     "kind": "text",
-    "text": "Torchlight flickers across the Castle courtyard. North leads down into the Proving Grounds; Boltac's Trading Post (NW), the Temple of Cant (NE), the Adventurer's Inn (SW), and the Training Grounds (SE) wait off the square.",
+    "text": "Torchlight flickers across the Castle courtyard. North leads down into the Proving Grounds; Boltac's Trading Post (NW), the Temple of Cant (NE), the Adventurer's Inn (SW), Gilgamesh's Tavern (S), and the Training Grounds (SE) wait off the square.",
     "picture": "wizardry-art:sanctum"
   },
 
@@ -74,13 +74,71 @@
         ]
       },
       {
-        "label": "Restore from Stone or Death",
+        "label": "Restore from Stone",
+        "cost": "200 * self.level",
+        "currency": "proving-rules:gold",
+        "operations": [
+          { "op": "remove_condition", "condition": "proving-rules:stoned" }
+        ]
+      },
+      {
+        "label": "Resurrect Dead (Risk of Ashes)",
         "cost": "250 * self.level",
         "currency": "proving-rules:gold",
         "operations": [
-          { "op": "remove_condition", "condition": "proving-rules:stoned" },
-          { "op": "remove_condition", "condition": "proving-rules:dead" },
-          { "op": "heal", "track": "proving-rules:hit_points", "amount": "self.max_hit_points" }
+          {
+            "op": "if",
+            "when": "self.condition.dead",
+            "then": [
+              {
+                "op": "check",
+                "check": "proving-rules:resurrect_check",
+                "by": "self",
+                "outcomes": {
+                  "success": [
+                    { "op": "remove_condition", "condition": "proving-rules:dead" },
+                    { "op": "heal", "track": "proving-rules:hit_points", "amount": "1" },
+                    { "op": "alter_stat", "stat": "vitality", "amount": "-1", "to": "self" }
+                  ],
+                  "failure": [
+                    { "op": "remove_condition", "condition": "proving-rules:dead" },
+                    { "op": "apply_condition", "condition": "proving-rules:ashes", "to": "self" },
+                    { "op": "alter_stat", "stat": "vitality", "amount": "-1", "to": "self" }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Restore from Ashes (Risk of Lost)",
+        "cost": "500 * self.level",
+        "currency": "proving-rules:gold",
+        "operations": [
+          {
+            "op": "if",
+            "when": "self.condition.ashes",
+            "then": [
+              {
+                "op": "check",
+                "check": "proving-rules:resurrect_check",
+                "by": "self",
+                "outcomes": {
+                  "success": [
+                    { "op": "remove_condition", "condition": "proving-rules:ashes" },
+                    { "op": "heal", "track": "proving-rules:hit_points", "amount": "self.max_hit_points" },
+                    { "op": "alter_stat", "stat": "vitality", "amount": "-1", "to": "self" }
+                  ],
+                  "failure": [
+                    { "op": "remove_condition", "condition": "proving-rules:ashes" },
+                    { "op": "apply_condition", "condition": "proving-rules:lost", "to": "self" },
+                    { "op": "alter_stat", "stat": "vitality", "amount": "-1", "to": "self" }
+                  ]
+                }
+              }
+            ]
+          }
         ]
       },
       {
@@ -92,6 +150,14 @@
         ]
       }
     ]
+  },
+
+  {
+    "type": "event",
+    "id": "gilgamesh_tavern",
+    "kind": "tavern",
+    "text": "Hearth-smoke and clinking tankards fill Gilgamesh's Tavern. Assemble your expedition, swap in reserve adventurers, or pool and divvy your coin.",
+    "currency": "proving-rules:gold"
   },
 
   {
@@ -144,7 +210,7 @@
     "type": "event",
     "id": "training_grounds",
     "kind": "training",
-    "text": "Drillmasters chalk diagrams on the slate floor. Any adventurer who has earned enough experience may advance a level here."
+    "text": "Drillmasters chalk diagrams on the slate floor. Advance earned levels (train <member>) or change into any qualifying class at level 1 (reclass <member> <class>)."
   },
 
   {

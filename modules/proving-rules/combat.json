@@ -12,7 +12,7 @@
     "round_seconds": 10,
     "budget": [ { "id": "action", "per_turn": 1 } ],
     "track": "hit_points",
-    "defeated": "self.hit_points <= 0 or self.condition.stoned or self.condition.dead",
+    "defeated": "self.hit_points <= 0 or self.condition.stoned or self.condition.dead or self.condition.ashes or self.condition.lost",
     "presentation": "first_person",
     "front_row_size": 3
   },
@@ -109,6 +109,14 @@
     "bonus": "self.iq + self.level * 5",
     "target": "35",
     "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "resurrect_check",
+    "name": "Resurrection Check",
+    "roll": "1d100",
+    "target": "self.vitality * 4 + 20",
+    "succeeds": "at-most"
   },
 
   {
@@ -227,6 +235,20 @@
     "type": "condition",
     "id": "dead",
     "name": "Dead",
+    "modifiers": [],
+    "prevents_actions": true
+  },
+  {
+    "type": "condition",
+    "id": "ashes",
+    "name": "Ashes",
+    "modifiers": [],
+    "prevents_actions": true
+  },
+  {
+    "type": "condition",
+    "id": "lost",
+    "name": "Lost",
     "modifiers": [],
     "prevents_actions": true
   },
@@ -744,6 +766,35 @@
           "by": "target",
           "outcomes": {
             "failure": [ { "op": "apply_condition", "condition": "paralyzed", "rounds": "3" } ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "monster_drain_attack",
+    "name": "Life-Draining Touch",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "available": "self.row == 1",
+    "valid_target": "target.row == 1",
+    "portions": "use.attacks",
+    "parameters": ["damage", "attacks"],
+    "check": "melee_hit",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "amount": "use.damage * 2", "damage_type": "physical" },
+        { "op": "alter_level", "amount": "-1" }
+      ],
+      "success": [
+        { "op": "damage", "amount": "use.damage", "damage_type": "physical" },
+        {
+          "op": "check",
+          "check": "save_status",
+          "by": "target",
+          "outcomes": {
+            "failure": [ { "op": "alter_level", "amount": "-1" } ]
           }
         }
       ]

@@ -18,6 +18,7 @@
       { "at": [1, 0], "zone": "town", "event": "maze_stairs_down" },
       { "at": [2, 0], "zone": "town", "event": "cant_temple" },
       { "at": [0, 2], "zone": "town", "event": "adventurers_inn" },
+      { "at": [1, 2], "zone": "town", "event": "gilgamesh_tavern" },
       { "at": [2, 2], "zone": "town", "event": "training_grounds" }
     ],
     "entries": {

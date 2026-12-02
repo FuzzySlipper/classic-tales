@@ -720,8 +720,8 @@
     },
     "actions": [
       {
-        "action": "monster_paralyze_attack",
-        "name": "grave claw",
+        "action": "monster_drain_attack",
+        "name": "withered touch",
         "damage": "1d6",
         "attacks": "2"
       }

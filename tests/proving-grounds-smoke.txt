@@ -3,6 +3,13 @@
 status
 reorder 1 2
 reorder 1 2
+south
+pool 1
+divvy
+swap 6 1
+swap 6 1
+leave
+north
 west
 north
 buy 15
@@ -78,6 +85,6 @@ south
 choose 2
 north
 north
-identify 2
+identify 3
 leave
 status

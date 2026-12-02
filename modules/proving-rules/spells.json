@@ -397,6 +397,64 @@
   },
   {
     "type": "spell",
+    "id": "kandi",
+    "name": "Kandi (Locate Person)",
+    "lists": { "priest": 5, "bishop": 5, "lord": 5 },
+    "range": "Dungeon",
+    "duration": "Instantaneous",
+    "area": "Dungeon",
+    "casting_time": "Field",
+    "cost": { "divine_5": "1" },
+    "field": {
+      "target": "none",
+      "locate_stranded": true,
+      "text": "A pale divining spark turns toward every fallen companion awaiting rescue in the labyrinth."
+    },
+    "description": "Reveals the floor and coordinates of stranded party members left in the dungeon."
+  },
+  {
+    "type": "spell",
+    "id": "di",
+    "name": "Di (Life)",
+    "lists": { "priest": 5, "bishop": 5 },
+    "range": "One ally",
+    "duration": "Instantaneous",
+    "area": "Single ally",
+    "casting_time": "Field",
+    "cost": { "divine_5": "1" },
+    "field": {
+      "target": "ally",
+      "operations": [
+        {
+          "op": "if",
+          "when": "target.condition.dead",
+          "then": [
+            {
+              "op": "check",
+              "check": "resurrect_check",
+              "by": "target",
+              "outcomes": {
+                "success": [
+                  { "op": "remove_condition", "condition": "dead" },
+                  { "op": "heal", "track": "hit_points", "amount": "1" },
+                  { "op": "alter_stat", "stat": "vitality", "amount": "-1" }
+                ],
+                "failure": [
+                  { "op": "remove_condition", "condition": "dead" },
+                  { "op": "apply_condition", "condition": "ashes" },
+                  { "op": "alter_stat", "stat": "vitality", "amount": "-1" }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "text": "A solemn hymn calls the fallen spirit back from death's threshold."
+    },
+    "description": "Attempts to resurrect a Dead ally at the cost of 1 Vitality; failure turns the body to Ashes."
+  },
+  {
+    "type": "spell",
     "id": "litokan",
     "name": "Litokan (Flame Tower)",
     "lists": { "priest": 5 },
@@ -446,5 +504,48 @@
       ]
     },
     "description": "Completely restores an ally's hit points and cures poison or paralysis."
+  },
+  {
+    "type": "spell",
+    "id": "kadorto",
+    "name": "Kadorto (Resurrection)",
+    "lists": { "priest": 7 },
+    "range": "One ally",
+    "duration": "Instantaneous",
+    "area": "Single ally",
+    "casting_time": "Field",
+    "cost": { "divine_7": "1" },
+    "field": {
+      "target": "ally",
+      "operations": [
+        {
+          "op": "if",
+          "when": "target.condition.dead or target.condition.ashes",
+          "then": [
+            {
+              "op": "check",
+              "check": "resurrect_check",
+              "by": "target",
+              "outcomes": {
+                "success": [
+                  { "op": "remove_condition", "condition": "dead" },
+                  { "op": "remove_condition", "condition": "ashes" },
+                  { "op": "heal", "track": "hit_points", "amount": "target.max_hit_points" },
+                  { "op": "alter_stat", "stat": "vitality", "amount": "-1" }
+                ],
+                "failure": [
+                  { "op": "remove_condition", "condition": "dead" },
+                  { "op": "remove_condition", "condition": "ashes" },
+                  { "op": "apply_condition", "condition": "lost" },
+                  { "op": "alter_stat", "stat": "vitality", "amount": "-1" }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "text": "Blinding white fire attempts to rekindle life even from cold ashes."
+    },
+    "description": "Attempts to restore a Dead or Ashed ally to full HP at the cost of 1 Vitality; failure leaves them Lost."
   }
 ]

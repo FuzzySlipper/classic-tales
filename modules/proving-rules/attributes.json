@@ -39,6 +39,11 @@
       "cost": "0",
       "currency": "gold",
       "days": "1"
+    },
+    "reclass": {
+      "keep_hp": true,
+      "keep_spells": true,
+      "age_years": "1d4 + 3"
     }
   },
 

@@ -590,5 +590,110 @@
         }
       }
     }
+  },
+  {
+    "type": "npc",
+    "id": "garrick",
+    "character": {
+      "name": "Garrick",
+      "race": "proving-rules:dwarf",
+      "creation": "proving-rules:standard",
+      "age": 24,
+      "levels": [
+        {
+          "class": "proving-rules:fighter",
+          "gain": 13,
+          "features": [
+            "proving-rules:align_good"
+          ]
+        }
+      ],
+      "experience": 0,
+      "class_experience": {
+        "proving-rules:fighter": 0
+      },
+      "attributes": {
+        "str": 17,
+        "iq": 8,
+        "piety": 10,
+        "vitality": 17,
+        "agility": 10,
+        "luck": 10
+      },
+      "tracks": {
+        "hit_points": { "current": 13, "max": 13 },
+        "arcane_1": { "current": 0 }, "arcane_2": { "current": 0 }, "arcane_3": { "current": 0 }, "arcane_4": { "current": 0 }, "arcane_5": { "current": 0 }, "arcane_6": { "current": 0 }, "arcane_7": { "current": 0 },
+        "divine_1": { "current": 0 }, "divine_2": { "current": 0 }, "divine_3": { "current": 0 }, "divine_4": { "current": 0 }, "divine_5": { "current": 0 }, "divine_6": { "current": 0 }, "divine_7": { "current": 0 }
+      },
+      "balances": { "gold": 120 },
+      "equipment": [
+        "proving-rules:long_sword",
+        "proving-rules:chain_mail",
+        "proving-rules:small_shield"
+      ],
+      "pack": [ "proving-rules:potion_of_dios" ],
+      "conditions": [],
+      "portrait": "wizardry-art:knight_portrait",
+      "look": {
+        "sprite": "wizardry-art:adventurer_m",
+        "choices": { "head": "braided" }
+      }
+    }
+  },
+  {
+    "type": "npc",
+    "id": "seraphina",
+    "character": {
+      "name": "Seraphina",
+      "race": "proving-rules:human",
+      "creation": "proving-rules:standard",
+      "age": 21,
+      "levels": [
+        {
+          "class": "proving-rules:priest",
+          "gain": 10,
+          "features": [
+            "proving-rules:align_good"
+          ]
+        }
+      ],
+      "experience": 0,
+      "class_experience": {
+        "proving-rules:priest": 0
+      },
+      "attributes": {
+        "str": 12,
+        "iq": 11,
+        "piety": 17,
+        "vitality": 14,
+        "agility": 11,
+        "luck": 12
+      },
+      "tracks": {
+        "hit_points": { "current": 10, "max": 10 },
+        "divine_1": { "current": 2 },
+        "arcane_1": { "current": 0 }, "arcane_2": { "current": 0 }, "arcane_3": { "current": 0 }, "arcane_4": { "current": 0 }, "arcane_5": { "current": 0 }, "arcane_6": { "current": 0 }, "arcane_7": { "current": 0 },
+        "divine_2": { "current": 0 }, "divine_3": { "current": 0 }, "divine_4": { "current": 0 }, "divine_5": { "current": 0 }, "divine_6": { "current": 0 }, "divine_7": { "current": 0 }
+      },
+      "balances": { "gold": 120 },
+      "equipment": [
+        "proving-rules:anointed_mace",
+        "proving-rules:chain_mail",
+        "proving-rules:small_shield"
+      ],
+      "pack": [ "proving-rules:potion_of_dios" ],
+      "spells": [
+        "proving-rules:milwa",
+        "proving-rules:dios",
+        "proving-rules:badios",
+        "proving-rules:kalki"
+      ],
+      "conditions": [],
+      "portrait": "wizardry-art:priest_portrait",
+      "look": {
+        "sprite": "wizardry-art:adventurer_f",
+        "choices": { "head": "raven" }
+      }
+    }
   }
 ]

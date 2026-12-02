@@ -26,7 +26,17 @@
       "mira",
       "orion",
       "lyra"
-    ]
+    ],
+    "starting_roster": [
+      "garrick",
+      "seraphina"
+    ],
+    "wipe": {
+      "area": "castle",
+      "entry": "courtyard",
+      "event": "gilgamesh_tavern",
+      "text": "Your expedition falls in the Proving Grounds. Word reaches Gilgamesh's Tavern so a rescue party can be assembled."
+    }
   },
   {
     "type": "variable",
