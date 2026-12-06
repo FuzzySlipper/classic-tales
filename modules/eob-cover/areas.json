@@ -55,6 +55,16 @@
         "event": "loose_brick_button"
       },
       {
+        "id": "sense_illusory_wall",
+        "at": [4, 1],
+        "interact": true,
+        "when": "party_count(self.condition.secret_sight) > 0",
+        "once": true,
+        "label": "Sense Shimmering Masonry (East)",
+        "text": "Guided by Detect Secrets, pale blue lantern-fire outlines a phantom seam along the eastern wall—it is an illusory wall! Step east straight through the stone into the hidden vault at [5, 1].",
+        "set": { "illusion_sensed": "true" }
+      },
+      {
         "id": "gem_socket",
         "at": [4, 2],
         "facing": "east",
@@ -80,11 +90,23 @@
     ],
     "cells": [
       {
+        "at": [0, 1],
+        "prop": { "sprite": "eob-art:wall_button_prop" }
+      },
+      {
         "at": [2, 1],
         "prop": { "sprite": "eob-art:gem_pedestal_prop" },
         "interact": true,
         "label": "Read Pedestal Carving",
         "event": "pedestal_clue_event"
+      },
+      {
+        "at": [4, 2],
+        "prop": { "sprite": "eob-art:keyhole_alcove_prop", "when": "campaign.var.gem_socketed == false" }
+      },
+      {
+        "at": [5, 2],
+        "prop": { "sprite": "eob-art:pit_grate_prop" }
       },
       {
         "at": [6, 2],
@@ -205,6 +227,10 @@
         "once": true,
         "label": "Warm by Sanctum Brazier",
         "event": "brazier_rest_event"
+      },
+      {
+        "at": [2, 1],
+        "prop": { "sprite": "eob-art:keyhole_alcove_prop", "when": "campaign.var.sanctum_unlocked == false" }
       },
       {
         "at": [5, 1],

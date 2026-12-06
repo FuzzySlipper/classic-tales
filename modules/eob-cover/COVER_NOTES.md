@@ -16,5 +16,10 @@ Dungeon Master capability stack:
    - **Recessed 3D vertical pit chute (`pit`):** Stepping into `[6, 2]` on Level 1 drops the party through the shaft into Level 2 (*Sanctum of the Floating Eye*) with fall damage.
 3. **Multi-actor squares & Fog of War (`#11439`, `#11445`, `#11446`):**
    - `max_actors_per_cell: 4` with staggered 3D multi-occupant packs (`[4, 0]` on Level 1 and `[1, 2]` on Level 2), dynamic minimap mob icons, and FoW-gated hover tooltips (`inspect` CLI parity).
-4. **Ration upkeep & classic dungeon traps:**
+4. **Memorized spells & Detect Secrets:**
+   - Paladin, Cleric, and Mage declare `prepares_spells: true` with explicit daily `memorised` spell lists; casting consumes prepared copies until the party rests with `prepare: true` (`act make_camp` or the Level 2 Sanctum Brazier).
+   - `Detect Secrets` applies the `secret_sight` condition for 40 steps, adding `+10` to `Spot Hidden Masonry` (`search`) checks and unlocking the `Sense Shimmering Masonry` interaction at `[4, 1]` east immediately before the illusory wall (`illusion_sensed` + Codex clue).
+5. **Ration upkeep, artwork & classic dungeon traps:**
    - Periodic `step_events` decrement rations every 8 steps (with `act eat_ration` to replenish), plus a disorienting `spinner` tile at `[0, 0]` on Level 2.
+   - `eob-cover/figures.json` binds item icons (`stone_gem_icon`, `iron_ration_icon`, `heavy_stone_icon`, `throwing_dagger_icon`, `brass_key_icon`, `healing_draught_icon`, `scepter_icon`) and monster figures; `areas.json` binds the authored puzzle props (`wall_button_prop`, `keyhole_alcove_prop`, `pit_grate_prop`, `gem_pedestal_prop`, `brazier_prop`, `scepter_altar_prop`).
+   - `eob-art` also ships authored projectile figure sheets (`bolt_projectile_sprite`, `eye_ray_projectile_sprite`, `firebolt_projectile_sprite`) ready for sprite-billboard projectiles; `RustyTales.Game`'s `SceneView` currently renders corridor projectiles as procedural 3D bolt meshes and floor item stacks as glowing floor tokens.

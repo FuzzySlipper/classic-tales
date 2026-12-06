@@ -275,4 +275,80 @@ if issues:
 check_golden "eob-sewers-puzzles" 42 "tests/eob-sewers-puzzles.txt" "modules/eob-cover"
 check_golden "eob-sanctum-boss" 77 "tests/eob-sanctum-boss.txt" "modules/eob-cover"
 
+echo "==> Verifying eob-cover memorized spell depletion/camp preparation and Detect Secrets gating"
+python3 - "$TALES_PROJECT" <<'PY'
+import subprocess, sys, tempfile
+
+tales_project = sys.argv[1]
+
+def run_play(seed: int, script: str) -> str:
+    with tempfile.NamedTemporaryFile("w", suffix=".txt") as f:
+        f.write(script)
+        f.flush()
+        r = subprocess.run(
+            [
+                "dotnet", "run", "--no-build", "--project", tales_project, "--",
+                "play", "--campaign", "modules/eob-cover",
+                "--seed", str(seed), "--combat-control", "auto",
+                "--script", f.name,
+            ],
+            capture_output=True, text=True, check=True,
+        )
+        return r.stdout
+
+# 1. Memorized spell copy depletion + replenishment via Make Camp (prepare: true).
+prep_out = run_play(42, """\
+cast 4 detect_secrets
+cast 4 detect_secrets
+act make_camp
+cast 4 detect_secrets
+""")
+assert "has no prepared copy of Detect Secrets left." in prep_out, (
+    f"Expected second cast before rest to fail due to spent prepared copy:\n{prep_out}"
+)
+cast_lines = [l for l in prep_out.splitlines() if "Vesper casts Detect Secrets" in l]
+assert len(cast_lines) == 2, f"Expected 2 successful casts (initial + after camp), got {len(cast_lines)}:\n{prep_out}"
+print("    verified memorized spell depletion refusal and Make Camp (prepare: true) replenishment")
+
+# 2. Detect Secrets reveals the shimmering illusory masonry hint at [4, 1] east before crossing.
+detect_out = run_play(42, """\
+look
+take heavy_stone
+take throwing_dagger
+east
+south
+west
+interact
+east
+throw 1 heavy_stone north
+north
+east
+east
+inspect 4 0
+cast 3 bless
+cast 4 magic_missile kobold_pack
+shoot 3 kobold_pack
+tick 2
+attack 1 kobold_pack
+attack 2 sewer_slime_1
+shoot 4 sewer_slime_1
+tick 2
+east
+south
+look
+interact
+cast 4 detect_secrets
+look
+interact
+east
+""")
+before_part, after_part = detect_out.split("> cast 4 detect_secrets", 1)
+assert "Sense Shimmering Masonry" not in before_part, "Hint should not appear before Detect Secrets"
+assert "Can't: there is nothing to interact with" in before_part, f"Expected interact refusal before Detect Secrets:\n{before_part}"
+assert "Here: Sense Shimmering Masonry (East)" in after_part, f"Expected look hint after Detect Secrets:\n{after_part}"
+assert "illusion_sensed is now true." in after_part, f"Expected illusion_sensed flag after interacting:\n{after_part}"
+assert "You pass straight through an illusory wall!" in after_part, "Expected passing through illusory wall"
+print("    verified Detect Secrets reveals Sense Shimmering Masonry at [4, 1] east before crossing")
+PY
+
 echo "==> All classic-tales checks passed."

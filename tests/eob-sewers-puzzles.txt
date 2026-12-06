@@ -22,6 +22,9 @@ tick 2
 east
 south
 look
+cast 4 detect_secrets
+look
+interact
 east
 take stone_gem
 take healing_draught

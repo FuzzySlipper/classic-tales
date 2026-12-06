@@ -17,6 +17,7 @@
     "type": "class",
     "id": "paladin",
     "name": "Paladin",
+    "prepares_spells": true,
     "levels": [
       { "xp": 0, "hp": "38" },
       { "xp": 450, "hp": "1d10 + 2" },
@@ -31,6 +32,7 @@
     "type": "class",
     "id": "cleric",
     "name": "Cleric",
+    "prepares_spells": true,
     "levels": [
       { "xp": 0, "hp": "30" },
       { "xp": 400, "hp": "1d8 + 2" },
@@ -45,6 +47,7 @@
     "type": "class",
     "id": "mage",
     "name": "Mage",
+    "prepares_spells": true,
     "levels": [
       { "xp": 0, "hp": "24" },
       { "xp": 450, "hp": "1d6 + 1" },

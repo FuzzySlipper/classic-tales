@@ -79,10 +79,10 @@
       "target": "party",
       "duration_steps": 40,
       "operations": [
-        { "op": "apply_condition", "condition": "torchlight" }
+        { "op": "apply_condition", "condition": "secret_sight" }
       ],
-      "text": "Pale blue lantern-fire rims every seam in the brickwork—illusions shimmer faintly where mortar does not meet stone."
+      "text": "Pale blue lantern-fire rims every seam in the brickwork—illusions shimmer faintly (+10 Spot Hidden Masonry; reveals illusory masonry hints)."
     },
-    "description": "Sheds bright magical light for 40 steps and reveals hints of hidden stonework (2 MP)."
+    "description": "Applies Detect Secrets for 40 steps: sheds lantern-light, adds +10 to Spot Hidden Masonry checks, and reveals hidden illusory-wall interactions (2 MP)."
   }
 ]

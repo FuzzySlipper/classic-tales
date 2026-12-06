@@ -98,7 +98,7 @@ seed 77
 > take brass_key
   Bram picks up Brass Sanctum Key.
 > interact
-  The Sanctum brazier's warm amber glow drives the subterranean chill from your bones, restoring health and mana.
+  The Sanctum brazier's warm amber glow drives the subterranean chill from your bones, restoring health, mana, and memorized spells.
 > west
   The party moves to [0, 0], facing south.
 > south

@@ -85,6 +85,18 @@ seed 42
   The party moves to [4, 1], facing south.
 > look
   Upper Cistern Sewers — Level 1 [4, 1], facing south. south: wall; west: wall; north: open; east: wall.
+> cast 4 detect_secrets
+  Vesper casts Detect Secrets on the party (2 mana, 19 left).
+  Pale blue lantern-fire rims every seam in the brickwork—illusions shimmer faintly (+10 Spot Hidden Masonry; reveals illusory masonry hints).
+  Bram is Detect Secrets.
+  Serah is Detect Secrets.
+  Aldous is Detect Secrets.
+  Vesper is Detect Secrets.
+> look
+  Upper Cistern Sewers — Level 1 [4, 1], facing south. south: wall; west: wall; north: open; east: wall; Here: Sense Shimmering Masonry (East) (use read, press, or interact).
+> interact
+  Guided by Detect Secrets, pale blue lantern-fire outlines a phantom seam along the eastern wall—it is an illusory wall! Step east straight through the stone into the hidden vault at [5, 1].
+  illusion_sensed is now true.
 > east
   You pass straight through an illusory wall!
   The party moves to [5, 1], facing east.
@@ -116,12 +128,12 @@ seed 42
 > east
   The party moves to [6, 2], facing east.
   The open drainage shaft swallows your company—you plunge downward into the Sanctum of the Floating Eye!
-  Bram takes 1 physical fall damage (39 Hit Points left).
-  Serah takes 1 physical fall damage (37 Hit Points left).
-  Aldous takes 4 physical fall damage (26 Hit Points left).
-  Vesper takes 4 physical fall damage (20 Hit Points left).
+  Bram takes 4 physical fall damage (36 Hit Points left).
+  Serah takes 2 physical fall damage (36 Hit Points left).
+  Aldous takes 2 physical fall damage (28 Hit Points left).
+  Vesper takes 2 physical fall damage (22 Hit Points left).
   The party moves to [0, 1], facing east.
 > look
   Sanctum of the Floating Eye — Level 2 [0, 1], facing east. east: open; south: open; west: wall; north: open; Hostiles: Crypt Guard [crypt_skeletons] x2 (south, 2, 28/28 Hit Points), Rook Stalker [rook_guard] (south, 2, 18/18 Hit Points) (use attack, shoot, cast, or quick).
 > status
-  Bram (hit points 39/42, 30 xp) | Serah (hit points 37/38, mana 14/14, 30 xp) | Aldous (hit points 26/30, mana 18/20, 30 xp) | Vesper (hit points 20/24, mana 21/23, 30 xp) | gold 40 + 35 + 30 + 25 | carrying Throwing Dagger, Iron Ration, Healing Draught, Iron Ration, Healing Draught, Iron Ration, Steel Darts, Throwing Dagger, Healing Draught
+  Bram (hit points 36/42, 30 xp) | Serah (hit points 36/38, mana 14/14, 30 xp) | Aldous (hit points 28/30, mana 18/20, 30 xp) | Vesper (hit points 22/24, mana 19/23, 30 xp) | gold 40 + 35 + 30 + 25 | carrying Throwing Dagger, Iron Ration, Healing Draught, Iron Ration, Healing Draught, Iron Ration, Steel Darts, Throwing Dagger, Healing Draught

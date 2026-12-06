@@ -81,6 +81,7 @@
     "id": "make_camp_rest",
     "kind": "rest",
     "tracks": ["eob-rules:hp", "eob-rules:mp"],
+    "prepare": true,
     "text": "You post watch around a shielded lantern, bind wounds, and memorize fresh spells (-2 Rations)."
   },
   {
@@ -88,7 +89,8 @@
     "id": "brazier_rest_event",
     "kind": "rest",
     "tracks": ["eob-rules:hp", "eob-rules:mp"],
-    "text": "The Sanctum brazier's warm amber glow drives the subterranean chill from your bones, restoring health and mana."
+    "prepare": true,
+    "text": "The Sanctum brazier's warm amber glow drives the subterranean chill from your bones, restoring health, mana, and memorized spells."
   },
   {
     "type": "event",

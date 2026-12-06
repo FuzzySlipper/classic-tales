@@ -1,0 +1,17 @@
+[
+  { "type": "figure", "id": "item_stone_gem", "item": "eob-rules:stone_gem", "icon": "eob-art:stone_gem_icon" },
+  { "type": "figure", "id": "item_iron_ration", "item": "eob-rules:iron_ration", "icon": "eob-art:iron_ration_icon" },
+  { "type": "figure", "id": "item_heavy_stone", "item": "eob-rules:heavy_stone", "icon": "eob-art:heavy_stone_icon" },
+  { "type": "figure", "id": "item_throwing_dagger", "item": "eob-rules:throwing_dagger", "icon": "eob-art:throwing_dagger_icon" },
+  { "type": "figure", "id": "item_brass_key", "item": "eob-rules:brass_key", "icon": "eob-art:brass_key_icon" },
+  { "type": "figure", "id": "item_healing_draught", "item": "eob-rules:healing_draught", "icon": "eob-art:healing_draught_icon" },
+  { "type": "figure", "id": "item_scepter_of_the_deep", "item": "eob-rules:scepter_of_the_deep", "icon": "eob-art:scepter_icon" },
+
+  { "type": "figure", "id": "monster_kobold_skirmisher", "monster": "eob-rules:kobold_skirmisher", "sprite": "eob-art:kobold_sprite" },
+  { "type": "figure", "id": "monster_kobold_slinger", "monster": "eob-rules:kobold_slinger", "sprite": "eob-art:kobold_slinger_sprite" },
+  { "type": "figure", "id": "monster_sewer_slime", "monster": "eob-rules:sewer_slime", "sprite": "eob-art:sewer_slime_sprite" },
+  { "type": "figure", "id": "monster_crypt_skeleton", "monster": "eob-rules:crypt_skeleton", "sprite": "eob-art:skeleton_sprite" },
+  { "type": "figure", "id": "monster_bone_archer", "monster": "eob-rules:bone_archer", "sprite": "eob-art:bone_archer_sprite" },
+  { "type": "figure", "id": "monster_rook_stalker", "monster": "eob-rules:rook_stalker", "sprite": "eob-art:rook_stalker_sprite" },
+  { "type": "figure", "id": "monster_floating_eye_tyrant", "monster": "eob-rules:floating_eye_tyrant", "sprite": "eob-art:floating_eye_tyrant_sprite" }
+]

@@ -32,6 +32,7 @@
       "equipment": ["eob-rules:longsword", "eob-rules:plate_mail", "eob-rules:iron_shield"],
       "pack": ["eob-rules:iron_ration"],
       "spells": ["eob-rules:cure_light_wounds", "eob-rules:bless"],
+      "memorised": ["eob-rules:cure_light_wounds", "eob-rules:cure_light_wounds", "eob-rules:bless", "eob-rules:bless"],
       "conditions": []
     }
   },
@@ -50,6 +51,7 @@
       "equipment": ["eob-rules:sling", "eob-rules:war_mace", "eob-rules:leather_armour"],
       "pack": ["eob-rules:healing_draught", "eob-rules:iron_ration"],
       "spells": ["eob-rules:cure_light_wounds", "eob-rules:bless", "eob-rules:detect_secrets"],
+      "memorised": ["eob-rules:cure_light_wounds", "eob-rules:cure_light_wounds", "eob-rules:bless", "eob-rules:bless", "eob-rules:detect_secrets"],
       "conditions": []
     }
   },
@@ -68,6 +70,7 @@
       "equipment": ["eob-rules:short_bow", "eob-rules:oak_staff", "eob-rules:mage_robe"],
       "pack": ["eob-rules:dart_pouch"],
       "spells": ["eob-rules:magic_missile", "eob-rules:flame_bolt", "eob-rules:detect_secrets"],
+      "memorised": ["eob-rules:magic_missile", "eob-rules:magic_missile", "eob-rules:magic_missile", "eob-rules:flame_bolt", "eob-rules:flame_bolt", "eob-rules:detect_secrets"],
       "conditions": []
     }
   }

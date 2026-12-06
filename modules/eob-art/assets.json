@@ -34,5 +34,20 @@
 
   { "type": "asset", "id": "brazier_prop", "media": "sheet", "file": "sprites/brazier.png", "frame_size": [32, 32], "faces": "right", "height": 0.85 },
   { "type": "asset", "id": "gem_pedestal_prop", "media": "sheet", "file": "sprites/gem_pedestal.png", "frame_size": [32, 32], "faces": "right", "height": 0.88 },
-  { "type": "asset", "id": "scepter_altar_prop", "media": "sheet", "file": "sprites/scepter_altar.png", "frame_size": [32, 32], "faces": "right", "height": 0.96 }
+  { "type": "asset", "id": "scepter_altar_prop", "media": "sheet", "file": "sprites/scepter_altar.png", "frame_size": [32, 32], "faces": "right", "height": 0.96 },
+  { "type": "asset", "id": "wall_button_prop", "media": "sheet", "file": "sprites/wall_button.png", "frame_size": [32, 32], "faces": "right", "height": 0.72 },
+  { "type": "asset", "id": "keyhole_alcove_prop", "media": "sheet", "file": "sprites/keyhole_alcove.png", "frame_size": [32, 32], "faces": "right", "height": 0.82 },
+  { "type": "asset", "id": "pit_grate_prop", "media": "sheet", "file": "sprites/pit_grate.png", "frame_size": [32, 32], "faces": "right", "height": 0.76 },
+
+  { "type": "asset", "id": "stone_gem_icon", "media": "image", "file": "sprites/stone_gem.png" },
+  { "type": "asset", "id": "iron_ration_icon", "media": "image", "file": "sprites/iron_ration.png" },
+  { "type": "asset", "id": "heavy_stone_icon", "media": "image", "file": "sprites/heavy_stone.png" },
+  { "type": "asset", "id": "throwing_dagger_icon", "media": "image", "file": "sprites/throwing_dagger.png" },
+  { "type": "asset", "id": "brass_key_icon", "media": "image", "file": "sprites/brass_key.png" },
+  { "type": "asset", "id": "healing_draught_icon", "media": "image", "file": "sprites/healing_draught.png" },
+  { "type": "asset", "id": "scepter_icon", "media": "image", "file": "sprites/scepter_of_the_deep.png" },
+
+  { "type": "asset", "id": "bolt_projectile_sprite", "media": "sheet", "file": "sprites/bolt_projectile.png", "frame_size": [32, 32], "faces": "right", "height": 0.45 },
+  { "type": "asset", "id": "eye_ray_projectile_sprite", "media": "sheet", "file": "sprites/eye_ray_projectile.png", "frame_size": [32, 32], "faces": "right", "height": 0.52 },
+  { "type": "asset", "id": "firebolt_projectile_sprite", "media": "sheet", "file": "sprites/firebolt_projectile.png", "frame_size": [32, 32], "faces": "right", "height": 0.50 }
 ]

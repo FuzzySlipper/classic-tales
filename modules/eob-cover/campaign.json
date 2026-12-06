@@ -2,6 +2,7 @@
   { "type": "variable", "id": "rations", "scope": "campaign", "value_type": "number", "initial": "10" },
   { "type": "variable", "id": "grate_open", "scope": "campaign", "value_type": "boolean", "initial": "false" },
   { "type": "variable", "id": "brick_pressed", "scope": "campaign", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "illusion_sensed", "scope": "campaign", "value_type": "boolean", "initial": "false" },
   { "type": "variable", "id": "gem_socketed", "scope": "campaign", "value_type": "boolean", "initial": "false" },
   { "type": "variable", "id": "sanctum_unlocked", "scope": "campaign", "value_type": "boolean", "initial": "false" },
   { "type": "variable", "id": "tyrant_slain", "scope": "campaign", "value_type": "boolean", "initial": "false" },
@@ -66,6 +67,13 @@
         "title": "Loose Brick Inscription",
         "when": "campaign.var.brick_pressed == true",
         "text": "Scratched behind the loose brick: 'Weight holds the iron grate. Walk the false masonry east of the kobold alcove to find the Carved Stone Gem.'"
+      },
+      {
+        "id": "illusion_hint",
+        "category": "Upper Sewers",
+        "title": "Shimmering Sewer Masonry",
+        "when": "campaign.var.illusion_sensed == true",
+        "text": "Detect Secrets outlined a phantom seam on the east wall of [4, 1]. Step straight east through the illusory stonework to enter the hidden vault at [5, 1]."
       },
       {
         "id": "tyrant_fallen",

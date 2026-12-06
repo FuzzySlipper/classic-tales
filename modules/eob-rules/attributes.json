@@ -49,10 +49,12 @@
 
   {
     "type": "condition",
-    "id": "torchlight",
-    "name": "Torchlight",
-    "tags": ["light"],
-    "modifiers": []
+    "id": "secret_sight",
+    "name": "Detect Secrets",
+    "tags": ["light", "secret_sight"],
+    "modifiers": [
+      { "check": "search", "value": "10" }
+    ]
   },
   {
     "type": "condition",
