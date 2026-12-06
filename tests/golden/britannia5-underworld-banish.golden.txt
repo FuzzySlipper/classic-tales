@@ -1,0 +1,290 @@
+seed 77
+  The party is in Britain & Castle Blackthorn at [6, 9], facing north.
+  Chronicle of Britannia: A chill wind sweeps across Britain. Lord British vanished on an expedition into the Underworld, and Regent Blackthorn rules by iron curfew while a Shadowlord haunts the Castle Keep. Speak with Iolo in the square, trade with Gwenno before dusk, and check your Codex as the Resistance reveals its secrets.
+> west
+  The party moves to [5, 9], facing west.
+> west
+  The party moves to [4, 9], facing west.
+> talk north
+  Iolo lowers his voice beneath the oak tree. 'Thank the Virtues thou hast returned, Avatar! Ask me of [blackthorn], the [shadowlord], the [word] of power, the [resistance], or bid me [join].' (topics: name, blackthorn, shadowlord, word, resistance, join; or bye)
+> ask word
+  Iolo the Bard: Lord British's scribes hid the Word of Power for Dungeon Deceit: speak FALLAX at its sealed gate on the eastern isle to descend into the Underworld. I have noted it for thy Codex.
+  known_word_deceit is now true.
+> ask shadowlord
+  Iolo the Bard: Faulinei, the Shadowlord of Falsehood, stalks the inner halls of Castle Britain! Mark its true name — FAULINEI — in thy Codex. Only destroying its Shard in the Flame of Truth can end it.
+  known_shadowlord_name is now true.
+> ask join
+  Iolo the Bard: Iolo slings his bow across his shoulder. 'Lead on, Avatar — we shall break this shadow together!'
+  Iolo joins the party (2 members).
+  iolo_joined is now true.
+> north
+  The party moves to [4, 8], facing north.
+> north
+  The party moves to [4, 7], facing north.
+> talk north
+  Gwenno the Provisioner: Gwenno leans across her provision counter. 'Quietly now — the halberdiers watch every purchase. Need torches, rations, or a Climbing Grapple for the northern peaks?' [1] Browse Gwenno's Provisions  [2] Ask about the curfew and Resistance  [3] Leave
+> choose 1
+  The party chooses 1: Browse Gwenno's Provisions.
+  Gwenno quietly unveils climbing gear, pitch torches, and healing mixtures beneath the counter. Balances: 340 gold pieces. Buy: [1] Climbing Grapple 40 gold pieces  [2] Pitch Torch 12 gold pieces  [3] Light Mixture 6 gold pieces  [4] Heal Mixture 14 gold pieces  [5] Cure Mixture 12 gold pieces  [6] Food Rations 10 gold pieces. Sell: [1] Pitch Torch 6 gold pieces  [2] Pitch Torch 6 gold pieces  [3] Light Mixture 3 gold pieces  [4] Heal Mixture 7 gold pieces  [5] Cure Mixture 6 gold pieces  [6] Fireball Mixture 10 gold pieces  [7] Sulfurous Ash 1 gold pieces  [8] Sulfurous Ash 1 gold pieces  [9] Ginseng 2 gold pieces  [10] Garlic 2 gold pieces  [11] Pitch Torch 6 gold pieces  [12] Heal Mixture 7 gold pieces  [13] Long Sword (Avatar) 75 gold pieces  [14] Chain Mail (Avatar) 125 gold pieces  [15] Long Bow (Iolo) 90 gold pieces  [16] Leather Armour (Iolo) 50 gold pieces. Commands: buy <n>, sell <n>, leave.
+> buy 1
+  The party buys Climbing Grapple for 40 gold pieces.
+  Gwenno quietly unveils climbing gear, pitch torches, and healing mixtures beneath the counter. Balances: 300 gold pieces. Buy: [1] Climbing Grapple 40 gold pieces  [2] Pitch Torch 12 gold pieces  [3] Light Mixture 6 gold pieces  [4] Heal Mixture 14 gold pieces  [5] Cure Mixture 12 gold pieces  [6] Food Rations 10 gold pieces. Sell: [1] Pitch Torch 6 gold pieces  [2] Pitch Torch 6 gold pieces  [3] Light Mixture 3 gold pieces  [4] Heal Mixture 7 gold pieces  [5] Cure Mixture 6 gold pieces  [6] Fireball Mixture 10 gold pieces  [7] Sulfurous Ash 1 gold pieces  [8] Sulfurous Ash 1 gold pieces  [9] Ginseng 2 gold pieces  [10] Garlic 2 gold pieces  [11] Pitch Torch 6 gold pieces  [12] Heal Mixture 7 gold pieces  [13] Climbing Grapple 20 gold pieces  [14] Long Sword (Avatar) 75 gold pieces  [15] Chain Mail (Avatar) 125 gold pieces  [16] Long Bow (Iolo) 90 gold pieces  [17] Leather Armour (Iolo) 50 gold pieces. Commands: buy <n>, sell <n>, leave.
+> leave
+  The party leaves the shop.
+> east
+  The party moves to [5, 7], facing east.
+> east
+  The party moves to [6, 7], facing east.
+> south
+  The party moves to [6, 8], facing south.
+> south
+  The party moves to [6, 9], facing south.
+> south
+  The party moves to [6, 10], facing south.
+  The party is in Britannia Under Blackthorn at [4, 5], facing east.
+> north
+  The party moves to [4, 4], facing north.
+  food is now 15.
+> east
+  The party moves to [5, 4], facing east.
+> east
+  The party moves to [6, 4], facing east.
+> north
+  The party moves to [6, 3], facing north.
+> north
+  The party moves to [6, 2], facing north.
+  Resistance Highland Cache: Tucked beneath a cairn inside the mountain hollow lies a rolled crimson-and-gold Magic Carpet sewn with Resistance sigils. [1] Claim the Magic Carpet  [2] Leave the cairn undisturbed
+> choose 1
+  The party chooses 1: Claim the Magic Carpet.
+  Resistance Highland Cache: You sling the Magic Carpet onto your pack! Use Fly Carpet (`act fly_carpet`) to soar freely over peaks, ocean, reefs, and swamps.
+  has_carpet is now true.
+> talk east
+  Shamino grins from the mountain ridge. 'Climbing Grapple got thee over the pass, eh? Ask me of the [carpet], [deceit], or bid me [join]!' (topics: name, carpet, deceit, join; or bye)
+> ask join
+  Shamino the Ranger: Shamino draws his steel. 'Glad to march at thy side once more, Avatar!'
+  Shamino joins the party (3 members).
+  shamino_joined is now true.
+> south
+  The party moves to [6, 3], facing south.
+> south
+  The party moves to [6, 4], facing south.
+> south
+  The party moves to [6, 5], facing south.
+> east
+  The party moves to [7, 5], facing east.
+  Resistance Harbor Master: A timber Britannia Frigate with a slung wooden Skiff rides beside the wharf. 'Sail east across the deep sea, then Launch Skiff to row across the shallow reefs to Deceit Isle!' [1] Board the Frigate (with Skiff)  [2] Leave the wharf
+> choose 1
+  The party chooses 1: Board the Frigate (with Skiff).
+  Resistance Harbor Master: You board the Britannia Frigate and haul anchor! Use Launch Skiff (`act deploy_skiff`) when you reach the shallow eastern reefs.
+  transport is now ship.
+  has_skiff is now true.
+  frigate_parked is now false.
+> status
+  Avatar (hit points 48/48, magic points 20/20, 120 xp, level ready) | Iolo (hit points 40/40, magic points 18/18, 110 xp, level ready) | Shamino (hit points 44/44, magic points 18/18, 115 xp, level ready) | gold pieces 220 + 80 + 90 | carrying Pitch Torch (1 chg), Pitch Torch (1 chg), Light Mixture (3 chg), Heal Mixture (2 chg), Cure Mixture (2 chg), Fireball Mixture (2 chg), Sulfurous Ash, Sulfurous Ash, Ginseng, Garlic, Pitch Torch (1 chg), Heal Mixture (2 chg), Climbing Grapple, Pitch Torch (1 chg), Light Mixture (3 chg)
+> east
+  The party moves to [8, 5], facing east.
+> east
+  The party moves to [9, 5], facing east.
+  food is now 14.
+> act deploy_skiff
+  frigate_parked is now true.
+  transport is now skiff.
+  You lower the wooden Skiff over the Frigate's rail and take up the oars — ready to row across the shallow reefs!
+> status
+  Avatar (hit points 48/48, magic points 20/20, 120 xp, level ready) | Iolo (hit points 40/40, magic points 18/18, 110 xp, level ready) | Shamino (hit points 44/44, magic points 18/18, 115 xp, level ready) | gold pieces 220 + 80 + 90 | carrying Pitch Torch (1 chg), Pitch Torch (1 chg), Light Mixture (3 chg), Heal Mixture (2 chg), Cure Mixture (2 chg), Fireball Mixture (2 chg), Sulfurous Ash, Sulfurous Ash, Ginseng, Garlic, Pitch Torch (1 chg), Heal Mixture (2 chg), Climbing Grapple, Pitch Torch (1 chg), Light Mixture (3 chg)
+> east
+  The party moves to [10, 5], facing east.
+> east
+  The party moves to [11, 5], facing east.
+> east
+  The party moves to [12, 5], facing east.
+> east
+  The party moves to [13, 5], facing east.
+> act disembark
+  skiff_parked is now true.
+  transport is now foot.
+  You disembark and proceed on foot.
+> east
+  The party moves to [14, 5], facing east.
+> east
+  The party moves to [15, 5], facing east.
+  Sealed Gate of Dungeon Deceit: Runes of stone seal the cavern mouth of Dungeon Deceit. Only the Word of Power for Deceit can part these wards. [1] Speak the Word of Power: FALLAX  [2] Turn back (learn the Word of Power in Britain first)
+> choose 1
+  The party chooses 1: Speak the Word of Power: FALLAX.
+  Sealed Gate of Dungeon Deceit: You speak FALLAX aloud! The stone wards crack apart with a resonant boom, opening the stairwell into the pitch-dark Underworld of Deceit. Light a Pitch Torch below!
+  deceit_unsealed is now true.
+  transport is now foot.
+  The party is in Underworld — Vault of Deceit at [2, 3], facing south.
+> use 1 britannia-rules:torch
+  Avatar uses Pitch Torch.
+  Avatar's Pitch Torch is spent.
+  Avatar is Torchlight.
+> south
+  The party moves to [2, 4], facing south.
+> south
+  The party moves to [2, 5], facing south.
+> south
+  The party moves to [2, 6], facing south.
+> south
+  The party moves to [2, 7], facing south.
+  food is now 13.
+> south
+  The party moves to [2, 8], facing south.
+  You throw the iron gate lever. Heavy portcullis bars grind in their stone tracks to the north!
+  deceit_gate_open is now true.
+> north
+  The party moves to [2, 7], facing north.
+> south
+  The party moves to [2, 8], facing south.
+  You throw the iron gate lever. Heavy portcullis bars grind in their stone tracks to the north!
+  deceit_gate_open is now false.
+> north
+  The party moves to [2, 7], facing north.
+> south
+  The party moves to [2, 8], facing south.
+  You throw the iron gate lever. Heavy portcullis bars grind in their stone tracks to the north!
+  deceit_gate_open is now true.
+> east
+  The party moves to [3, 8], facing east.
+> east
+  The party moves to [4, 8], facing east.
+> east
+  The party moves to [5, 8], facing east.
+> east
+  The party moves to [6, 8], facing east.
+> north
+  The party moves to [6, 7], facing north.
+  food is now 12.
+> north
+  The party moves to [6, 6], facing north.
+> north
+  The party moves to [6, 5], facing north.
+> north
+  The party moves to [6, 4], facing north.
+> north
+  The party moves to [6, 3], facing north.
+> north
+  The party moves to [6, 2], facing north.
+> east
+  The party moves to [7, 2], facing east.
+> east
+  The party moves to [8, 2], facing east.
+> east
+  The party moves to [9, 2], facing east.
+> north
+  The party moves to [9, 1], facing north.
+  Obsidian Vault Plinth: A jagged violet-crimson crystal pulses atop the obsidian plinth — the Shard of Falsehood, anchor of Faulinei's cursed existence. [1] Take the Shard of Falsehood  [2] Leave it undisturbed
+> choose 1
+  The party chooses 1: Take the Shard of Falsehood.
+  The party receives 1 × Shard of Falsehood.
+  shard_taken is now true.
+  You wrap the Shard of Falsehood in heavy cloth and stow it in your pack. Return to Britain while the drawbridge is down and cast it into the Flame of Truth!
+> status
+  Avatar (hit points 48/48, magic points 20/20, 120 xp, level ready) | Iolo (hit points 40/40, magic points 18/18, 110 xp, level ready) | Shamino (hit points 44/44, magic points 18/18, 115 xp, level ready) | gold pieces 220 + 80 + 90 | carrying Shard of Falsehood, Pitch Torch (1 chg), Light Mixture (3 chg), Heal Mixture (2 chg), Cure Mixture (2 chg), Fireball Mixture (2 chg), Sulfurous Ash, Sulfurous Ash, Ginseng, Garlic, Pitch Torch (1 chg), Heal Mixture (2 chg), Climbing Grapple, Pitch Torch (1 chg), Light Mixture (3 chg)
+> south
+  The party moves to [9, 2], facing south.
+  food is now 11.
+> west
+  The party moves to [8, 2], facing west.
+> west
+  The party moves to [7, 2], facing west.
+> west
+  The party moves to [6, 2], facing west.
+> south
+  The party moves to [6, 3], facing south.
+> south
+  The party moves to [6, 4], facing south.
+> south
+  The party moves to [6, 5], facing south.
+  Avatar is no longer Torchlight.
+> south
+  The party moves to [6, 6], facing south.
+> south
+  The party moves to [6, 7], facing south.
+> south
+  The party moves to [6, 8], facing south.
+> west
+  The party moves to [5, 8], facing west.
+  food is now 10.
+> west
+  The party moves to [4, 8], facing west.
+> west
+  The party moves to [3, 8], facing west.
+> west
+  The party moves to [2, 8], facing west.
+  You throw the iron gate lever. Heavy portcullis bars grind in their stone tracks to the north!
+  deceit_gate_open is now false.
+> north
+  The party moves to [2, 7], facing north.
+> north
+  The party moves to [2, 6], facing north.
+> north
+  The party moves to [2, 5], facing north.
+> north
+  The party moves to [2, 4], facing north.
+> north
+  The party moves to [2, 3], facing north.
+> north
+  The party moves to [2, 2], facing north.
+  The party is in Britannia Under Blackthorn at [14, 5], facing west.
+> act fly_carpet
+  transport is now carpet.
+  You unroll the crimson-and-gold Magic Carpet. It lifts smoothly above the grass, ready to soar over peaks, reefs, and waves!
+> status
+  Avatar (hit points 48/48, magic points 20/20, 120 xp, level ready) | Iolo (hit points 40/40, magic points 18/18, 110 xp, level ready) | Shamino (hit points 44/44, magic points 18/18, 115 xp, level ready) | gold pieces 220 + 80 + 90 | carrying Shard of Falsehood, Pitch Torch (1 chg), Light Mixture (3 chg), Heal Mixture (2 chg), Cure Mixture (2 chg), Fireball Mixture (2 chg), Sulfurous Ash, Sulfurous Ash, Ginseng, Garlic, Pitch Torch (1 chg), Heal Mixture (2 chg), Climbing Grapple, Pitch Torch (1 chg), Light Mixture (3 chg)
+> north
+  The party moves to [14, 4], facing north.
+  food is now 9.
+> west
+  The party moves to [13, 4], facing west.
+> west
+  The party moves to [12, 4], facing west.
+> west
+  The party moves to [11, 4], facing west.
+> west
+  The party moves to [10, 4], facing west.
+> west
+  The party moves to [9, 4], facing west.
+> west
+  The party moves to [8, 4], facing west.
+> west
+  The party moves to [7, 4], facing west.
+> west
+  The party moves to [6, 4], facing west.
+> west
+  The party moves to [5, 4], facing west.
+> south
+  The party moves to [5, 5], facing south.
+  food is now 8.
+  transport is now foot.
+  The party is in Britain & Castle Blackthorn at [6, 9], facing north.
+> act bide
+  clock_offset is now 24.
+  First light breaks over the eastern towers. Britain's drawbridge lowers with a heavy clatter of chains.
+> north
+  The party moves to [6, 8], facing north.
+> north
+  The party moves to [6, 7], facing north.
+> north
+  The party moves to [6, 6], facing north.
+> north
+  The party moves to [6, 5], facing north.
+> north
+  The party moves to [6, 4], facing north.
+> north
+  The party moves to [6, 3], facing north.
+> north
+  The party moves to [6, 2], facing north.
+> north
+  The party moves to [6, 1], facing north.
+  Flame of Truth: Sapphire-and-gold fire rises steadily from the marble plinth, pushing back the chill of Castle Britain. [1] Speak FAULINEI and cast the Shard of Falsehood into the Flame!  [2] Warm your hands and cleanse Shadowlord's Dread  [3] Step back
+> choose 1
+  The party chooses 1: Speak FAULINEI and cast the Shard of Falsehood into the Flame!.
+  The party hands over 1 × Shard of Falsehood.
+  shadowlord_banished is now true.
+  You speak the true name — FAULINEI! — and hurl the Shard of Falsehood into the Flame of Truth! A thunderclap of sapphire light shatters the crystal. Across the east hall, Faulinei shrieks and dissolves into harmless ash. The haunted shadow lifts from Britain, and the Resistance raises its banners for Lord British's rescue! Victory!
+> status
+  Avatar (hit points 48/48, magic points 20/20, 120 xp, level ready) | Iolo (hit points 40/40, magic points 18/18, 110 xp, level ready) | Shamino (hit points 44/44, magic points 18/18, 115 xp, level ready) | gold pieces 220 + 80 + 90 | carrying Pitch Torch (1 chg), Light Mixture (3 chg), Heal Mixture (2 chg), Cure Mixture (2 chg), Fireball Mixture (2 chg), Sulfurous Ash, Sulfurous Ash, Ginseng, Garlic, Pitch Torch (1 chg), Heal Mixture (2 chg), Climbing Grapple, Pitch Torch (1 chg), Light Mixture (3 chg)
+> codex Shadowlords
+  [Shadowlords] Faulinei, Shadowlord of Falsehood: True Name: FAULINEI. This wraith of deceit haunts the east wing of Castle Britain. Steel alone cannot destroy a Shadowlord while its dark Shard endures in the Underworld.
+  [Shadowlords] Faulinei Banished: The Shard of Falsehood shattered within the Flame of Truth. Faulinei dissolved into ash, lifting the shadow over Britain and rallying the Resistance toward Lord British's rescue.

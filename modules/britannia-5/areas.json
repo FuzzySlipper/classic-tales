@@ -1,0 +1,288 @@
+[
+  {
+    "type": "area",
+    "id": "britain_keep",
+    "name": "Britain & Castle Blackthorn",
+    "view": "overhead",
+    "tilemap": {
+      "tileset": "britain_keep_tiles",
+      "zoom": 11,
+      "layers": [
+        [
+          "#############",
+          "#ff..rLr..ff#",
+          "#f...rrr...f#",
+          "#####.r.#####",
+          "~~~~~~B~~~~~~",
+          "#bf#c....#ft#",
+          "#ffD.....Dff#",
+          "####.....####",
+          "#,T.......T,#",
+          "#,,,.....,,,#",
+          "######.######"
+        ]
+      ]
+    },
+    "lighting": {
+      "ambient": "if floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 1 then 1.0 else if floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 0 then 0.78 else if floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 2 then 0.56 else 0.24",
+      "tint": [
+        { "when": "not campaign.var.shadowlord_banished and floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 3", "color": "#553388" },
+        { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 3", "color": "#4466bb" },
+        { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 2", "color": "#ff9648" },
+        { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 0", "color": "#ffbe78" }
+      ],
+      "light_radius": "if floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 3 then 2 else 0",
+      "torch_radius": "5",
+      "los": true
+    },
+    "entries": {
+      "gate": { "at": [6, 9], "facing": "north" }
+    },
+    "cells": [
+      { "at": [6, 10], "event": "exit_britain" },
+      {
+        "at": [6, 1],
+        "prop": { "sprite": "britannia-5-art:flame_prop" },
+        "event": "flame_of_truth_scene"
+      }
+    ],
+    "actors": [
+      {
+        "id": "iolo",
+        "name": "Iolo the Bard",
+        "at": [4, 8],
+        "sprite": "britannia-art:iolo",
+        "movement": "still",
+        "when": "not campaign.var.iolo_joined",
+        "scene": "iolo_talk"
+      },
+      {
+        "id": "gwenno",
+        "name": "Gwenno the Provisioner",
+        "at": [4, 6],
+        "sprite": "britannia-art:shopkeeper",
+        "movement": "still",
+        "event": "gwenno_day_scene",
+        "schedule": [
+          {
+            "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 3",
+            "at": [1, 5],
+            "movement": "still",
+            "sprite": "britannia-5-art:sleeping_npc",
+            "event": "gwenno_sleeping_scene"
+          },
+          {
+            "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 2",
+            "at": [10, 6],
+            "movement": "wander",
+            "radius": 1,
+            "sprite": "britannia-art:shopkeeper",
+            "event": "gwenno_tavern_scene"
+          }
+        ]
+      },
+      {
+        "id": "curfew_guard",
+        "name": "Blackthorn Curfew Guard",
+        "at": [7, 8],
+        "sprite": "britannia-5-art:blackthorn_guard",
+        "movement": "patrol",
+        "waypoints": [[7, 8], [8, 8], [8, 6], [7, 6]],
+        "when": "not campaign.var.curfew_guard_routed",
+        "event": "guard_day_talk",
+        "schedule": [
+          {
+            "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 3",
+            "movement": "chase",
+            "chase_range": 4,
+            "chase_sight": true,
+            "sprite": "britannia-5-art:blackthorn_guard",
+            "on_contact": true,
+            "event": "guard_curfew_arrest"
+          }
+        ]
+      },
+      {
+        "id": "sentri",
+        "name": "Sentri of the Resistance",
+        "at": [10, 5],
+        "sprite": "britannia-5-art:resistance_agent",
+        "movement": "still",
+        "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 3 or campaign.var.met_sentri",
+        "scene": "sentri_talk"
+      },
+      {
+        "id": "archivist",
+        "name": "Castle Archivist",
+        "at": [2, 2],
+        "sprite": "britannia-art:hawkwind",
+        "movement": "still",
+        "scene": "archivist_talk"
+      },
+      {
+        "id": "faulinei",
+        "name": "Faulinei, Shadowlord of Falsehood",
+        "at": [9, 2],
+        "sprite": "britannia-5-art:shadowlord_sprite",
+        "movement": "chase",
+        "chase_range": 4,
+        "chase_sight": true,
+        "when": "not campaign.var.shadowlord_banished",
+        "on_contact": true,
+        "event": "faulinei_encounter"
+      }
+    ]
+  },
+
+  {
+    "type": "area",
+    "id": "britannia5_overworld",
+    "name": "Britannia Under Blackthorn",
+    "view": "overhead",
+    "wrap": true,
+    "tilemap": {
+      "tileset": "britannia5_overworld_tiles",
+      "zoom": 10,
+      "layers": [
+        [
+          "~~~~~~~~~~~~~~~~~~",
+          "~==..^^^^^....===~",
+          "~=..t^...^tt..=S=~",
+          "~=..t^^^^^tt..===~",
+          "~=...RRR..tt..~~~~",
+          "~=..RCRK~~===..D=~",
+          "~=...R..~~===...=~",
+          "~=..%R..~~~~~...=~",
+          "~=..%%R...~~~..==~",
+          "~==...RRR..===.==~",
+          "~~===....====..==~",
+          "~~~~~~~~~~~~~~~~~~"
+        ]
+      ]
+    },
+    "lighting": {
+      "ambient": "if floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 1 then 1.0 else if floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 0 then 0.80 else if floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 2 then 0.60 else 0.30",
+      "tint": [
+        { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 3", "color": "#4466bb" },
+        { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 2", "color": "#ff9648" },
+        { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 0", "color": "#ffbe78" }
+      ],
+      "light_radius": "if floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 3 then 3 else 0",
+      "torch_radius": "6",
+      "los": false
+    },
+    "entries": {
+      "britain_road": { "at": [4, 5], "facing": "east" },
+      "deceit_landing": { "at": [14, 5], "facing": "west" }
+    },
+    "cells": [
+      { "at": [5, 5], "event": "enter_britain" },
+      { "at": [7, 5], "event": "harbor_frigate_scene" },
+      { "at": [6, 2], "event": "highland_carpet_cache" },
+      {
+        "at": [15, 2],
+        "prop": { "sprite": "britannia-art:shrine_ankh" },
+        "event": "shrine_honesty_scene"
+      },
+      { "at": [15, 5], "event": "enter_deceit_gate" }
+    ],
+    "actors": [
+      {
+        "id": "shamino",
+        "name": "Shamino the Ranger",
+        "at": [7, 2],
+        "sprite": "britannia-art:shamino",
+        "movement": "still",
+        "when": "not campaign.var.shamino_joined",
+        "scene": "shamino_talk"
+      },
+      {
+        "id": "parked_frigate",
+        "name": "Moored Frigate",
+        "at": [7, 5],
+        "sprite": "britannia-art:ship_sprite",
+        "movement": "still",
+        "when": "campaign.var.frigate_parked",
+        "event": "reboard_frigate"
+      },
+      {
+        "id": "parked_skiff",
+        "name": "Beached Skiff",
+        "at": [7, 5],
+        "sprite": "britannia-5-art:skiff_sprite",
+        "movement": "still",
+        "when": "campaign.var.skiff_parked",
+        "event": "reboard_skiff"
+      }
+    ]
+  },
+
+  {
+    "type": "area",
+    "id": "underworld_deceit",
+    "name": "Underworld — Vault of Deceit",
+    "view": "overhead",
+    "tilemap": {
+      "tileset": "underworld_tiles",
+      "zoom": 11,
+      "layers": [
+        [
+          "#############",
+          "#...#...#V..#",
+          "#.U.#...G...#",
+          "#...#...#####",
+          "#..###.###..#",
+          "#....^.^....#",
+          "#..###.###..#",
+          "#...#...#...#",
+          "#.L.....#...#",
+          "#...#.......#",
+          "#############"
+        ]
+      ]
+    },
+    "lighting": {
+      "ambient": "0.14",
+      "tint": [
+        { "color": "#334477" }
+      ],
+      "light_radius": "2",
+      "torch_radius": "5",
+      "los": true
+    },
+    "entries": {
+      "stairs": { "at": [2, 3], "facing": "south" }
+    },
+    "triggers": [
+      {
+        "id": "deceit_portcullis_lever",
+        "at": [2, 8],
+        "once": false,
+        "toggle_cells": [[8, 2]],
+        "text": "You throw the iron gate lever. Heavy portcullis bars grind in their stone tracks to the north!"
+      }
+    ],
+    "cells": [
+      { "at": [2, 2], "event": "exit_deceit" },
+      { "at": [2, 8], "event": "toggle_deceit_gate_flag" },
+      {
+        "at": [9, 1],
+        "prop": { "sprite": "britannia-5-art:shard_prop", "when": "not campaign.var.shard_taken" },
+        "event": "claim_shard_falsehood"
+      }
+    ],
+    "actors": [
+      {
+        "id": "vault_gargoyle",
+        "name": "Underworld Gargoyle",
+        "at": [10, 2],
+        "sprite": "britannia-5-art:gargoyle_sprite",
+        "movement": "patrol",
+        "waypoints": [[10, 2], [11, 2], [11, 1], [10, 1]],
+        "when": "not campaign.var.gargoyle_slain",
+        "on_contact": true,
+        "event": "gargoyle_ambush"
+      }
+    ]
+  }
+]

@@ -1,0 +1,987 @@
+[
+  {
+    "type": "encounter",
+    "id": "enc_blackthorn_guard",
+    "name": "Blackthorn Curfew Patrol",
+    "monsters": [
+      { "monster": "britannia-5-rules:blackthorn_guard", "count": "1" }
+    ]
+  },
+  {
+    "type": "encounter",
+    "id": "enc_gargoyle_sentry",
+    "name": "Underworld Vault Gargoyle",
+    "monsters": [
+      { "monster": "britannia-5-rules:gargoyle_sentry", "count": "1" }
+    ]
+  },
+  {
+    "type": "encounter",
+    "id": "enc_shadowlord_faulinei",
+    "name": "Faulinei, Shadowlord of Falsehood",
+    "monsters": [
+      { "monster": "britannia-5-rules:shadowlord_faulinei", "count": "1" }
+    ]
+  },
+
+  {
+    "type": "scene",
+    "id": "shadow_over_britannia",
+    "speaker": "Chronicle of Britannia",
+    "start": "opening",
+    "nodes": {
+      "opening": {
+        "say": "A chill wind sweeps across Britain. Lord British vanished on an expedition into the Underworld, and Regent Blackthorn rules by iron curfew while a Shadowlord haunts the Castle Keep. Speak with Iolo in the square, trade with Gwenno before dusk, and check your Codex as the Resistance reveals its secrets."
+      }
+    }
+  },
+
+  {
+    "type": "event",
+    "id": "food_upkeep",
+    "kind": "branch",
+    "branches": [
+      { "when": "campaign.var.food > 0", "next": "food_eat" }
+    ],
+    "otherwise": "food_starve"
+  },
+  {
+    "type": "event",
+    "id": "food_eat",
+    "kind": "set",
+    "variable": "food",
+    "value": "campaign.var.food - 1"
+  },
+  {
+    "type": "event",
+    "id": "food_starve",
+    "kind": "effect",
+    "operations": [
+      { "op": "damage", "track": "britannia-rules:hp", "amount": "1" }
+    ],
+    "next": "food_starve_text"
+  },
+  {
+    "type": "event",
+    "id": "food_starve_text",
+    "kind": "text",
+    "text": "Your provisions are spent! Hunger wears down the party."
+  },
+
+  {
+    "type": "event",
+    "id": "bide_watch",
+    "kind": "set",
+    "variable": "clock_offset",
+    "value": "campaign.var.clock_offset + 12",
+    "next": "bide_watch_text"
+  },
+  {
+    "type": "event",
+    "id": "bide_watch_text",
+    "kind": "branch",
+    "branches": [
+      { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 0", "next": "bide_dawn" },
+      { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 1", "next": "bide_day" },
+      { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 2", "next": "bide_dusk" }
+    ],
+    "otherwise": "bide_night"
+  },
+  {
+    "type": "event",
+    "id": "bide_dawn",
+    "kind": "text",
+    "text": "First light breaks over the eastern towers. Britain's drawbridge lowers with a heavy clatter of chains."
+  },
+  {
+    "type": "event",
+    "id": "bide_day",
+    "kind": "text",
+    "text": "High sun warms the cobblestones of Britain. Merchants open their stalls and guards walk their daytime rounds."
+  },
+  {
+    "type": "event",
+    "id": "bide_dusk",
+    "kind": "text",
+    "text": "Amber twilight settles across the moat. Townsfolk close their shops and drift toward the Wayfarer Tavern."
+  },
+  {
+    "type": "event",
+    "id": "bide_night",
+    "kind": "text",
+    "text": "Night descends! Britain's castle drawbridge cranks upward, townsfolk retire to their beds, and Blackthorn's curfew guards begin their prowl."
+  },
+
+  {
+    "type": "event",
+    "id": "field_camp",
+    "kind": "set",
+    "variable": "food",
+    "value": "campaign.var.food - 1",
+    "next": "field_camp_cure_dread"
+  },
+  {
+    "type": "event",
+    "id": "field_camp_cure_dread",
+    "kind": "effect",
+    "operations": [
+      { "op": "remove_condition", "condition": "britannia-5-rules:shadow_curse" }
+    ],
+    "next": "field_camp_rest"
+  },
+  {
+    "type": "event",
+    "id": "field_camp_rest",
+    "kind": "rest",
+    "text": "You share quiet rations by a hooded lantern, steadying your resolve and shaking off the Shadowlord's chill.",
+    "tracks": ["britannia-rules:hp", "britannia-rules:mp"]
+  },
+
+  {
+    "type": "event",
+    "id": "exit_britain",
+    "kind": "teleport",
+    "area": "britannia5_overworld",
+    "entry": "britain_road"
+  },
+  {
+    "type": "event",
+    "id": "enter_britain",
+    "kind": "branch",
+    "branches": [
+      { "when": "campaign.var.transport != 'foot'", "next": "enter_britain_dismount" }
+    ],
+    "otherwise": "enter_britain_teleport"
+  },
+  {
+    "type": "event",
+    "id": "enter_britain_dismount",
+    "kind": "set",
+    "variable": "transport",
+    "value": "'foot'",
+    "next": "enter_britain_teleport"
+  },
+  {
+    "type": "event",
+    "id": "enter_britain_teleport",
+    "kind": "teleport",
+    "area": "britain_keep",
+    "entry": "gate"
+  },
+
+  {
+    "type": "scene",
+    "id": "iolo_talk",
+    "speaker": "Iolo the Bard",
+    "start": "greet",
+    "nodes": {
+      "greet": {
+        "ask": {
+          "prompt": "Iolo lowers his voice beneath the oak tree. 'Thank the Virtues thou hast returned, Avatar! Ask me of [blackthorn], the [shadowlord], the [word] of power, the [resistance], or bid me [join].'",
+          "suggested": ["name", "blackthorn", "shadowlord", "word", "resistance", "join"],
+          "keywords": {
+            "name": {
+              "say": "Thy old companion Iolo, keeping my lute tuned for brighter days."
+            },
+            "job": {
+              "aliases": ["work"],
+              "say": "Watching the square and passing word to the [resistance] when Blackthorn's halberdiers turn their backs."
+            },
+            "blackthorn": {
+              "aliases": ["curfew", "regent"],
+              "say": "Blackthorn raises the castle drawbridge at Night and orders his guards to seize anyone caught in the streets after dusk."
+            },
+            "shadowlord": {
+              "aliases": ["faulinei", "keep"],
+              "say": "Faulinei, the Shadowlord of Falsehood, stalks the inner halls of Castle Britain! Mark its true name — FAULINEI — in thy Codex. Only destroying its Shard in the Flame of Truth can end it.",
+              "set": { "known_shadowlord_name": "true" }
+            },
+            "word": {
+              "aliases": ["power", "deceit", "fallax"],
+              "say": "Lord British's scribes hid the Word of Power for Dungeon Deceit: speak FALLAX at its sealed gate on the eastern isle to descend into the Underworld. I have noted it for thy Codex.",
+              "set": { "known_word_deceit": "true" }
+            },
+            "resistance": {
+              "aliases": ["sentri", "gwenno"],
+              "say": "Buy a Climbing Grapple from Gwenno by day to climb the northern mountains to Shamino's cache, or sail our Frigate and Skiff from Britain Harbor. At Night, meet Sentri quietly in the Wayfarer Tavern.",
+              "set": { "known_grapple_clue": "true", "known_skiff_clue": "true" }
+            },
+            "join": {
+              "aliases": ["party", "come"],
+              "say": "Iolo slings his bow across his shoulder. 'Lead on, Avatar — we shall break this shadow together!'",
+              "exit": true,
+              "event": "iolo_join_event"
+            }
+          },
+          "_default": {
+            "say": "Keep thy voice low, friend! Ask of [blackthorn], [shadowlord], [word], [resistance], or [join]."
+          },
+          "bye": {
+            "say": "Walk warily beneath Blackthorn's banners, Avatar."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "event",
+    "id": "iolo_join_event",
+    "kind": "join",
+    "npc": "iolo_npc",
+    "next": "iolo_mark_joined"
+  },
+  {
+    "type": "event",
+    "id": "iolo_mark_joined",
+    "kind": "set",
+    "variable": "iolo_joined",
+    "value": "true"
+  },
+
+  {
+    "type": "scene",
+    "id": "gwenno_day_scene",
+    "speaker": "Gwenno the Provisioner",
+    "start": "counter",
+    "nodes": {
+      "counter": {
+        "say": "Gwenno leans across her provision counter. 'Quietly now — the halberdiers watch every purchase. Need torches, rations, or a Climbing Grapple for the northern peaks?'",
+        "choices": [
+          { "label": "Browse Gwenno's Provisions", "event": "gwenno_shop_event" },
+          { "label": "Ask about the curfew and Resistance", "goto": "clue" },
+          { "label": "Leave" }
+        ]
+      },
+      "clue": {
+        "set": { "known_grapple_clue": "true" },
+        "say": "'I keep a sturdy Climbing Grapple under the counter for 40 gold. At Dusk I close up and take supper at the Wayfarer Tavern; at Night I lock my door and sleep until Dawn. Stay off the square after curfew!'"
+      }
+    }
+  },
+  {
+    "type": "event",
+    "id": "gwenno_shop_event",
+    "kind": "shop",
+    "text": "Gwenno quietly unveils climbing gear, pitch torches, and healing mixtures beneath the counter.",
+    "items": [
+      { "item": "britannia-5-rules:grappling_hook" },
+      { "item": "britannia-rules:torch" },
+      { "item": "britannia-rules:mixture_light" },
+      { "item": "britannia-rules:mixture_heal" },
+      { "item": "britannia-rules:mixture_cure" },
+      { "item": "britannia-rules:rations" }
+    ]
+  },
+
+  {
+    "type": "scene",
+    "id": "gwenno_tavern_scene",
+    "speaker": "Gwenno (Wayfarer Tavern)",
+    "start": "dusk_chat",
+    "nodes": {
+      "dusk_chat": {
+        "set": { "known_grapple_clue": "true" },
+        "say": "Gwenno warms her hands beside the tavern hearth as dusk deepens. 'My counter is closed till morning, friend. Wait here till Nightfall if thou seekest Sentri of the Resistance — and beware the drawbridge once the curfew horn blows!'"
+      }
+    }
+  },
+  {
+    "type": "scene",
+    "id": "gwenno_sleeping_scene",
+    "speaker": "Gwenno (Asleep)",
+    "start": "sleep",
+    "nodes": {
+      "sleep": {
+        "say": "Gwenno lies fast asleep beneath a blue-and-gold quilt in her cottage cot. Better let her rest until Dawn."
+      }
+    }
+  },
+
+  {
+    "type": "scene",
+    "id": "sentri_talk",
+    "speaker": "Sentri of the Resistance",
+    "start": "greet",
+    "nodes": {
+      "greet": {
+        "set": { "met_sentri": "true" },
+        "ask": {
+          "prompt": "A hooded scout rises from the tavern corner, flashing a silver signet. 'Well met in the dark, Avatar. Ask of the [shard], the [flame], the [grapple], or our [skiff] at the harbor.'",
+          "suggested": ["name", "shard", "flame", "grapple", "skiff"],
+          "keywords": {
+            "name": {
+              "say": "Sentri — sworn sword to Lord British and courier for the Resistance."
+            },
+            "job": {
+              "aliases": ["work"],
+              "say": "Slipping past Blackthorn's curfew watches to arm those who still serve the Virtues."
+            },
+            "shard": {
+              "aliases": ["flame", "banish", "ritual", "faulinei"],
+              "say": "Take the Shard of Falsehood from Deceit's iron-gated vault, return to Britain by day while the drawbridge is down, and cast the Shard into the sapphire Flame of Truth while speaking FAULINEI. Note the ritual in thy Codex!",
+              "set": { "known_banish_ritual": "true", "known_shadowlord_name": "true" }
+            },
+            "grapple": {
+              "aliases": ["carpet", "mountain", "shamino"],
+              "say": "Buy Gwenno's Climbing Grapple to scale the mountain ridge north of Britain. Shamino guards a folded Magic Carpet in that highland hollow.",
+              "set": { "known_grapple_clue": "true" }
+            },
+            "skiff": {
+              "aliases": ["frigate", "harbor", "deceit"],
+              "say": "Our Frigate lies moored at Britain Harbor. Sail east through deep water, then Launch Skiff to row across the shallow reefs to Deceit Isle. Carry torches — the Underworld is pitch dark!",
+              "set": { "known_skiff_clue": "true" }
+            }
+          },
+          "_default": {
+            "say": "Speak quickly before the guard returns! Ask of [shard], [flame], [grapple], or [skiff]."
+          },
+          "bye": {
+            "say": "May the Flame of Truth guide thy hand, Avatar."
+          }
+        }
+      }
+    }
+  },
+
+  {
+    "type": "scene",
+    "id": "archivist_talk",
+    "speaker": "Castle Archivist",
+    "start": "greet",
+    "nodes": {
+      "greet": {
+        "ask": {
+          "prompt": "The Archivist clutches a leather ledger inside the west alcove of the Keep. 'Tread softly — Faulinei prowls the east hall! Ask me of [deceit], [falsehood], or the [flame].'",
+          "suggested": ["name", "deceit", "falsehood", "flame"],
+          "keywords": {
+            "name": {
+              "say": "Keeper of the Royal Archives, praying for Lord British's safe return."
+            },
+            "deceit": {
+              "aliases": ["word", "fallax"],
+              "say": "The Word of Power that unseals Dungeon Deceit is FALLAX. Inside, an iron lever in the southern cavern operates the vault's portcullis.",
+              "set": { "known_word_deceit": "true" }
+            },
+            "falsehood": {
+              "aliases": ["shadowlord", "faulinei"],
+              "say": "The wraith stalking the eastern hall is FAULINEI, Shadowlord of Falsehood. Do not meet it without light and courage.",
+              "set": { "known_shadowlord_name": "true" }
+            },
+            "flame": {
+              "aliases": ["truth", "ritual", "shard"],
+              "say": "The Flame of Truth burns upon the marble plinth just east of here. Cast the Shard of Falsehood into its blue fire and speak FAULINEI to banish the wraith forever.",
+              "set": { "known_banish_ritual": "true" }
+            }
+          },
+          "_default": {
+            "say": "Whisper low, Avatar! Ask me of [deceit], [falsehood], or [flame]."
+          },
+          "bye": {
+            "say": "Guard thy light in the Underworld."
+          }
+        }
+      }
+    }
+  },
+
+  {
+    "type": "scene",
+    "id": "guard_day_talk",
+    "speaker": "Blackthorn Curfew Guard",
+    "start": "warn",
+    "nodes": {
+      "warn": {
+        "say": "The halberdier eyes your cloak coldly. 'Keep the King's peace by day, citizen. When Night falls, the drawbridge rises and any soul caught wandering the square answers to Regent Blackthorn!'"
+      }
+    }
+  },
+  {
+    "type": "scene",
+    "id": "guard_curfew_arrest",
+    "speaker": "Blackthorn Curfew Guard",
+    "start": "halt",
+    "nodes": {
+      "halt": {
+        "say": "Steel halberd lowered, the curfew guard intercepts you in the dark! 'Curfew is in effect by order of Regent Blackthorn! Pay a 15-gold fine and step clear, or answer with steel!'",
+        "choices": [
+          { "label": "Pay a 15-gold curfew fine and slip past", "event": "guard_pay_fine" },
+          { "label": "Defy Blackthorn's curfew and fight!", "event": "guard_combat" },
+          { "label": "Fall back toward Britain's gate", "event": "guard_push_back" }
+        ]
+      }
+    }
+  },
+  {
+    "type": "event",
+    "id": "guard_pay_fine",
+    "kind": "pay",
+    "currency": "britannia-rules:gold",
+    "amount": "15",
+    "on_success": "guard_pay_text",
+    "on_failure": "guard_push_back"
+  },
+  {
+    "type": "event",
+    "id": "guard_pay_text",
+    "kind": "text",
+    "text": "The halberdier pockets the coins with a sneer and waves you toward the shadows."
+  },
+  {
+    "type": "event",
+    "id": "guard_push_back",
+    "kind": "teleport",
+    "area": "britain_keep",
+    "entry": "gate"
+  },
+  {
+    "type": "event",
+    "id": "guard_combat",
+    "kind": "combat",
+    "combat": "britannia-rules:britannia_battle",
+    "encounter": "enc_blackthorn_guard",
+    "on_win": "guard_combat_won"
+  },
+  {
+    "type": "event",
+    "id": "guard_combat_won",
+    "kind": "set",
+    "variable": "curfew_guard_routed",
+    "value": "true",
+    "next": "guard_combat_won_text"
+  },
+  {
+    "type": "event",
+    "id": "guard_combat_won_text",
+    "kind": "text",
+    "text": "The Blackthorn halberdier yields the square and retreats into the darkness!"
+  },
+
+  {
+    "type": "scene",
+    "id": "faulinei_encounter",
+    "speaker": "Faulinei, Shadowlord of Falsehood",
+    "start": "dread",
+    "nodes": {
+      "dread": {
+        "say": "A freezing miasma pours from the hooded wraith! Crimson eyes flare in the dark: 'TRUTH IS ASH, AVATAR. KNEEL BEFORE FALSEHOOD!' A wave of Shadowlord's Dread chills your arms.",
+        "choices": [
+          { "label": "Confront Faulinei in battle", "event": "faulinei_curse_and_fight" },
+          { "label": "Withdraw across the drawbridge", "event": "faulinei_curse_and_retreat" }
+        ]
+      }
+    }
+  },
+  {
+    "type": "event",
+    "id": "faulinei_curse_and_fight",
+    "kind": "effect",
+    "operations": [
+      { "op": "apply_condition", "condition": "britannia-5-rules:shadow_curse" }
+    ],
+    "next": "faulinei_combat"
+  },
+  {
+    "type": "event",
+    "id": "faulinei_curse_and_retreat",
+    "kind": "effect",
+    "operations": [
+      { "op": "apply_condition", "condition": "britannia-5-rules:shadow_curse" }
+    ],
+    "next": "guard_push_back"
+  },
+  {
+    "type": "event",
+    "id": "faulinei_combat",
+    "kind": "combat",
+    "combat": "britannia-rules:britannia_battle",
+    "encounter": "enc_shadowlord_faulinei",
+    "on_win": "faulinei_reforms"
+  },
+  {
+    "type": "event",
+    "id": "faulinei_reforms",
+    "kind": "text",
+    "text": "Your blows disperse the wraith's cloak into violet mist — yet Faulinei laughs from the rafters! So long as the Shard of Falsehood endures in Dungeon Deceit, the Shadowlord will reform."
+  },
+
+  {
+    "type": "scene",
+    "id": "flame_of_truth_scene",
+    "speaker": "Flame of Truth",
+    "start": "altar",
+    "nodes": {
+      "altar": {
+        "say": "Sapphire-and-gold fire rises steadily from the marble plinth, pushing back the chill of Castle Britain.",
+        "choices": [
+          {
+            "label": "Speak FAULINEI and cast the Shard of Falsehood into the Flame!",
+            "when": "carried(item.tag.shard) > 0 and not campaign.var.shadowlord_banished",
+            "event": "banish_faulinei_take_shard"
+          },
+          {
+            "label": "Warm your hands and cleanse Shadowlord's Dread",
+            "event": "flame_cleanse"
+          },
+          { "label": "Step back" }
+        ]
+      }
+    }
+  },
+  {
+    "type": "event",
+    "id": "flame_cleanse",
+    "kind": "effect",
+    "operations": [
+      { "op": "remove_condition", "condition": "britannia-5-rules:shadow_curse" }
+    ],
+    "next": "flame_cleanse_text"
+  },
+  {
+    "type": "event",
+    "id": "flame_cleanse_text",
+    "kind": "text",
+    "text": "The Flame of Truth clears your mind, purging any Shadowlord's Dread."
+  },
+  {
+    "type": "event",
+    "id": "banish_faulinei_take_shard",
+    "kind": "take",
+    "item": "britannia-5-rules:shard_falsehood",
+    "count": 1,
+    "next": "banish_faulinei_cleanse"
+  },
+  {
+    "type": "event",
+    "id": "banish_faulinei_cleanse",
+    "kind": "effect",
+    "operations": [
+      { "op": "remove_condition", "condition": "britannia-5-rules:shadow_curse" }
+    ],
+    "next": "banish_faulinei_set"
+  },
+  {
+    "type": "event",
+    "id": "banish_faulinei_set",
+    "kind": "set",
+    "variable": "shadowlord_banished",
+    "value": "true",
+    "next": "banish_faulinei_victory"
+  },
+  {
+    "type": "event",
+    "id": "banish_faulinei_victory",
+    "kind": "text",
+    "text": "You speak the true name — FAULINEI! — and hurl the Shard of Falsehood into the Flame of Truth! A thunderclap of sapphire light shatters the crystal. Across the east hall, Faulinei shrieks and dissolves into harmless ash. The haunted shadow lifts from Britain, and the Resistance raises its banners for Lord British's rescue! Victory!"
+  },
+
+  {
+    "type": "scene",
+    "id": "harbor_frigate_scene",
+    "speaker": "Resistance Harbor Master",
+    "start": "wharf",
+    "nodes": {
+      "wharf": {
+        "say": "A timber Britannia Frigate with a slung wooden Skiff rides beside the wharf. 'Sail east across the deep sea, then Launch Skiff to row across the shallow reefs to Deceit Isle!'",
+        "choices": [
+          {
+            "label": "Board the Frigate (with Skiff)",
+            "when": "campaign.var.transport != 'ship'",
+            "goto": "board_frigate"
+          },
+          {
+            "label": "Step ashore onto Britain Harbor",
+            "when": "campaign.var.transport != 'foot'",
+            "goto": "step_ashore"
+          },
+          { "label": "Leave the wharf" }
+        ]
+      },
+      "board_frigate": {
+        "set": {
+          "transport": "'ship'",
+          "has_skiff": "true",
+          "frigate_parked": "false"
+        },
+        "say": "You board the Britannia Frigate and haul anchor! Use Launch Skiff (`act deploy_skiff`) when you reach the shallow eastern reefs."
+      },
+      "step_ashore": {
+        "set": { "transport": "'foot'" },
+        "say": "You secure the lines and step back onto the harbor planks."
+      }
+    }
+  },
+
+  {
+    "type": "event",
+    "id": "launch_skiff",
+    "kind": "move_actor",
+    "actor": "parked_frigate",
+    "next": "launch_skiff_park_flag"
+  },
+  {
+    "type": "event",
+    "id": "launch_skiff_park_flag",
+    "kind": "set",
+    "variable": "frigate_parked",
+    "value": "true",
+    "next": "launch_skiff_set_transport"
+  },
+  {
+    "type": "event",
+    "id": "launch_skiff_set_transport",
+    "kind": "set",
+    "variable": "transport",
+    "value": "'skiff'",
+    "next": "launch_skiff_text"
+  },
+  {
+    "type": "event",
+    "id": "launch_skiff_text",
+    "kind": "text",
+    "text": "You lower the wooden Skiff over the Frigate's rail and take up the oars — ready to row across the shallow reefs!"
+  },
+
+  {
+    "type": "event",
+    "id": "mount_carpet",
+    "kind": "set",
+    "variable": "transport",
+    "value": "'carpet'",
+    "next": "mount_carpet_text"
+  },
+  {
+    "type": "event",
+    "id": "mount_carpet_text",
+    "kind": "text",
+    "text": "You unroll the crimson-and-gold Magic Carpet. It lifts smoothly above the grass, ready to soar over peaks, reefs, and waves!"
+  },
+
+  {
+    "type": "event",
+    "id": "disembark_vehicle",
+    "kind": "branch",
+    "branches": [
+      { "when": "campaign.var.transport == 'ship'", "next": "disembark_park_frigate" },
+      { "when": "campaign.var.transport == 'skiff'", "next": "disembark_park_skiff" }
+    ],
+    "otherwise": "disembark_clear"
+  },
+  {
+    "type": "event",
+    "id": "disembark_park_frigate",
+    "kind": "move_actor",
+    "actor": "parked_frigate",
+    "next": "disembark_set_frigate_flag"
+  },
+  {
+    "type": "event",
+    "id": "disembark_set_frigate_flag",
+    "kind": "set",
+    "variable": "frigate_parked",
+    "value": "true",
+    "next": "disembark_clear"
+  },
+  {
+    "type": "event",
+    "id": "disembark_park_skiff",
+    "kind": "move_actor",
+    "actor": "parked_skiff",
+    "next": "disembark_set_skiff_flag"
+  },
+  {
+    "type": "event",
+    "id": "disembark_set_skiff_flag",
+    "kind": "set",
+    "variable": "skiff_parked",
+    "value": "true",
+    "next": "disembark_clear"
+  },
+  {
+    "type": "event",
+    "id": "disembark_clear",
+    "kind": "set",
+    "variable": "transport",
+    "value": "'foot'",
+    "next": "disembark_text"
+  },
+  {
+    "type": "event",
+    "id": "disembark_text",
+    "kind": "text",
+    "text": "You disembark and proceed on foot."
+  },
+
+  {
+    "type": "scene",
+    "id": "reboard_frigate",
+    "speaker": "Moored Frigate",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "say": "Your moored Frigate awaits with sails furled. Reboard the ship?",
+        "choices": [
+          { "label": "Reboard the Frigate", "goto": "board" },
+          { "label": "Leave it moored" }
+        ]
+      },
+      "board": {
+        "set": { "transport": "'ship'", "frigate_parked": "false" },
+        "say": "You climb aboard the Frigate and take the helm."
+      }
+    }
+  },
+  {
+    "type": "scene",
+    "id": "reboard_skiff",
+    "speaker": "Beached Skiff",
+    "start": "ask",
+    "nodes": {
+      "ask": {
+        "say": "Your wooden Skiff rests ready by the shore. Push off in the Skiff?",
+        "choices": [
+          { "label": "Push off in the Skiff", "goto": "board" },
+          { "label": "Leave it beached" }
+        ]
+      },
+      "board": {
+        "set": { "transport": "'skiff'", "skiff_parked": "false" },
+        "say": "You push the Skiff back into the shallows and take up the oars."
+      }
+    }
+  },
+
+  {
+    "type": "scene",
+    "id": "highland_carpet_cache",
+    "speaker": "Resistance Highland Cache",
+    "start": "cache",
+    "nodes": {
+      "cache": {
+        "say": "Tucked beneath a cairn inside the mountain hollow lies a rolled crimson-and-gold Magic Carpet sewn with Resistance sigils.",
+        "choices": [
+          {
+            "label": "Claim the Magic Carpet",
+            "when": "not campaign.var.has_carpet",
+            "goto": "take_carpet"
+          },
+          { "label": "Leave the cairn undisturbed" }
+        ]
+      },
+      "take_carpet": {
+        "set": { "has_carpet": "true" },
+        "say": "You sling the Magic Carpet onto your pack! Use Fly Carpet (`act fly_carpet`) to soar freely over peaks, ocean, reefs, and swamps."
+      }
+    }
+  },
+  {
+    "type": "scene",
+    "id": "shamino_talk",
+    "speaker": "Shamino the Ranger",
+    "start": "greet",
+    "nodes": {
+      "greet": {
+        "ask": {
+          "prompt": "Shamino grins from the mountain ridge. 'Climbing Grapple got thee over the pass, eh? Ask me of the [carpet], [deceit], or bid me [join]!'",
+          "suggested": ["name", "carpet", "deceit", "join"],
+          "keywords": {
+            "name": {
+              "say": "Shamino, keeping watch on the high pass for Blackthorn's scouts."
+            },
+            "carpet": {
+              "aliases": ["cache"],
+              "say": "Claim the Magic Carpet just west of me — it flies straight across reefs and mountain walls alike."
+            },
+            "deceit": {
+              "aliases": ["word", "fallax"],
+              "say": "Remember the Word of Power for Dungeon Deceit: FALLAX. Light a Pitch Torch before venturing deep below!",
+              "set": { "known_word_deceit": "true" }
+            },
+            "join": {
+              "aliases": ["party", "come"],
+              "say": "Shamino draws his steel. 'Glad to march at thy side once more, Avatar!'",
+              "exit": true,
+              "event": "shamino_join_event"
+            }
+          },
+          "_default": {
+            "say": "Ask me of [carpet], [deceit], or [join]!"
+          },
+          "bye": {
+            "say": "Keep thy boots dry on the ridges, Avatar."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "event",
+    "id": "shamino_join_event",
+    "kind": "join",
+    "npc": "shamino_npc",
+    "next": "shamino_mark_joined"
+  },
+  {
+    "type": "event",
+    "id": "shamino_mark_joined",
+    "kind": "set",
+    "variable": "shamino_joined",
+    "value": "true"
+  },
+
+  {
+    "type": "scene",
+    "id": "shrine_honesty_scene",
+    "speaker": "Shrine of Honesty",
+    "start": "shrine",
+    "nodes": {
+      "shrine": {
+        "say": "A quiet radiance pulses from the Ankh of Honesty upon the eastern isle. Meditating here restores your spirit and clears Shadowlord's Dread.",
+        "choices": [
+          { "label": "Meditate upon Truth", "event": "shrine_heal" },
+          { "label": "Depart" }
+        ]
+      }
+    }
+  },
+  {
+    "type": "event",
+    "id": "shrine_heal",
+    "kind": "effect",
+    "operations": [
+      { "op": "remove_condition", "condition": "britannia-5-rules:shadow_curse" },
+      { "op": "heal", "track": "britannia-rules:hp", "amount": "20" }
+    ],
+    "next": "shrine_heal_text"
+  },
+  {
+    "type": "event",
+    "id": "shrine_heal_text",
+    "kind": "text",
+    "text": "Clarity washes over the party, healing wounds and purging Shadowlord's Dread."
+  },
+
+  {
+    "type": "scene",
+    "id": "enter_deceit_gate",
+    "speaker": "Sealed Gate of Dungeon Deceit",
+    "start": "gate",
+    "nodes": {
+      "gate": {
+        "say": "Runes of stone seal the cavern mouth of Dungeon Deceit. Only the Word of Power for Deceit can part these wards.",
+        "choices": [
+          {
+            "label": "Descend into the Underworld of Deceit",
+            "when": "campaign.var.deceit_unsealed",
+            "event": "enter_deceit_dismount"
+          },
+          {
+            "label": "Speak the Word of Power: FALLAX",
+            "when": "campaign.var.known_word_deceit and not campaign.var.deceit_unsealed",
+            "goto": "unseal"
+          },
+          { "label": "Turn back (learn the Word of Power in Britain first)" }
+        ]
+      },
+      "unseal": {
+        "set": { "deceit_unsealed": "true" },
+        "say": "You speak FALLAX aloud! The stone wards crack apart with a resonant boom, opening the stairwell into the pitch-dark Underworld of Deceit. Light a Pitch Torch below!",
+        "event": "enter_deceit_dismount"
+      }
+    }
+  },
+  {
+    "type": "event",
+    "id": "enter_deceit_dismount",
+    "kind": "set",
+    "variable": "transport",
+    "value": "'foot'",
+    "next": "enter_deceit_teleport"
+  },
+  {
+    "type": "event",
+    "id": "enter_deceit_teleport",
+    "kind": "teleport",
+    "area": "underworld_deceit",
+    "entry": "stairs"
+  },
+  {
+    "type": "event",
+    "id": "exit_deceit",
+    "kind": "teleport",
+    "area": "britannia5_overworld",
+    "entry": "deceit_landing"
+  },
+
+  {
+    "type": "event",
+    "id": "toggle_deceit_gate_flag",
+    "kind": "set",
+    "variable": "deceit_gate_open",
+    "value": "not campaign.var.deceit_gate_open"
+  },
+
+  {
+    "type": "event",
+    "id": "gargoyle_ambush",
+    "kind": "combat",
+    "combat": "britannia-rules:britannia_battle",
+    "encounter": "enc_gargoyle_sentry",
+    "on_win": "gargoyle_defeated"
+  },
+  {
+    "type": "event",
+    "id": "gargoyle_defeated",
+    "kind": "set",
+    "variable": "gargoyle_slain",
+    "value": "true",
+    "next": "gargoyle_defeated_text"
+  },
+  {
+    "type": "event",
+    "id": "gargoyle_defeated_text",
+    "kind": "text",
+    "text": "The Underworld Gargoyle crumbles to basalt dust, leaving the obsidian plinth unguarded!"
+  },
+
+  {
+    "type": "scene",
+    "id": "claim_shard_falsehood",
+    "speaker": "Obsidian Vault Plinth",
+    "start": "plinth",
+    "nodes": {
+      "plinth": {
+        "say": "A jagged violet-crimson crystal pulses atop the obsidian plinth — the Shard of Falsehood, anchor of Faulinei's cursed existence.",
+        "choices": [
+          {
+            "label": "Take the Shard of Falsehood",
+            "when": "not campaign.var.shard_taken",
+            "event": "give_shard_falsehood"
+          },
+          { "label": "Leave it undisturbed" }
+        ]
+      }
+    }
+  },
+  {
+    "type": "event",
+    "id": "give_shard_falsehood",
+    "kind": "give",
+    "item": "britannia-5-rules:shard_falsehood",
+    "count": 1,
+    "next": "give_shard_flag"
+  },
+  {
+    "type": "event",
+    "id": "give_shard_flag",
+    "kind": "set",
+    "variable": "shard_taken",
+    "value": "true",
+    "next": "give_shard_text"
+  },
+  {
+    "type": "event",
+    "id": "give_shard_text",
+    "kind": "text",
+    "text": "You wrap the Shard of Falsehood in heavy cloth and stow it in your pack. Return to Britain while the drawbridge is down and cast it into the Flame of Truth!"
+  }
+]

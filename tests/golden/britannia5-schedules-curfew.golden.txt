@@ -1,0 +1,209 @@
+seed 42
+  The party is in Britain & Castle Blackthorn at [6, 9], facing north.
+  Chronicle of Britannia: A chill wind sweeps across Britain. Lord British vanished on an expedition into the Underworld, and Regent Blackthorn rules by iron curfew while a Shadowlord haunts the Castle Keep. Speak with Iolo in the square, trade with Gwenno before dusk, and check your Codex as the Resistance reveals its secrets.
+> status
+  Avatar (hit points 48/48, magic points 20/20, 120 xp, level ready) | gold pieces 260 | carrying Pitch Torch (1 chg), Pitch Torch (1 chg), Light Mixture (3 chg), Heal Mixture (2 chg), Cure Mixture (2 chg), Fireball Mixture (2 chg), Sulfurous Ash, Sulfurous Ash, Ginseng, Garlic
+> codex
+  [Resistance Clues] Blackthorn's Regency: Lord British vanished into the Underworld, and Regent Blackthorn enforces nightly curfew across Britain. Speak with Iolo in the square, trade with Gwenno by day, and listen for the Resistance after dusk.
+> west
+  The party moves to [5, 9], facing west.
+> west
+  The party moves to [4, 9], facing west.
+> talk north
+  Iolo lowers his voice beneath the oak tree. 'Thank the Virtues thou hast returned, Avatar! Ask me of [blackthorn], the [shadowlord], the [word] of power, the [resistance], or bid me [join].' (topics: name, blackthorn, shadowlord, word, resistance, join; or bye)
+> ask shadowlord
+  Iolo the Bard: Faulinei, the Shadowlord of Falsehood, stalks the inner halls of Castle Britain! Mark its true name — FAULINEI — in thy Codex. Only destroying its Shard in the Flame of Truth can end it.
+  known_shadowlord_name is now true.
+> ask word
+  Iolo the Bard: Lord British's scribes hid the Word of Power for Dungeon Deceit: speak FALLAX at its sealed gate on the eastern isle to descend into the Underworld. I have noted it for thy Codex.
+  known_word_deceit is now true.
+> ask resistance
+  Iolo the Bard: Buy a Climbing Grapple from Gwenno by day to climb the northern mountains to Shamino's cache, or sail our Frigate and Skiff from Britain Harbor. At Night, meet Sentri quietly in the Wayfarer Tavern.
+  known_grapple_clue is now true.
+  known_skiff_clue is now true.
+> ask join
+  Iolo the Bard: Iolo slings his bow across his shoulder. 'Lead on, Avatar — we shall break this shadow together!'
+  Iolo joins the party (2 members).
+  iolo_joined is now true.
+> codex
+  [Resistance Clues] Blackthorn's Regency: Lord British vanished into the Underworld, and Regent Blackthorn enforces nightly curfew across Britain. Speak with Iolo in the square, trade with Gwenno by day, and listen for the Resistance after dusk.
+  [Words of Power] FALLAX — Dungeon Deceit: Speak the Word of Power FALLAX before the sealed entrance of Dungeon Deceit on the eastern isle to part its stone wards and descend into the Underworld.
+  [Shadowlords] Faulinei, Shadowlord of Falsehood: True Name: FAULINEI. This wraith of deceit haunts the east wing of Castle Britain. Steel alone cannot destroy a Shadowlord while its dark Shard endures in the Underworld.
+  [Resistance Clues] Highland Cache & Climbing Grapple: Gwenno stocks a Climbing Grapple in Britain by day. Carrying it lets the party scale the northern mountain pass to reach the Resistance cache holding Shamino and a Magic Carpet.
+  [Resistance Clues] Britain Harbor Frigate & Skiff: A Resistance Frigate waits at Britain Harbor east of the castle. Sail across the deep channel, then Launch Skiff to row across the shallow eastern reefs to Deceit Isle.
+> codex Shadowlords
+  [Shadowlords] Faulinei, Shadowlord of Falsehood: True Name: FAULINEI. This wraith of deceit haunts the east wing of Castle Britain. Steel alone cannot destroy a Shadowlord while its dark Shard endures in the Underworld.
+> north
+  The party moves to [4, 8], facing north.
+> north
+  The party moves to [4, 7], facing north.
+> talk north
+  Gwenno the Provisioner: Gwenno leans across her provision counter. 'Quietly now — the halberdiers watch every purchase. Need torches, rations, or a Climbing Grapple for the northern peaks?' [1] Browse Gwenno's Provisions  [2] Ask about the curfew and Resistance  [3] Leave
+> choose 1
+  The party chooses 1: Browse Gwenno's Provisions.
+  Gwenno quietly unveils climbing gear, pitch torches, and healing mixtures beneath the counter. Balances: 340 gold pieces. Buy: [1] Climbing Grapple 40 gold pieces  [2] Pitch Torch 12 gold pieces  [3] Light Mixture 6 gold pieces  [4] Heal Mixture 14 gold pieces  [5] Cure Mixture 12 gold pieces  [6] Food Rations 10 gold pieces. Sell: [1] Pitch Torch 6 gold pieces  [2] Pitch Torch 6 gold pieces  [3] Light Mixture 3 gold pieces  [4] Heal Mixture 7 gold pieces  [5] Cure Mixture 6 gold pieces  [6] Fireball Mixture 10 gold pieces  [7] Sulfurous Ash 1 gold pieces  [8] Sulfurous Ash 1 gold pieces  [9] Ginseng 2 gold pieces  [10] Garlic 2 gold pieces  [11] Pitch Torch 6 gold pieces  [12] Heal Mixture 7 gold pieces  [13] Long Sword (Avatar) 75 gold pieces  [14] Chain Mail (Avatar) 125 gold pieces  [15] Long Bow (Iolo) 90 gold pieces  [16] Leather Armour (Iolo) 50 gold pieces. Commands: buy <n>, sell <n>, leave.
+> buy 1
+  The party buys Climbing Grapple for 40 gold pieces.
+  Gwenno quietly unveils climbing gear, pitch torches, and healing mixtures beneath the counter. Balances: 300 gold pieces. Buy: [1] Climbing Grapple 40 gold pieces  [2] Pitch Torch 12 gold pieces  [3] Light Mixture 6 gold pieces  [4] Heal Mixture 14 gold pieces  [5] Cure Mixture 12 gold pieces  [6] Food Rations 10 gold pieces. Sell: [1] Pitch Torch 6 gold pieces  [2] Pitch Torch 6 gold pieces  [3] Light Mixture 3 gold pieces  [4] Heal Mixture 7 gold pieces  [5] Cure Mixture 6 gold pieces  [6] Fireball Mixture 10 gold pieces  [7] Sulfurous Ash 1 gold pieces  [8] Sulfurous Ash 1 gold pieces  [9] Ginseng 2 gold pieces  [10] Garlic 2 gold pieces  [11] Pitch Torch 6 gold pieces  [12] Heal Mixture 7 gold pieces  [13] Climbing Grapple 20 gold pieces  [14] Long Sword (Avatar) 75 gold pieces  [15] Chain Mail (Avatar) 125 gold pieces  [16] Long Bow (Iolo) 90 gold pieces  [17] Leather Armour (Iolo) 50 gold pieces. Commands: buy <n>, sell <n>, leave.
+> leave
+  The party leaves the shop.
+> act bide
+  clock_offset is now 24.
+  Amber twilight settles across the moat. Townsfolk close their shops and drift toward the Wayfarer Tavern.
+> east
+  The party moves to [5, 7], facing east.
+> east
+  The party moves to [6, 7], facing east.
+> east
+  The party moves to [7, 7], facing east.
+> east
+  The party moves to [8, 7], facing east.
+> talk north
+  Gwenno (Wayfarer Tavern): Gwenno warms her hands beside the tavern hearth as dusk deepens. 'My counter is closed till morning, friend. Wait here till Nightfall if thou seekest Sentri of the Resistance — and beware the drawbridge once the curfew horn blows!'
+  known_grapple_clue is now true.
+> west
+  The party moves to [7, 7], facing west.
+> west
+  The party moves to [6, 7], facing west.
+  food is now 15.
+> north
+  The party moves to [6, 6], facing north.
+> north
+  The party moves to [6, 5], facing north.
+  Blackthorn Curfew Guard: Steel halberd lowered, the curfew guard intercepts you in the dark! 'Curfew is in effect by order of Regent Blackthorn! Pay a 15-gold fine and step clear, or answer with steel!' [1] Pay a 15-gold curfew fine and slip past  [2] Defy Blackthorn's curfew and fight!  [3] Fall back toward Britain's gate
+> choose 2
+  The party chooses 2: Defy Blackthorn's curfew and fight!.
+    Round 1.
+    Avatar rolls 7 for initiative.  [1d10: 1 = 1]
+    Iolo rolls 8 for initiative.  [1d10: 1 = 1]
+    Blackthorn Halberdier rolls 6 for initiative.  [1d10: 2 = 2]
+    Iolo uses Move on Blackthorn Halberdier.
+    Iolo moves 4 cells to (4, 2).
+    Iolo uses Strike (Long Bow) on Blackthorn Halberdier.
+    Iolo rolls Attack Roll: 20 + 3 = 23 against 12: critical.  [1d20: 20 = 20]
+    Blackthorn Halberdier loses 16 hit points (physical, 10 left).  [1d8: 6 = 6; 1d8: 5 = 5]
+    Avatar uses Move on Blackthorn Halberdier.
+    Avatar moves 4 cells to (4, 3).
+    Avatar uses Fireball on Blackthorn Halberdier.
+    Avatar spends 8 magic points (12 left).
+    Blackthorn Halberdier loses 13 hit points (fire, -3 left).  [2d8: 3+7 = 10]
+    Blackthorn Halberdier is out of the fight.
+    Party wins after 1 round.
+  Combat with Blackthorn Curfew Patrol: the party wins.
+  Experience: Avatar 15, Iolo 15.
+  Avatar has the experience for a new level; use train 1 at a training event.
+  Iolo has the experience for a new level; use train 2 at a training event.
+  The party finds 25 gold pieces, Black Pearl.  [2d10: 6+9 = 15; 1d11: 10 = 10]
+  curfew_guard_routed is now true.
+  The Blackthorn halberdier yields the square and retreats into the darkness!
+> south
+  The party moves to [6, 6], facing south.
+> south
+  The party moves to [6, 7], facing south.
+> west
+  The party moves to [5, 7], facing west.
+> west
+  The party moves to [4, 7], facing west.
+> east
+  The party moves to [5, 7], facing east.
+> west
+  The party moves to [4, 7], facing west.
+> north
+  The party moves to [4, 6], facing north.
+> west
+  The party moves to [3, 6], facing west.
+  food is now 14.
+> west
+  The party moves to [2, 6], facing west.
+> north
+  The party moves to [2, 5], facing north.
+> look
+  Britain & Castle Blackthorn [2, 5], facing north. north: wall; east: wall; south: open; west: open; Nearby: Gwenno the Provisioner (west) (use talk).
+> talk west
+  Gwenno (Asleep): Gwenno lies fast asleep beneath a blue-and-gold quilt in her cottage cot. Better let her rest until Dawn.
+> south
+  The party moves to [2, 6], facing south.
+> east
+  The party moves to [3, 6], facing east.
+> east
+  The party moves to [4, 6], facing east.
+> east
+  The party moves to [5, 6], facing east.
+> east
+  The party moves to [6, 6], facing east.
+> north
+  The party moves to [6, 5], facing north.
+> north
+  The party moves to [6, 4], facing north.
+> north
+  The party moves to [6, 3], facing north.
+  food is now 13.
+> north
+  The party moves to [6, 2], facing north.
+> west
+  The party moves to [5, 2], facing west.
+> west
+  The party moves to [4, 2], facing west.
+> west
+  The party moves to [3, 2], facing west.
+> talk west
+  The Archivist clutches a leather ledger inside the west alcove of the Keep. 'Tread softly — Faulinei prowls the east hall! Ask me of [deceit], [falsehood], or the [flame].' (topics: name, deceit, falsehood, flame; or bye)
+> ask deceit
+  Castle Archivist: The Word of Power that unseals Dungeon Deceit is FALLAX. Inside, an iron lever in the southern cavern operates the vault's portcullis.
+  known_word_deceit is now true.
+> bye
+  Castle Archivist: Guard thy light in the Underworld.
+> east
+  The party moves to [4, 2], facing east.
+  Faulinei, Shadowlord of Falsehood: A freezing miasma pours from the hooded wraith! Crimson eyes flare in the dark: 'TRUTH IS ASH, AVATAR. KNEEL BEFORE FALSEHOOD!' A wave of Shadowlord's Dread chills your arms. [1] Confront Faulinei in battle  [2] Withdraw across the drawbridge
+> choose 2
+  The party chooses 2: Withdraw across the drawbridge.
+  Avatar is Shadowlord's Dread.
+  Iolo is Shadowlord's Dread.
+  The party is in Britain & Castle Blackthorn at [6, 9], facing north.
+> status
+  Avatar (hit points 48/48, magic points 12/20, 135 xp, level ready) | Iolo (hit points 40/40, magic points 18/18, 125 xp, level ready) | gold pieces 233 + 92 | carrying Pitch Torch (1 chg), Pitch Torch (1 chg), Light Mixture (3 chg), Heal Mixture (2 chg), Cure Mixture (2 chg), Fireball Mixture (2 chg), Sulfurous Ash, Sulfurous Ash, Ginseng, Garlic, Pitch Torch (1 chg), Heal Mixture (2 chg), Climbing Grapple, Black Pearl
+> act camp
+  food is now 12.
+  Avatar is no longer Shadowlord's Dread.
+  Iolo is no longer Shadowlord's Dread.
+  You share quiet rations by a hooded lantern, steadying your resolve and shaking off the Shadowlord's chill.
+> status
+  Avatar (hit points 48/48, magic points 20/20, 135 xp, level ready) | Iolo (hit points 40/40, magic points 18/18, 125 xp, level ready) | gold pieces 233 + 92 | carrying Pitch Torch (1 chg), Pitch Torch (1 chg), Light Mixture (3 chg), Heal Mixture (2 chg), Cure Mixture (2 chg), Fireball Mixture (2 chg), Sulfurous Ash, Sulfurous Ash, Ginseng, Garlic, Pitch Torch (1 chg), Heal Mixture (2 chg), Climbing Grapple, Black Pearl
+> north
+  The party moves to [6, 8], facing north.
+> north
+  The party moves to [6, 7], facing north.
+> north
+  The party moves to [6, 6], facing north.
+> east
+  The party moves to [7, 6], facing east.
+> east
+  The party moves to [8, 6], facing east.
+  food is now 11.
+> east
+  The party moves to [9, 6], facing east.
+> east
+  The party moves to [10, 6], facing east.
+> act bide
+  clock_offset is now 36.
+  Amber twilight settles across the moat. Townsfolk close their shops and drift toward the Wayfarer Tavern.
+> act bide
+  clock_offset is now 48.
+  Night descends! Britain's castle drawbridge cranks upward, townsfolk retire to their beds, and Blackthorn's curfew guards begin their prowl.
+> look
+  Britain & Castle Blackthorn [10, 6], facing east. east: open; south: wall; west: door; north: open; Nearby: Sentri of the Resistance (north) (use talk).
+> talk north
+  met_sentri is now true.
+  A hooded scout rises from the tavern corner, flashing a silver signet. 'Well met in the dark, Avatar. Ask of the [shard], the [flame], the [grapple], or our [skiff] at the harbor.' (topics: name, shard, flame, grapple, skiff; or bye)
+> ask shard
+  Sentri of the Resistance: Take the Shard of Falsehood from Deceit's iron-gated vault, return to Britain by day while the drawbridge is down, and cast the Shard into the sapphire Flame of Truth while speaking FAULINEI. Note the ritual in thy Codex!
+  known_banish_ritual is now true.
+  known_shadowlord_name is now true.
+> bye
+  Sentri of the Resistance: May the Flame of Truth guide thy hand, Avatar.
+> codex Shadowlords
+  [Shadowlords] Faulinei, Shadowlord of Falsehood: True Name: FAULINEI. This wraith of deceit haunts the east wing of Castle Britain. Steel alone cannot destroy a Shadowlord while its dark Shard endures in the Underworld.
+  [Shadowlords] Ritual of the Flame of Truth: Recover the Shard of Falsehood from Deceit's locked vault, cross Britain's drawbridge before Night curfew, and cast the Shard into the sapphire Flame of Truth while invoking FAULINEI.
+> status
+  Avatar (hit points 48/48, magic points 20/20, 135 xp, level ready) | Iolo (hit points 40/40, magic points 18/18, 125 xp, level ready) | gold pieces 233 + 92 | carrying Pitch Torch (1 chg), Pitch Torch (1 chg), Light Mixture (3 chg), Heal Mixture (2 chg), Cure Mixture (2 chg), Fireball Mixture (2 chg), Sulfurous Ash, Sulfurous Ash, Ginseng, Garlic, Pitch Torch (1 chg), Heal Mixture (2 chg), Climbing Grapple, Black Pearl

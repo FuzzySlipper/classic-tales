@@ -1,0 +1,14 @@
+[
+  { "type": "asset", "id": "britain_keep_sheet", "media": "sheet", "file": "tiles/britain_keep.png", "frame_size": [16, 16] },
+  { "type": "asset", "id": "underworld_sheet", "media": "sheet", "file": "tiles/underworld.png", "frame_size": [16, 16] },
+
+  { "type": "asset", "id": "shadowlord_sprite", "media": "sheet", "file": "sprites/shadowlord.png", "frame_size": [16, 16], "faces": "left", "height": 1.15 },
+  { "type": "asset", "id": "blackthorn_guard", "media": "sheet", "file": "sprites/blackthorn_guard.png", "frame_size": [16, 16], "faces": "left", "height": 1.0 },
+  { "type": "asset", "id": "gargoyle_sprite", "media": "sheet", "file": "sprites/gargoyle.png", "frame_size": [16, 16], "faces": "left", "height": 1.1 },
+  { "type": "asset", "id": "sleeping_npc", "media": "sheet", "file": "sprites/sleeping_npc.png", "frame_size": [16, 16], "faces": "right", "height": 0.75 },
+  { "type": "asset", "id": "skiff_sprite", "media": "sheet", "file": "sprites/skiff.png", "frame_size": [16, 16], "faces": "right", "height": 0.9 },
+  { "type": "asset", "id": "carpet_sprite", "media": "sheet", "file": "sprites/carpet.png", "frame_size": [16, 16], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "resistance_agent", "media": "sheet", "file": "sprites/resistance_agent.png", "frame_size": [16, 16], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "shard_prop", "media": "sheet", "file": "sprites/shard_prop.png", "frame_size": [16, 16], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "flame_prop", "media": "sheet", "file": "sprites/flame_prop.png", "frame_size": [16, 16], "faces": "right", "height": 1.05 }
+]

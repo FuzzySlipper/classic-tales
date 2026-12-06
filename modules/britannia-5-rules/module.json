@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "id": "britannia-5-rules",
+  "kind": "extension",
+  "version": "0.1.0",
+  "title": "Britannia V — Shadowlord & Expedition Rules",
+  "requires": [
+    { "id": "britannia-rules", "version": "^0.1.0" }
+  ],
+  "provenance": "Original Rusty Tales extension over britannia-rules adding Ultima V-keyed items, conditions, and foes for the britannia-5 cover. See PROVENANCE.md."
+}

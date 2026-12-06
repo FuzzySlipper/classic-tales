@@ -1,0 +1,102 @@
+[
+  {
+    "type": "npc",
+    "id": "avatar",
+    "character": {
+      "name": "Avatar",
+      "creation": "britannia-rules:standard",
+      "levels": [{ "class": "britannia-rules:paladin", "gain": 48, "features": ["britannia-rules:virtue_honesty"] }],
+      "experience": 120,
+      "attributes": { "str": 21, "dex": 18, "int": 20 },
+      "tracks": {
+        "hp": { "current": 48, "max": 48 },
+        "mp": { "current": 20, "max": 20 }
+      },
+      "balances": { "gold": 260 },
+      "equipment": [
+        "britannia-rules:sword",
+        "britannia-rules:chain_mail"
+      ],
+      "pack": [
+        "britannia-rules:torch",
+        "britannia-rules:torch",
+        "britannia-rules:mixture_light",
+        "britannia-rules:mixture_heal",
+        "britannia-rules:mixture_cure",
+        "britannia-rules:mixture_fireball",
+        "britannia-rules:sulfurous_ash",
+        "britannia-rules:sulfurous_ash",
+        "britannia-rules:ginseng",
+        "britannia-rules:garlic"
+      ],
+      "spells": [
+        "britannia-rules:cure",
+        "britannia-rules:heal",
+        "britannia-rules:light",
+        "britannia-rules:fireball"
+      ],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "iolo_npc",
+    "character": {
+      "name": "Iolo",
+      "creation": "britannia-rules:standard",
+      "levels": [{ "class": "britannia-rules:bard", "gain": 40, "features": ["britannia-rules:virtue_compassion"] }],
+      "experience": 110,
+      "attributes": { "str": 17, "dex": 21, "int": 18 },
+      "tracks": {
+        "hp": { "current": 40, "max": 40 },
+        "mp": { "current": 18, "max": 18 }
+      },
+      "balances": { "gold": 80 },
+      "equipment": [
+        "britannia-rules:bow",
+        "britannia-rules:leather_armour"
+      ],
+      "pack": [
+        "britannia-rules:torch",
+        "britannia-rules:mixture_heal"
+      ],
+      "spells": [
+        "britannia-rules:cure",
+        "britannia-rules:heal",
+        "britannia-rules:light"
+      ],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "shamino_npc",
+    "character": {
+      "name": "Shamino",
+      "creation": "britannia-rules:standard",
+      "levels": [{ "class": "britannia-rules:ranger", "gain": 44, "features": ["britannia-rules:virtue_spirituality"] }],
+      "experience": 115,
+      "attributes": { "str": 19, "dex": 21, "int": 18 },
+      "tracks": {
+        "hp": { "current": 44, "max": 44 },
+        "mp": { "current": 18, "max": 18 }
+      },
+      "balances": { "gold": 90 },
+      "equipment": [
+        "britannia-rules:sword",
+        "britannia-rules:leather_armour"
+      ],
+      "pack": [
+        "britannia-rules:torch",
+        "britannia-rules:mixture_light"
+      ],
+      "spells": [
+        "britannia-rules:cure",
+        "britannia-rules:heal",
+        "britannia-rules:light",
+        "britannia-rules:peer"
+      ],
+      "conditions": []
+    }
+  }
+]

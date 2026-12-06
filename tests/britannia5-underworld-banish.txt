@@ -1,0 +1,129 @@
+# Full Ultima V cover arc: Codex -> Grapple -> Mountains & Carpet -> Frigate -> Skiff -> Deceit LOS & Portcullis -> Shard -> Banish Faulinei
+# 1. Meet Iolo in Britain (4,8), learn Word of Power (FALLAX) and recruit him
+west
+west
+talk north
+ask word
+ask shadowlord
+ask join
+# 2. Buy Climbing Grapple from Gwenno (4,6)
+north
+north
+talk north
+choose 1
+buy 1
+leave
+# 3. Exit Britain south to Britannia Overworld (4,5)
+east
+east
+south
+south
+south
+# 4. Climb northern mountain pass (6,3) using Climbing Grapple -> Highland Cache (6,2) & Shamino (7,2)
+north
+east
+east
+north
+north
+choose 1
+talk east
+ask join
+# 5. Return south to Britain Harbor (7,5) and board the Frigate (with Skiff)
+south
+south
+south
+east
+choose 1
+status
+# 6. Sail Frigate east across Deep Ocean (8,5 -> 9,5), Launch Skiff to park Frigate and row Shallow Reefs (10,5 -> 12,5)
+east
+east
+act deploy_skiff
+status
+east
+east
+east
+east
+act disembark
+# 7. Approach Dungeon Deceit (15,5) and speak Word of Power FALLAX to descend
+east
+east
+choose 1
+# 8. Inside dark LOS Underworld of Deceit (2,3): light Pitch Torch to expand visibility radius 2 -> 5
+use 1 britannia-rules:torch
+# 9. Walk south to Iron Gate Lever (2,8) and verify reversible toggle_cells (open -> close -> open)
+south
+south
+south
+south
+south
+north
+south
+north
+south
+# 10. Cross magma causeway (6,5) and open Iron Portcullis (8,2) into Vault, defeat Gargoyle, claim Shard of Falsehood (9,1)
+east
+east
+east
+east
+north
+north
+north
+north
+north
+north
+east
+east
+east
+north
+choose 1
+status
+# 11. Exit Underworld via Ascent Stairs (2,2) back to Deceit Isle (14,5)
+south
+west
+west
+west
+south
+south
+south
+south
+south
+south
+west
+west
+west
+west
+north
+north
+north
+north
+north
+north
+# 12. Fly Magic Carpet north around the Beached Skiff, straight west over reefs & ocean, and back into Britain (5,5)
+act fly_carpet
+status
+north
+west
+west
+west
+west
+west
+west
+west
+west
+west
+south
+# 13. It is Night in Britain (drawbridge raised, curfew active) — bide time until Dawn to lower the drawbridge!
+act bide
+# 14. Cross the lowered drawbridge into Castle Keep and cast the Shard of Falsehood into the Flame of Truth (6,1)
+north
+north
+north
+north
+north
+north
+north
+north
+choose 1
+status
+codex Shadowlords

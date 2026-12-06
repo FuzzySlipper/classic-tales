@@ -1,0 +1,89 @@
+# Living Britain: Day -> Dusk -> Night -> Dawn schedules, drawbridge, curfew guard, sleeping NPC, Codex, Archivist & Shadowlord
+status
+codex
+# 1. Meet Iolo in Britain Square (4,8) and uncover Shadowlord name + Word of Power + Resistance clues
+west
+west
+talk north
+ask shadowlord
+ask word
+ask resistance
+ask join
+codex
+codex Shadowlords
+# 2. Visit Gwenno at her daytime provision counter (4,6) and buy Climbing Grapple
+north
+north
+talk north
+choose 1
+buy 1
+leave
+# 3. Advance to Dusk: Gwenno closes shop and walks east toward the Wayfarer Tavern (10,6)
+act bide
+east
+east
+east
+east
+# Speak with Gwenno in her Dusk tavern schedule slot
+talk north
+# Walk to (6,5) below the drawbridge as Night falls naturally on step 12:
+# drawbridge raises, Sentri appears in tavern, Gwenno heads home to bed (1,5), and Blackthorn Curfew Guard intercepts us!
+west
+west
+north
+north
+# 4. Defy Blackthorn's curfew guard and rout him!
+choose 2
+# 5. Step aside to (4,7)/(5,7) while Gwenno walks home along y=6 to her wooden cot (1,5), then visit her asleep at Night!
+south
+south
+west
+west
+east
+west
+north
+west
+west
+north
+look
+talk west
+# 6. Step out as Dawn breaks (drawbridge lowers!) and cross into Castle Keep
+south
+east
+east
+east
+east
+north
+north
+north
+north
+# Meet Castle Archivist at (2,2)
+west
+west
+west
+talk west
+ask deceit
+bye
+# Step east -> Faulinei, Shadowlord of Falsehood has closed in (chase + on_contact + Shadowlord's Dread!)
+east
+# Withdraw across the drawbridge with Shadowlord's Dread, then Make Camp to steady our nerve!
+choose 2
+status
+act camp
+status
+# 7. Walk to the Wayfarer Tavern (10,6), wait until Nightfall, and meet Sentri of the Resistance (10,5)
+north
+north
+north
+east
+east
+east
+east
+act bide
+act bide
+look
+talk north
+ask shard
+bye
+codex Shadowlords
+status

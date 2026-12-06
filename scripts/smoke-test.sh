@@ -118,4 +118,30 @@ if issues:
 check_golden "britannia-smoke" 42 "tests/britannia-smoke.txt" "modules/britannia-cover"
 check_golden "britannia-moongate-balloon" 77 "tests/britannia-moongate-balloon.txt" "modules/britannia-cover"
 
+echo "==> Validating britannia-5-rules"
+run_tales module validate modules/britannia-5-rules
+
+echo "==> Validating britannia-5-art"
+run_tales module validate modules/britannia-5-art
+
+echo "==> Validating britannia-5"
+run_tales module validate modules/britannia-5
+
+echo "==> Checking britannia-5 module graph diagnostics"
+run_tales module graph modules/britannia-5 --json | python3 -c '
+import json, sys
+g = json.load(sys.stdin)
+areas = len(g.get("areas", []))
+events = len(g.get("events", []))
+issues = g.get("issues", [])
+print(f"Graph: {areas} areas, {events} events, {len(issues)} issues")
+if issues:
+    for d in issues:
+        print("  ISSUE:", d)
+    sys.exit(1)
+'
+
+check_golden "britannia5-schedules-curfew" 42 "tests/britannia5-schedules-curfew.txt" "modules/britannia-5"
+check_golden "britannia5-underworld-banish" 77 "tests/britannia5-underworld-banish.txt" "modules/britannia-5"
+
 echo "==> All classic-tales checks passed."

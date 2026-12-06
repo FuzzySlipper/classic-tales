@@ -23,3 +23,8 @@
 - **Reference inspirations:** Open-source Ultima IV references (`xu4`, GPL-2.0; `MagerValp/u4talk`) for the 8-Virtue, 8-class (`Mage`–`Shepherd`), 8-reagent spell-mixing, overworld transport/hazard, twin-moon Moongate, keyword town-dialogue, and 3D-dungeon-to-2D-tactical-room design structure.
 - **Content & artwork:** All maps, dialogue prose, formulas, and pixel art (`modules/britannia-art/source/generate_britannia_art.py`) are 100% original cover content authored for Rusty Tales.
 - **Cover notes:** See `modules/britannia-cover/COVER_NOTES.md`.
+
+### `britannia-5-rules`, `britannia-5-art` & `britannia-5`
+- **Reference inspirations:** Classic *Ultima V: Warriors of Destiny* living-world structure (day/night watches with raising castle drawbridges, scheduled townsfolk working/socializing/sleeping, night curfew guard patrols, roaming Shadowlord dread and Shard-into-Flame banishment, Frigate/Skiff/Grapple/Carpet exploration, Word of Power dungeon seal, and dark torch-lit overhead LOS Underworld with reversible portcullis levers).
+- **Content & artwork:** All maps, scenes, Codex notes, extension rules, and procedural pixel art (`modules/britannia-5-art/source/generate_britannia5_art.py`) are 100% original cover content authored for Rusty Tales.
+- **Cover notes:** See `modules/britannia-5/COVER_NOTES.md`.

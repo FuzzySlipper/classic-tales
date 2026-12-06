@@ -1,0 +1,129 @@
+[
+  {
+    "type": "tileset",
+    "id": "britannia5_overworld_tiles",
+    "name": "Britannia V Overworld Tiles",
+    "sheet": "britannia-art:overworld_sheet",
+    "tiles": {
+      "~": {
+        "name": "Deep Ocean",
+        "tile": 0,
+        "passable": false,
+        "passable_when": "campaign.var.transport == 'ship' or campaign.var.transport == 'carpet'",
+        "color": "#12348a"
+      },
+      "=": {
+        "name": "Shallow Reefs",
+        "tile": 1,
+        "passable": false,
+        "passable_when": "campaign.var.transport == 'skiff' or campaign.var.transport == 'carpet'",
+        "color": "#247cba"
+      },
+      ".": { "name": "Grasslands", "tile": 2, "passable": true, "color": "#2c7e34" },
+      "t": { "name": "Deep Forest", "tile": 3, "passable": true, "blocks_sight": true, "color": "#1e5e26" },
+      "h": { "name": "Highlands", "tile": 4, "passable": true, "color": "#8a7a3e" },
+      "^": {
+        "name": "High Mountain Pass",
+        "tile": 5,
+        "passable": false,
+        "blocks_sight": true,
+        "passable_when": "carried(item.tag.climb) > 0 or campaign.var.transport == 'carpet'",
+        "color": "#747886"
+      },
+      "%": {
+        "name": "Fens Swamp",
+        "tile": 6,
+        "passable": true,
+        "color": "#385830",
+        "on_step": {
+          "when": "campaign.var.transport != 'carpet'",
+          "member": "party",
+          "text": "Choking swamp vapors rise from the bog — the party is poisoned!",
+          "operations": [
+            { "op": "apply_condition", "condition": "britannia-rules:poisoned" }
+          ]
+        }
+      },
+      "R": { "name": "King's Road", "tile": 8, "passable": true, "color": "#9e8862" },
+      "C": { "name": "Britain & Castle Blackthorn", "tile": 10, "passable": true, "color": "#e8ecf4" },
+      "S": { "name": "Shrine of Honesty", "tile": 12, "passable": true, "color": "#f8ce3a" },
+      "D": { "name": "Dungeon Deceit", "tile": 13, "passable": true, "color": "#767a86" },
+      "K": { "name": "Britain Harbor Wharf", "tile": 15, "passable": true, "color": "#946234" }
+    }
+  },
+  {
+    "type": "tileset",
+    "id": "britain_keep_tiles",
+    "name": "Britain & Castle Keep Tiles",
+    "sheet": "britannia-5-art:britain_keep_sheet",
+    "tiles": {
+      ".": { "name": "Cobblestone", "tile": 0, "passable": true, "color": "#7c7c86" },
+      ",": { "name": "Town Lawn", "tile": 1, "passable": true, "color": "#34883a" },
+      "#": { "name": "Castle Brick Wall", "tile": 2, "passable": false, "blocks_sight": true, "color": "#94887c" },
+      "D": { "name": "Oak Door", "tile": 3, "passable": true, "door": true, "color": "#764822" },
+      "~": { "name": "Castle Moat", "tile": 4, "passable": false, "color": "#1c54a8" },
+      "B": {
+        "name": "Castle Drawbridge",
+        "tile": 5,
+        "tile_when": [
+          { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 3", "tile": 6 }
+        ],
+        "passable": false,
+        "passable_when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 != 3",
+        "color": "#a27844"
+      },
+      "r": { "name": "Royal Carpet", "tile": 7, "passable": true, "color": "#a81c26" },
+      "c": { "name": "Shop Counter", "tile": 8, "passable": false, "color": "#986636" },
+      "f": { "name": "Timber Floor", "tile": 9, "passable": true, "color": "#845c34" },
+      "b": { "name": "Wooden Cot", "tile": 10, "passable": true, "color": "#4468b4" },
+      "t": { "name": "Tavern Table", "tile": 11, "passable": false, "color": "#9e6a38" },
+      "L": { "name": "Flame of Truth Altar", "tile": 12, "passable": true, "color": "#64b8f4" },
+      "T": { "name": "Oak Tree", "tile": 13, "passable": false, "blocks_sight": true, "color": "#308430" }
+    }
+  },
+  {
+    "type": "tileset",
+    "id": "underworld_tiles",
+    "name": "Underworld Cavern Tiles",
+    "sheet": "britannia-5-art:underworld_sheet",
+    "tiles": {
+      ".": { "name": "Obsidian Flagstone", "tile": 0, "passable": true, "color": "#4a4e60" },
+      "#": { "name": "Basalt Cavern Wall", "tile": 1, "passable": false, "blocks_sight": true, "color": "#383244" },
+      "^": { "name": "Magma Chasm", "tile": 2, "passable": false, "blocks_sight": false, "color": "#d64218" },
+      "G": {
+        "name": "Iron Portcullis",
+        "tile": 3,
+        "tile_when": [
+          { "when": "campaign.var.deceit_gate_open", "tile": 4 }
+        ],
+        "passable": false,
+        "passable_when": "campaign.var.deceit_gate_open",
+        "blocks_sight": true,
+        "color": "#949eb4"
+      },
+      "L": { "name": "Iron Gate Lever", "tile": 5, "passable": true, "color": "#c84444" },
+      "U": { "name": "Stairs to Surface", "tile": 7, "passable": true, "color": "#8a92aa" },
+      "V": { "name": "Obsidian Vault Plinth", "tile": 8, "passable": true, "color": "#9456cc" }
+    }
+  },
+
+  { "type": "figure", "id": "fig_mage", "class": "britannia-rules:mage", "sprite": "britannia-art:avatar_foot" },
+  { "type": "figure", "id": "fig_bard", "class": "britannia-rules:bard", "sprite": "britannia-art:iolo" },
+  { "type": "figure", "id": "fig_fighter", "class": "britannia-rules:fighter", "sprite": "britannia-art:dupre" },
+  { "type": "figure", "id": "fig_druid", "class": "britannia-rules:druid", "sprite": "britannia-art:druid_elder" },
+  { "type": "figure", "id": "fig_tinker", "class": "britannia-rules:tinker", "sprite": "britannia-art:shopkeeper" },
+  { "type": "figure", "id": "fig_paladin", "class": "britannia-rules:paladin", "sprite": "britannia-art:dupre" },
+  { "type": "figure", "id": "fig_ranger", "class": "britannia-rules:ranger", "sprite": "britannia-art:shamino" },
+  { "type": "figure", "id": "fig_shepherd", "class": "britannia-rules:shepherd", "sprite": "britannia-art:avatar_foot" },
+
+  { "type": "figure", "id": "fig_orc", "monster": "britannia-rules:orc", "sprite": "britannia-art:orc_sprite" },
+  { "type": "figure", "id": "fig_skeleton", "monster": "britannia-rules:skeleton", "sprite": "britannia-art:skeleton_sprite" },
+  { "type": "figure", "id": "fig_headless", "monster": "britannia-rules:headless", "sprite": "britannia-art:headless_sprite" },
+  { "type": "figure", "id": "fig_troll", "monster": "britannia-rules:troll", "sprite": "britannia-art:troll_sprite" },
+  { "type": "figure", "id": "fig_ettin", "monster": "britannia-rules:ettin", "sprite": "britannia-art:ettin_sprite" },
+  { "type": "figure", "id": "fig_sea_serpent", "monster": "britannia-rules:sea_serpent", "sprite": "britannia-art:sea_serpent_sprite" },
+  { "type": "figure", "id": "fig_daemon", "monster": "britannia-rules:daemon", "sprite": "britannia-art:daemon_sprite" },
+  { "type": "figure", "id": "fig_blackthorn_guard", "monster": "britannia-5-rules:blackthorn_guard", "sprite": "britannia-5-art:blackthorn_guard" },
+  { "type": "figure", "id": "fig_gargoyle_sentry", "monster": "britannia-5-rules:gargoyle_sentry", "sprite": "britannia-5-art:gargoyle_sprite" },
+  { "type": "figure", "id": "fig_shadowlord_faulinei", "monster": "britannia-5-rules:shadowlord_faulinei", "sprite": "britannia-5-art:shadowlord_sprite" }
+]

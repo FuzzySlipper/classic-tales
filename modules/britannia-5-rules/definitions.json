@@ -1,0 +1,107 @@
+[
+  {
+    "type": "condition",
+    "id": "shadow_curse",
+    "name": "Shadowlord's Dread",
+    "tags": ["curse"],
+    "modifiers": [
+      { "stat": "to_hit", "value": "-2" }
+    ]
+  },
+
+  {
+    "type": "item",
+    "id": "grappling_hook",
+    "name": "Climbing Grapple",
+    "kind": "trinket",
+    "cost": 40,
+    "currency": "britannia-rules:gold",
+    "weight": 3,
+    "tags": ["quest", "climb"]
+  },
+  {
+    "type": "item",
+    "id": "shard_falsehood",
+    "name": "Shard of Falsehood",
+    "kind": "trinket",
+    "cost": 0,
+    "currency": "britannia-rules:gold",
+    "weight": 1,
+    "tags": ["quest", "shard"]
+  },
+  {
+    "type": "item",
+    "id": "resistance_sigil",
+    "name": "Resistance Signet",
+    "kind": "trinket",
+    "cost": 0,
+    "currency": "britannia-rules:gold",
+    "weight": 0.1,
+    "tags": ["quest", "resistance"]
+  },
+
+  {
+    "type": "monster",
+    "id": "blackthorn_guard",
+    "name": "Blackthorn Halberdier",
+    "xp": 30,
+    "tracks": { "britannia-rules:hp": "26", "britannia-rules:mp": "0" },
+    "stats": {
+      "str": 17,
+      "dex": 14,
+      "int": 10,
+      "defense": 12,
+      "move_speed": 3,
+      "to_hit": 2
+    },
+    "tags": ["humanoid", "blackthorn"],
+    "loot_table": "britannia-rules:britannia_spoils",
+    "actions": [
+      { "action": "britannia-rules:monster_claw", "name": "Black Halberd", "damage": "1d8 + 2" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "gargoyle_sentry",
+    "name": "Underworld Gargoyle",
+    "xp": 48,
+    "tracks": { "britannia-rules:hp": "32", "britannia-rules:mp": "0" },
+    "stats": {
+      "str": 19,
+      "dex": 14,
+      "int": 12,
+      "defense": 12,
+      "move_speed": 4,
+      "to_hit": 3
+    },
+    "tags": ["gargoyle", "underworld"],
+    "loot_table": "britannia-rules:dungeon_vault_spoils",
+    "actions": [
+      { "action": "britannia-rules:monster_claw", "name": "Stone Talon", "damage": "1d8 + 3" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "shadowlord_faulinei",
+    "name": "Faulinei, Shadowlord of Falsehood",
+    "xp": 95,
+    "tracks": { "britannia-rules:hp": "44", "britannia-rules:mp": "16" },
+    "stats": {
+      "str": 20,
+      "dex": 16,
+      "int": 20,
+      "defense": 13,
+      "move_speed": 4,
+      "to_hit": 4
+    },
+    "tags": ["shadowlord", "undead"],
+    "modifiers": [
+      { "damage_type": "poison", "multiplier": 0 }
+    ],
+    "loot_table": "britannia-rules:dungeon_vault_spoils",
+    "actions": [
+      { "action": "britannia-rules:monster_fire_bolt", "name": "Bolt of Deceit", "damage": "2d6 + 1" },
+      { "action": "britannia-rules:monster_claw", "name": "Wraith Touch", "damage": "1d10 + 2" }
+    ]
+  }
+]

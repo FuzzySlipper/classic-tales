@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "britannia-5",
+  "kind": "campaign",
+  "version": "0.1.0",
+  "title": "Warriors of Destiny (in a Minor Key)",
+  "requires": [
+    { "id": "britannia-rules", "version": "^0.1.0" },
+    { "id": "britannia-5-rules", "version": "^0.1.0" },
+    { "id": "britannia-art", "version": "^0.1.0" },
+    { "id": "britannia-5-art", "version": "^0.1.0" }
+  ],
+  "provenance": "Ultima V-keyed gaming cover campaign showcasing living NPC schedules, day/night dynamic lighting, overhead torch LOS, reversible gates, Codex notes, and multi-transport exploration. Original cover prose, maps, and procedural pixel art. See PROVENANCE.md and COVER_NOTES.md."
+}

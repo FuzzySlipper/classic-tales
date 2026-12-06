@@ -1,0 +1,152 @@
+[
+  { "type": "variable", "id": "clock_offset", "value_type": "number", "initial": "12" },
+  { "type": "variable", "id": "curfew_guard_routed", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "food", "value_type": "number", "initial": "16" },
+  { "type": "variable", "id": "transport", "value_type": "text", "initial": "'foot'" },
+  { "type": "variable", "id": "has_skiff", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "has_carpet", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "frigate_parked", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "skiff_parked", "value_type": "boolean", "initial": "false" },
+
+  { "type": "variable", "id": "iolo_joined", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "shamino_joined", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "met_sentri", "value_type": "boolean", "initial": "false" },
+
+  { "type": "variable", "id": "known_shadowlord_name", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "known_word_deceit", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "known_banish_ritual", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "known_grapple_clue", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "known_skiff_clue", "value_type": "boolean", "initial": "false" },
+
+  { "type": "variable", "id": "deceit_unsealed", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "deceit_gate_open", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "shard_taken", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "gargoyle_slain", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "shadowlord_banished", "value_type": "boolean", "initial": "false" },
+
+  {
+    "type": "campaign",
+    "id": "main",
+    "name": "Warriors of Destiny (in a Minor Key)",
+    "intro": "shadow_over_britannia",
+    "start": { "area": "britain_keep", "entry": "gate" },
+    "party": { "min": 1, "max": 4 },
+    "starting_party": ["avatar"],
+    "inventory": { "shared": true, "spaces": 32, "columns": 8 },
+    "skin": "britannia-art:britannia_skin",
+    "step_events": [
+      { "every": 10, "event": "food_upkeep" }
+    ],
+    "hud": [
+      {
+        "id": "watch_phase",
+        "label": "Time",
+        "value": "if floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 0 then 'Dawn' else if floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 1 then 'Day' else if floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 2 then 'Dusk' else 'Night'",
+        "slot": "top"
+      },
+      {
+        "id": "shadowlord_status",
+        "label": "Shadow",
+        "value": "if campaign.var.shadowlord_banished then 'Banished' else 'Faulinei'",
+        "slot": "top"
+      },
+      {
+        "id": "transport_mode",
+        "label": "Travel",
+        "value": "if campaign.var.transport == 'ship' then 'Frigate' else if campaign.var.transport == 'skiff' then 'Skiff' else if campaign.var.transport == 'carpet' then 'Carpet' else 'Foot'",
+        "slot": "top"
+      },
+      {
+        "id": "drawbridge_state",
+        "label": "Bridge",
+        "value": "if floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 3 then 'Raised' else 'Lowered'"
+      },
+      { "id": "food", "label": "Food", "value": "campaign.var.food" },
+      { "id": "grapple_gear", "label": "Gear", "value": "'Grapple'", "when": "carried(item.tag.climb) > 0" },
+      { "id": "shard_relic", "label": "Relic", "value": "'Shard'", "when": "carried(item.tag.shard) > 0" }
+    ],
+    "actions": [
+      { "id": "bide", "label": "Bide Time", "event": "bide_watch" },
+      {
+        "id": "deploy_skiff",
+        "label": "Launch Skiff",
+        "when": "campaign.var.transport == 'ship' and campaign.var.has_skiff",
+        "event": "launch_skiff"
+      },
+      {
+        "id": "fly_carpet",
+        "label": "Fly Carpet",
+        "when": "campaign.var.has_carpet and campaign.var.transport == 'foot'",
+        "event": "mount_carpet"
+      },
+      {
+        "id": "disembark",
+        "label": "Disembark",
+        "when": "campaign.var.transport != 'foot'",
+        "event": "disembark_vehicle"
+      },
+      {
+        "id": "camp",
+        "label": "Make Camp",
+        "when": "campaign.var.food > 0",
+        "event": "field_camp"
+      }
+    ],
+    "codex": [
+      {
+        "id": "regency_summons",
+        "category": "Resistance Clues",
+        "title": "Blackthorn's Regency",
+        "text": "Lord British vanished into the Underworld, and Regent Blackthorn enforces nightly curfew across Britain. Speak with Iolo in the square, trade with Gwenno by day, and listen for the Resistance after dusk."
+      },
+      {
+        "id": "word_deceit",
+        "category": "Words of Power",
+        "title": "FALLAX — Dungeon Deceit",
+        "text": "Speak the Word of Power FALLAX before the sealed entrance of Dungeon Deceit on the eastern isle to part its stone wards and descend into the Underworld.",
+        "when": "campaign.var.known_word_deceit"
+      },
+      {
+        "id": "shadowlord_faulinei",
+        "category": "Shadowlords",
+        "title": "Faulinei, Shadowlord of Falsehood",
+        "text": "True Name: FAULINEI. This wraith of deceit haunts the east wing of Castle Britain. Steel alone cannot destroy a Shadowlord while its dark Shard endures in the Underworld.",
+        "when": "campaign.var.known_shadowlord_name"
+      },
+      {
+        "id": "flame_banishment",
+        "category": "Shadowlords",
+        "title": "Ritual of the Flame of Truth",
+        "text": "Recover the Shard of Falsehood from Deceit's locked vault, cross Britain's drawbridge before Night curfew, and cast the Shard into the sapphire Flame of Truth while invoking FAULINEI.",
+        "when": "campaign.var.known_banish_ritual"
+      },
+      {
+        "id": "clue_grapple_carpet",
+        "category": "Resistance Clues",
+        "title": "Highland Cache & Climbing Grapple",
+        "text": "Gwenno stocks a Climbing Grapple in Britain by day. Carrying it lets the party scale the northern mountain pass to reach the Resistance cache holding Shamino and a Magic Carpet.",
+        "when": "campaign.var.known_grapple_clue"
+      },
+      {
+        "id": "clue_harbor_skiff",
+        "category": "Resistance Clues",
+        "title": "Britain Harbor Frigate & Skiff",
+        "text": "A Resistance Frigate waits at Britain Harbor east of the castle. Sail across the deep channel, then Launch Skiff to row across the shallow eastern reefs to Deceit Isle.",
+        "when": "campaign.var.known_skiff_clue"
+      },
+      {
+        "id": "chronicle_banished",
+        "category": "Shadowlords",
+        "title": "Faulinei Banished",
+        "text": "The Shard of Falsehood shattered within the Flame of Truth. Faulinei dissolved into ash, lifting the shadow over Britain and rallying the Resistance toward Lord British's rescue.",
+        "when": "campaign.var.shadowlord_banished"
+      }
+    ],
+    "party_sprites": [
+      { "when": "campaign.var.transport == 'ship'", "sprite": "britannia-art:ship_sprite" },
+      { "when": "campaign.var.transport == 'skiff'", "sprite": "britannia-5-art:skiff_sprite" },
+      { "when": "campaign.var.transport == 'carpet'", "sprite": "britannia-5-art:carpet_sprite" },
+      { "sprite": "britannia-art:avatar_foot" }
+    ]
+  }
+]
