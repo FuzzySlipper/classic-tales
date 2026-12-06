@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "id": "eob-art",
+  "kind": "assets",
+  "version": "0.1.0",
+  "title": "Deep Delve Pixel Art (Eye of the Beholder Cover)",
+  "requires": [],
+  "provenance": "Original procedurally generated pixel art authored for Rusty Tales classic-tales; see PROVENANCE.md and source/README.md."
+}

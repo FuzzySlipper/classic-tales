@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "eob-cover",
+  "kind": "campaign",
+  "version": "0.1.0",
+  "title": "Beneath the Floating Eye",
+  "requires": [
+    { "id": "eob-rules", "version": "^0.1.0" },
+    { "id": "eob-art", "version": "^0.1.0" }
+  ],
+  "provenance": "Original clean-room 2-level Eye of the Beholder / Dungeon Master-keyed cover campaign authored for Rusty Tales; see PROVENANCE.md and COVER_NOTES.md."
+}

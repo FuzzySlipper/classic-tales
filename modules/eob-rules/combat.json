@@ -1,0 +1,234 @@
+[
+  {
+    "type": "combat",
+    "id": "delve_skirmish",
+    "name": "Dungeon Skirmish",
+    "initiative": "1d10 + floor((self.dexterity - 10) / 2)",
+    "initiative_by": "creature",
+    "initiative_order": "highest-first",
+    "initiative_each": "combat",
+    "round_seconds": 6,
+    "round_limit": 25,
+    "budget": [
+      { "id": "action", "per_turn": 1 }
+    ],
+    "track": "hp",
+    "defeated": "self.hp <= 0",
+    "presentation": "first_person"
+  },
+
+  {
+    "type": "check",
+    "id": "melee_roll",
+    "name": "Melee Strike",
+    "roll": "1d20",
+    "bonus": "self.to_hit + 2",
+    "target": "target.defense",
+    "succeeds": "at-least",
+    "tiers": [
+      { "name": "critical", "when": "check.roll == 20" }
+    ]
+  },
+  {
+    "type": "check",
+    "id": "ranged_roll",
+    "name": "Ranged Shot",
+    "roll": "1d20",
+    "bonus": "self.ranged_bonus + 2",
+    "target": "target.defense",
+    "succeeds": "at-least",
+    "tiers": [
+      { "name": "critical", "when": "check.roll == 20" }
+    ]
+  },
+  {
+    "type": "check",
+    "id": "monster_attack_roll",
+    "name": "Foe Strike",
+    "roll": "1d20",
+    "bonus": "self.to_hit",
+    "target": "target.defense",
+    "succeeds": "at-least",
+    "tiers": [
+      { "name": "critical", "when": "check.roll == 20" }
+    ]
+  },
+  {
+    "type": "check",
+    "id": "will_resist",
+    "name": "Gaze Resistance",
+    "roll": "1d20",
+    "bonus": "self.spell_power",
+    "target": "12 + floor((target.wisdom - 10) / 2)",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "search",
+    "name": "Spot Hidden Masonry",
+    "roll": "1d20",
+    "bonus": "floor((self.wisdom - 10) / 2) + 2",
+    "target": "12",
+    "succeeds": "at-least"
+  },
+
+  {
+    "type": "action",
+    "id": "weapon_strike",
+    "name": "Strike",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "use.range",
+    "parameters": ["damage", "range"],
+    "check": "melee_roll",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "max(2, use.damage + use.damage + self.damage_bonus)", "damage_type": "physical" }
+      ],
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(1, use.damage + self.damage_bonus)", "damage_type": "physical" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "ranged_shot",
+    "name": "Loose",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "use.ranged_range",
+    "parameters": ["ranged_damage", "ranged_range"],
+    "check": "ranged_roll",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "max(2, use.ranged_damage + use.ranged_damage)", "damage_type": "physical" }
+      ],
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(1, use.ranged_damage)", "damage_type": "physical" }
+      ]
+    }
+  },
+
+  {
+    "type": "action",
+    "id": "spell_magic_missile",
+    "name": "Magic Missile",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "5",
+    "always": [
+      { "op": "damage", "track": "hp", "amount": "2d4 + 2 + self.spell_power", "damage_type": "arcane" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_flame_bolt",
+    "name": "Flame Bolt",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "5",
+    "always": [
+      { "op": "damage", "track": "hp", "amount": "2d6 + 2 + self.spell_power", "damage_type": "fire" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_cure_light",
+    "name": "Cure Light Wounds",
+    "cost": { "action": 1 },
+    "target": "ally",
+    "range": "1",
+    "always": [
+      { "op": "heal", "track": "hp", "amount": "1d8 + 5" }
+    ]
+  },
+
+  {
+    "type": "action",
+    "id": "monster_melee",
+    "name": "Claw",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "1",
+    "parameters": ["damage"],
+    "check": "monster_attack_roll",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "max(2, use.damage + use.damage)", "damage_type": "physical" }
+      ],
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(1, use.damage)", "damage_type": "physical" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "monster_acid_touch",
+    "name": "Acid Pseudopod",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "1",
+    "parameters": ["damage"],
+    "check": "monster_attack_roll",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "max(2, use.damage + 2)", "damage_type": "acid" },
+        { "op": "apply_condition", "condition": "acid_burn", "rounds": "2" }
+      ],
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(1, use.damage)", "damage_type": "acid" },
+        { "op": "apply_condition", "condition": "acid_burn", "rounds": "2" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "monster_ranged",
+    "name": "Shot",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "use.range",
+    "parameters": ["damage", "range"],
+    "check": "monster_attack_roll",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "max(2, use.damage + use.damage)", "damage_type": "physical" }
+      ],
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(1, use.damage)", "damage_type": "physical" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "tyrant_eye_ray",
+    "name": "Disruption Ray",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "6",
+    "check": "monster_attack_roll",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "2d8 + 4", "damage_type": "arcane" }
+      ],
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "2d6 + 2", "damage_type": "arcane" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "tyrant_paralyze_gaze",
+    "name": "Paralyzing Gaze",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "4",
+    "check": "will_resist",
+    "outcomes": {
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "1d4 + 1", "damage_type": "arcane" },
+        { "op": "apply_condition", "condition": "gaze_paralyzed", "rounds": "2" }
+      ]
+    }
+  }
+]

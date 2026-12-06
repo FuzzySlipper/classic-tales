@@ -249,4 +249,30 @@ assert "Sir Roland is no longer Walk on Water." in out, "Expected Walk on Water 
 print("    verified Walk on Water spell river crossing and 14-step expiry refusal")
 PY
 
+echo "==> Validating eob-rules"
+run_tales module validate modules/eob-rules
+
+echo "==> Validating eob-art"
+run_tales module validate modules/eob-art
+
+echo "==> Validating eob-cover"
+run_tales module validate modules/eob-cover
+
+echo "==> Checking eob-cover module graph diagnostics"
+run_tales module graph modules/eob-cover --json | python3 -c '
+import json, sys
+g = json.load(sys.stdin)
+areas = len(g.get("areas", []))
+events = len(g.get("events", []))
+issues = g.get("issues", [])
+print(f"Graph: {areas} areas, {events} events, {len(issues)} issues")
+if issues:
+    for d in issues:
+        print("  ISSUE:", d)
+    sys.exit(1)
+'
+
+check_golden "eob-sewers-puzzles" 42 "tests/eob-sewers-puzzles.txt" "modules/eob-cover"
+check_golden "eob-sanctum-boss" 77 "tests/eob-sanctum-boss.txt" "modules/eob-cover"
+
 echo "==> All classic-tales checks passed."

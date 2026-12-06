@@ -1,0 +1,5 @@
+[
+  { "type": "race", "id": "human", "name": "Human", "modifiers": [] },
+  { "type": "race", "id": "dwarf", "name": "Dwarf", "modifiers": [{ "stat": "constitution", "value": "2" }] },
+  { "type": "race", "id": "elf", "name": "Elf", "modifiers": [{ "stat": "dexterity", "value": "2" }] }
+]

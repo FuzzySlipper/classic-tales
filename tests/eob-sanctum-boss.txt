@@ -1,0 +1,55 @@
+take heavy_stone
+east
+drop 1 heavy_stone
+east
+east
+cast 3 bless
+cast 4 flame_bolt kobold_pack
+shoot 3 kobold_pack
+tick 2
+attack 1 kobold_pack
+attack 2 sewer_slime_1
+cast 4 magic_missile sewer_slime_1
+tick 2
+east
+south
+east
+take stone_gem
+west
+north
+west
+south
+south
+east
+interact
+east
+east
+north
+east
+take brass_key
+interact
+west
+south
+inspect 1 2
+east
+east
+interact
+east
+cast 4 flame_bolt floating_eye_boss
+shoot 3 floating_eye_boss
+tick
+north
+tick 2
+south
+cast 4 magic_missile floating_eye_boss
+shoot 3 floating_eye_boss
+tick 2
+east
+attack 1 floating_eye_boss
+attack 2 floating_eye_boss
+shoot 3 floating_eye_boss
+cast 4 magic_missile floating_eye_boss
+tick 2
+cast 4 magic_missile floating_eye_boss
+east
+interact

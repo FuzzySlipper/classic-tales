@@ -1,0 +1,188 @@
+seed 77
+  The party is in Upper Cistern Sewers — Level 1 at [0, 0], facing east.
+  Rubble crashes behind you, sealing the entry tunnel to the Upper Cistern Sewers. Ahead in the damp torchlight, a carved stone pressure plate guards an iron portcullis grate. Bram and Serah brace their shields in the front row while Aldous and Vesper ready sling, bow, and spells behind them.
+> take heavy_stone
+  Bram picks up Heavy Stone.
+> east
+  The party moves to [1, 0], facing east.
+  A recessed flagstone sinks with a damp clunk! The iron sewer grate ahead grinds open.
+  The party opens the door east (event).
+  grate_open is now true.
+> drop 1 heavy_stone
+  Bram drops Heavy Stone onto the floor.
+> east
+  The party moves to [2, 0], facing east.
+> east
+  The party moves to [3, 0], facing east.
+> cast 3 bless
+  Aldous casts Bless on the party (2 mana, 18 left).
+  A steady golden ward settles over the company, steadying blade and bow (+2 attack).
+  Bram is Blessed.
+  Serah is Blessed.
+  Aldous is Blessed.
+  Vesper is Blessed.
+> cast 4 flame_bolt kobold_pack
+  Vesper uses Flame Bolt on Kobold Raiders 1.
+  Kobold Raiders 1 loses 14 hit points (fire, -4 left).  [2d6: 5+2 = 7]
+  Kobold Raiders 1 is out of the fight.
+> shoot 3 kobold_pack
+  Aldous uses Loose (Leather Sling) on Kobold Raiders 2.
+  Aldous rolls Ranged Shot: 6 + 4 + 2 modifiers = 12 against 11: success.  [1d20: 6 = 6]
+  Kobold Raiders 2 loses 5 hit points (physical, 5 left).  [1d4: 3 = 3]
+> tick 2
+  Kobold Raiders 2 uses Rusty Spear on Bram.
+  Kobold Raiders 2 rolls Foe Strike: 9 + 1 = 10 against 17: failure.  [1d20: 9 = 9]
+  Sewer Leech-Slime uses Acid Pseudopod on Bram.
+  Sewer Leech-Slime rolls Foe Strike: 2 + 2 = 4 against 17: failure.  [1d20: 2 = 2]
+  Kobold Slinger fires Pebble Sling west!
+> attack 1 kobold_pack
+  Bram uses Strike (Dwarven Axe) on Kobold Raiders 2.
+  Bram rolls Melee Strike: 16 + 5 + 2 modifiers = 23 against 11: success.  [1d20: 16 = 16]
+  Kobold Raiders 2 loses 9 hit points (physical, -4 left).  [1d10: 4 = 4]
+  Kobold Raiders 2 is out of the fight.
+  Experience: Bram 17, Serah 17, Aldous 17, Vesper 17.
+> attack 2 sewer_slime_1
+  Serah uses Strike (Longsword) on Sewer Leech-Slime.
+  Serah rolls Melee Strike: 10 + 5 + 2 modifiers = 17 against 9: success.  [1d20: 10 = 10]
+  Sewer Leech-Slime loses 8 hit points (physical, 7 left).  [1d8: 3 = 3]
+> cast 4 magic_missile sewer_slime_1
+  Vesper uses Magic Missile on Sewer Leech-Slime.
+  Sewer Leech-Slime loses 14 hit points (arcane, -7 left).  [2d4: 4+3 = 7]
+  Sewer Leech-Slime is out of the fight.
+  Experience: Bram 13, Serah 13, Aldous 13, Vesper 13.
+> tick 2
+  Kobold Slinger uses Pebble Sling on Serah.
+  Kobold Slinger rolls Foe Strike: 6 + 2 = 8 against 18: failure.  [1d20: 6 = 6]
+  Kobold Slinger fires Pebble Sling west!
+> east
+  The party moves to [4, 0], facing east.
+> south
+  The party moves to [4, 1], facing south.
+> east
+  You pass straight through an illusory wall!
+  The party moves to [5, 1], facing east.
+> take stone_gem
+  Bram picks up Carved Stone Gem.
+> west
+  The party moves to [4, 1], facing west.
+> north
+  The party moves to [4, 0], facing north.
+  rations is now 9.
+> west
+  The party moves to [3, 0], facing west.
+> south
+  The party moves to [3, 1], facing south.
+> south
+  The party moves to [3, 2], facing south.
+> east
+  The party moves to [4, 2], facing east.
+> interact
+  The Carved Stone Gem locks flush into the masonry with an emerald flash! The southern iron gate slides aside.
+  The party opens the door east (event).
+  gem_socketed is now true.
+> east
+  The party moves to [5, 2], facing east.
+> east
+  The party moves to [6, 2], facing east.
+  The open drainage shaft swallows your company—you plunge downward into the Sanctum of the Floating Eye!
+  Bram takes 4 physical fall damage (38 Hit Points left).
+  Serah takes 3 physical fall damage (35 Hit Points left).
+  Aldous takes 4 physical fall damage (26 Hit Points left).
+  Vesper takes 2 physical fall damage (22 Hit Points left).
+  The party moves to [0, 1], facing east.
+> north
+  The party moves to [0, 0], facing north.
+> east
+  The party moves to [1, 0], facing east.
+  rations is now 8.
+> take brass_key
+  Bram picks up Brass Sanctum Key.
+> interact
+  The Sanctum brazier's warm amber glow drives the subterranean chill from your bones, restoring health and mana.
+> west
+  The party moves to [0, 0], facing south.
+> south
+  The party moves to [0, 1], facing south.
+> inspect 1 2
+  [1, 2] (2 tiles south, 2 occupants): Crypt Guard [crypt_skeletons] x2 (hostile, 28/28 Hit Points); Rook Stalker [rook_guard] (hostile, 18/18 Hit Points).
+> east
+  The party moves to [1, 1], facing east.
+> east
+  The party moves to [2, 1], facing east.
+> interact
+  The Brass Sanctum Key turns heavily! The bronze seal swings open onto the Sanctum of the Floating Eye.
+  The party opens the door east (event).
+  sanctum_unlocked is now true.
+> east
+  The party moves to [3, 1], facing east.
+> cast 4 flame_bolt floating_eye_boss
+  Vesper fires Flame Bolt east!
+> shoot 3 floating_eye_boss
+  Aldous fires Loose (Leather Sling) east!
+> tick
+  Vesper uses Flame Bolt on Floating Eye Tyrant.
+  Floating Eye Tyrant loses 9 hit points (fire, 43 left).  [2d6: 1+1 = 2]
+  Aldous uses Loose (Leather Sling) on Floating Eye Tyrant.
+  Aldous rolls Ranged Shot: 16 + 4 + 2 modifiers = 22 against 14: success.  [1d20: 16 = 16]
+  Floating Eye Tyrant loses 5 hit points (physical, 38 left).  [1d4: 3 = 3]
+  Bone Marksman uses Bone Bow on Bram.
+  Bone Marksman rolls Foe Strike: 19 + 3 = 22 against 17: success.  [1d20: 19 = 19]
+  Bram loses 7 hit points (physical, 35 left).  [1d6: 6 = 6]
+  Floating Eye Tyrant fires Disruption Ray west!
+> north
+  The party moves to [3, 0], facing north.
+> tick 2
+> south
+  The party moves to [3, 1], facing south.
+> cast 4 magic_missile floating_eye_boss
+  Vesper fires Magic Missile east!
+> shoot 3 floating_eye_boss
+  Aldous fires Loose (Leather Sling) east!
+> tick 2
+  Vesper uses Magic Missile on Floating Eye Tyrant.
+  Floating Eye Tyrant loses 9 hit points (arcane, 29 left).  [2d4: 1+1 = 2]
+  Aldous uses Loose (Leather Sling) on Floating Eye Tyrant.
+  Aldous rolls Ranged Shot: 6 + 4 + 2 modifiers = 12 against 14: failure.  [1d20: 6 = 6]
+  Bone Marksman uses Bone Bow on Bram.
+  Bone Marksman rolls Foe Strike: 19 + 3 = 22 against 17: success.  [1d20: 19 = 19]
+  Bram loses 5 hit points (physical, 30 left).  [1d6: 4 = 4]
+  Floating Eye Tyrant fires Disruption Ray west!
+  Floating Eye Tyrant uses Disruption Ray on Serah.
+  Floating Eye Tyrant rolls Foe Strike: 17 + 4 = 21 against 18: success.  [1d20: 17 = 17]
+  Serah loses 9 hit points (arcane, 29 left).  [2d6: 4+3 = 7]
+> east
+  The party moves to [4, 1], facing east.
+  rations is now 7.
+> attack 1 floating_eye_boss
+  Bram uses Strike (Dwarven Axe) on Floating Eye Tyrant.
+  Bram rolls Melee Strike: 1 + 5 + 2 modifiers = 8 against 14: failure.  [1d20: 1 = 1]
+> attack 2 floating_eye_boss
+  Serah uses Strike (Longsword) on Floating Eye Tyrant.
+  Serah rolls Melee Strike: 4 + 5 + 2 modifiers = 11 against 14: failure.  [1d20: 4 = 4]
+> shoot 3 floating_eye_boss
+  Aldous uses Loose (Leather Sling) on Floating Eye Tyrant.
+  Aldous rolls Ranged Shot: 11 + 4 + 2 modifiers = 17 against 14: success.  [1d20: 11 = 11]
+  Floating Eye Tyrant loses 4 hit points (physical, 25 left).  [1d4: 2 = 2]
+> cast 4 magic_missile floating_eye_boss
+  Vesper uses Magic Missile on Floating Eye Tyrant.
+  Floating Eye Tyrant loses 13 hit points (arcane, 12 left).  [2d4: 4+2 = 6]
+> tick 2
+  Floating Eye Tyrant's shot strikes a barrier.
+  Bone Marksman uses Bone Bow on Bram.
+  Bone Marksman rolls Foe Strike: 18 + 3 = 21 against 17: success.  [1d20: 18 = 18]
+  Bram loses 2 hit points (physical, 28 left).  [1d6: 1 = 1]
+  Floating Eye Tyrant uses Disruption Ray on Bram.
+  Floating Eye Tyrant rolls Foe Strike: 1 + 4 = 5 against 17: failure.  [1d20: 1 = 1]
+> cast 4 magic_missile floating_eye_boss
+  Vesper uses Magic Missile on Floating Eye Tyrant.
+  Floating Eye Tyrant loses 13 hit points (arcane, -1 left).  [2d4: 3+3 = 6]
+  Floating Eye Tyrant is out of the fight.
+  Experience: Bram 87, Serah 87, Aldous 87, Vesper 87.
+  tyrant_slain is now true.
+  With a resonant shriek, the Floating Eye Tyrant's central iris shatters into fading motes of violet light! Its eyestalks curl lifelessly onto the basalt floor, leaving the Sanctum Altar unguarded at [5, 1].
+> east
+  The party moves to [5, 1], facing east.
+> interact
+  The party receives 1 × Scepter of the Deep.
+  scepter_claimed is now true.
+  The adventure ends. You lift the radiant Scepter of the Deep from the ancient altar! Arcane shafts of pale sunlight break through the cistern vault above as a hidden stairway grinds open toward the surface. Beneath the Floating Eye is conquered!

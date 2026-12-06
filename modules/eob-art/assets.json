@@ -1,0 +1,38 @@
+[
+  {
+    "type": "asset",
+    "id": "sewer_brick_wall",
+    "media": "image",
+    "file": "walls/sewer_brick.png",
+    "regions": {
+      "wall": [0, 0, 128, 128],
+      "door": [128, 0, 128, 128],
+      "floor": [256, 0, 128, 128],
+      "ceiling": [384, 0, 128, 128]
+    }
+  },
+  {
+    "type": "asset",
+    "id": "ancient_crypt_wall",
+    "media": "image",
+    "file": "walls/ancient_crypt.png",
+    "regions": {
+      "wall": [0, 0, 128, 128],
+      "door": [128, 0, 128, 128],
+      "floor": [256, 0, 128, 128],
+      "ceiling": [384, 0, 128, 128]
+    }
+  },
+
+  { "type": "asset", "id": "kobold_sprite", "media": "sheet", "file": "sprites/kobold.png", "frame_size": [32, 32], "faces": "left", "height": 0.82 },
+  { "type": "asset", "id": "kobold_slinger_sprite", "media": "sheet", "file": "sprites/kobold_slinger.png", "frame_size": [32, 32], "faces": "left", "height": 0.82 },
+  { "type": "asset", "id": "sewer_slime_sprite", "media": "sheet", "file": "sprites/sewer_slime.png", "frame_size": [32, 32], "faces": "left", "height": 0.65 },
+  { "type": "asset", "id": "skeleton_sprite", "media": "sheet", "file": "sprites/skeleton.png", "frame_size": [32, 32], "faces": "left", "height": 1.0 },
+  { "type": "asset", "id": "bone_archer_sprite", "media": "sheet", "file": "sprites/bone_archer.png", "frame_size": [32, 32], "faces": "left", "height": 1.0 },
+  { "type": "asset", "id": "rook_stalker_sprite", "media": "sheet", "file": "sprites/rook_stalker.png", "frame_size": [32, 32], "faces": "left", "height": 0.98 },
+  { "type": "asset", "id": "floating_eye_tyrant_sprite", "media": "sheet", "file": "sprites/floating_eye_tyrant.png", "frame_size": [32, 32], "faces": "left", "height": 1.18 },
+
+  { "type": "asset", "id": "brazier_prop", "media": "sheet", "file": "sprites/brazier.png", "frame_size": [32, 32], "faces": "right", "height": 0.85 },
+  { "type": "asset", "id": "gem_pedestal_prop", "media": "sheet", "file": "sprites/gem_pedestal.png", "frame_size": [32, 32], "faces": "right", "height": 0.88 },
+  { "type": "asset", "id": "scepter_altar_prop", "media": "sheet", "file": "sprites/scepter_altar.png", "frame_size": [32, 32], "faces": "right", "height": 0.96 }
+]

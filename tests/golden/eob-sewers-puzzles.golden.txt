@@ -1,0 +1,127 @@
+seed 42
+  The party is in Upper Cistern Sewers — Level 1 at [0, 0], facing east.
+  Rubble crashes behind you, sealing the entry tunnel to the Upper Cistern Sewers. Ahead in the damp torchlight, a carved stone pressure plate guards an iron portcullis grate. Bram and Serah brace their shields in the front row while Aldous and Vesper ready sling, bow, and spells behind them.
+> look
+  Upper Cistern Sewers — Level 1 [0, 0], facing east. east: open; south: wall; west: wall; north: wall; On the floor: Heavy Stone x2, Throwing Dagger (use take).
+> take heavy_stone
+  Bram picks up Heavy Stone.
+> take throwing_dagger
+  Bram picks up Throwing Dagger.
+> east
+  The party moves to [1, 0], facing east.
+  A recessed flagstone sinks with a damp clunk! The iron sewer grate ahead grinds open.
+  The party opens the door east (event).
+  grate_open is now true.
+> south
+  The party moves to [1, 1], facing south.
+  The pressure plate rises and the iron sewer grate slams shut!
+  grate_open is now false.
+> west
+  The party moves to [0, 1], facing west.
+> interact
+  brick_pressed is now true.
+  The loose sewer brick depresses with a crisp snap, revealing a damp alcove inscription: 'Weight holds the iron grate. Step straight through the false masonry east of the kobold alcove to claim the Carved Stone Gem.'
+> east
+  The party moves to [1, 1], facing east.
+> throw 1 heavy_stone north
+  Bram throws Heavy Stone north; it bounces off a wall and lands at (1, 0).
+  A recessed flagstone sinks with a damp clunk! The iron sewer grate ahead grinds open.
+  The party opens the door east (event).
+  grate_open is now true.
+> north
+  The party moves to [1, 0], facing north.
+> east
+  The party moves to [2, 0], facing east.
+> east
+  The party moves to [3, 0], facing east.
+> inspect 4 0
+  [4, 0] (1 tile east, 2 occupants): Kobold Raiders [kobold_pack] x2 (hostile, 20/20 Hit Points); Sewer Leech-Slime [sewer_slime_1] (hostile, 15/15 Hit Points).
+> cast 3 bless
+  Aldous casts Bless on the party (2 mana, 18 left).
+  A steady golden ward settles over the company, steadying blade and bow (+2 attack).
+  Bram is Blessed.
+  Serah is Blessed.
+  Aldous is Blessed.
+  Vesper is Blessed.
+> cast 4 magic_missile kobold_pack
+  Vesper uses Magic Missile on Kobold Raiders 1.
+  Kobold Raiders 1 loses 11 hit points (arcane, -1 left).  [2d4: 3+1 = 4]
+  Kobold Raiders 1 is out of the fight.
+> shoot 3 kobold_pack
+  Aldous uses Loose (Leather Sling) on Kobold Raiders 2.
+  Aldous rolls Ranged Shot: 15 + 4 + 2 modifiers = 21 against 11: success.  [1d20: 15 = 15]
+  Kobold Raiders 2 loses 3 hit points (physical, 7 left).  [1d4: 1 = 1]
+> tick 2
+  Kobold Raiders 2 uses Rusty Spear on Bram.
+  Kobold Raiders 2 rolls Foe Strike: 14 + 1 = 15 against 17: failure.  [1d20: 14 = 14]
+  Sewer Leech-Slime uses Acid Pseudopod on Bram.
+  Sewer Leech-Slime rolls Foe Strike: 9 + 2 = 11 against 17: failure.  [1d20: 9 = 9]
+  Kobold Slinger fires Pebble Sling west!
+> attack 1 kobold_pack
+  Bram uses Strike (Dwarven Axe) on Kobold Raiders 2.
+  Bram rolls Melee Strike: 5 + 5 + 2 modifiers = 12 against 11: success.  [1d20: 5 = 5]
+  Kobold Raiders 2 loses 8 hit points (physical, -1 left).  [1d10: 3 = 3]
+  Kobold Raiders 2 is out of the fight.
+  Experience: Bram 17, Serah 17, Aldous 17, Vesper 17.
+> attack 2 sewer_slime_1
+  Serah uses Strike (Longsword) on Sewer Leech-Slime.
+  Serah rolls Melee Strike: 14 + 5 + 2 modifiers = 21 against 9: success.  [1d20: 14 = 14]
+  Sewer Leech-Slime loses 12 hit points (physical, 3 left).  [1d8: 7 = 7]
+> shoot 4 sewer_slime_1
+  Vesper uses Loose (Short Bow) on Sewer Leech-Slime.
+  Vesper rolls Ranged Shot: 3 + 6 + 2 modifiers = 11 against 9: success.  [1d20: 3 = 3]
+  Sewer Leech-Slime loses 4 hit points (physical, -1 left).  [1d6: 2 = 2]
+  Sewer Leech-Slime is out of the fight.
+  Experience: Bram 13, Serah 13, Aldous 13, Vesper 13.
+> tick 2
+  Kobold Slinger uses Pebble Sling on Bram.
+  Kobold Slinger rolls Foe Strike: 18 + 2 = 20 against 17: success.  [1d20: 18 = 18]
+  Bram loses 2 hit points (physical, 40 left).  [1d4: 1 = 1]
+  Kobold Slinger fires Pebble Sling west!
+> east
+  The party moves to [4, 0], facing east.
+  rations is now 9.
+> south
+  The party moves to [4, 1], facing south.
+> look
+  Upper Cistern Sewers — Level 1 [4, 1], facing south. south: wall; west: wall; north: open; east: wall.
+> east
+  You pass straight through an illusory wall!
+  The party moves to [5, 1], facing east.
+> take stone_gem
+  Bram picks up Carved Stone Gem.
+> take healing_draught
+  Bram picks up Healing Draught.
+> west
+  The party moves to [4, 1], facing west.
+> north
+  The party moves to [4, 0], facing north.
+> west
+  The party moves to [3, 0], facing west.
+> south
+  The party moves to [3, 1], facing south.
+> south
+  The party moves to [3, 2], facing south.
+> east
+  The party moves to [4, 2], facing east.
+  rations is now 8.
+> interact
+  The Carved Stone Gem locks flush into the masonry with an emerald flash! The southern iron gate slides aside.
+  The party opens the door east (event).
+  gem_socketed is now true.
+> east
+  The party moves to [5, 2], facing east.
+> inspect 6 2
+  [6, 2] (1 tile east): open pit to Sanctum of the Floating Eye — Level 2.
+> east
+  The party moves to [6, 2], facing east.
+  The open drainage shaft swallows your company—you plunge downward into the Sanctum of the Floating Eye!
+  Bram takes 1 physical fall damage (39 Hit Points left).
+  Serah takes 1 physical fall damage (37 Hit Points left).
+  Aldous takes 4 physical fall damage (26 Hit Points left).
+  Vesper takes 4 physical fall damage (20 Hit Points left).
+  The party moves to [0, 1], facing east.
+> look
+  Sanctum of the Floating Eye — Level 2 [0, 1], facing east. east: open; south: open; west: wall; north: open; Hostiles: Crypt Guard [crypt_skeletons] x2 (south, 2, 28/28 Hit Points), Rook Stalker [rook_guard] (south, 2, 18/18 Hit Points) (use attack, shoot, cast, or quick).
+> status
+  Bram (hit points 39/42, 30 xp) | Serah (hit points 37/38, mana 14/14, 30 xp) | Aldous (hit points 26/30, mana 18/20, 30 xp) | Vesper (hit points 20/24, mana 21/23, 30 xp) | gold 40 + 35 + 30 + 25 | carrying Throwing Dagger, Iron Ration, Healing Draught, Iron Ration, Healing Draught, Iron Ration, Steel Darts, Throwing Dagger, Healing Draught

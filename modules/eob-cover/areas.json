@@ -1,0 +1,262 @@
+[
+  {
+    "type": "area",
+    "id": "upper_sewers",
+    "name": "Upper Cistern Sewers — Level 1",
+    "view": "first_person",
+    "wall_set": "eob-art:sewer_brick_wall",
+    "fog_of_war": "explored",
+    "sight_radius": 6,
+    "max_actors_per_cell": 4,
+    "map": [
+      "+--+--+--+--+--+--+--+",
+      "|        D           |",
+      "+--+  +--+  +  +--+--+",
+      "|     |  |  |  I     |",
+      "+--+--+  +  +--+--+--+",
+      "|              D     |",
+      "+--+--+--+--+--+--+--+"
+    ],
+    "entries": {
+      "start": { "at": [0, 0], "facing": "east" },
+      "from_sanctum": { "at": [5, 2], "facing": "west" }
+    },
+    "doors": [
+      { "id": "sewer_grate", "at": [2, 0], "facing": "east", "locked": true },
+      { "id": "gem_gate", "at": [4, 2], "facing": "east", "locked": true }
+    ],
+    "floor_items": [
+      { "at": [0, 0], "item": "eob-rules:heavy_stone", "count": 2 },
+      { "at": [0, 0], "item": "eob-rules:throwing_dagger", "count": 1 },
+      { "at": [5, 1], "item": "eob-rules:stone_gem", "count": 1 },
+      { "at": [5, 1], "item": "eob-rules:healing_draught", "count": 1 },
+      { "at": [0, 2], "item": "eob-rules:iron_ration", "count": 1 }
+    ],
+    "triggers": [
+      {
+        "id": "sewer_plate",
+        "at": [1, 0],
+        "weight_triggered": true,
+        "text": "A recessed flagstone sinks with a damp clunk! The iron sewer grate ahead grinds open.",
+        "open": "sewer_grate",
+        "set": { "grate_open": "true" },
+        "on_release": {
+          "text": "The pressure plate rises and the iron sewer grate slams shut!",
+          "set": { "grate_open": "false" }
+        }
+      },
+      {
+        "id": "loose_brick",
+        "at": [0, 1],
+        "facing": "west",
+        "interact": true,
+        "once": true,
+        "label": "Press Loose Brick",
+        "event": "loose_brick_button"
+      },
+      {
+        "id": "gem_socket",
+        "at": [4, 2],
+        "facing": "east",
+        "interact": true,
+        "once": true,
+        "label": "Insert Stone Gem",
+        "requires_item": "eob-rules:stone_gem",
+        "consume_item": true,
+        "missing_item_text": "An octagonal stone socket flanks the heavy iron gate—it awaits a Carved Stone Gem.",
+        "text": "The Carved Stone Gem locks flush into the masonry with an emerald flash! The southern iron gate slides aside.",
+        "open": "gem_gate",
+        "set": { "gem_socketed": "true" }
+      },
+      {
+        "id": "chute_rungs",
+        "at": [5, 2],
+        "facing": "south",
+        "interact": true,
+        "once": false,
+        "label": "Descend Iron Rungs",
+        "event": "descend_rungs_event"
+      }
+    ],
+    "cells": [
+      {
+        "at": [2, 1],
+        "prop": { "sprite": "eob-art:gem_pedestal_prop" },
+        "interact": true,
+        "label": "Read Pedestal Carving",
+        "event": "pedestal_clue_event"
+      },
+      {
+        "at": [6, 2],
+        "pit": {
+          "to_area": "eye_sanctum",
+          "to_at": [0, 1],
+          "damage": "1d4",
+          "text": "The open drainage shaft swallows your company—you plunge downward into the Sanctum of the Floating Eye!"
+        }
+      }
+    ],
+    "actors": [
+      {
+        "id": "kobold_pack",
+        "name": "Kobold Raiders",
+        "at": [4, 0],
+        "sprite": "eob-art:kobold_sprite",
+        "movement": "still",
+        "monster": "eob-rules:kobold_skirmisher",
+        "count": 2,
+        "aggro_range": 4
+      },
+      {
+        "id": "sewer_slime_1",
+        "name": "Sewer Leech-Slime",
+        "at": [4, 0],
+        "sprite": "eob-art:sewer_slime_sprite",
+        "movement": "still",
+        "monster": "eob-rules:sewer_slime",
+        "count": 1,
+        "aggro_range": 3
+      },
+      {
+        "id": "kobold_slinger_1",
+        "name": "Kobold Slinger",
+        "at": [6, 0],
+        "sprite": "eob-art:kobold_slinger_sprite",
+        "movement": "still",
+        "monster": "eob-rules:kobold_slinger",
+        "count": 1,
+        "aggro_range": 5
+      },
+      {
+        "id": "cistern_skeleton",
+        "name": "Cistern Skeleton",
+        "at": [0, 2],
+        "sprite": "eob-art:skeleton_sprite",
+        "movement": "still",
+        "monster": "eob-rules:crypt_skeleton",
+        "count": 1,
+        "aggro_range": 3
+      }
+    ]
+  },
+
+  {
+    "type": "area",
+    "id": "eye_sanctum",
+    "name": "Sanctum of the Floating Eye — Level 2",
+    "view": "first_person",
+    "wall_set": "eob-art:ancient_crypt_wall",
+    "fog_of_war": "explored",
+    "sight_radius": 6,
+    "max_actors_per_cell": 4,
+    "map": [
+      "+--+--+--+--+--+--+",
+      "|     |           |",
+      "+  +--+  +  +  +--+",
+      "|        D        |",
+      "+  +--+  +  +  +--+",
+      "|     |           |",
+      "+--+--+--+--+--+--+"
+    ],
+    "entries": {
+      "drop_in": { "at": [0, 1], "facing": "east" }
+    },
+    "doors": [
+      { "id": "sanctum_gate", "at": [2, 1], "facing": "east", "locked": true }
+    ],
+    "floor_items": [
+      { "at": [1, 0], "item": "eob-rules:brass_key", "count": 1 },
+      { "at": [1, 0], "item": "eob-rules:healing_draught", "count": 1 }
+    ],
+    "triggers": [
+      {
+        "id": "sanctum_keyhole",
+        "at": [2, 1],
+        "facing": "east",
+        "interact": true,
+        "once": true,
+        "label": "Unlock Sanctum Seal",
+        "requires_item": "eob-rules:brass_key",
+        "consume_item": true,
+        "missing_item_text": "The eye-embossed bronze door is sealed shut; a tarnished brass keyhole sits beneath the gilded iris.",
+        "text": "The Brass Sanctum Key turns heavily! The bronze seal swings open onto the Sanctum of the Floating Eye.",
+        "open": "sanctum_gate",
+        "set": { "sanctum_unlocked": "true" }
+      },
+      {
+        "id": "return_rungs",
+        "at": [0, 1],
+        "facing": "west",
+        "interact": true,
+        "once": false,
+        "label": "Climb Back to Sewers",
+        "event": "ascend_rungs_event"
+      }
+    ],
+    "cells": [
+      {
+        "at": [0, 0],
+        "spinner": true
+      },
+      {
+        "at": [1, 0],
+        "prop": { "sprite": "eob-art:brazier_prop" },
+        "interact": true,
+        "once": true,
+        "label": "Warm by Sanctum Brazier",
+        "event": "brazier_rest_event"
+      },
+      {
+        "at": [5, 1],
+        "prop": { "sprite": "eob-art:scepter_altar_prop", "when": "campaign.var.scepter_claimed == false" },
+        "interact": true,
+        "when": "campaign.var.tyrant_slain == true and campaign.var.scepter_claimed == false",
+        "label": "Claim Scepter of the Deep",
+        "event": "claim_scepter_victory"
+      }
+    ],
+    "actors": [
+      {
+        "id": "crypt_skeletons",
+        "name": "Crypt Guard",
+        "at": [1, 2],
+        "sprite": "eob-art:skeleton_sprite",
+        "movement": "still",
+        "monster": "eob-rules:crypt_skeleton",
+        "count": 2,
+        "aggro_range": 3
+      },
+      {
+        "id": "rook_guard",
+        "name": "Rook Stalker",
+        "at": [1, 2],
+        "sprite": "eob-art:rook_stalker_sprite",
+        "movement": "still",
+        "monster": "eob-rules:rook_stalker",
+        "count": 1,
+        "aggro_range": 3
+      },
+      {
+        "id": "sanctum_archer",
+        "name": "Bone Marksman",
+        "at": [2, 0],
+        "sprite": "eob-art:bone_archer_sprite",
+        "movement": "still",
+        "monster": "eob-rules:bone_archer",
+        "count": 1,
+        "aggro_range": 4
+      },
+      {
+        "id": "floating_eye_boss",
+        "name": "Floating Eye Tyrant",
+        "at": [5, 1],
+        "sprite": "eob-art:floating_eye_tyrant_sprite",
+        "movement": "still",
+        "monster": "eob-rules:floating_eye_tyrant",
+        "count": 1,
+        "aggro_range": 5,
+        "on_defeat": "tyrant_defeated_event"
+      }
+    ]
+  }
+]

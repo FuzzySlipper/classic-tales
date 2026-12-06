@@ -1,0 +1,93 @@
+[
+  { "type": "attribute", "id": "strength", "name": "Strength", "min": 3, "max": 25, "default": 12 },
+  { "type": "attribute", "id": "dexterity", "name": "Dexterity", "min": 3, "max": 25, "default": 12 },
+  { "type": "attribute", "id": "constitution", "name": "Constitution", "min": 3, "max": 25, "default": 12 },
+  { "type": "attribute", "id": "intelligence", "name": "Intelligence", "min": 3, "max": 25, "default": 12 },
+  { "type": "attribute", "id": "wisdom", "name": "Wisdom", "min": 3, "max": 25, "default": 12 },
+  { "type": "attribute", "id": "charisma", "name": "Charisma", "min": 3, "max": 25, "default": 10 },
+
+  { "type": "derived", "id": "defense", "name": "Defense", "value": "10 + floor((self.dexterity - 10) / 2)" },
+  { "type": "derived", "id": "to_hit", "name": "Melee Bonus", "value": "floor((self.strength - 10) / 2) + floor(self.level / 2)" },
+  { "type": "derived", "id": "ranged_bonus", "name": "Ranged Bonus", "value": "floor((self.dexterity - 10) / 2) + floor(self.level / 2)" },
+  { "type": "derived", "id": "damage_bonus", "name": "Damage Bonus", "value": "max(0, floor((self.strength - 10) / 2))" },
+  { "type": "derived", "id": "spell_power", "name": "Spell Power", "value": "max(1, max(floor((self.intelligence - 10) / 2), floor((self.wisdom - 10) / 2)) + 1)" },
+  { "type": "derived", "id": "move_speed", "name": "Speed", "value": "4" },
+
+  { "type": "track", "id": "hp", "name": "Hit Points", "from_levels": true },
+  { "type": "track", "id": "mp", "name": "Mana", "max": "8 + self.spell_power * 3" },
+
+  { "type": "currency", "id": "gold", "name": "Gold" },
+  { "type": "economy", "id": "standard", "sell_fraction": 0.5 },
+
+  {
+    "type": "character-creation",
+    "id": "standard",
+    "name": "Dungeon Crawler",
+    "default": true,
+    "attributes": ["strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"],
+    "attribute_roll": "3d6",
+    "assignment": "in-order"
+  },
+  {
+    "type": "advancement",
+    "id": "xp_levels",
+    "name": "Experience",
+    "kind": "experience",
+    "experience": "class",
+    "experience_to": "survivors",
+    "training": { "cost": "self.level * 100", "currency": "gold", "days": "1" }
+  },
+  {
+    "type": "resting",
+    "id": "camp",
+    "unit": "days",
+    "restore": [
+      { "track": "hp", "amount": "max(4, floor(self.max_hp / 2))" },
+      { "track": "mp", "amount": "self.max_mp" }
+    ]
+  },
+
+  {
+    "type": "condition",
+    "id": "torchlight",
+    "name": "Torchlight",
+    "tags": ["light"],
+    "modifiers": []
+  },
+  {
+    "type": "condition",
+    "id": "blessed",
+    "name": "Blessed",
+    "tags": ["magic"],
+    "modifiers": [
+      { "check": "melee_roll", "value": "2" },
+      { "check": "ranged_roll", "value": "2" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "hungry",
+    "name": "Hungry",
+    "modifiers": [
+      { "check": "melee_roll", "value": "-1" },
+      { "check": "ranged_roll", "value": "-1" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "acid_burn",
+    "name": "Acid Burn",
+    "modifiers": [],
+    "end_of_turn": [
+      { "op": "damage", "track": "hp", "amount": "2", "damage_type": "acid" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "gaze_paralyzed",
+    "name": "Paralyzed",
+    "tags": ["magic"],
+    "prevents_actions": true,
+    "modifiers": []
+  }
+]

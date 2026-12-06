@@ -1,0 +1,156 @@
+[
+  {
+    "type": "event",
+    "id": "intro_cavein",
+    "kind": "text",
+    "text": "Rubble crashes behind you, sealing the entry tunnel to the Upper Cistern Sewers. Ahead in the damp torchlight, a carved stone pressure plate guards an iron portcullis grate. Bram and Serah brace their shields in the front row while Aldous and Vesper ready sling, bow, and spells behind them."
+  },
+  {
+    "type": "event",
+    "id": "loose_brick_button",
+    "kind": "set",
+    "variable": "brick_pressed",
+    "value": "true",
+    "next": "loose_brick_text"
+  },
+  {
+    "type": "event",
+    "id": "loose_brick_text",
+    "kind": "text",
+    "text": "The loose sewer brick depresses with a crisp snap, revealing a damp alcove inscription: 'Weight holds the iron grate. Step straight through the false masonry east of the kobold alcove to claim the Carved Stone Gem.'"
+  },
+  {
+    "type": "event",
+    "id": "pedestal_clue_event",
+    "kind": "text",
+    "text": "Chiseled into the stone plinth: 'Beyond the southern Gem Socket lies the drop chute to the Sanctum of the Floating Eye. Beware the tyrant's crimson rays—step sideways when its central iris flares!'"
+  },
+  {
+    "type": "event",
+    "id": "ration_upkeep",
+    "kind": "branch",
+    "branches": [
+      { "when": "campaign.var.rations > 0", "next": "ration_decrement" }
+    ],
+    "otherwise": "ration_hungry"
+  },
+  {
+    "type": "event",
+    "id": "ration_decrement",
+    "kind": "set",
+    "variable": "rations",
+    "value": "max(0, campaign.var.rations - 1)"
+  },
+  {
+    "type": "event",
+    "id": "ration_hungry",
+    "kind": "text",
+    "text": "Stomachs growl in the cold sewer air—eat an Iron Ration (`act eat_ration`) to keep your strength up."
+  },
+  {
+    "type": "event",
+    "id": "eat_ration_event",
+    "kind": "take",
+    "item": "eob-rules:iron_ration",
+    "next": "eat_ration_refill"
+  },
+  {
+    "type": "event",
+    "id": "eat_ration_refill",
+    "kind": "set",
+    "variable": "rations",
+    "value": "campaign.var.rations + 6",
+    "next": "eat_ration_text"
+  },
+  {
+    "type": "event",
+    "id": "eat_ration_text",
+    "kind": "text",
+    "text": "The company shares hardtack and salted venison (+6 Rations)."
+  },
+  {
+    "type": "event",
+    "id": "make_camp_event",
+    "kind": "set",
+    "variable": "rations",
+    "value": "max(0, campaign.var.rations - 2)",
+    "next": "make_camp_rest"
+  },
+  {
+    "type": "event",
+    "id": "make_camp_rest",
+    "kind": "rest",
+    "tracks": ["eob-rules:hp", "eob-rules:mp"],
+    "text": "You post watch around a shielded lantern, bind wounds, and memorize fresh spells (-2 Rations)."
+  },
+  {
+    "type": "event",
+    "id": "brazier_rest_event",
+    "kind": "rest",
+    "tracks": ["eob-rules:hp", "eob-rules:mp"],
+    "text": "The Sanctum brazier's warm amber glow drives the subterranean chill from your bones, restoring health and mana."
+  },
+  {
+    "type": "event",
+    "id": "descend_rungs_event",
+    "kind": "teleport",
+    "area": "eye_sanctum",
+    "entry": "drop_in",
+    "next": "descend_rungs_text"
+  },
+  {
+    "type": "event",
+    "id": "descend_rungs_text",
+    "kind": "text",
+    "text": "Hand over hand down rusted iron rungs, your company descends carefully into the Sanctum of the Floating Eye."
+  },
+  {
+    "type": "event",
+    "id": "ascend_rungs_event",
+    "kind": "teleport",
+    "area": "upper_sewers",
+    "entry": "from_sanctum",
+    "next": "ascend_rungs_text"
+  },
+  {
+    "type": "event",
+    "id": "ascend_rungs_text",
+    "kind": "text",
+    "text": "You climb the rusted iron rungs back up into the Upper Cistern Sewers."
+  },
+  {
+    "type": "event",
+    "id": "tyrant_defeated_event",
+    "kind": "set",
+    "variable": "tyrant_slain",
+    "value": "true",
+    "next": "tyrant_defeated_text"
+  },
+  {
+    "type": "event",
+    "id": "tyrant_defeated_text",
+    "kind": "text",
+    "text": "With a resonant shriek, the Floating Eye Tyrant's central iris shatters into fading motes of violet light! Its eyestalks curl lifelessly onto the basalt floor, leaving the Sanctum Altar unguarded at [5, 1]."
+  },
+  {
+    "type": "event",
+    "id": "claim_scepter_victory",
+    "kind": "give",
+    "item": "eob-rules:scepter_of_the_deep",
+    "next": "claim_scepter_flag"
+  },
+  {
+    "type": "event",
+    "id": "claim_scepter_flag",
+    "kind": "set",
+    "variable": "scepter_claimed",
+    "value": "true",
+    "next": "victory_epilogue"
+  },
+  {
+    "type": "event",
+    "id": "victory_epilogue",
+    "kind": "end",
+    "text": "You lift the radiant Scepter of the Deep from the ancient altar! Arcane shafts of pale sunlight break through the cistern vault above as a hidden stairway grinds open toward the surface. Beneath the Floating Eye is conquered!"
+  }
+]

@@ -1,0 +1,197 @@
+[
+  {
+    "type": "item",
+    "id": "longsword",
+    "name": "Longsword",
+    "kind": "weapon",
+    "cost": 15,
+    "currency": "gold",
+    "weight": 4,
+    "parameters": { "damage": "1d8 + 2", "range": "1" }
+  },
+  {
+    "type": "item",
+    "id": "battle_axe",
+    "name": "Dwarven Axe",
+    "kind": "weapon",
+    "cost": 22,
+    "currency": "gold",
+    "weight": 5,
+    "parameters": { "damage": "1d10 + 2", "range": "1" }
+  },
+  {
+    "type": "item",
+    "id": "war_mace",
+    "name": "War Mace",
+    "kind": "weapon",
+    "cost": 14,
+    "currency": "gold",
+    "weight": 4,
+    "parameters": { "damage": "1d6 + 2", "range": "1" }
+  },
+  {
+    "type": "item",
+    "id": "oak_staff",
+    "name": "Runed Staff",
+    "kind": "weapon",
+    "cost": 8,
+    "currency": "gold",
+    "weight": 3,
+    "parameters": { "damage": "1d6", "range": "1" }
+  },
+  {
+    "type": "item",
+    "id": "throwing_dagger",
+    "name": "Throwing Dagger",
+    "kind": "weapon",
+    "cost": 6,
+    "currency": "gold",
+    "weight": 1,
+    "parameters": { "damage": "5", "range": "1" }
+  },
+  {
+    "type": "item",
+    "id": "short_bow",
+    "name": "Short Bow",
+    "kind": "weapon",
+    "cost": 25,
+    "currency": "gold",
+    "weight": 2,
+    "parameters": { "ranged_damage": "1d6 + 2", "ranged_range": "5" }
+  },
+  {
+    "type": "item",
+    "id": "sling",
+    "name": "Leather Sling",
+    "kind": "weapon",
+    "cost": 5,
+    "currency": "gold",
+    "weight": 1,
+    "parameters": { "ranged_damage": "1d4 + 2", "ranged_range": "5" }
+  },
+  {
+    "type": "item",
+    "id": "dart_pouch",
+    "name": "Steel Darts",
+    "kind": "weapon",
+    "cost": 8,
+    "currency": "gold",
+    "weight": 1,
+    "parameters": { "ranged_damage": "1d4 + 2", "ranged_range": "4" }
+  },
+
+  {
+    "type": "item",
+    "id": "plate_mail",
+    "name": "Plate Mail",
+    "kind": "armour",
+    "cost": 90,
+    "currency": "gold",
+    "weight": 18,
+    "modifiers": [{ "stat": "defense", "value": "5" }]
+  },
+  {
+    "type": "item",
+    "id": "chain_mail",
+    "name": "Chain Mail",
+    "kind": "armour",
+    "cost": 55,
+    "currency": "gold",
+    "weight": 12,
+    "modifiers": [{ "stat": "defense", "value": "4" }]
+  },
+  {
+    "type": "item",
+    "id": "leather_armour",
+    "name": "Studded Leather",
+    "kind": "armour",
+    "cost": 25,
+    "currency": "gold",
+    "weight": 7,
+    "modifiers": [{ "stat": "defense", "value": "2" }]
+  },
+  {
+    "type": "item",
+    "id": "mage_robe",
+    "name": "Apprentice Robe",
+    "kind": "armour",
+    "cost": 15,
+    "currency": "gold",
+    "weight": 3,
+    "modifiers": [{ "stat": "defense", "value": "1" }]
+  },
+  {
+    "type": "item",
+    "id": "iron_shield",
+    "name": "Iron Shield",
+    "kind": "shield",
+    "cost": 20,
+    "currency": "gold",
+    "weight": 5,
+    "modifiers": [{ "stat": "defense", "value": "2" }]
+  },
+
+  {
+    "type": "item",
+    "id": "heavy_stone",
+    "name": "Heavy Stone",
+    "kind": "gear",
+    "cost": 0,
+    "currency": "gold",
+    "weight": 3,
+    "parameters": { "damage": "2" }
+  },
+  {
+    "type": "item",
+    "id": "iron_ration",
+    "name": "Iron Ration",
+    "kind": "gear",
+    "tags": ["ration"],
+    "cost": 2,
+    "currency": "gold",
+    "weight": 1
+  },
+  {
+    "type": "item",
+    "id": "stone_gem",
+    "name": "Carved Stone Gem",
+    "kind": "gear",
+    "cost": 50,
+    "currency": "gold",
+    "weight": 0.5
+  },
+  {
+    "type": "item",
+    "id": "brass_key",
+    "name": "Brass Sanctum Key",
+    "kind": "gear",
+    "cost": 0,
+    "currency": "gold",
+    "weight": 0.2
+  },
+  {
+    "type": "item",
+    "id": "healing_draught",
+    "name": "Healing Draught",
+    "kind": "consumable",
+    "cost": 25,
+    "currency": "gold",
+    "weight": 0.5,
+    "use": {
+      "target": "ally",
+      "operations": [
+        { "op": "heal", "track": "hp", "amount": "12" }
+      ],
+      "text": "The crimson draught knits bruised flesh and restores vigor."
+    }
+  },
+  {
+    "type": "item",
+    "id": "scepter_of_the_deep",
+    "name": "Scepter of the Deep",
+    "kind": "gear",
+    "cost": 500,
+    "currency": "gold",
+    "weight": 2
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "type": "monster",
+    "id": "kobold_skirmisher",
+    "name": "Kobold Skirmisher",
+    "xp": 35,
+    "tracks": { "hp": "10", "mp": "0" },
+    "stats": { "strength": 10, "dexterity": 12, "constitution": 10, "intelligence": 8, "wisdom": 9, "charisma": 8, "defense": 11, "to_hit": 1, "ranged_bonus": 1, "damage_bonus": 0, "spell_power": 0, "move_speed": 4 },
+    "actions": [
+      { "action": "monster_melee", "name": "Rusty Spear", "damage": "1d4 + 1" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "kobold_slinger",
+    "name": "Kobold Slinger",
+    "xp": 45,
+    "tracks": { "hp": "9", "mp": "0" },
+    "stats": { "strength": 9, "dexterity": 14, "constitution": 10, "intelligence": 9, "wisdom": 9, "charisma": 8, "defense": 11, "to_hit": 2, "ranged_bonus": 2, "damage_bonus": 0, "spell_power": 0, "move_speed": 4 },
+    "actions": [
+      { "action": "monster_ranged", "name": "Pebble Sling", "damage": "1d4 + 1", "range": "5" },
+      { "action": "monster_melee", "name": "Bone Shiv", "damage": "1d4" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "sewer_slime",
+    "name": "Sewer Leech-Slime",
+    "xp": 55,
+    "tracks": { "hp": "15", "mp": "0" },
+    "stats": { "strength": 12, "dexterity": 8, "constitution": 14, "intelligence": 4, "wisdom": 6, "charisma": 4, "defense": 9, "to_hit": 2, "ranged_bonus": 0, "damage_bonus": 1, "spell_power": 0, "move_speed": 2 },
+    "actions": [
+      { "action": "monster_acid_touch", "name": "Acid Pseudopod", "damage": "1d4 + 1" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "crypt_skeleton",
+    "name": "Crypt Skeleton",
+    "xp": 65,
+    "tracks": { "hp": "14", "mp": "0" },
+    "stats": { "strength": 13, "dexterity": 12, "constitution": 12, "intelligence": 6, "wisdom": 8, "charisma": 4, "defense": 12, "to_hit": 2, "ranged_bonus": 1, "damage_bonus": 1, "spell_power": 0, "move_speed": 4 },
+    "actions": [
+      { "action": "monster_melee", "name": "Notched Scimitar", "damage": "1d6 + 1" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "bone_archer",
+    "name": "Bone Marksman",
+    "xp": 75,
+    "tracks": { "hp": "12", "mp": "0" },
+    "stats": { "strength": 11, "dexterity": 14, "constitution": 11, "intelligence": 6, "wisdom": 8, "charisma": 4, "defense": 12, "to_hit": 3, "ranged_bonus": 3, "damage_bonus": 0, "spell_power": 0, "move_speed": 4 },
+    "actions": [
+      { "action": "monster_ranged", "name": "Bone Bow", "damage": "1d6 + 1", "range": "5" },
+      { "action": "monster_melee", "name": "Rib Dagger", "damage": "1d4" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "rook_stalker",
+    "name": "Rook Stalker",
+    "xp": 95,
+    "tracks": { "hp": "18", "mp": "0" },
+    "stats": { "strength": 13, "dexterity": 15, "constitution": 12, "intelligence": 12, "wisdom": 11, "charisma": 10, "defense": 13, "to_hit": 3, "ranged_bonus": 3, "damage_bonus": 1, "spell_power": 0, "move_speed": 5 },
+    "actions": [
+      { "action": "monster_ranged", "name": "Feather Dart", "damage": "1d4 + 2", "range": "5" },
+      { "action": "monster_melee", "name": "Curved Talons", "damage": "1d6 + 2" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "floating_eye_tyrant",
+    "name": "Floating Eye Tyrant",
+    "xp": 350,
+    "tracks": { "hp": "52", "mp": "20" },
+    "stats": { "strength": 14, "dexterity": 14, "constitution": 16, "intelligence": 18, "wisdom": 16, "charisma": 15, "defense": 14, "to_hit": 4, "ranged_bonus": 4, "damage_bonus": 2, "spell_power": 4, "move_speed": 3 },
+    "actions": [
+      { "action": "tyrant_eye_ray", "name": "Disruption Ray" },
+      { "action": "tyrant_paralyze_gaze", "name": "Paralyzing Gaze" },
+      { "action": "monster_melee", "name": "Maw Bite", "damage": "1d8 + 2" }
+    ]
+  }
+]

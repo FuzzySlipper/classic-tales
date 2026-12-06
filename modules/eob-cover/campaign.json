@@ -1,0 +1,79 @@
+[
+  { "type": "variable", "id": "rations", "scope": "campaign", "value_type": "number", "initial": "10" },
+  { "type": "variable", "id": "grate_open", "scope": "campaign", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "brick_pressed", "scope": "campaign", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "gem_socketed", "scope": "campaign", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "sanctum_unlocked", "scope": "campaign", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "tyrant_slain", "scope": "campaign", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "scepter_claimed", "scope": "campaign", "value_type": "boolean", "initial": "false" },
+
+  {
+    "type": "campaign",
+    "id": "main",
+    "name": "Beneath the Floating Eye",
+    "intro": "intro_cavein",
+    "clock": {
+      "mode": "phased",
+      "tick_ms": 650,
+      "party_cooldown_ticks": 2,
+      "hostile_cooldown_ticks": 3
+    },
+    "front_row_size": 2,
+    "fog_of_war": "explored",
+    "sight_radius": 6,
+    "max_actors_per_cell": 4,
+    "start": { "area": "upper_sewers", "entry": "start" },
+    "party": { "min": 1, "max": 4 },
+    "starting_party": ["bram", "serah", "aldous", "vesper"],
+    "step_events": [
+      { "every": 8, "event": "ration_upkeep" }
+    ],
+    "hud": [
+      { "id": "rations_hud", "label": "Rations", "value": "campaign.var.rations" },
+      { "id": "grate_hud", "label": "Sewer Grate", "value": "if campaign.var.grate_open then 'Open' else 'Closed'" },
+      { "id": "tyrant_hud", "label": "Eye Tyrant", "value": "if campaign.var.scepter_claimed then 'Vanquished' else (if campaign.var.tyrant_slain then 'Slain' else 'Lurking')" }
+    ],
+    "actions": [
+      {
+        "id": "eat_ration",
+        "label": "Eat Iron Ration",
+        "when": "carried(item.tag.ration) > 0",
+        "event": "eat_ration_event"
+      },
+      {
+        "id": "make_camp",
+        "label": "Make Camp",
+        "when": "campaign.var.rations > 0",
+        "event": "make_camp_event"
+      }
+    ],
+    "codex": [
+      {
+        "id": "mandate",
+        "category": "Quest",
+        "title": "Beneath the Floating Eye",
+        "text": "A collapse has sealed the tunnel behind your company in the Upper Cistern Sewers. Press deeper into the Sanctum of the Floating Eye, defeat the Floating Eye Tyrant, and claim the Scepter of the Deep."
+      },
+      {
+        "id": "formation_tip",
+        "category": "Tactics",
+        "title": "2x2 Formation & Phased Clock",
+        "text": "Bram and Serah hold the front row for melee strikes; Aldous and Vesper loose sling stones, arrows, and spells from the back row. Watch for red corridor projectiles and sidestep into alcoves to dodge them."
+      },
+      {
+        "id": "sewer_clue",
+        "category": "Upper Sewers",
+        "title": "Loose Brick Inscription",
+        "when": "campaign.var.brick_pressed == true",
+        "text": "Scratched behind the loose brick: 'Weight holds the iron grate. Walk the false masonry east of the kobold alcove to find the Carved Stone Gem.'"
+      },
+      {
+        "id": "tyrant_fallen",
+        "category": "Sanctum",
+        "title": "The Floating Eye Falls",
+        "when": "campaign.var.tyrant_slain == true",
+        "text": "The Floating Eye Tyrant has been destroyed! Step up to the Sanctum Altar at [5, 1] and claim the Scepter of the Deep."
+      }
+    ]
+  }
+]

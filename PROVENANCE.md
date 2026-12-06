@@ -28,3 +28,13 @@
 - **Reference inspirations:** Classic *Ultima V: Warriors of Destiny* living-world structure (day/night watches with raising castle drawbridges, scheduled townsfolk working/socializing/sleeping, night curfew guard patrols, roaming Shadowlord dread and Shard-into-Flame banishment, Frigate/Skiff/Grapple/Carpet exploration, Word of Power dungeon seal, and dark torch-lit overhead LOS Underworld with reversible portcullis levers).
 - **Content & artwork:** All maps, scenes, Codex notes, extension rules, and procedural pixel art (`modules/britannia-5-art/source/generate_britannia5_art.py`) are 100% original cover content authored for Rusty Tales.
 - **Cover notes:** See `modules/britannia-5/COVER_NOTES.md`.
+
+### `xeen-rules`, `xeen-art` & `xeen-cover`
+- **Reference inspirations:** Classic *Might and Magic IV/V: World of Xeen* outdoor first-person tilemap exploration, stat fountains, elemental resistances, and non-modal grid combat.
+- **Content & artwork:** All maps, rules, dialogue, and procedural VGA pixel art (`modules/xeen-art/source/generate_xeen_art.py`) are 100% original cover content authored for Rusty Tales.
+- **Cover notes:** See `modules/xeen-cover/COVER_NOTES.md`.
+
+### `eob-rules`, `eob-art` & `eob-cover`
+- **Reference inspirations:** Classic *Eye of the Beholder* and *Dungeon Master* first-person real-time grid crawlers (2×2 four-hero formation, per-hero attack/spell cooldowns, dodgeable corridor projectiles, weighted floor pressure plates, wall buttons, illusory masonry walls, keyholes, multi-level vertical pit drops, and ration-gated camp resting).
+- **Content & artwork:** 100% clean-room original rules, maps, prose, and procedural VGA pixel art (`modules/eob-art/source/generate_art.py`) with no copied text, artwork, or third-party trademarks.
+- **Cover notes:** See `modules/eob-cover/COVER_NOTES.md`.

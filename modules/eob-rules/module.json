@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "id": "eob-rules",
+  "kind": "ruleset",
+  "version": "0.1.0",
+  "title": "Deep Delve Ruleset (Eye of the Beholder Cover)",
+  "requires": [],
+  "provenance": "Original clean-room ruleset authored for Rusty Tales classic-tales; see PROVENANCE.md."
+}

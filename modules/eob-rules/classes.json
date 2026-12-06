@@ -1,0 +1,58 @@
+[
+  {
+    "type": "class",
+    "id": "fighter",
+    "name": "Fighter",
+    "levels": [
+      { "xp": 0, "hp": "42" },
+      { "xp": 400, "hp": "1d10 + 3" },
+      { "xp": 1000, "hp": "1d10 + 3" }
+    ],
+    "actions": [
+      { "action": "weapon_strike", "from_item": "weapon" },
+      { "action": "ranged_shot", "from_item": "weapon" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "paladin",
+    "name": "Paladin",
+    "levels": [
+      { "xp": 0, "hp": "38" },
+      { "xp": 450, "hp": "1d10 + 2" },
+      { "xp": 1100, "hp": "1d10 + 2" }
+    ],
+    "actions": [
+      { "action": "weapon_strike", "from_item": "weapon" },
+      { "action": "ranged_shot", "from_item": "weapon" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "cleric",
+    "name": "Cleric",
+    "levels": [
+      { "xp": 0, "hp": "30" },
+      { "xp": 400, "hp": "1d8 + 2" },
+      { "xp": 950, "hp": "1d8 + 2" }
+    ],
+    "actions": [
+      { "action": "weapon_strike", "from_item": "weapon" },
+      { "action": "ranged_shot", "from_item": "weapon" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "mage",
+    "name": "Mage",
+    "levels": [
+      { "xp": 0, "hp": "24" },
+      { "xp": 450, "hp": "1d6 + 1" },
+      { "xp": 1100, "hp": "1d6 + 1" }
+    ],
+    "actions": [
+      { "action": "weapon_strike", "from_item": "weapon" },
+      { "action": "ranged_shot", "from_item": "weapon" }
+    ]
+  }
+]
