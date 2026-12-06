@@ -1,0 +1,5 @@
+[
+  { "type": "slot", "id": "weapon", "name": "Weapons (Melee & Missile)", "kinds": ["weapon"], "count": 2 },
+  { "type": "slot", "id": "armour", "name": "Armour", "kinds": ["armour"], "count": 1 },
+  { "type": "slot", "id": "ring", "name": "Ring / Amulet", "kinds": ["accessory"], "count": 1 }
+]

@@ -1,0 +1,251 @@
+[
+  {
+    "type": "combat",
+    "id": "xeen_battle",
+    "name": "Xeen Skirmish",
+    "initiative": "1d10 + floor(self.speed / 3)",
+    "initiative_by": "creature",
+    "initiative_order": "highest-first",
+    "initiative_each": "combat",
+    "round_seconds": 6,
+    "round_limit": 25,
+    "budget": [
+      { "id": "move", "per_turn": 1 },
+      { "id": "action", "per_turn": 1 }
+    ],
+    "track": "hp",
+    "defeated": "self.hp <= 0 or self.condition.dead",
+    "presentation": "tactical",
+    "actions": [
+      { "action": "move_step" }
+    ],
+    "field": {
+      "width": 9,
+      "height": 7,
+      "metric": "manhattan",
+      "terrain": {
+        "#": { "name": "Stone Wall", "passable": false, "blocks_sight": true },
+        "~": { "name": "River", "passable": false, "blocks_sight": false }
+      }
+    }
+  },
+
+  {
+    "type": "check",
+    "id": "attack_roll",
+    "name": "Attack Roll",
+    "roll": "1d20",
+    "bonus": "self.to_hit",
+    "target": "target.defense",
+    "succeeds": "at-least",
+    "tiers": [
+      { "name": "critical", "when": "check.roll == 20" }
+    ]
+  },
+  {
+    "type": "check",
+    "id": "search_secret",
+    "name": "Spot Secret Door",
+    "roll": "1d20",
+    "bonus": "floor(self.luck / 3) + (if self.tag.spot_doors then 4 else 0)",
+    "target": "12",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "pick_lock",
+    "name": "Pick Lock",
+    "roll": "1d20",
+    "bonus": "floor((self.speed + self.luck) / 6)",
+    "target": "13",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "force_door",
+    "name": "Force Door",
+    "roll": "1d20",
+    "bonus": "floor(self.might / 3)",
+    "target": "14",
+    "succeeds": "at-least"
+  },
+
+  {
+    "type": "action",
+    "id": "move_step",
+    "name": "Move",
+    "cost": { "move": 1 },
+    "target": "enemy",
+    "prefer": "0 - combat.distance",
+    "always": [
+      { "op": "move", "distance": "self.move_speed" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "weapon_attack",
+    "name": "Strike",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "use.range",
+    "parameters": ["damage", "range"],
+    "check": "attack_roll",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "max(2, use.damage + use.damage + self.damage_bonus)", "damage_type": "physical" }
+      ],
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(1, use.damage + self.damage_bonus)", "damage_type": "physical" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "unarmed_strike",
+    "name": "Punch",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "1",
+    "check": "attack_roll",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "max(1, 2d4 + self.damage_bonus)", "damage_type": "physical" }
+      ],
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(1, 1d4 + self.damage_bonus)", "damage_type": "physical" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "spell_magic_arrow",
+    "name": "Magic Arrow",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "4",
+    "always": [
+      { "op": "damage", "track": "hp", "amount": "max(3, 2d5 + self.spell_bonus)", "damage_type": "energy" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_fireball",
+    "name": "Fireball",
+    "cost": { "action": 1 },
+    "target": "all_enemies",
+    "range": "4",
+    "always": [
+      { "op": "damage", "track": "hp", "amount": "max(4, 2d6 + self.spell_bonus)", "damage_type": "fire" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_first_aid",
+    "name": "First Aid",
+    "cost": { "action": 1 },
+    "target": "ally",
+    "range": "4",
+    "valid_target": "target.hp < target.max_hp",
+    "always": [
+      { "op": "heal", "track": "hp", "amount": "2d6 + 6" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "monster_melee",
+    "name": "Strike",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "1",
+    "parameters": ["damage"],
+    "check": "attack_roll",
+    "outcomes": {
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(1, use.damage)", "damage_type": "physical" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "monster_arrow",
+    "name": "Orc Arrow",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "4",
+    "parameters": ["damage"],
+    "check": "attack_roll",
+    "outcomes": {
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(1, use.damage)", "damage_type": "physical" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "monster_heavy_cleave",
+    "name": "Minotaur Cleave",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "1",
+    "parameters": ["damage"],
+    "check": "attack_roll",
+    "outcomes": {
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(3, use.damage)", "damage_type": "physical" }
+      ]
+    }
+  },
+
+  {
+    "type": "loot-table",
+    "id": "goblin_loot",
+    "name": "Goblin Spoils",
+    "currency": "gold",
+    "amount": "2d10 + 15",
+    "rolls": 1,
+    "entries": [
+      { "weight": 3, "item": "healing_potion" },
+      { "weight": 2, "item": "torch" },
+      { "weight": 1, "item": "antidote" }
+    ]
+  },
+  {
+    "type": "loot-table",
+    "id": "orc_loot",
+    "name": "Orc Raider Pack",
+    "currency": "gold",
+    "amount": "3d10 + 25",
+    "rolls": 1,
+    "entries": [
+      { "weight": 3, "item": "spell_elixir" },
+      { "weight": 2, "item": "healing_potion" },
+      { "weight": 1, "item": "short_bow" }
+    ]
+  },
+  {
+    "type": "loot-table",
+    "id": "skeleton_loot",
+    "name": "Mine Cache",
+    "currency": "gold",
+    "amount": "3d12 + 30",
+    "rolls": 1,
+    "entries": [
+      { "weight": 2, "item": "torch" },
+      { "weight": 2, "item": "healing_potion" },
+      { "weight": 1, "item": "spell_elixir" }
+    ]
+  },
+  {
+    "type": "loot-table",
+    "id": "minotaur_hoard",
+    "name": "Minotaur Treasury",
+    "currency": "gold",
+    "amount": "6d20 + 120",
+    "rolls": 2,
+    "entries": [
+      { "weight": 3, "item": "obsidian_blade" },
+      { "weight": 2, "item": "emerald_ring" },
+      { "weight": 2, "item": "healing_potion" }
+    ]
+  }
+]

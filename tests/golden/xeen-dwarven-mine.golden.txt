@@ -1,0 +1,298 @@
+seed 77
+  The party is in Vertigo Town at [2, 4], facing east.
+  Bright alpine skies arch above Vertigo Town. Across the east gate lies Sector A1, where Goblin Raiders and Orc Archers stalk the road to the Dwarven Mine—and deep beneath the crags awaits the stolen Dwarven Sun-Gear.
+> north
+  The party moves to [2, 3], facing north.
+> east
+  The party moves to [3, 3], facing east.
+> interact
+  Sir Roland is Fountain of Might.
+  Sandro is Fountain of Might.
+  Luna is Fountain of Might.
+  Crag is Fountain of Might.
+  Cool sapphire water from Vertigo's Fountain of Might surges through the party (+10 Might until you rest!).
+> east
+  The party moves to [4, 3], facing east.
+> east
+  The party moves to [5, 3], facing east.
+> interact
+  Sir Roland is Fountain of Iron.
+  Sandro is Fountain of Iron.
+  Luna is Fountain of Iron.
+  Crag is Fountain of Iron.
+  Mineral-rich water from the Well of Iron hardens the party's resolve (+5 Armor Class until you rest!).
+> south
+  The party moves to [5, 4], facing south.
+> east
+  The party moves to [6, 4], facing east.
+> east
+  The party moves to [7, 4], facing east.
+> east
+  The party moves to [8, 4], facing east.
+> east
+  The party is in Sector A1 — Vertigo Plains at [0, 4], facing east.
+> cast 4 fireball goblin_raiders
+  Crag uses Fireball on Goblin Raiders 1, Goblin Raiders 2.
+  Goblin Raiders 1 loses 9 hit points (fire, 5 left).  [2d6: 4+3 = 7]
+  Goblin Raiders 2 loses 10 hit points (fire, 4 left).  [2d6: 4+4 = 8]
+> shoot 2 goblin_raiders
+  Sandro uses Strike (Elven Long Bow) on Goblin Raiders 2.
+  Sandro rolls Attack Roll: 12 + 7 = 19 against 10: success.  [1d20: 12 = 12]
+  Goblin Raiders 2 loses 15 hit points (physical, -11 left).  [2d6: 4+5 = 9]
+  Goblin Raiders 2 is out of the fight.
+> cast 4 magic_arrow goblin_raiders
+  Crag uses Magic Arrow on Goblin Raiders 1.
+  Goblin Raiders 1 loses 10 hit points (energy, -5 left).  [2d5: 5+3 = 8]
+  Goblin Raiders 1 is out of the fight.
+  Experience: Sir Roland 17, Sandro 17, Luna 17, Crag 17.
+  The party finds 55 gold pieces, Red Healing Potion, Red Healing Potion.  [2d10: 6+5 = 11; 1d6: 3 = 3; 2d10: 5+9 = 14; 1d6: 3 = 3]
+  goblins_defeated is now true.
+  The Goblin Raiders scatter into the pine brush, leaving the western road clear!
+> east
+  The party moves to [1, 4], facing east.
+> east
+  The party moves to [2, 4], facing east.
+> east
+  The party moves to [3, 4], facing east.
+  Orc Archers 1 uses Warbow on Crag.
+  Orc Archers 1 rolls Attack Roll: 12 + 2 = 14 against 17: failure.  [1d20: 12 = 12]
+  Orc Archers 2 uses Warbow on Sir Roland.
+  Orc Archers 2 rolls Attack Roll: 13 + 2 = 15 against 20: failure.  [1d20: 13 = 13]
+> east
+  The party moves to [4, 4], facing east.
+  Orc Archers 1 uses Warbow on Sir Roland.
+  Orc Archers 1 rolls Attack Roll: 6 + 2 = 8 against 20: failure.  [1d20: 6 = 6]
+  Orc Archers 2 uses Warbow on Sir Roland.
+  Orc Archers 2 rolls Attack Roll: 1 + 2 = 3 against 20: failure.  [1d20: 1 = 1]
+> cast 4 fireball orc_archers
+  Crag uses Fireball on Orc Archers 1, Orc Archers 2.
+  Orc Archers 1 loses 8 hit points (fire, 10 left).  [2d6: 2+4 = 6]
+  Orc Archers 2 loses 7 hit points (fire, 11 left).  [2d6: 4+1 = 5]
+  Orc Archers 1 uses Warbow on Sandro.
+  Orc Archers 1 rolls Attack Roll: 9 + 2 = 11 against 19: failure.  [1d20: 9 = 9]
+  Orc Archers 2 uses Warbow on Sir Roland.
+  Orc Archers 2 rolls Attack Roll: 14 + 2 = 16 against 20: failure.  [1d20: 14 = 14]
+> shoot 2 orc_archers
+  Sandro uses Strike (Elven Long Bow) on Orc Archers 1.
+  Sandro rolls Attack Roll: 3 + 7 = 10 against 11: failure.  [1d20: 3 = 3]
+  Orc Archers 1 uses Warbow on Luna.
+  Orc Archers 1 rolls Attack Roll: 18 + 2 = 20 against 19: success.  [1d20: 18 = 18]
+  Luna loses 8 hit points (physical, 20 left).  [1d8: 7 = 7]
+  Orc Archers 2 uses Warbow on Crag.
+  Orc Archers 2 rolls Attack Roll: 1 + 2 = 3 against 17: failure.  [1d20: 1 = 1]
+> cast 4 magic_arrow orc_archers
+  Crag uses Magic Arrow on Orc Archers 1.
+  Orc Archers 1 loses 9 hit points (energy, 1 left).  [2d5: 5+2 = 7]
+  Orc Archers 1 uses Warbow on Sir Roland.
+  Orc Archers 1 rolls Attack Roll: 18 + 2 = 20 against 20: success.  [1d20: 18 = 18]
+  Sir Roland loses 2 hit points (physical, 36 left).  [1d8: 1 = 1]
+  Orc Archers 2 uses Warbow on Crag.
+  Orc Archers 2 rolls Attack Roll: 11 + 2 = 13 against 17: failure.  [1d20: 11 = 11]
+> quick
+  Sir Roland uses Strike (Short Bow) on Orc Archers 1.
+  Sir Roland rolls Attack Roll: 13 + 4 = 17 against 11: success.  [1d20: 13 = 13]
+  Orc Archers 1 loses 10 hit points (physical, -9 left).  [1d8: 3 = 3]
+  Orc Archers 1 is out of the fight.
+  Sandro uses Strike (Elven Long Bow) on Orc Archers 2.
+  Sandro rolls Attack Roll: 2 + 7 = 9 against 11: failure.  [1d20: 2 = 2]
+  Luna uses Strike (Short Bow) on Orc Archers 2.
+  Luna rolls Attack Roll: 16 + 1 = 17 against 11: success.  [1d20: 16 = 16]
+  Orc Archers 2 loses 6 hit points (physical, 5 left).  [1d8: 2 = 2]
+  Crag uses Strike (Short Bow) on Orc Archers 2.
+  Crag rolls Attack Roll: 15 + 2 = 17 against 11: success.  [1d20: 15 = 15]
+  Orc Archers 2 loses 13 hit points (physical, -8 left).  [1d8: 8 = 8]
+  Orc Archers 2 is out of the fight.
+  Experience: Sir Roland 27, Sandro 27, Luna 27, Crag 27.
+  Sir Roland has the experience for a new level; use train 1 at a training event.
+  Sandro has the experience for a new level; use train 2 at a training event.
+  Luna has the experience for a new level; use train 3 at a training event.
+  Crag has the experience for a new level; use train 4 at a training event.
+  The party finds 76 gold pieces, Blue Spell Elixir, Blue Spell Elixir.  [3d10: 1+2+9 = 12; 1d6: 1 = 1; 3d10: 5+8+1 = 14; 1d6: 2 = 2]
+  orcs_defeated is now true.
+  The last Orc Archer drops his warbow! The path to the Dwarven Mine gate stands open.
+> east
+  The party moves to [5, 4], facing east.
+> east
+  The party moves to [6, 4], facing east.
+> east
+  The party moves to [7, 4], facing east.
+> east
+  The party moves to [8, 4], facing east.
+> east
+  The party moves to [9, 4], facing east.
+> interact
+  The party is in Dwarven Mine at [0, 2], facing east.
+> look
+  Dwarven Mine [0, 2], facing east. east: open; south: open; west: wall; north: open; Hostiles: Mine Skeletons [mine_skeletons] x2 (east, 2, 40/40 Hit Points) (use attack, shoot, cast, or quick); Here: Climb Ladder to Sector A1 (use read, press, or interact).
+> cast 3 torch_light
+  Luna casts Torch Light on the party (2 spell points, 23 left).
+  A golden lantern-globe blossoms above the party, chasing shadows from the mine shafts.
+  Sir Roland is Torch Light.
+  Sandro is Torch Light.
+  Luna is Torch Light.
+  Crag is Torch Light.
+> cast 4 fireball mine_skeletons
+  Crag uses Fireball on Mine Skeletons 1, Mine Skeletons 2.
+  Mine Skeletons 1 loses 10 hit points (fire, 10 left).  [2d6: 3+5 = 8]
+  Mine Skeletons 2 loses 13 hit points (fire, 7 left).  [2d6: 5+6 = 11]
+> shoot 2 mine_skeletons
+  Sandro uses Strike (Elven Long Bow) on Mine Skeletons 2.
+  Sandro rolls Attack Roll: 4 + 7 = 11 against 12: failure.  [1d20: 4 = 4]
+> cast 4 magic_arrow mine_skeletons
+  Crag uses Magic Arrow on Mine Skeletons 2.
+  Mine Skeletons 2 loses 7 hit points (energy, 0 left).  [2d5: 1+4 = 5]
+  Mine Skeletons 2 is out of the fight.
+> quick
+  Sir Roland uses Strike (Short Bow) on Mine Skeletons 1.
+  Sir Roland rolls Attack Roll: 15 + 4 = 19 against 12: success.  [1d20: 15 = 15]
+  Mine Skeletons 1 loses 15 hit points (physical, -5 left).  [1d8: 8 = 8]
+  Mine Skeletons 1 is out of the fight.
+  Experience: Sir Roland 32, Sandro 32, Luna 32, Crag 32.
+  Sir Roland has the experience for a new level; use train 1 at a training event.
+  Sandro has the experience for a new level; use train 2 at a training event.
+  Luna has the experience for a new level; use train 3 at a training event.
+  Crag has the experience for a new level; use train 4 at a training event.
+  The party finds 101 gold pieces, Red Healing Potion, Red Healing Potion.  [3d12: 2+3+7 = 12; 1d5: 3 = 3; 3d12: 8+11+10 = 29; 1d5: 3 = 3]
+  skeletons_defeated is now true.
+  Rattling bones collapse onto the iron ore tracks. Ahead on the north wall gleams an iron Ore Gate Lever.
+> east
+  The party moves to [1, 2], facing east.
+> east
+  The party moves to [2, 2], facing east.
+> east
+  The party moves to [3, 2], facing east.
+> read
+  Dwarven runes chiseled beside the iron-banded vault door warn: "Throw the North Lever before claiming the Sun-Gear, and beware the Horned Warden beyond."
+> left
+  The party faces north.
+> interact
+  mine_lever_pulled is now true.
+  With a deep dwarven rumble, counterweight chains drop inside the granite wall—the ward sealing the Sun-Gear plinth to the southeast disengages!
+> right
+  The party faces east.
+> east
+  The party moves to [4, 2], facing east.
+> cast 4 fireball mine_minotaur
+  Crag uses Fireball on Mine Minotaur.
+  Mine Minotaur loses 12 hit points (fire, 34 left).  [2d6: 5+5 = 10]
+> shoot 2 mine_minotaur
+  Sandro uses Strike (Elven Long Bow) on Mine Minotaur.
+  Sandro rolls Attack Roll: 1 + 7 = 8 against 13: failure.  [1d20: 1 = 1]
+> cast 4 magic_arrow mine_minotaur
+  Crag uses Magic Arrow on Mine Minotaur.
+  Mine Minotaur loses 10 hit points (energy, 24 left).  [2d5: 4+4 = 8]
+> cast 3 first_aid 1
+  Luna casts First Aid on Sir Roland (2 spell points, 21 left).
+  Warm clerical light knits your companion's wounds.
+  Sir Roland regains 2 hit points (38).  [2d6: 1+5 = 6]
+> quick
+  Sir Roland uses Strike (Short Bow) on Mine Minotaur.
+  Sir Roland rolls Attack Roll: 2 + 4 = 6 against 13: failure.  [1d20: 2 = 2]
+  Sandro uses Strike (Elven Long Bow) on Mine Minotaur.
+  Sandro rolls Attack Roll: 20 + 7 = 27 against 13: critical.  [1d20: 20 = 20]
+  Mine Minotaur loses 19 hit points (physical, 5 left).  [2d6: 2+6 = 8; 2d6: 2+1 = 3]
+  Luna uses Strike (Short Bow) on Mine Minotaur.
+  Luna rolls Attack Roll: 6 + 1 = 7 against 13: failure.  [1d20: 6 = 6]
+  Crag uses Strike (Short Bow) on Mine Minotaur.
+  Crag rolls Attack Roll: 19 + 2 = 21 against 13: success.  [1d20: 19 = 19]
+  Mine Minotaur loses 7 hit points (physical, -2 left).  [1d8: 2 = 2]
+  Mine Minotaur is out of the fight.
+  Experience: Sir Roland 55, Sandro 55, Luna 55, Crag 55.
+  Sir Roland has the experience for a new level; use train 1 at a training event.
+  Sandro has the experience for a new level; use train 2 at a training event.
+  Luna has the experience for a new level; use train 3 at a training event.
+  Crag has the experience for a new level; use train 4 at a training event.
+  The party finds 170 gold pieces, Red Healing Potion, Ring of Xeen Elements.  [6d20: 6+10+1+7+14+12 = 50; 1d7: 7 = 7; 1d7: 5 = 5]
+  minotaur_defeated is now true.
+  The towering Mine Minotaur crashes to the granite floor! Down the southern gallery glows the golden Dwarven Sun-Gear.
+> east
+  The party moves to [5, 2], facing east.
+> east
+  The party moves to [6, 2], facing east.
+> south
+  The party moves to [6, 3], facing south.
+> south
+  The party moves to [6, 4], facing south.
+> interact
+  sun_gear_claimed is now true.
+  The party receives 1 × Dwarven Sun-Gear.
+  You lift the radiant Dwarven Sun-Gear from its plinth! Return through Sector A1 to Guildmaster Crodo in Vertigo Town.
+> codex
+  [Quests] Vertigo Guild Mandate: Recover the stolen Dwarven Sun-Gear from the Dwarven Mine east of Vertigo River in Sector A1, and return it to Guildmaster Crodo.
+  [Dwarven Mine] Ore Gate Lever: You threw the north Ore Gate Lever inside the Dwarven Mine, releasing the iron seal around the Sun-Gear plinth.
+  [Quests] The Dwarven Sun-Gear: The radiant Dwarven Sun-Gear rests in your pack—return to Vertigo Guild to stabilize the sky-orrery.
+> north
+  The party moves to [6, 3], facing north.
+> north
+  The party moves to [6, 2], facing north.
+> west
+  The party moves to [5, 2], facing west.
+> west
+  The party moves to [4, 2], facing west.
+> west
+  The party moves to [3, 2], facing west.
+> west
+  The party moves to [2, 2], facing west.
+> west
+  The party moves to [1, 2], facing west.
+> west
+  The party moves to [0, 2], facing west.
+> interact
+  The party is in Sector A1 — Vertigo Plains at [8, 4], facing west.
+> west
+  The party moves to [7, 4], facing west.
+> west
+  The party moves to [6, 4], facing west.
+> west
+  The party moves to [5, 4], facing west.
+> west
+  The party moves to [4, 4], facing west.
+> west
+  The party moves to [3, 4], facing west.
+> west
+  The party moves to [2, 4], facing west.
+> west
+  The party moves to [1, 4], facing west.
+> west
+  The party moves to [0, 4], facing west.
+> west
+  The party is in Vertigo Town at [8, 4], facing west.
+> west
+  The party moves to [7, 4], facing west.
+> west
+  The party moves to [6, 4], facing west.
+> west
+  The party moves to [5, 4], facing west.
+> north
+  The party moves to [5, 3], facing north.
+> north
+  The party moves to [5, 2], facing north.
+> north
+  The party moves to [5, 1], facing north.
+> interact
+  quest_rewarded is now true.
+  Guildmaster Crodo fits the Dwarven Sun-Gear into Vertigo's sky-orrery! Golden chimes ring across the clouds, and each adventurer earns 250 XP—head to the Training Hall to advance in level!
+  Experience: Sir Roland 250, Sandro 250, Luna 250, Crag 250.
+  Sir Roland has the experience for a new level; use train 1 at a training event.
+  Sandro has the experience for a new level; use train 2 at a training event.
+  Luna has the experience for a new level; use train 3 at a training event.
+  Crag has the experience for a new level; use train 4 at a training event.
+> south
+  The party moves to [5, 2], facing south.
+> east
+  The party moves to [6, 2], facing east.
+> east
+  The party moves to [7, 2], facing east.
+> north
+  The party moves to [7, 1], facing north.
+> interact
+  Vertigo Training Grounds ring with steel and chalked tactics. Spend earned XP and 100 Gold to advance a hero (`train <member>`). [1] Sir Roland: 100 gold pieces (ready); [2] Sandro: 100 gold pieces (ready); [3] Luna: 100 gold pieces (ready); [4] Crag: 100 gold pieces (ready). Commands: train <member> [--class <id>] [--feature <id>,...] [--boosts <id>,...], leave.
+> train 1
+  Sir Roland reaches level 2 (Knight 2): +12 hit points.
+  Sir Roland has the experience for a new level; use train 1 at a training event.
+  Sir Roland trains for 1 days and 100 gold pieces. Campaign time: 1 days.
+  Vertigo Training Grounds ring with steel and chalked tactics. Spend earned XP and 100 Gold to advance a hero (`train <member>`). [1] Sir Roland: 100 gold pieces (ready); [2] Sandro: 100 gold pieces (ready); [3] Luna: 100 gold pieces (ready); [4] Crag: 100 gold pieces (ready). Commands: train <member> [--class <id>] [--feature <id>,...] [--boosts <id>,...], leave.
+> leave
+  The party leaves the trainer.
+> status
+  Sir Roland (hit points 50/50, 501 xp, level ready) | Sandro (hit points 30/30, spell points 12/12, 501 xp, level ready) | Luna (hit points 20/28, spell points 21/25, 501 xp, level ready) | Crag (hit points 26/26, spell points 8/36, 501 xp, level ready) | gold pieces 185 + 219 + 199 + 199 | gems 12 + 10 + 15 + 20 | carrying Red Healing Potion, Pitch Torch, Herbal Antidote, Red Healing Potion, Pitch Torch, Blue Spell Elixir, Herbal Antidote, Blue Spell Elixir, Red Healing Potion, Red Healing Potion, Blue Spell Elixir, Blue Spell Elixir, Red Healing Potion, Red Healing Potion, Red Healing Potion, Ring of Xeen Elements, Dwarven Sun-Gear

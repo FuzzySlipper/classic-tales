@@ -1,0 +1,37 @@
+[
+  {
+    "type": "race",
+    "id": "human",
+    "name": "Human",
+    "ability_adjustments": { "might": 1, "luck": 1 },
+    "ability_limits": { "might": [6, 25], "intellect": [6, 25], "personality": [6, 25], "endurance": [6, 25], "speed": [6, 25], "accuracy": [6, 25], "luck": [6, 25] }
+  },
+  {
+    "type": "race",
+    "id": "elf",
+    "name": "Elf",
+    "ability_adjustments": { "might": -1, "intellect": 2, "endurance": -1, "accuracy": 2 },
+    "ability_limits": { "might": [5, 22], "intellect": [9, 28], "personality": [7, 25], "endurance": [5, 22], "speed": [8, 26], "accuracy": [9, 28], "luck": [6, 25] }
+  },
+  {
+    "type": "race",
+    "id": "dwarf",
+    "name": "Dwarf",
+    "ability_adjustments": { "might": 2, "endurance": 2, "speed": -1, "accuracy": -1 },
+    "ability_limits": { "might": [9, 28], "intellect": [6, 24], "personality": [6, 24], "endurance": [10, 28], "speed": [5, 22], "accuracy": [6, 24], "luck": [7, 26] }
+  },
+  {
+    "type": "race",
+    "id": "gnome",
+    "name": "Gnome",
+    "ability_adjustments": { "might": -1, "personality": 2, "luck": 2 },
+    "ability_limits": { "might": [5, 22], "intellect": [8, 26], "personality": [9, 28], "endurance": [6, 24], "speed": [7, 25], "accuracy": [7, 25], "luck": [10, 28] }
+  },
+  {
+    "type": "race",
+    "id": "half_orc",
+    "name": "Half-Orc",
+    "ability_adjustments": { "might": 3, "intellect": -2, "personality": -2, "endurance": 2 },
+    "ability_limits": { "might": [10, 30], "intellect": [4, 20], "personality": [4, 20], "endurance": [9, 28], "speed": [7, 25], "accuracy": [7, 25], "luck": [5, 22] }
+  }
+]

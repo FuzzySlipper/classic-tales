@@ -1,0 +1,88 @@
+[
+  {
+    "type": "spell",
+    "id": "magic_arrow",
+    "name": "Magic Arrow",
+    "lists": { "sorcerer": 1, "archer": 1 },
+    "range": "4 tiles",
+    "duration": "Instantaneous",
+    "area": "Single enemy",
+    "casting_time": "1 action",
+    "cost": { "sp": "2" },
+    "effect": { "action": "spell_magic_arrow" },
+    "description": "Looses an unerring bolt of emerald force for 2d5 + spell power energy damage (2 SP)."
+  },
+  {
+    "type": "spell",
+    "id": "fireball",
+    "name": "Fireball",
+    "lists": { "sorcerer": 2, "archer": 2 },
+    "range": "4 tiles",
+    "duration": "Instantaneous",
+    "area": "All foes in target pack",
+    "casting_time": "1 action",
+    "cost": { "sp": "5" },
+    "effect": { "action": "spell_fireball" },
+    "description": "Detonates a roaring sphere of flame across an enemy pack for 2d6 + spell power fire damage (5 SP)."
+  },
+  {
+    "type": "spell",
+    "id": "first_aid",
+    "name": "First Aid",
+    "lists": { "cleric": 1, "paladin": 1 },
+    "range": "Ally",
+    "duration": "Instantaneous",
+    "area": "One companion",
+    "casting_time": "1 action",
+    "cost": { "sp": "2" },
+    "effect": { "action": "spell_first_aid" },
+    "field": {
+      "target": "ally",
+      "operations": [
+        { "op": "heal", "track": "hp", "amount": "2d6 + 6" }
+      ],
+      "text": "Warm clerical light knits your companion's wounds."
+    },
+    "description": "Restores 2d6+6 HP in combat or exploration (2 SP)."
+  },
+  {
+    "type": "spell",
+    "id": "torch_light",
+    "name": "Torch Light",
+    "lists": { "sorcerer": 1, "cleric": 1, "archer": 1, "paladin": 1 },
+    "range": "Party",
+    "duration": "60 steps",
+    "area": "Party",
+    "casting_time": "Field",
+    "cost": { "sp": "2" },
+    "field": {
+      "target": "party",
+      "duration_steps": 60,
+      "operations": [
+        { "op": "apply_condition", "condition": "torch_light" }
+      ],
+      "text": "A golden lantern-globe blossoms above the party, chasing shadows from the mine shafts."
+    },
+    "description": "Illuminates dark dungeons and mines for 60 steps (2 SP)."
+  },
+  {
+    "type": "spell",
+    "id": "walk_on_water",
+    "name": "Walk on Water",
+    "lists": { "cleric": 2, "sorcerer": 2, "paladin": 2 },
+    "range": "Party",
+    "duration": "30 steps",
+    "area": "Party",
+    "casting_time": "Field",
+    "cost": { "sp": "4" },
+    "field": {
+      "target": "party",
+      "duration_steps": 30,
+      "operations": [
+        { "op": "apply_condition", "condition": "water_walk" }
+      ],
+      "text": "Silvery eddies buoy your boots, warding off frost and lightning and bearing the party atop moving water."
+    },
+    "description": "Enchants the party to cross shallow water and grants +10 Cold and Electricity Resistance for 30 steps (4 SP)."
+  }
+]

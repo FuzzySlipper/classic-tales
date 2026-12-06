@@ -1,0 +1,29 @@
+[
+  { "type": "asset", "id": "xeen_outdoor_sheet", "media": "sheet", "file": "tiles/xeen_outdoor.png", "frame_size": [32, 32] },
+  {
+    "type": "asset",
+    "id": "dwarven_mine_wall",
+    "media": "image",
+    "file": "walls/dwarven_mine.png",
+    "regions": {
+      "wall": [0, 0, 128, 128],
+      "door": [128, 0, 128, 128],
+      "floor": [256, 0, 128, 128],
+      "ceiling": [384, 0, 128, 128]
+    }
+  },
+
+  { "type": "asset", "id": "fountain_prop", "media": "sheet", "file": "sprites/fountain.png", "frame_size": [32, 32], "faces": "right", "height": 0.92 },
+  { "type": "asset", "id": "well_prop", "media": "sheet", "file": "sprites/well.png", "frame_size": [32, 32], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "pine_prop", "media": "sheet", "file": "sprites/pine.png", "frame_size": [32, 32], "faces": "right", "height": 1.15 },
+  { "type": "asset", "id": "signpost_prop", "media": "sheet", "file": "sprites/signpost.png", "frame_size": [32, 32], "faces": "right", "height": 0.85 },
+  { "type": "asset", "id": "castle_gate_prop", "media": "sheet", "file": "sprites/castle_gate.png", "frame_size": [32, 32], "faces": "right", "height": 1.18 },
+  { "type": "asset", "id": "lever_prop", "media": "sheet", "file": "sprites/lever.png", "frame_size": [32, 32], "faces": "right", "height": 0.78 },
+  { "type": "asset", "id": "sun_gear_prop", "media": "sheet", "file": "sprites/sun_gear.png", "frame_size": [32, 32], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "townsfolk_prop", "media": "sheet", "file": "sprites/townsfolk.png", "frame_size": [32, 32], "faces": "left", "height": 0.95 },
+
+  { "type": "asset", "id": "goblin_sprite", "media": "sheet", "file": "sprites/goblin.png", "frame_size": [32, 32], "faces": "left", "height": 0.85 },
+  { "type": "asset", "id": "orc_archer_sprite", "media": "sheet", "file": "sprites/orc_archer.png", "frame_size": [32, 32], "faces": "left", "height": 1.02 },
+  { "type": "asset", "id": "skeleton_sprite", "media": "sheet", "file": "sprites/skeleton.png", "frame_size": [32, 32], "faces": "left", "height": 1.0 },
+  { "type": "asset", "id": "minotaur_sprite", "media": "sheet", "file": "sprites/minotaur.png", "frame_size": [32, 32], "faces": "left", "height": 1.2 }
+]

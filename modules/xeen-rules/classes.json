@@ -1,0 +1,143 @@
+[
+  {
+    "type": "class",
+    "id": "knight",
+    "name": "Knight",
+    "prime_requisites": ["might", "endurance"],
+    "levels": [
+      { "xp": 0, "hp": "38" },
+      { "xp": 150, "hp": "12" },
+      { "xp": 400, "hp": "12" },
+      { "xp": 800, "hp": "12" },
+      { "xp": 1500, "hp": "12" },
+      { "xp": 3000, "hp": "12" }
+    ],
+    "modifiers": [
+      { "stat": "sp_scale", "value": "-100" },
+      { "stat": "to_hit", "value": "2" },
+      { "stat": "damage_bonus", "value": "1" }
+    ],
+    "tags": ["martial"],
+    "actions": [
+      { "action": "weapon_attack", "from_item": "weapon" },
+      { "action": "unarmed_strike" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "paladin",
+    "name": "Paladin",
+    "prime_requisites": ["might", "personality"],
+    "levels": [
+      { "xp": 0, "hp": "34" },
+      { "xp": 150, "hp": "10" },
+      { "xp": 400, "hp": "10" },
+      { "xp": 800, "hp": "10" },
+      { "xp": 1500, "hp": "10" },
+      { "xp": 3000, "hp": "10" }
+    ],
+    "modifiers": [
+      { "stat": "sp_scale", "value": "-25" },
+      { "stat": "to_hit", "value": "1" },
+      { "stat": "magic_res", "value": "5" }
+    ],
+    "tags": ["martial", "cleric_caster"],
+    "actions": [
+      { "action": "weapon_attack", "from_item": "weapon" },
+      { "action": "unarmed_strike" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "archer",
+    "name": "Archer",
+    "prime_requisites": ["accuracy", "intellect"],
+    "levels": [
+      { "xp": 0, "hp": "30" },
+      { "xp": 150, "hp": "9" },
+      { "xp": 400, "hp": "9" },
+      { "xp": 800, "hp": "9" },
+      { "xp": 1500, "hp": "9" },
+      { "xp": 3000, "hp": "9" }
+    ],
+    "modifiers": [
+      { "stat": "sp_scale", "value": "-20" },
+      { "stat": "to_hit", "value": "2" }
+    ],
+    "tags": ["skirmisher", "arcane_caster"],
+    "actions": [
+      { "action": "weapon_attack", "from_item": "weapon" },
+      { "action": "unarmed_strike" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "cleric",
+    "name": "Cleric",
+    "prime_requisites": ["personality"],
+    "levels": [
+      { "xp": 0, "hp": "28" },
+      { "xp": 150, "hp": "8" },
+      { "xp": 400, "hp": "8" },
+      { "xp": 800, "hp": "8" },
+      { "xp": 1500, "hp": "8" },
+      { "xp": 3000, "hp": "8" }
+    ],
+    "modifiers": [
+      { "stat": "sp_scale", "value": "50" },
+      { "stat": "poison_res", "value": "5" }
+    ],
+    "tags": ["cleric_caster"],
+    "actions": [
+      { "action": "weapon_attack", "from_item": "weapon" },
+      { "action": "unarmed_strike" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "sorcerer",
+    "name": "Sorcerer",
+    "prime_requisites": ["intellect"],
+    "levels": [
+      { "xp": 0, "hp": "24" },
+      { "xp": 150, "hp": "6" },
+      { "xp": 400, "hp": "6" },
+      { "xp": 800, "hp": "6" },
+      { "xp": 1500, "hp": "6" },
+      { "xp": 3000, "hp": "6" }
+    ],
+    "modifiers": [
+      { "stat": "sp_scale", "value": "100" },
+      { "stat": "magic_res", "value": "5" }
+    ],
+    "tags": ["arcane_caster"],
+    "actions": [
+      { "action": "weapon_attack", "from_item": "weapon" },
+      { "action": "unarmed_strike" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "robber",
+    "name": "Robber",
+    "prime_requisites": ["speed", "luck"],
+    "levels": [
+      { "xp": 0, "hp": "30" },
+      { "xp": 150, "hp": "8" },
+      { "xp": 400, "hp": "8" },
+      { "xp": 800, "hp": "8" },
+      { "xp": 1500, "hp": "8" },
+      { "xp": 3000, "hp": "8" }
+    ],
+    "modifiers": [
+      { "stat": "sp_scale", "value": "-100" },
+      { "stat": "defense", "value": "2" },
+      { "stat": "to_hit", "value": "1" }
+    ],
+    "tags": ["skirmisher", "spot_doors"],
+    "actions": [
+      { "action": "weapon_attack", "from_item": "weapon" },
+      { "action": "unarmed_strike" }
+    ]
+  }
+]

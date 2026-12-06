@@ -1,0 +1,92 @@
+[
+  {
+    "type": "monster",
+    "id": "goblin",
+    "name": "Goblin",
+    "xp": 35,
+    "tracks": { "hp": "14", "sp": "0" },
+    "stats": {
+      "might": 10,
+      "intellect": 8,
+      "personality": 7,
+      "endurance": 10,
+      "speed": 13,
+      "accuracy": 11,
+      "luck": 8,
+      "defense": 10,
+      "move_speed": 3
+    },
+    "loot_table": "goblin_loot",
+    "actions": [
+      { "action": "monster_melee", "name": "Scimitar", "damage": "1d6 + 1" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "orc_archer",
+    "name": "Orc Archer",
+    "xp": 55,
+    "tracks": { "hp": "18", "sp": "0" },
+    "stats": {
+      "might": 13,
+      "intellect": 9,
+      "personality": 8,
+      "endurance": 12,
+      "speed": 12,
+      "accuracy": 14,
+      "luck": 9,
+      "defense": 11,
+      "move_speed": 3
+    },
+    "loot_table": "orc_loot",
+    "actions": [
+      { "action": "monster_arrow", "name": "Warbow", "damage": "1d8 + 1" },
+      { "action": "monster_melee", "name": "Hatchet", "damage": "1d6 + 2" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "skeleton",
+    "name": "Mine Skeleton",
+    "xp": 65,
+    "tracks": { "hp": "20", "sp": "0" },
+    "stats": {
+      "might": 12,
+      "intellect": 6,
+      "personality": 6,
+      "endurance": 12,
+      "speed": 11,
+      "accuracy": 12,
+      "luck": 8,
+      "defense": 12,
+      "move_speed": 3
+    },
+    "loot_table": "skeleton_loot",
+    "actions": [
+      { "action": "monster_melee", "name": "Rusted Pickaxe", "damage": "1d8 + 2" }
+    ]
+  },
+  {
+    "type": "monster",
+    "id": "minotaur",
+    "name": "Mine Minotaur",
+    "xp": 220,
+    "tracks": { "hp": "46", "sp": "0" },
+    "stats": {
+      "might": 18,
+      "intellect": 10,
+      "personality": 9,
+      "endurance": 16,
+      "speed": 12,
+      "accuracy": 15,
+      "luck": 10,
+      "defense": 13,
+      "move_speed": 3
+    },
+    "loot_table": "minotaur_hoard",
+    "actions": [
+      { "action": "monster_heavy_cleave", "name": "Great Axe Cleave", "damage": "2d8 + 3" },
+      { "action": "monster_melee", "name": "Horn Gore", "damage": "1d8 + 3" }
+    ]
+  }
+]

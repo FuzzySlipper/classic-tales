@@ -1,0 +1,166 @@
+[
+  {
+    "type": "npc",
+    "id": "roland",
+    "character": {
+      "name": "Sir Roland",
+      "creation": "xeen-rules:standard",
+      "race": "xeen-rules:human",
+      "levels": [
+        { "class": "xeen-rules:knight", "gain": 38, "features": ["xeen-rules:mountaineer"] }
+      ],
+      "experience": 120,
+      "attributes": {
+        "might": 17,
+        "intellect": 10,
+        "personality": 12,
+        "endurance": 16,
+        "speed": 14,
+        "accuracy": 15,
+        "luck": 12
+      },
+      "tracks": {
+        "hp": { "current": 38, "max": 38 },
+        "sp": { "current": 0, "max": 0 }
+      },
+      "balances": { "gold": 180, "gems": 12 },
+      "equipment": [
+        "xeen-rules:broadsword",
+        "xeen-rules:short_bow",
+        "xeen-rules:chain_mail"
+      ],
+      "pack": [
+        "xeen-rules:healing_potion",
+        "xeen-rules:torch",
+        "xeen-rules:antidote"
+      ],
+      "spells": [],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "sandro",
+    "character": {
+      "name": "Sandro",
+      "creation": "xeen-rules:standard",
+      "race": "xeen-rules:elf",
+      "levels": [
+        { "class": "xeen-rules:archer", "gain": 30, "features": ["xeen-rules:pathfinder"] }
+      ],
+      "experience": 120,
+      "attributes": {
+        "might": 13,
+        "intellect": 15,
+        "personality": 11,
+        "endurance": 12,
+        "speed": 16,
+        "accuracy": 18,
+        "luck": 13
+      },
+      "tracks": {
+        "hp": { "current": 30, "max": 30 },
+        "sp": { "current": 12, "max": 12 }
+      },
+      "balances": { "gold": 120, "gems": 10 },
+      "equipment": [
+        "xeen-rules:dagger",
+        "xeen-rules:long_bow",
+        "xeen-rules:leather_armour"
+      ],
+      "pack": [
+        "xeen-rules:healing_potion",
+        "xeen-rules:torch"
+      ],
+      "spells": [
+        "xeen-rules:magic_arrow",
+        "xeen-rules:torch_light"
+      ],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "luna",
+    "character": {
+      "name": "Luna",
+      "creation": "xeen-rules:standard",
+      "race": "xeen-rules:gnome",
+      "levels": [
+        { "class": "xeen-rules:cleric", "gain": 28, "features": ["xeen-rules:swimming"] }
+      ],
+      "experience": 120,
+      "attributes": {
+        "might": 11,
+        "intellect": 13,
+        "personality": 17,
+        "endurance": 13,
+        "speed": 13,
+        "accuracy": 13,
+        "luck": 15
+      },
+      "tracks": {
+        "hp": { "current": 28, "max": 28 },
+        "sp": { "current": 25, "max": 25 }
+      },
+      "balances": { "gold": 100, "gems": 15 },
+      "equipment": [
+        "xeen-rules:mace",
+        "xeen-rules:short_bow",
+        "xeen-rules:scale_mail"
+      ],
+      "pack": [
+        "xeen-rules:spell_elixir",
+        "xeen-rules:antidote"
+      ],
+      "spells": [
+        "xeen-rules:first_aid",
+        "xeen-rules:torch_light",
+        "xeen-rules:walk_on_water"
+      ],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "crag",
+    "character": {
+      "name": "Crag",
+      "creation": "xeen-rules:standard",
+      "race": "xeen-rules:dwarf",
+      "levels": [
+        { "class": "xeen-rules:sorcerer", "gain": 26, "features": ["xeen-rules:spot_doors"] }
+      ],
+      "experience": 120,
+      "attributes": {
+        "might": 13,
+        "intellect": 18,
+        "personality": 12,
+        "endurance": 15,
+        "speed": 12,
+        "accuracy": 14,
+        "luck": 13
+      },
+      "tracks": {
+        "hp": { "current": 26, "max": 26 },
+        "sp": { "current": 36, "max": 36 }
+      },
+      "balances": { "gold": 100, "gems": 20 },
+      "equipment": [
+        "xeen-rules:dagger",
+        "xeen-rules:short_bow",
+        "xeen-rules:leather_armour"
+      ],
+      "pack": [
+        "xeen-rules:spell_elixir"
+      ],
+      "spells": [
+        "xeen-rules:magic_arrow",
+        "xeen-rules:fireball",
+        "xeen-rules:torch_light",
+        "xeen-rules:walk_on_water"
+      ],
+      "conditions": []
+    }
+  }
+]

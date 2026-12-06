@@ -1,0 +1,327 @@
+[
+  {
+    "type": "area",
+    "id": "vertigo_town",
+    "name": "Vertigo Town",
+    "view": "first_person",
+    "sky": {
+      "color": "#4b9be8",
+      "horizon": "#d4ecff",
+      "when": [
+        { "when": "campaign.var.time_of_day == 'dusk'", "color": "#b45a3c", "horizon": "#f2b678" },
+        { "when": "campaign.var.time_of_day == 'night'", "color": "#101a36", "horizon": "#263862" }
+      ]
+    },
+    "lighting": {
+      "ambient": "if campaign.var.time_of_day == 'night' then 0.38 else (if campaign.var.time_of_day == 'dusk' then 0.72 else 1.0)",
+      "tint": [
+        { "when": "campaign.var.time_of_day == 'night'", "color": "#5876b8" },
+        { "when": "campaign.var.time_of_day == 'dusk'", "color": "#f4ad72" },
+        { "color": "#ffffff" }
+      ]
+    },
+    "tilemap": {
+      "tileset": "xeen_outdoor_tiles",
+      "layers": [
+        [
+          "#########",
+          "#:::#:::#",
+          "#:::::::#",
+          "#::.:.::#",
+          "#::,,,::,",
+          "#:::::::#",
+          "#:::#:::#",
+          "#:::::::#",
+          "#########"
+        ]
+      ]
+    },
+    "exits": {
+      "east": { "area": "sector_a1", "preserve": true }
+    },
+    "entries": {
+      "start": { "at": [2, 4], "facing": "east" },
+      "east_gate": { "at": [8, 4], "facing": "west" }
+    },
+    "cells": [
+      {
+        "at": [1, 1],
+        "interact": true,
+        "label": "Enter Vertigo Blacksmith",
+        "event": "vertigo_blacksmith"
+      },
+      {
+        "at": [3, 1],
+        "interact": true,
+        "label": "Enter Temple of Vertigo",
+        "event": "vertigo_temple"
+      },
+      {
+        "at": [5, 1],
+        "interact": true,
+        "label": "Enter Vertigo Guild",
+        "event": "vertigo_guild"
+      },
+      {
+        "at": [7, 1],
+        "interact": true,
+        "label": "Enter Training Hall",
+        "event": "vertigo_training"
+      },
+      {
+        "at": [3, 3],
+        "prop": { "sprite": "xeen-art:fountain_prop" },
+        "interact": true,
+        "label": "Drink Fountain of Might",
+        "event": "fountain_of_might"
+      },
+      {
+        "at": [5, 3],
+        "prop": { "sprite": "xeen-art:well_prop" },
+        "interact": true,
+        "label": "Drink Well of Iron",
+        "event": "well_of_iron"
+      },
+      {
+        "at": [6, 4],
+        "prop": { "sprite": "xeen-art:signpost_prop" }
+      },
+      {
+        "at": [1, 6],
+        "interact": true,
+        "label": "Enter Clouded Flagon Tavern",
+        "event": "vertigo_tavern"
+      },
+      {
+        "at": [3, 6],
+        "interact": true,
+        "label": "Rest at Clouded Flagon Inn",
+        "event": "vertigo_inn_rest"
+      }
+    ],
+    "triggers": [
+      {
+        "at": [6, 4],
+        "facing": "east",
+        "interact": true,
+        "label": "Read East Road Sign",
+        "event": "sign_east_road"
+      },
+      {
+        "at": [6, 4],
+        "facing": "west",
+        "interact": true,
+        "label": "Read Town Directory",
+        "event": "sign_town_dir"
+      }
+    ],
+    "actors": [
+      {
+        "id": "guildmaster_crodo",
+        "name": "Guildmaster Crodo",
+        "sprite": "xeen-art:townsfolk_prop",
+        "at": [7, 6],
+        "movement": "still",
+        "event": "vertigo_guild"
+      }
+    ]
+  },
+
+  {
+    "type": "area",
+    "id": "sector_a1",
+    "name": "Sector A1 — Vertigo Plains",
+    "view": "first_person",
+    "sky": {
+      "color": "#4b9be8",
+      "horizon": "#d4ecff",
+      "when": [
+        { "when": "campaign.var.time_of_day == 'dusk'", "color": "#b45a3c", "horizon": "#f2b678" },
+        { "when": "campaign.var.time_of_day == 'night'", "color": "#101a36", "horizon": "#263862" }
+      ]
+    },
+    "lighting": {
+      "ambient": "if campaign.var.time_of_day == 'night' then 0.35 else (if campaign.var.time_of_day == 'dusk' then 0.72 else 1.0)",
+      "tint": [
+        { "when": "campaign.var.time_of_day == 'night'", "color": "#5876b8" },
+        { "when": "campaign.var.time_of_day == 'dusk'", "color": "#f4ad72" },
+        { "color": "#ffffff" }
+      ]
+    },
+    "tilemap": {
+      "tileset": "xeen_outdoor_tiles",
+      "layers": [
+        [
+          "TTTTT~^^^^^",
+          "T....~..T.^",
+          "T.,..~....^",
+          "T.,..~....^",
+          ",,,,,=,,,,^",
+          "T....~....^",
+          "T....~..T.^",
+          "T....~....^",
+          "TTTTT~^^^^^"
+        ]
+      ]
+    },
+    "exits": {
+      "west": { "area": "vertigo_town", "preserve": true }
+    },
+    "entries": {
+      "from_vertigo": { "at": [0, 4], "facing": "east" },
+      "from_mine": { "at": [8, 4], "facing": "west" }
+    },
+    "cells": [
+      {
+        "at": [2, 3],
+        "prop": { "sprite": "xeen-art:pine_prop" }
+      },
+      {
+        "at": [2, 5],
+        "prop": { "sprite": "xeen-art:pine_prop" }
+      },
+      {
+        "at": [4, 4],
+        "prop": { "sprite": "xeen-art:signpost_prop" }
+      },
+      {
+        "at": [8, 2],
+        "prop": { "sprite": "xeen-art:well_prop" },
+        "interact": true,
+        "label": "Drink Well of Precision",
+        "event": "well_of_precision"
+      },
+      {
+        "at": [9, 4],
+        "prop": { "sprite": "xeen-art:castle_gate_prop" },
+        "interact": true,
+        "label": "Enter Dwarven Mine",
+        "event": "enter_dwarven_mine"
+      }
+    ],
+    "triggers": [
+      {
+        "at": [4, 4],
+        "facing": "east",
+        "interact": true,
+        "label": "Read Mine Warning",
+        "event": "sign_mine_warning"
+      }
+    ],
+    "actors": [
+      {
+        "id": "goblin_raiders",
+        "name": "Goblin Raiders",
+        "sprite": "xeen-art:goblin_sprite",
+        "at": [3, 4],
+        "movement": "still",
+        "monster": "xeen-rules:goblin",
+        "count": 2,
+        "aggro_range": 4,
+        "on_defeat": "goblins_cleared"
+      },
+      {
+        "id": "orc_archers",
+        "name": "Orc Archers",
+        "sprite": "xeen-art:orc_archer_sprite",
+        "at": [7, 4],
+        "movement": "still",
+        "monster": "xeen-rules:orc_archer",
+        "count": 2,
+        "aggro_range": 5,
+        "on_defeat": "orcs_cleared"
+      }
+    ]
+  },
+
+  {
+    "type": "area",
+    "id": "dwarven_mine",
+    "name": "Dwarven Mine",
+    "view": "first_person",
+    "wall_set": "xeen-art:dwarven_mine_wall",
+    "lighting": {
+      "ambient": "0.18",
+      "tint": [
+        { "color": "#4c5c7e" }
+      ],
+      "light_radius": "1",
+      "torch_radius": "5"
+    },
+    "map": [
+      "+--+--+--+--+--+--+--+",
+      "|        |  |        |",
+      "+  +--+  +--+  +--+  +",
+      "|  |  |  |  |  |  |  |",
+      "+  +--+  +--+  +--+  +",
+      "|           D        |",
+      "+  +--+  +--+  +--+  +",
+      "|  |  |  |  |  |  |  |",
+      "+  +--+  +--+  +--+  +",
+      "|        |  |        |",
+      "+--+--+--+--+--+--+--+"
+    ],
+    "entries": {
+      "entrance": { "at": [0, 2], "facing": "east" }
+    },
+    "cells": [
+      {
+        "at": [0, 2],
+        "interact": true,
+        "label": "Climb Ladder to Sector A1",
+        "event": "exit_dwarven_mine"
+      },
+      {
+        "at": [3, 2],
+        "prop": { "sprite": "xeen-art:lever_prop" }
+      },
+      {
+        "at": [6, 4],
+        "prop": { "sprite": "xeen-art:sun_gear_prop" },
+        "interact": true,
+        "label": "Claim Dwarven Sun-Gear",
+        "event": "claim_sun_gear"
+      }
+    ],
+    "triggers": [
+      {
+        "at": [3, 2],
+        "facing": "north",
+        "interact": true,
+        "label": "Pull Ore Gate Lever",
+        "event": "pull_mine_lever"
+      },
+      {
+        "at": [3, 2],
+        "facing": "east",
+        "interact": true,
+        "label": "Inspect Vault Door Rune",
+        "event": "mine_door_rune"
+      }
+    ],
+    "actors": [
+      {
+        "id": "mine_skeletons",
+        "name": "Mine Skeletons",
+        "sprite": "xeen-art:skeleton_sprite",
+        "at": [2, 2],
+        "movement": "still",
+        "monster": "xeen-rules:skeleton",
+        "count": 2,
+        "aggro_range": 4,
+        "on_defeat": "skeletons_cleared"
+      },
+      {
+        "id": "mine_minotaur",
+        "name": "Mine Minotaur",
+        "sprite": "xeen-art:minotaur_sprite",
+        "at": [6, 2],
+        "movement": "still",
+        "monster": "xeen-rules:minotaur",
+        "count": 1,
+        "aggro_range": 4,
+        "on_defeat": "minotaur_slain"
+      }
+    ]
+  }
+]

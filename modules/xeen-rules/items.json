@@ -1,0 +1,230 @@
+[
+  {
+    "type": "item",
+    "id": "broadsword",
+    "name": "Steel Broadsword",
+    "kind": "weapon",
+    "cost": 60,
+    "currency": "gold",
+    "weight": 4,
+    "tags": ["melee", "sword"],
+    "parameters": { "damage": "2d4 + 2", "range": "1" }
+  },
+  {
+    "type": "item",
+    "id": "battle_axe",
+    "name": "Dwarven Battle Axe",
+    "kind": "weapon",
+    "cost": 95,
+    "currency": "gold",
+    "weight": 6,
+    "tags": ["melee", "axe"],
+    "parameters": { "damage": "2d6 + 2", "range": "1" }
+  },
+  {
+    "type": "item",
+    "id": "mace",
+    "name": "Flanged Mace",
+    "kind": "weapon",
+    "cost": 45,
+    "currency": "gold",
+    "weight": 4,
+    "tags": ["melee", "blunt"],
+    "parameters": { "damage": "1d8 + 2", "range": "1" }
+  },
+  {
+    "type": "item",
+    "id": "dagger",
+    "name": "Silvered Dagger",
+    "kind": "weapon",
+    "cost": 25,
+    "currency": "gold",
+    "weight": 1,
+    "tags": ["melee", "light"],
+    "parameters": { "damage": "1d6 + 1", "range": "1" }
+  },
+  {
+    "type": "item",
+    "id": "obsidian_blade",
+    "name": "Obsidian Greatsword",
+    "kind": "weapon",
+    "cost": 350,
+    "currency": "gold",
+    "weight": 6,
+    "tags": ["melee", "sword", "magic"],
+    "parameters": { "damage": "3d6 + 4", "range": "1" },
+    "modifiers": [
+      { "stat": "to_hit", "value": "2" }
+    ]
+  },
+  {
+    "type": "item",
+    "id": "short_bow",
+    "name": "Short Bow",
+    "kind": "weapon",
+    "cost": 55,
+    "currency": "gold",
+    "weight": 2,
+    "tags": ["ranged", "bow"],
+    "parameters": { "damage": "1d8 + 1", "range": "4" }
+  },
+  {
+    "type": "item",
+    "id": "long_bow",
+    "name": "Elven Long Bow",
+    "kind": "weapon",
+    "cost": 120,
+    "currency": "gold",
+    "weight": 3,
+    "tags": ["ranged", "bow"],
+    "parameters": { "damage": "2d6 + 2", "range": "5" },
+    "modifiers": [
+      { "stat": "accuracy", "value": "2" }
+    ]
+  },
+  {
+    "type": "item",
+    "id": "crossbow",
+    "name": "Heavy Crossbow",
+    "kind": "weapon",
+    "cost": 110,
+    "currency": "gold",
+    "weight": 4,
+    "tags": ["ranged", "crossbow"],
+    "parameters": { "damage": "2d6 + 1", "range": "4" }
+  },
+  {
+    "type": "item",
+    "id": "leather_armour",
+    "name": "Studded Leather",
+    "kind": "armour",
+    "cost": 40,
+    "currency": "gold",
+    "weight": 5,
+    "modifiers": [
+      { "stat": "defense", "value": "2" }
+    ]
+  },
+  {
+    "type": "item",
+    "id": "scale_mail",
+    "name": "Scale Mail",
+    "kind": "armour",
+    "cost": 85,
+    "currency": "gold",
+    "weight": 8,
+    "modifiers": [
+      { "stat": "defense", "value": "3" }
+    ]
+  },
+  {
+    "type": "item",
+    "id": "chain_mail",
+    "name": "Vertigo Chain Mail",
+    "kind": "armour",
+    "cost": 140,
+    "currency": "gold",
+    "weight": 10,
+    "modifiers": [
+      { "stat": "defense", "value": "4" }
+    ]
+  },
+  {
+    "type": "item",
+    "id": "emerald_ring",
+    "name": "Ring of Xeen Elements",
+    "kind": "accessory",
+    "cost": 180,
+    "currency": "gold",
+    "weight": 1,
+    "tags": ["magic", "fire_resist"],
+    "modifiers": [
+      { "stat": "fire_res", "value": "15" },
+      { "stat": "cold_res", "value": "15" },
+      { "stat": "elec_res", "value": "10" }
+    ]
+  },
+  {
+    "type": "item",
+    "id": "dwarven_sun_gear",
+    "name": "Dwarven Sun-Gear",
+    "kind": "accessory",
+    "cost": 500,
+    "currency": "gold",
+    "weight": 2,
+    "tags": ["quest", "relic"],
+    "modifiers": [
+      { "stat": "luck", "value": "4" },
+      { "stat": "magic_res", "value": "10" }
+    ]
+  },
+  {
+    "type": "item",
+    "id": "healing_potion",
+    "name": "Red Healing Potion",
+    "kind": "consumable",
+    "cost": 30,
+    "currency": "gold",
+    "weight": 1,
+    "tags": ["potion"],
+    "use": {
+      "target": "ally",
+      "operations": [
+        { "op": "heal", "track": "hp", "amount": "2d8 + 8" }
+      ],
+      "text": "The crimson draught knits wounds and restores vigor."
+    }
+  },
+  {
+    "type": "item",
+    "id": "spell_elixir",
+    "name": "Blue Spell Elixir",
+    "kind": "consumable",
+    "cost": 35,
+    "currency": "gold",
+    "weight": 1,
+    "tags": ["potion"],
+    "use": {
+      "target": "ally",
+      "operations": [
+        { "op": "heal", "track": "sp", "amount": "12" }
+      ],
+      "text": "Starlit clarity refills the drinker's spell reserves."
+    }
+  },
+  {
+    "type": "item",
+    "id": "antidote",
+    "name": "Herbal Antidote",
+    "kind": "consumable",
+    "cost": 25,
+    "currency": "gold",
+    "weight": 1,
+    "tags": ["potion"],
+    "use": {
+      "target": "ally",
+      "operations": [
+        { "op": "remove_condition", "condition": "poisoned" }
+      ],
+      "text": "Bitter vertigo root neutralizes the venom in your companion's veins."
+    }
+  },
+  {
+    "type": "item",
+    "id": "torch",
+    "name": "Pitch Torch",
+    "kind": "consumable",
+    "cost": 10,
+    "currency": "gold",
+    "weight": 1,
+    "tags": ["light"],
+    "use": {
+      "target": "party",
+      "duration_steps": 50,
+      "operations": [
+        { "op": "apply_condition", "condition": "torch_light" }
+      ],
+      "text": "A pitch torch flares to life, pushing back the subterranean gloom."
+    }
+  }
+]

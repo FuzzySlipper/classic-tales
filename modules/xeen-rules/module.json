@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "id": "xeen-rules",
+  "kind": "ruleset",
+  "version": "0.1.0",
+  "title": "World of Xeen — Ruleset (Original Cover)",
+  "requires": [],
+  "provenance": "Original Rusty Tales ruleset inspired by classic Might and Magic IV/V: World of Xeen mechanics (7 attributes, 5 races, 6 classes, 6 elemental resistances, exploration skills, temporary rest-cleared fountain buffs, classic afflictions, spells, and monsters). Original prose and tables; no copyrighted text or data copied. See PROVENANCE.md."
+}

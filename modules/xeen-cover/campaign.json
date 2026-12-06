@@ -1,0 +1,60 @@
+[
+  { "type": "variable", "id": "time_of_day", "value_type": "text", "initial": "'day'" },
+  { "type": "variable", "id": "water_walk_steps", "value_type": "number", "initial": "0" },
+  { "type": "variable", "id": "goblins_defeated", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "orcs_defeated", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "skeletons_defeated", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "mine_lever_pulled", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "minotaur_defeated", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "sun_gear_claimed", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "quest_rewarded", "value_type": "boolean", "initial": "false" },
+
+  {
+    "type": "campaign",
+    "id": "main",
+    "name": "Clouds of Xeen (in a Minor Key)",
+    "intro": "intro_welcome",
+    "start": { "area": "vertigo_town", "entry": "start" },
+    "party": { "min": 1, "max": 6 },
+    "starting_party": ["roland", "sandro", "luna", "crag"],
+    "step_events": [
+      {
+        "every": 1,
+        "when": "campaign.var.water_walk_steps > 0",
+        "event": "tick_water_walk"
+      }
+    ],
+    "hud": [
+      { "id": "sky_time", "label": "Sky", "value": "campaign.var.time_of_day" },
+      { "id": "water_walk", "label": "Water Walk", "value": "campaign.var.water_walk_steps", "when": "campaign.var.water_walk_steps > 0" },
+      { "id": "quest", "label": "Sun-Gear", "value": "if campaign.var.quest_rewarded then 'Restored' else (if campaign.var.sun_gear_claimed then 'Carried' else 'In Mine')" }
+    ],
+    "actions": [
+      { "id": "walk_on_water", "label": "Walk on Water (1 Gem)", "event": "activate_water_walk" },
+      { "id": "camp", "label": "Camp & Rest", "event": "camp_rest_event" },
+      { "id": "pass_time", "label": "Pass Time (Sky)", "event": "cycle_time_of_day" }
+    ],
+    "codex": [
+      {
+        "id": "vertigo_mandate",
+        "category": "Quests",
+        "title": "Vertigo Guild Mandate",
+        "text": "Recover the stolen Dwarven Sun-Gear from the Dwarven Mine east of Vertigo River in Sector A1, and return it to Guildmaster Crodo."
+      },
+      {
+        "id": "mine_lever_note",
+        "category": "Dwarven Mine",
+        "title": "Ore Gate Lever",
+        "when": "campaign.var.mine_lever_pulled == true",
+        "text": "You threw the north Ore Gate Lever inside the Dwarven Mine, releasing the iron seal around the Sun-Gear plinth."
+      },
+      {
+        "id": "sun_gear_recovered",
+        "category": "Quests",
+        "title": "The Dwarven Sun-Gear",
+        "when": "campaign.var.sun_gear_claimed == true",
+        "text": "The radiant Dwarven Sun-Gear rests in your pack—return to Vertigo Guild to stabilize the sky-orrery."
+      }
+    ]
+  }
+]

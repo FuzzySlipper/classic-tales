@@ -144,4 +144,30 @@ if issues:
 check_golden "britannia5-schedules-curfew" 42 "tests/britannia5-schedules-curfew.txt" "modules/britannia-5"
 check_golden "britannia5-underworld-banish" 77 "tests/britannia5-underworld-banish.txt" "modules/britannia-5"
 
+echo "==> Validating xeen-rules"
+run_tales module validate modules/xeen-rules
+
+echo "==> Validating xeen-art"
+run_tales module validate modules/xeen-art
+
+echo "==> Validating xeen-cover"
+run_tales module validate modules/xeen-cover
+
+echo "==> Checking xeen-cover module graph diagnostics"
+run_tales module graph modules/xeen-cover --json | python3 -c '
+import json, sys
+g = json.load(sys.stdin)
+areas = len(g.get("areas", []))
+events = len(g.get("events", []))
+issues = g.get("issues", [])
+print(f"Graph: {areas} areas, {events} events, {len(issues)} issues")
+if issues:
+    for d in issues:
+        print("  ISSUE:", d)
+    sys.exit(1)
+'
+
+check_golden "xeen-town-and-plains" 42 "tests/xeen-town-and-plains.txt" "modules/xeen-cover"
+check_golden "xeen-dwarven-mine" 77 "tests/xeen-dwarven-mine.txt" "modules/xeen-cover"
+
 echo "==> All classic-tales checks passed."

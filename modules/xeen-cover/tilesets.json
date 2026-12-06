@@ -1,0 +1,24 @@
+[
+  {
+    "type": "tileset",
+    "id": "xeen_outdoor_tiles",
+    "name": "Xeen Outdoor & Vertigo Tiles",
+    "sheet": "xeen-art:xeen_outdoor_sheet",
+    "tiles": {
+      ".": { "name": "Meadow Grass", "tile": 0, "passable": true },
+      ",": { "name": "Sunlit Road", "tile": 1, "passable": true },
+      "~": {
+        "name": "Vertigo River",
+        "tile": 2,
+        "passable": false,
+        "blocks_sight": false,
+        "passable_when": "campaign.var.water_walk_steps > 0"
+      },
+      "=": { "name": "Wooden Bridge", "tile": 3, "passable": true },
+      "T": { "name": "Alpine Pine Woods", "tile": 4, "passable": false, "blocks_sight": true },
+      "^": { "name": "Cloud-Peaked Crags", "tile": 5, "passable": false, "blocks_sight": true },
+      ":": { "name": "Vertigo Flagstones", "tile": 6, "passable": true },
+      "#": { "name": "Vertigo Rampart", "tile": 7, "passable": false, "blocks_sight": true }
+    }
+  }
+]

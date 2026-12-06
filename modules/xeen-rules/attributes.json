@@ -1,0 +1,229 @@
+[
+  { "type": "attribute", "id": "might", "name": "Might", "min": 3, "max": 99, "default": 12 },
+  { "type": "attribute", "id": "intellect", "name": "Intellect", "min": 3, "max": 99, "default": 12 },
+  { "type": "attribute", "id": "personality", "name": "Personality", "min": 3, "max": 99, "default": 12 },
+  { "type": "attribute", "id": "endurance", "name": "Endurance", "min": 3, "max": 99, "default": 12 },
+  { "type": "attribute", "id": "speed", "name": "Speed", "min": 3, "max": 99, "default": 12 },
+  { "type": "attribute", "id": "accuracy", "name": "Accuracy", "min": 3, "max": 99, "default": 12 },
+  { "type": "attribute", "id": "luck", "name": "Luck", "min": 3, "max": 99, "default": 12 },
+
+  { "type": "currency", "id": "gold", "name": "Gold Pieces" },
+  { "type": "currency", "id": "gems", "name": "Gems" },
+  { "type": "economy", "id": "standard", "sell_fraction": 0.5 },
+
+  { "type": "derived", "id": "to_hit", "name": "To-Hit", "value": "floor((self.accuracy - 10) / 2)" },
+  { "type": "derived", "id": "damage_bonus", "name": "Might Damage", "value": "floor((self.might - 10) / 3)" },
+  { "type": "derived", "id": "defense", "name": "Armor Class", "value": "10 + floor((self.speed - 10) / 3)" },
+  { "type": "derived", "id": "spell_bonus", "name": "Spell Power", "value": "floor((max(self.intellect, self.personality) - 10) / 3)" },
+  { "type": "derived", "id": "move_speed", "name": "Movement", "value": "3 + floor(max(0, self.speed - 12) / 6)" },
+  { "type": "derived", "id": "sp_scale", "name": "Spell Affinity", "value": "100" },
+
+  { "type": "derived", "id": "fire_res", "name": "Fire Resistance", "value": "floor(self.luck / 4)" },
+  { "type": "derived", "id": "cold_res", "name": "Cold Resistance", "value": "floor(self.luck / 4)" },
+  { "type": "derived", "id": "elec_res", "name": "Electricity Resistance", "value": "floor(self.luck / 4)" },
+  { "type": "derived", "id": "poison_res", "name": "Poison Resistance", "value": "floor(self.endurance / 4)" },
+  { "type": "derived", "id": "energy_res", "name": "Energy Resistance", "value": "floor(self.luck / 4)" },
+  { "type": "derived", "id": "magic_res", "name": "Magic Resistance", "value": "floor(self.personality / 4)" },
+
+  { "type": "track", "id": "hp", "name": "Hit Points", "from_levels": true },
+  { "type": "track", "id": "sp", "name": "Spell Points", "max": "max(0, floor(max(self.intellect, self.personality) * self.sp_scale / 100))" },
+
+  {
+    "type": "feature",
+    "id": "swimming",
+    "name": "Swimming",
+    "kind": "skill",
+    "tags": ["swimming"],
+    "description": "Allows an adventurer to ford shallow rivers without exhausting the party."
+  },
+  {
+    "type": "feature",
+    "id": "mountaineer",
+    "name": "Mountaineer",
+    "kind": "skill",
+    "tags": ["mountaineer"],
+    "description": "Mountain-craft for scaling steep highland ridges and crags."
+  },
+  {
+    "type": "feature",
+    "id": "pathfinder",
+    "name": "Pathfinder",
+    "kind": "skill",
+    "tags": ["pathfinder"],
+    "description": "Woodcraft for navigating dense alpine pine woods without losing daylight."
+  },
+  {
+    "type": "feature",
+    "id": "spot_doors",
+    "name": "Spot Secret Doors",
+    "kind": "skill",
+    "tags": ["spot_doors"],
+    "modifiers": [
+      { "stat": "luck", "value": "1" }
+    ],
+    "description": "Sharp eye for hidden seams, false masonry, and concealed dungeon catches."
+  },
+
+  {
+    "type": "condition",
+    "id": "well_might",
+    "name": "Fountain of Might",
+    "tags": ["buff", "fountain"],
+    "clear_on_rest": true,
+    "modifiers": [
+      { "stat": "might", "value": "10" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "well_accuracy",
+    "name": "Well of Precision",
+    "tags": ["buff", "fountain"],
+    "clear_on_rest": true,
+    "modifiers": [
+      { "stat": "accuracy", "value": "10" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "well_armor",
+    "name": "Fountain of Iron",
+    "tags": ["buff", "fountain"],
+    "clear_on_rest": true,
+    "modifiers": [
+      { "stat": "defense", "value": "5" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "well_fire_ward",
+    "name": "Ward of Cinders",
+    "tags": ["buff", "fountain"],
+    "clear_on_rest": true,
+    "modifiers": [
+      { "stat": "fire_res", "value": "20" }
+    ]
+  },
+
+  {
+    "type": "condition",
+    "id": "aged",
+    "name": "Aged",
+    "tags": ["curse", "aged"],
+    "modifiers": [
+      { "stat": "might", "value": "-4" },
+      { "stat": "endurance", "value": "-4" },
+      { "stat": "speed", "value": "-4" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "cursed",
+    "name": "Cursed",
+    "tags": ["curse"],
+    "modifiers": [
+      { "stat": "luck", "value": "-5" },
+      { "stat": "to_hit", "value": "-3" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "insane",
+    "name": "Insane",
+    "tags": ["mind"],
+    "modifiers": [
+      { "stat": "intellect", "value": "-5" },
+      { "stat": "personality", "value": "-5" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "poisoned",
+    "name": "Poisoned",
+    "tags": ["poison"],
+    "modifiers": [],
+    "each_step": [
+      { "op": "damage", "track": "hp", "amount": "1", "damage_type": "poison" }
+    ],
+    "each_turn": [
+      { "op": "damage", "track": "hp", "amount": "1", "damage_type": "poison" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "torch_light",
+    "name": "Torch Light",
+    "tags": ["light", "magic"],
+    "modifiers": []
+  },
+  {
+    "type": "condition",
+    "id": "water_walk",
+    "name": "Walk on Water",
+    "tags": ["water", "magic"],
+    "modifiers": [
+      { "stat": "cold_res", "value": "10" },
+      { "stat": "elec_res", "value": "10" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "dead",
+    "name": "Dead",
+    "tags": ["dead"],
+    "modifiers": []
+  },
+
+  {
+    "type": "resting",
+    "id": "inn_rest",
+    "unit": "days",
+    "restore": [
+      { "track": "hp", "amount": "self.max_hp" },
+      { "track": "sp", "amount": "self.max_sp" }
+    ]
+  },
+  {
+    "type": "resting",
+    "id": "camp_rest",
+    "unit": "days",
+    "restore": [
+      { "track": "hp", "amount": "self.max_hp" },
+      { "track": "sp", "amount": "self.max_sp" }
+    ]
+  },
+
+  {
+    "type": "advancement",
+    "id": "xeen_training",
+    "name": "Xeen Training Grounds",
+    "kind": "experience",
+    "experience": "class",
+    "experience_to": "survivors",
+    "training": {
+      "cost": "100",
+      "currency": "gold",
+      "days": "1"
+    }
+  },
+
+  {
+    "type": "character-creation",
+    "id": "standard",
+    "name": "Adventurer of Xeen",
+    "default": true,
+    "attributes": ["might", "intellect", "personality", "endurance", "speed", "accuracy", "luck"],
+    "method": "roll",
+    "attribute_roll": "3d6",
+    "assignment": "arrange",
+    "features": [{ "kind": "skill" }],
+    "starting": {
+      "knight": { "gold": "150", "gems": "10" },
+      "paladin": { "gold": "150", "gems": "10" },
+      "archer": { "gold": "150", "gems": "10" },
+      "cleric": { "gold": "150", "gems": "15" },
+      "sorcerer": { "gold": "150", "gems": "20" },
+      "robber": { "gold": "200", "gems": "10" }
+    }
+  }
+]

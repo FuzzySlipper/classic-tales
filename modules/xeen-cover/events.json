@@ -1,0 +1,481 @@
+[
+  {
+    "type": "event",
+    "id": "intro_welcome",
+    "kind": "text",
+    "text": "Bright alpine skies arch above Vertigo Town. Across the east gate lies Sector A1, where Goblin Raiders and Orc Archers stalk the road to the Dwarven Mine—and deep beneath the crags awaits the stolen Dwarven Sun-Gear."
+  },
+
+  {
+    "type": "event",
+    "id": "vertigo_blacksmith",
+    "kind": "shop",
+    "text": "Hammer sparks fly across Vertigo Blacksmith. \"Broadswords, bows, chain mail, and potions—buy what keeps you breathing out on Sector A1!\"",
+    "items": [
+      { "item": "xeen-rules:broadsword" },
+      { "item": "xeen-rules:battle_axe" },
+      { "item": "xeen-rules:mace" },
+      { "item": "xeen-rules:short_bow" },
+      { "item": "xeen-rules:long_bow" },
+      { "item": "xeen-rules:crossbow" },
+      { "item": "xeen-rules:leather_armour" },
+      { "item": "xeen-rules:scale_mail" },
+      { "item": "xeen-rules:chain_mail" },
+      { "item": "xeen-rules:healing_potion" },
+      { "item": "xeen-rules:spell_elixir" },
+      { "item": "xeen-rules:antidote" },
+      { "item": "xeen-rules:torch" }
+    ]
+  },
+
+  {
+    "type": "event",
+    "id": "vertigo_temple",
+    "kind": "temple",
+    "text": "Sunbeams pour through blue glass inside the Temple of Vertigo. A priestess offers healing, purification, and resurrection.",
+    "services": [
+      {
+        "label": "Heal Wounds (Full HP)",
+        "cost": "25",
+        "currency": "xeen-rules:gold",
+        "operations": [
+          { "op": "heal", "track": "xeen-rules:hp", "amount": "self.max_hp" }
+        ]
+      },
+      {
+        "label": "Cure Poison",
+        "cost": "35",
+        "currency": "xeen-rules:gold",
+        "operations": [
+          { "op": "remove_condition", "condition": "xeen-rules:poisoned" }
+        ]
+      },
+      {
+        "label": "Lift Curse / Insanity / Aging",
+        "cost": "60",
+        "currency": "xeen-rules:gold",
+        "operations": [
+          { "op": "remove_condition", "condition": "xeen-rules:cursed" },
+          { "op": "remove_condition", "condition": "xeen-rules:insane" },
+          { "op": "remove_condition", "condition": "xeen-rules:aged" }
+        ]
+      },
+      {
+        "label": "Resurrect Fallen Hero",
+        "cost": "150",
+        "currency": "xeen-rules:gold",
+        "operations": [
+          { "op": "remove_condition", "condition": "xeen-rules:dead" },
+          { "op": "heal", "track": "xeen-rules:hp", "amount": "self.max_hp" }
+        ]
+      }
+    ]
+  },
+
+  {
+    "type": "event",
+    "id": "vertigo_guild",
+    "kind": "branch",
+    "branches": [
+      { "when": "campaign.var.sun_gear_claimed == true", "next": "guild_quest_complete" }
+    ],
+    "otherwise": "guild_quest_brief"
+  },
+  {
+    "type": "event",
+    "id": "guild_quest_brief",
+    "kind": "text",
+    "text": "Guildmaster Crodo taps a brass astrolabe: \"Goblins and Orc Archers hold the road across Sector A1, and a Minotaur stalks the Dwarven Mine beyond the river. Drink from Vertigo's Fountain of Might, pack Torch Light, pull the north Ore Gate Lever inside the mine, and bring back the Dwarven Sun-Gear!\""
+  },
+  {
+    "type": "event",
+    "id": "guild_quest_complete",
+    "kind": "branch",
+    "branches": [
+      { "when": "campaign.var.quest_rewarded == true", "next": "guild_already_rewarded" }
+    ],
+    "otherwise": "guild_grant_reward"
+  },
+  {
+    "type": "event",
+    "id": "guild_already_rewarded",
+    "kind": "text",
+    "text": "Crodo beams beside the humming Dwarven Sun-Gear. \"Vertigo's cloud-towers stand steady thanks to your party!\""
+  },
+  {
+    "type": "event",
+    "id": "guild_grant_reward",
+    "kind": "set",
+    "variable": "quest_rewarded",
+    "value": "true",
+    "next": "guild_reward_xp"
+  },
+  {
+    "type": "event",
+    "id": "guild_reward_xp",
+    "kind": "experience",
+    "amount": "250",
+    "each": true,
+    "text": "Guildmaster Crodo fits the Dwarven Sun-Gear into Vertigo's sky-orrery! Golden chimes ring across the clouds, and each adventurer earns 250 XP—head to the Training Hall to advance in level!"
+  },
+
+  {
+    "type": "event",
+    "id": "vertigo_training",
+    "kind": "training",
+    "text": "Vertigo Training Grounds ring with steel and chalked tactics. Spend earned XP and 100 Gold to advance a hero (`train <member>`)."
+  },
+
+  {
+    "type": "event",
+    "id": "vertigo_tavern",
+    "kind": "tavern",
+    "text": "Spiced cider and rumors fill The Clouded Flagon. Pool coin, check companions, or whisper to travelers about Sector A1 and the Dwarven Mine.",
+    "currency": "xeen-rules:gold"
+  },
+
+  {
+    "type": "event",
+    "id": "vertigo_inn_rest",
+    "kind": "rest",
+    "resting": "xeen-rules:inn_rest",
+    "periods": 1,
+    "tracks": ["xeen-rules:hp", "xeen-rules:sp"],
+    "text": "You sleep soundly beneath wool quilts at The Clouded Flagon. Every wound heals, Spell Points refill, and temporary fountain blessings fade with the dawn."
+  },
+
+  {
+    "type": "event",
+    "id": "camp_rest_event",
+    "kind": "rest",
+    "resting": "xeen-rules:camp_rest",
+    "periods": 1,
+    "tracks": ["xeen-rules:hp", "xeen-rules:sp"],
+    "text": "The party sets watch around a small camp fire until dawn. Hit Points and Spell Points are restored, and temporary fountain buffs fade."
+  },
+
+  {
+    "type": "event",
+    "id": "fountain_of_might",
+    "kind": "effect",
+    "operations": [
+      { "op": "apply_condition", "condition": "xeen-rules:well_might" }
+    ],
+    "next": "fountain_of_might_text"
+  },
+  {
+    "type": "event",
+    "id": "fountain_of_might_text",
+    "kind": "text",
+    "text": "Cool sapphire water from Vertigo's Fountain of Might surges through the party (+10 Might until you rest!)."
+  },
+
+  {
+    "type": "event",
+    "id": "well_of_iron",
+    "kind": "effect",
+    "operations": [
+      { "op": "apply_condition", "condition": "xeen-rules:well_armor" }
+    ],
+    "next": "well_of_iron_text"
+  },
+  {
+    "type": "event",
+    "id": "well_of_iron_text",
+    "kind": "text",
+    "text": "Mineral-rich water from the Well of Iron hardens the party's resolve (+5 Armor Class until you rest!)."
+  },
+
+  {
+    "type": "event",
+    "id": "well_of_precision",
+    "kind": "effect",
+    "operations": [
+      { "op": "apply_condition", "condition": "xeen-rules:well_accuracy" }
+    ],
+    "next": "well_of_precision_text"
+  },
+  {
+    "type": "event",
+    "id": "well_of_precision_text",
+    "kind": "text",
+    "text": "Crystal spring water sharpens every eye along bowstring and blade (+10 Accuracy until you rest!)."
+  },
+
+  {
+    "type": "event",
+    "id": "sign_east_road",
+    "kind": "text",
+    "text": "The east-facing plank reads: \"EAST GATE -> SECTOR A1 (VERTIGO PLAINS). Cross Vertigo River for the Well of Precision and the Dwarven Mine.\""
+  },
+
+  {
+    "type": "event",
+    "id": "sign_town_dir",
+    "kind": "text",
+    "text": "The west-facing town directory reads: \"NORTH ALCOVES: Blacksmith, Temple, Guild, Training Hall. SOUTH ALCOVES: Clouded Flagon Tavern & Inn. CENTER: Fountain of Might & Well of Iron.\""
+  },
+
+  {
+    "type": "event",
+    "id": "sign_mine_warning",
+    "kind": "text",
+    "text": "A nailed warning board facing east reads: \"BEWARE! Orc Archers command the eastern riverbank, and the Dwarven Mine beyond is dark—cast Torch Light before entering!\""
+  },
+
+  {
+    "type": "event",
+    "id": "goblins_cleared",
+    "kind": "set",
+    "variable": "goblins_defeated",
+    "value": "true",
+    "next": "goblins_cleared_text"
+  },
+  {
+    "type": "event",
+    "id": "goblins_cleared_text",
+    "kind": "text",
+    "text": "The Goblin Raiders scatter into the pine brush, leaving the western road clear!"
+  },
+
+  {
+    "type": "event",
+    "id": "orcs_cleared",
+    "kind": "set",
+    "variable": "orcs_defeated",
+    "value": "true",
+    "next": "orcs_cleared_text"
+  },
+  {
+    "type": "event",
+    "id": "orcs_cleared_text",
+    "kind": "text",
+    "text": "The last Orc Archer drops his warbow! The path to the Dwarven Mine gate stands open."
+  },
+
+  {
+    "type": "event",
+    "id": "enter_dwarven_mine",
+    "kind": "teleport",
+    "area": "dwarven_mine",
+    "entry": "entrance"
+  },
+  {
+    "type": "event",
+    "id": "exit_dwarven_mine",
+    "kind": "teleport",
+    "area": "sector_a1",
+    "entry": "from_mine"
+  },
+
+  {
+    "type": "event",
+    "id": "skeletons_cleared",
+    "kind": "set",
+    "variable": "skeletons_defeated",
+    "value": "true",
+    "next": "skeletons_cleared_text"
+  },
+  {
+    "type": "event",
+    "id": "skeletons_cleared_text",
+    "kind": "text",
+    "text": "Rattling bones collapse onto the iron ore tracks. Ahead on the north wall gleams an iron Ore Gate Lever."
+  },
+
+  {
+    "type": "event",
+    "id": "pull_mine_lever",
+    "kind": "branch",
+    "branches": [
+      { "when": "campaign.var.mine_lever_pulled == true", "next": "mine_lever_already" }
+    ],
+    "otherwise": "mine_lever_flip"
+  },
+  {
+    "type": "event",
+    "id": "mine_lever_already",
+    "kind": "text",
+    "text": "The brass Ore Gate Lever is already thrown down; the inner Sun-Gear seal clicks unlocked."
+  },
+  {
+    "type": "event",
+    "id": "mine_lever_flip",
+    "kind": "set",
+    "variable": "mine_lever_pulled",
+    "value": "true",
+    "next": "mine_lever_text"
+  },
+  {
+    "type": "event",
+    "id": "mine_lever_text",
+    "kind": "text",
+    "text": "With a deep dwarven rumble, counterweight chains drop inside the granite wall—the ward sealing the Sun-Gear plinth to the southeast disengages!"
+  },
+
+  {
+    "type": "event",
+    "id": "mine_door_rune",
+    "kind": "text",
+    "text": "Dwarven runes chiseled beside the iron-banded vault door warn: \"Throw the North Lever before claiming the Sun-Gear, and beware the Horned Warden beyond.\""
+  },
+
+  {
+    "type": "event",
+    "id": "minotaur_slain",
+    "kind": "set",
+    "variable": "minotaur_defeated",
+    "value": "true",
+    "next": "minotaur_slain_text"
+  },
+  {
+    "type": "event",
+    "id": "minotaur_slain_text",
+    "kind": "text",
+    "text": "The towering Mine Minotaur crashes to the granite floor! Down the southern gallery glows the golden Dwarven Sun-Gear."
+  },
+
+  {
+    "type": "event",
+    "id": "claim_sun_gear",
+    "kind": "branch",
+    "branches": [
+      { "when": "campaign.var.sun_gear_claimed == true", "next": "sun_gear_already" }
+    ],
+    "otherwise": "sun_gear_check_lever"
+  },
+  {
+    "type": "event",
+    "id": "sun_gear_already",
+    "kind": "text",
+    "text": "Only warm golden dust remains upon the stone plinth; the Dwarven Sun-Gear is safely in your pack."
+  },
+  {
+    "type": "event",
+    "id": "sun_gear_check_lever",
+    "kind": "branch",
+    "branches": [
+      { "when": "campaign.var.mine_lever_pulled == true", "next": "sun_gear_grant" }
+    ],
+    "otherwise": "sun_gear_locked"
+  },
+  {
+    "type": "event",
+    "id": "sun_gear_locked",
+    "kind": "text",
+    "text": "An iron cage grips the golden Sun-Gear! Face north at the ore junction outside the vault door and pull the Ore Gate Lever first."
+  },
+  {
+    "type": "event",
+    "id": "sun_gear_grant",
+    "kind": "set",
+    "variable": "sun_gear_claimed",
+    "value": "true",
+    "next": "sun_gear_item"
+  },
+  {
+    "type": "event",
+    "id": "sun_gear_item",
+    "kind": "give",
+    "item": "xeen-rules:dwarven_sun_gear",
+    "next": "sun_gear_text"
+  },
+  {
+    "type": "event",
+    "id": "sun_gear_text",
+    "kind": "text",
+    "text": "You lift the radiant Dwarven Sun-Gear from its plinth! Return through Sector A1 to Guildmaster Crodo in Vertigo Town."
+  },
+
+  {
+    "type": "event",
+    "id": "cycle_time_of_day",
+    "kind": "branch",
+    "branches": [
+      { "when": "campaign.var.time_of_day == 'day'", "next": "set_time_dusk" },
+      { "when": "campaign.var.time_of_day == 'dusk'", "next": "set_time_night" }
+    ],
+    "otherwise": "set_time_day"
+  },
+  {
+    "type": "event",
+    "id": "set_time_dusk",
+    "kind": "set",
+    "variable": "time_of_day",
+    "value": "'dusk'",
+    "next": "time_dusk_text"
+  },
+  {
+    "type": "event",
+    "id": "time_dusk_text",
+    "kind": "text",
+    "text": "Amber twilight settles across the Clouds of Xeen as the sky deepens to dusk."
+  },
+  {
+    "type": "event",
+    "id": "set_time_night",
+    "kind": "set",
+    "variable": "time_of_day",
+    "value": "'night'",
+    "next": "time_night_text"
+  },
+  {
+    "type": "event",
+    "id": "time_night_text",
+    "kind": "text",
+    "text": "Starlight crowns Vertigo's ramparts as night falls over Sector A1."
+  },
+  {
+    "type": "event",
+    "id": "set_time_day",
+    "kind": "set",
+    "variable": "time_of_day",
+    "value": "'day'",
+    "next": "time_day_text"
+  },
+  {
+    "type": "event",
+    "id": "time_day_text",
+    "kind": "text",
+    "text": "Crisp blue morning sunlight floods the Vertigo sky once more."
+  },
+
+  {
+    "type": "event",
+    "id": "activate_water_walk",
+    "kind": "pay",
+    "amount": "1",
+    "currency": "xeen-rules:gems",
+    "text": "A shimmering gem channels Walk on Water across the party for 20 steps.",
+    "on_success": "water_walk_set",
+    "on_failure": "water_walk_declined"
+  },
+  {
+    "type": "event",
+    "id": "water_walk_set",
+    "kind": "set",
+    "variable": "water_walk_steps",
+    "value": "20",
+    "next": "water_walk_text"
+  },
+  {
+    "type": "event",
+    "id": "water_walk_text",
+    "kind": "text",
+    "text": "Silver mist buoys the party's boots! You can now stride directly across Vertigo River for 20 steps."
+  },
+  {
+    "type": "event",
+    "id": "water_walk_declined",
+    "kind": "text",
+    "text": "You lack a Gem to channel Walk on Water; the wooden bridge still spans the river."
+  },
+
+  {
+    "type": "event",
+    "id": "tick_water_walk",
+    "kind": "set",
+    "variable": "water_walk_steps",
+    "value": "max(0, campaign.var.water_walk_steps - 1)"
+  }
+]

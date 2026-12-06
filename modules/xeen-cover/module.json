@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "xeen-cover",
+  "kind": "campaign",
+  "version": "0.1.0",
+  "title": "Clouds of Xeen (in a Minor Key)",
+  "requires": [
+    { "id": "xeen-rules", "version": "^0.1.0" },
+    { "id": "xeen-art", "version": "^0.1.0" }
+  ],
+  "provenance": "World of Xeen-keyed gaming cover campaign showcasing first-person open-sky outdoor sectors, seamless sector border crossings, directional wall/signpost/lever interactions, temporary rest-cleared stat fountains, and non-modal on-map combat. Original cover prose, maps, and procedural pixel art. See PROVENANCE.md and COVER_NOTES.md."
+}

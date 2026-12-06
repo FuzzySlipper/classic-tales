@@ -1,0 +1,96 @@
+# Start in Vertigo Town (2,4), drink Fountain of Might (3,3) and Well of Iron (5,3)
+north
+east
+interact
+east
+east
+interact
+# Walk east through the East Gate seamlessly into Sector A1 (0,4)
+south
+east
+east
+east
+east
+# Clear Goblin Raiders at (3,4) in non-modal first-person combat
+cast 4 fireball goblin_raiders
+shoot 2 goblin_raiders
+cast 4 magic_arrow goblin_raiders
+# Advance to the river bridge and engage the Orc Archers at (7,4)
+east
+east
+east
+east
+cast 4 fireball orc_archers
+shoot 2 orc_archers
+cast 4 magic_arrow orc_archers
+quick
+# Enter the Dwarven Mine at (9,4)
+east
+east
+east
+east
+east
+interact
+look
+# Cast Torch Light to illuminate the mine, then clear Mine Skeletons at (2,2)
+cast 3 torch_light
+cast 4 fireball mine_skeletons
+shoot 2 mine_skeletons
+cast 4 magic_arrow mine_skeletons
+quick
+# Advance to Ore Gate Lever (3,2): inspect east rune, pull north lever, open vault door and fight Mine Minotaur at (6,2)
+east
+east
+east
+read
+left
+interact
+right
+east
+cast 4 fireball mine_minotaur
+shoot 2 mine_minotaur
+cast 4 magic_arrow mine_minotaur
+cast 3 first_aid 1
+quick
+# Walk to the southern relic chamber (6,4) and claim the Dwarven Sun-Gear!
+east
+east
+south
+south
+interact
+codex
+# Return to the mine entrance (0,2), climb back to Sector A1 (8,4), and return to Vertigo Guild (5,1)
+north
+north
+west
+west
+west
+west
+west
+west
+interact
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+north
+north
+north
+interact
+# Visit Vertigo Training Hall (7,1) and advance Sir Roland to Level 2!
+south
+east
+east
+north
+interact
+train 1
+leave
+status
