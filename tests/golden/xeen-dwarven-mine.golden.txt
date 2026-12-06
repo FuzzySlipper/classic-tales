@@ -40,6 +40,8 @@ seed 77
   Sandro rolls Attack Roll: 12 + 7 = 19 against 10: success.  [1d20: 12 = 12]
   Goblin Raiders 2 loses 15 hit points (physical, -11 left).  [2d6: 4+5 = 9]
   Goblin Raiders 2 is out of the fight.
+  Goblin Raiders 1 uses Scimitar on Luna.
+  Goblin Raiders 1 rolls Attack Roll: 11 against 19: failure.  [1d20: 11 = 11]
 > cast 4 magic_arrow goblin_raiders
   Crag uses Magic Arrow on Goblin Raiders 1.
   Goblin Raiders 1 loses 10 hit points (energy, -5 left).  [2d5: 5+3 = 8]

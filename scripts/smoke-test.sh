@@ -170,4 +170,83 @@ if issues:
 check_golden "xeen-town-and-plains" 42 "tests/xeen-town-and-plains.txt" "modules/xeen-cover"
 check_golden "xeen-dwarven-mine" 77 "tests/xeen-dwarven-mine.txt" "modules/xeen-cover"
 
+echo "==> Verifying xeen-cover monster critical damage and Walk on Water spell gating/expiry"
+python3 - "$TALES_PROJECT" <<'PY'
+import subprocess, sys, tempfile
+
+tales_project = sys.argv[1]
+
+def run_play(seed: int, script_path: str) -> str:
+    r = subprocess.run(
+        [
+            "dotnet", "run", "--no-build", "--project", tales_project, "--",
+            "play", "--campaign", "modules/xeen-cover",
+            "--seed", str(seed), "--combat-control", "auto",
+            "--script", script_path,
+        ],
+        capture_output=True, text=True, check=True,
+    )
+    return r.stdout
+
+# 1. Monster natural-20 critical hits deal damage (both ranged monster_arrow on seed 4 and melee monster_melee on seed 5).
+for seed, monster in [(4, "Orc Archers"), (5, "Goblin Raiders")]:
+    lines = run_play(seed, "tests/xeen-town-and-plains.txt").splitlines()
+    crits = [i for i, l in enumerate(lines) if monster in l and "critical." in l]
+    assert crits, f"Expected a {monster} critical roll on seed {seed}"
+    for idx in crits:
+        assert idx + 1 < len(lines) and "loses " in lines[idx + 1], (
+            f"{monster} critical roll did not deal damage: {lines[idx:idx+2]}"
+        )
+print("    verified monster critical damage (Orc Archers ranged + Goblin Raiders melee)")
+
+# 2. Walk on Water spell gates Vertigo River passability and re-blocks after 14-step expiry.
+water_script = """\
+north
+east
+east
+east
+south
+east
+east
+east
+east
+cast 4 fireball goblin_raiders
+shoot 2 goblin_raiders
+cast 4 magic_arrow goblin_raiders
+east
+east
+east
+east
+north
+north
+east
+cast 3 walk_on_water
+east
+west
+north
+south
+north
+south
+north
+south
+north
+south
+north
+south
+north
+south
+east
+"""
+with tempfile.NamedTemporaryFile("w", suffix=".txt") as f:
+    f.write(water_script)
+    f.flush()
+    out = run_play(42, f.name)
+
+refusals = [l for l in out.splitlines() if "Vertigo River" in l and "Can't:" in l]
+assert len(refusals) == 2, f"Expected river refusal before cast and after expiry, got {len(refusals)}: {refusals}"
+assert "The party moves to [5, 2], facing east." in out, "Expected crossing onto river [5, 2] while Walk on Water active"
+assert "Sir Roland is no longer Walk on Water." in out, "Expected Walk on Water condition expiry after 14 steps"
+print("    verified Walk on Water spell river crossing and 14-step expiry refusal")
+PY
+
 echo "==> All classic-tales checks passed."

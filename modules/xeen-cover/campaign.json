@@ -1,6 +1,5 @@
 [
   { "type": "variable", "id": "time_of_day", "value_type": "text", "initial": "'day'" },
-  { "type": "variable", "id": "water_walk_steps", "value_type": "number", "initial": "0" },
   { "type": "variable", "id": "goblins_defeated", "value_type": "boolean", "initial": "false" },
   { "type": "variable", "id": "orcs_defeated", "value_type": "boolean", "initial": "false" },
   { "type": "variable", "id": "skeletons_defeated", "value_type": "boolean", "initial": "false" },
@@ -17,20 +16,12 @@
     "start": { "area": "vertigo_town", "entry": "start" },
     "party": { "min": 1, "max": 6 },
     "starting_party": ["roland", "sandro", "luna", "crag"],
-    "step_events": [
-      {
-        "every": 1,
-        "when": "campaign.var.water_walk_steps > 0",
-        "event": "tick_water_walk"
-      }
-    ],
     "hud": [
       { "id": "sky_time", "label": "Sky", "value": "campaign.var.time_of_day" },
-      { "id": "water_walk", "label": "Water Walk", "value": "campaign.var.water_walk_steps", "when": "campaign.var.water_walk_steps > 0" },
+      { "id": "water_walk", "label": "Water Walk", "value": "'Active'", "when": "party_count(self.condition.water_walk) > 0" },
       { "id": "quest", "label": "Sun-Gear", "value": "if campaign.var.quest_rewarded then 'Restored' else (if campaign.var.sun_gear_claimed then 'Carried' else 'In Mine')" }
     ],
     "actions": [
-      { "id": "walk_on_water", "label": "Walk on Water (1 Gem)", "event": "activate_water_walk" },
       { "id": "camp", "label": "Camp & Rest", "event": "camp_rest_event" },
       { "id": "pass_time", "label": "Pass Time (Sky)", "event": "cycle_time_of_day" }
     ],

@@ -41,12 +41,15 @@ east
 east
 east
 look
-# Fight Goblin Raiders non-modally on the sunlit road using Fireball, Long Bow, and Magic Arrow
-cast 4 fireball goblin_raiders
+# Roaming Goblin Raiders charge west along the road! Engage them at range, let them close into melee, and finish with Sir Roland's Broadsword!
 shoot 2 goblin_raiders
+look
 cast 4 magic_arrow goblin_raiders
 look
-# Advance to signpost (4,4), read Mine Warning, invoke Walk on Water (1 Gem) and ford river to Well of Precision (8,2)
+attack 1 goblin_raiders
+attack 1 goblin_raiders
+look
+# Advance to signpost (4,4), read Mine Warning, step north to riverbank (4,2), cast Walk on Water (14 steps) and ford river to Well of Precision (8,2)
 east
 east
 east
@@ -54,14 +57,14 @@ east
 read
 north
 north
-act walk_on_water
+cast 3 walk_on_water
 east
 east
 east
 east
 interact
 status
-# Return west across the river and seamless border back into Vertigo Town, then rest at Clouded Flagon Inn (3,6)
+# Return west across Vertigo River; Walk on Water expires after 14 steps as we march back to Vertigo Town, then rest at Clouded Flagon Inn (3,6)
 west
 west
 west

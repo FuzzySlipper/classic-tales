@@ -87,87 +87,85 @@ seed 42
 > east
   The party is in Sector A1 — Vertigo Plains at [0, 4], facing east.
 > look
-  Sector A1 — Vertigo Plains [0, 4], facing east. east: open; south: wall; west: open; north: wall; Hostiles: Goblin Raiders [goblin_raiders] x2 (east, 3, 28/28 Hit Points), Orc Archers [orc_archers] x2 (east, 7, 36/36 Hit Points) (use attack, shoot, cast, or quick).
-> cast 4 fireball goblin_raiders
-  Crag uses Fireball on Goblin Raiders 1, Goblin Raiders 2.
-  Goblin Raiders 1 loses 6 hit points (fire, 8 left).  [2d6: 1+3 = 4]
-  Goblin Raiders 2 loses 10 hit points (fire, 4 left).  [2d6: 2+6 = 8]
+  Sector A1 — Vertigo Plains [0, 4], facing east. east: open; south: wall; west: open; north: wall; Hostiles: Goblin Raiders [goblin_raiders] x2 (east, 2, 28/28 Hit Points) (use attack, shoot, cast, or quick).
 > shoot 2 goblin_raiders
-  Sandro uses Strike (Elven Long Bow) on Goblin Raiders 2.
-  Sandro rolls Attack Roll: 11 + 7 = 18 against 10: success.  [1d20: 11 = 11]
-  Goblin Raiders 2 loses 13 hit points (physical, -9 left).  [2d6: 4+3 = 7]
-  Goblin Raiders 2 is out of the fight.
+  Sandro uses Strike (Elven Long Bow) on Goblin Raiders 1.
+  Sandro rolls Attack Roll: 7 + 7 = 14 against 10: success.  [1d20: 7 = 7]
+  Goblin Raiders 1 loses 11 hit points (physical, 3 left).  [2d6: 3+2 = 5]
+> look
+  Sector A1 — Vertigo Plains [0, 4], facing east. east: open; south: wall; west: open; north: wall; Hostiles: Goblin Raiders [goblin_raiders] x2 (east, 1, 17/28 Hit Points) (use attack, shoot, cast, or quick).
 > cast 4 magic_arrow goblin_raiders
   Crag uses Magic Arrow on Goblin Raiders 1.
-  Goblin Raiders 1 loses 9 hit points (energy, -1 left).  [2d5: 4+3 = 7]
+  Goblin Raiders 1 loses 9 hit points (energy, -6 left).  [2d5: 4+3 = 7]
   Goblin Raiders 1 is out of the fight.
+  Goblin Raiders 2 uses Scimitar on Crag.
+  Goblin Raiders 2 rolls Attack Roll: 5 against 12: failure.  [1d20: 5 = 5]
+> look
+  Sector A1 — Vertigo Plains [0, 4], facing east. east: open; south: wall; west: open; north: wall; Hostiles: Goblin Raiders [goblin_raiders] (east, 1, 14/14 Hit Points) (use attack, shoot, cast, or quick).
+> attack 1 goblin_raiders
+  Sir Roland uses Strike (Steel Broadsword) on Goblin Raiders 2.
+  Sir Roland rolls Attack Roll: 15 + 4 = 19 against 10: success.  [1d20: 15 = 15]
+  Goblin Raiders 2 loses 12 hit points (physical, 2 left).  [2d4: 3+1 = 4]
+  Goblin Raiders 2 uses Scimitar on Crag.
+  Goblin Raiders 2 rolls Attack Roll: 7 against 12: failure.  [1d20: 7 = 7]
+> attack 1 goblin_raiders
+  Sir Roland uses Strike (Steel Broadsword) on Goblin Raiders 2.
+  Sir Roland rolls Attack Roll: 19 + 4 = 23 against 10: success.  [1d20: 19 = 19]
+  Goblin Raiders 2 loses 14 hit points (physical, -12 left).  [2d4: 3+3 = 6]
+  Goblin Raiders 2 is out of the fight.
   Experience: Sir Roland 17, Sandro 17, Luna 17, Crag 17.
-  The party finds 47 gold pieces, Red Healing Potion, Red Healing Potion.  [2d10: 2+5 = 7; 1d6: 2 = 2; 2d10: 3+7 = 10; 1d6: 2 = 2]
+  The party finds 46 gold pieces, Pitch Torch, Red Healing Potion.  [2d10: 8+4 = 12; 1d6: 4 = 4; 2d10: 3+1 = 4; 1d6: 1 = 1]
   goblins_defeated is now true.
   The Goblin Raiders scatter into the pine brush, leaving the western road clear!
 > look
-  Sector A1 — Vertigo Plains [0, 4], facing east. east: open; south: wall; west: open; north: wall; Hostiles: Orc Archers [orc_archers] x2 (east, 7, 36/36 Hit Points) (use attack, shoot, cast, or quick).
+  Sector A1 — Vertigo Plains [0, 4], facing east. east: open; south: wall; west: open; north: wall.
 > east
   The party moves to [1, 4], facing east.
 > east
   The party moves to [2, 4], facing east.
 > east
   The party moves to [3, 4], facing east.
-  Orc Archers 1 uses Warbow on Sir Roland.
-  Orc Archers 1 rolls Attack Roll: 14 + 2 = 16 against 15: success.  [1d20: 14 = 14]
-  Sir Roland loses 8 hit points (physical, 30 left).  [1d8: 7 = 7]
+  Orc Archers 1 uses Warbow on Sandro.
+  Orc Archers 1 rolls Attack Roll: 18 + 2 = 20 against 14: success.  [1d20: 18 = 18]
+  Sandro loses 2 hit points (physical, 28 left).  [1d8: 1 = 1]
   Orc Archers 2 uses Warbow on Sir Roland.
-  Orc Archers 2 rolls Attack Roll: 17 + 2 = 19 against 15: success.  [1d20: 17 = 17]
-  Sir Roland loses 3 hit points (physical, 27 left).  [1d8: 2 = 2]
+  Orc Archers 2 rolls Attack Roll: 7 + 2 = 9 against 15: failure.  [1d20: 7 = 7]
 > east
   The party moves to [4, 4], facing east.
-  Orc Archers 1 uses Warbow on Sandro.
-  Orc Archers 1 rolls Attack Roll: 7 + 2 = 9 against 14: failure.  [1d20: 7 = 7]
-  Orc Archers 2 uses Warbow on Sandro.
-  Orc Archers 2 rolls Attack Roll: 10 + 2 = 12 against 14: failure.  [1d20: 10 = 10]
+  Orc Archers 1 uses Warbow on Crag.
+  Orc Archers 1 rolls Attack Roll: 17 + 2 = 19 against 12: success.  [1d20: 17 = 17]
+  Crag loses 5 hit points (physical, 21 left).  [1d8: 4 = 4]
+  Orc Archers 2 uses Warbow on Crag.
+  Orc Archers 2 rolls Attack Roll: 1 + 2 = 3 against 12: failure.  [1d20: 1 = 1]
 > read
   A nailed warning board facing east reads: "BEWARE! Orc Archers command the eastern riverbank, and the Dwarven Mine beyond is dark—cast Torch Light before entering!"
 > north
   The party moves to [4, 3], facing north.
 > north
   The party moves to [4, 2], facing north.
-> act walk_on_water
-  A shimmering gem channels Walk on Water across the party for 20 steps.
-  The party pays 1 gems.
-  water_walk_steps is now 20.
-  Silver mist buoys the party's boots! You can now stride directly across Vertigo River for 20 steps.
+> cast 3 walk_on_water
+  Luna casts Walk on Water on the party (4 spell points, 21 left).
+  Silvery eddies buoy your boots, warding off frost and lightning and bearing the party atop moving water.
+  Sir Roland is Walk on Water.
+  Sandro is Walk on Water.
+  Luna is Walk on Water.
+  Crag is Walk on Water.
 > east
   The party moves to [5, 2], facing east.
-  water_walk_steps is now 19.
-  Orc Archers 1 uses Warbow on Luna.
-  Orc Archers 1 rolls Attack Roll: 20 + 2 = 22 against 14: critical.  [1d20: 20 = 20]
-  Orc Archers 2 uses Warbow on Sir Roland.
-  Orc Archers 2 rolls Attack Roll: 1 + 2 = 3 against 15: failure.  [1d20: 1 = 1]
 > east
   The party moves to [6, 2], facing east.
-  water_walk_steps is now 18.
   Orc Archers 1 uses Warbow on Luna.
-  Orc Archers 1 rolls Attack Roll: 20 + 2 = 22 against 14: critical.  [1d20: 20 = 20]
-  Orc Archers 2 uses Warbow on Luna.
-  Orc Archers 2 rolls Attack Roll: 16 + 2 = 18 against 14: success.  [1d20: 16 = 16]
-  Luna loses 9 hit points (physical, 19 left).  [1d8: 8 = 8]
+  Orc Archers 1 rolls Attack Roll: 2 + 2 = 4 against 14: failure.  [1d20: 2 = 2]
+  Orc Archers 2 uses Warbow on Sandro.
+  Orc Archers 2 rolls Attack Roll: 9 + 2 = 11 against 14: failure.  [1d20: 9 = 9]
 > east
   The party moves to [7, 2], facing east.
-  water_walk_steps is now 17.
-  Orc Archers 1 uses Warbow on Sandro.
-  Orc Archers 1 rolls Attack Roll: 16 + 2 = 18 against 14: success.  [1d20: 16 = 16]
-  Sandro loses 6 hit points (physical, 24 left).  [1d8: 5 = 5]
-  Orc Archers 2 uses Warbow on Sir Roland.
-  Orc Archers 2 rolls Attack Roll: 17 + 2 = 19 against 15: success.  [1d20: 17 = 17]
-  Sir Roland loses 9 hit points (physical, 18 left).  [1d8: 8 = 8]
+  Orc Archers 1 uses Warbow on Sir Roland.
+  Orc Archers 1 rolls Attack Roll: 3 + 2 = 5 against 15: failure.  [1d20: 3 = 3]
+  Orc Archers 2 uses Warbow on Luna.
+  Orc Archers 2 rolls Attack Roll: 11 + 2 = 13 against 14: failure.  [1d20: 11 = 11]
 > east
   The party moves to [8, 2], facing east.
-  water_walk_steps is now 16.
-  Orc Archers 1 uses Warbow on Sandro.
-  Orc Archers 1 rolls Attack Roll: 19 + 2 = 21 against 14: success.  [1d20: 19 = 19]
-  Sandro loses 8 hit points (physical, 16 left).  [1d8: 7 = 7]
-  Orc Archers 2 uses Warbow on Sandro.
-  Orc Archers 2 rolls Attack Roll: 20 + 2 = 22 against 14: critical.  [1d20: 20 = 20]
 > interact
   Sir Roland is Well of Precision.
   Sandro is Well of Precision.
@@ -175,84 +173,72 @@ seed 42
   Crag is Well of Precision.
   Crystal spring water sharpens every eye along bowstring and blade (+10 Accuracy until you rest!).
 > status
-  Sir Roland (hit points 18/38, 137 xp) | Sandro (hit points 16/30, spell points 12/12, 137 xp) | Luna (hit points 19/28, spell points 25/25, 137 xp) | Crag (hit points 26/26, spell points 29/36, 137 xp) | gold pieces 194 + 131 + 111 + 111 | gems 11 + 10 + 15 + 20 | carrying Red Healing Potion, Pitch Torch, Herbal Antidote, Red Healing Potion, Pitch Torch, Blue Spell Elixir, Herbal Antidote, Blue Spell Elixir, Red Healing Potion, Red Healing Potion
+  Sir Roland (hit points 38/38, 137 xp) | Sandro (hit points 28/30, spell points 12/12, 137 xp) | Luna (hit points 28/28, spell points 21/25, 137 xp) | Crag (hit points 21/26, spell points 34/36, 137 xp) | gold pieces 193 + 131 + 111 + 111 | gems 12 + 10 + 15 + 20 | carrying Red Healing Potion, Pitch Torch, Herbal Antidote, Red Healing Potion, Pitch Torch, Blue Spell Elixir, Herbal Antidote, Blue Spell Elixir, Pitch Torch, Red Healing Potion
 > west
   The party moves to [7, 2], facing west.
-  water_walk_steps is now 15.
-  Orc Archers 1 uses Warbow on Luna.
-  Orc Archers 1 rolls Attack Roll: 6 + 2 = 8 against 14: failure.  [1d20: 6 = 6]
+  Orc Archers 1 uses Warbow on Sandro.
+  Orc Archers 1 rolls Attack Roll: 3 + 2 = 5 against 14: failure.  [1d20: 3 = 3]
   Orc Archers 2 uses Warbow on Luna.
-  Orc Archers 2 rolls Attack Roll: 1 + 2 = 3 against 14: failure.  [1d20: 1 = 1]
+  Orc Archers 2 rolls Attack Roll: 8 + 2 = 10 against 14: failure.  [1d20: 8 = 8]
 > west
   The party moves to [6, 2], facing west.
-  water_walk_steps is now 14.
-  Orc Archers 1 uses Warbow on Sandro.
-  Orc Archers 1 rolls Attack Roll: 1 + 2 = 3 against 14: failure.  [1d20: 1 = 1]
-  Orc Archers 2 uses Warbow on Crag.
-  Orc Archers 2 rolls Attack Roll: 15 + 2 = 17 against 12: success.  [1d20: 15 = 15]
-  Crag loses 9 hit points (physical, 17 left).  [1d8: 8 = 8]
-> west
-  The party moves to [5, 2], facing west.
-  water_walk_steps is now 13.
-  Orc Archers 1 uses Warbow on Sandro.
-  Orc Archers 1 rolls Attack Roll: 6 + 2 = 8 against 14: failure.  [1d20: 6 = 6]
-  Orc Archers 2 uses Warbow on Sandro.
-  Orc Archers 2 rolls Attack Roll: 18 + 2 = 20 against 14: success.  [1d20: 18 = 18]
-  Sandro loses 4 hit points (physical, 12 left).  [1d8: 3 = 3]
-> west
-  The party moves to [4, 2], facing west.
-  water_walk_steps is now 12.
-> south
-  The party moves to [4, 3], facing south.
-  water_walk_steps is now 11.
   Orc Archers 1 uses Warbow on Luna.
   Orc Archers 1 rolls Attack Roll: 14 + 2 = 16 against 14: success.  [1d20: 14 = 14]
-  Luna loses 7 hit points (physical, 12 left).  [1d8: 6 = 6]
+  Luna loses 7 hit points (physical, 21 left).  [1d8: 6 = 6]
   Orc Archers 2 uses Warbow on Luna.
   Orc Archers 2 rolls Attack Roll: 11 + 2 = 13 against 14: failure.  [1d20: 11 = 11]
-> south
-  The party moves to [4, 4], facing south.
-  water_walk_steps is now 10.
-  Orc Archers 1 uses Warbow on Crag.
-  Orc Archers 1 rolls Attack Roll: 2 + 2 = 4 against 12: failure.  [1d20: 2 = 2]
-  Orc Archers 2 uses Warbow on Sir Roland.
-  Orc Archers 2 rolls Attack Roll: 20 + 2 = 22 against 15: critical.  [1d20: 20 = 20]
 > west
-  The party moves to [3, 4], facing west.
-  water_walk_steps is now 9.
+  The party moves to [5, 2], facing west.
+> west
+  The party moves to [4, 2], facing west.
+> south
+  The party moves to [4, 3], facing south.
   Orc Archers 1 uses Warbow on Sir Roland.
   Orc Archers 1 rolls Attack Roll: 7 + 2 = 9 against 15: failure.  [1d20: 7 = 7]
-  Orc Archers 2 uses Warbow on Sir Roland.
-  Orc Archers 2 rolls Attack Roll: 11 + 2 = 13 against 15: failure.  [1d20: 11 = 11]
+  Orc Archers 2 uses Warbow on Sandro.
+  Orc Archers 2 rolls Attack Roll: 10 + 2 = 12 against 14: failure.  [1d20: 10 = 10]
+> south
+  The party moves to [4, 4], facing south.
+  Orc Archers 1 uses Warbow on Sir Roland.
+  Orc Archers 1 rolls Attack Roll: 15 + 2 = 17 against 15: success.  [1d20: 15 = 15]
+  Sir Roland loses 7 hit points (physical, 31 left).  [1d8: 6 = 6]
+  Orc Archers 2 uses Warbow on Crag.
+  Orc Archers 2 rolls Attack Roll: 2 + 2 = 4 against 12: failure.  [1d20: 2 = 2]
+> west
+  The party moves to [3, 4], facing west.
+  Orc Archers 1 uses Warbow on Sandro.
+  Orc Archers 1 rolls Attack Roll: 4 + 2 = 6 against 14: failure.  [1d20: 4 = 4]
+  Orc Archers 2 uses Warbow on Sandro.
+  Orc Archers 2 rolls Attack Roll: 5 + 2 = 7 against 14: failure.  [1d20: 5 = 5]
 > west
   The party moves to [2, 4], facing west.
-  water_walk_steps is now 8.
+  Orc Archers 1 uses Warbow on Sir Roland.
+  Orc Archers 1 rolls Attack Roll: 16 + 2 = 18 against 15: success.  [1d20: 16 = 16]
+  Sir Roland loses 4 hit points (physical, 27 left).  [1d8: 3 = 3]
+  Orc Archers 2 uses Warbow on Sandro.
+  Orc Archers 2 rolls Attack Roll: 7 + 2 = 9 against 14: failure.  [1d20: 7 = 7]
 > west
   The party moves to [1, 4], facing west.
-  water_walk_steps is now 7.
 > west
   The party moves to [0, 4], facing west.
-  water_walk_steps is now 6.
+  Sir Roland is no longer Walk on Water.
+  Sandro is no longer Walk on Water.
+  Luna is no longer Walk on Water.
+  Crag is no longer Walk on Water.
 > west
   The party is in Vertigo Town at [8, 4], facing west.
-  water_walk_steps is now 5.
 > look
   Vertigo Town [8, 4], facing west. west: open; north: wall; east: open; south: wall.
 > west
   The party moves to [7, 4], facing west.
-  water_walk_steps is now 4.
 > west
   The party moves to [6, 4], facing west.
-  water_walk_steps is now 3.
 > west
   The party moves to [5, 4], facing west.
-  water_walk_steps is now 2.
 > west
   The party moves to [4, 4], facing west.
-  water_walk_steps is now 1.
 > west
   The party moves to [3, 4], facing west.
-  water_walk_steps is now 0.
 > south
   The party moves to [3, 5], facing south.
 > south
@@ -260,14 +246,14 @@ seed 42
 > interact
   You sleep soundly beneath wool quilts at The Clouded Flagon. Every wound heals, Spell Points refill, and temporary fountain blessings fade with the dawn.
   Rest period 1/1 (days); campaign time: 1 days.
-  Sir Roland recovers 20 hit points.
-  Sandro recovers 18 hit points.
-  Luna recovers 16 hit points.
-  Crag recovers 9 hit points.
+  Sir Roland recovers 11 hit points.
+  Sandro recovers 2 hit points.
+  Luna recovers 7 hit points.
+  Crag recovers 5 hit points.
   Sir Roland recovers 0 spell points.
   Sandro recovers 0 spell points.
-  Luna recovers 0 spell points.
-  Crag recovers 7 spell points.
+  Luna recovers 4 spell points.
+  Crag recovers 2 spell points.
   Sir Roland is no longer Fountain of Might.
   Sir Roland is no longer Well of Precision.
   Sandro is no longer Fountain of Might.
@@ -277,4 +263,4 @@ seed 42
   Crag is no longer Fountain of Might.
   Crag is no longer Well of Precision.
 > status
-  Sir Roland (hit points 38/38, 137 xp) | Sandro (hit points 30/30, spell points 12/12, 137 xp) | Luna (hit points 28/28, spell points 25/25, 137 xp) | Crag (hit points 26/26, spell points 36/36, 137 xp) | gold pieces 194 + 131 + 111 + 111 | gems 11 + 10 + 15 + 20 | carrying Red Healing Potion, Pitch Torch, Herbal Antidote, Red Healing Potion, Pitch Torch, Blue Spell Elixir, Herbal Antidote, Blue Spell Elixir, Red Healing Potion, Red Healing Potion
+  Sir Roland (hit points 38/38, 137 xp) | Sandro (hit points 30/30, spell points 12/12, 137 xp) | Luna (hit points 28/28, spell points 25/25, 137 xp) | Crag (hit points 26/26, spell points 36/36, 137 xp) | gold pieces 193 + 131 + 111 + 111 | gems 12 + 10 + 15 + 20 | carrying Red Healing Potion, Pitch Torch, Herbal Antidote, Red Healing Potion, Pitch Torch, Blue Spell Elixir, Herbal Antidote, Blue Spell Elixir, Pitch Torch, Red Healing Potion

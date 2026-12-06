@@ -438,44 +438,5 @@
     "id": "time_day_text",
     "kind": "text",
     "text": "Crisp blue morning sunlight floods the Vertigo sky once more."
-  },
-
-  {
-    "type": "event",
-    "id": "activate_water_walk",
-    "kind": "pay",
-    "amount": "1",
-    "currency": "xeen-rules:gems",
-    "text": "A shimmering gem channels Walk on Water across the party for 20 steps.",
-    "on_success": "water_walk_set",
-    "on_failure": "water_walk_declined"
-  },
-  {
-    "type": "event",
-    "id": "water_walk_set",
-    "kind": "set",
-    "variable": "water_walk_steps",
-    "value": "20",
-    "next": "water_walk_text"
-  },
-  {
-    "type": "event",
-    "id": "water_walk_text",
-    "kind": "text",
-    "text": "Silver mist buoys the party's boots! You can now stride directly across Vertigo River for 20 steps."
-  },
-  {
-    "type": "event",
-    "id": "water_walk_declined",
-    "kind": "text",
-    "text": "You lack a Gem to channel Walk on Water; the wooden bridge still spans the river."
-  },
-
-  {
-    "type": "event",
-    "id": "tick_water_walk",
-    "kind": "set",
-    "variable": "water_walk_steps",
-    "value": "max(0, campaign.var.water_walk_steps - 1)"
   }
 ]

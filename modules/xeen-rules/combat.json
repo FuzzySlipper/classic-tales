@@ -160,6 +160,9 @@
     "parameters": ["damage"],
     "check": "attack_roll",
     "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "max(2, use.damage + use.damage)", "damage_type": "physical" }
+      ],
       "success": [
         { "op": "damage", "track": "hp", "amount": "max(1, use.damage)", "damage_type": "physical" }
       ]
@@ -175,6 +178,9 @@
     "parameters": ["damage"],
     "check": "attack_roll",
     "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "max(2, use.damage + use.damage)", "damage_type": "physical" }
+      ],
       "success": [
         { "op": "damage", "track": "hp", "amount": "max(1, use.damage)", "damage_type": "physical" }
       ]
@@ -190,6 +196,9 @@
     "parameters": ["damage"],
     "check": "attack_roll",
     "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "max(6, use.damage + use.damage)", "damage_type": "physical" }
+      ],
       "success": [
         { "op": "damage", "track": "hp", "amount": "max(3, use.damage)", "damage_type": "physical" }
       ]

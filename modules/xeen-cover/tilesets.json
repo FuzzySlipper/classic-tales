@@ -12,7 +12,7 @@
         "tile": 2,
         "passable": false,
         "blocks_sight": false,
-        "passable_when": "campaign.var.water_walk_steps > 0"
+        "passable_when": "party_count(self.condition.water_walk) > 0"
       },
       "=": { "name": "Wooden Bridge", "tile": 3, "passable": true },
       "T": { "name": "Alpine Pine Woods", "tile": 4, "passable": false, "blocks_sight": true },

@@ -71,18 +71,18 @@
     "name": "Walk on Water",
     "lists": { "cleric": 2, "sorcerer": 2, "paladin": 2 },
     "range": "Party",
-    "duration": "30 steps",
+    "duration": "14 steps",
     "area": "Party",
     "casting_time": "Field",
     "cost": { "sp": "4" },
     "field": {
       "target": "party",
-      "duration_steps": 30,
+      "duration_steps": 14,
       "operations": [
         { "op": "apply_condition", "condition": "water_walk" }
       ],
       "text": "Silvery eddies buoy your boots, warding off frost and lightning and bearing the party atop moving water."
     },
-    "description": "Enchants the party to cross shallow water and grants +10 Cold and Electricity Resistance for 30 steps (4 SP)."
+    "description": "Enchants the party to cross shallow water and grants +10 Cold and Electricity Resistance for 14 steps (4 SP)."
   }
 ]
