@@ -38,8 +38,10 @@ dotnet run --project ../rusty-tales/src/RustyTales.Cli -- module validate module
 dotnet run --project ../rusty-tales/src/RustyTales.Cli -- module validate modules/proving-cover
 
 # Inspect maps as ASCII
-dotnet run --project ../rusty-tales/src/RustyTales.Cli -- map render modules/proving-cover:floor1
+dotnet run --project ../rusty-tales/src/RustyTales.Cli -- map render proving-cover:floor1 --module modules/proving-cover
 
-# Open the interactive Studio Workbench (2D maps, event graphs, streamed playtest)
-dotnet run --project ../rusty-tales/src/RustyTales.Cli -- workbench modules/proving-cover
+# Open the Rusty Tales Workbench (2D maps, event graphs, streamed playtest)
+dotnet run --project ../rusty-tales/src/RustyTales.Cli -- workbench --modules modules --modules ../rusty-tales/modules
 ```
+
+Art modules (`modules/*-art`) are also discovered automatically by the standalone **Asset Studio Hub** (`scanDirs` in `~/.config/asset-studio/hub.json`), with the Rusty Tales Playtest plugin bridging to the multi-root Workbench.

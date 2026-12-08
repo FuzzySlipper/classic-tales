@@ -1,2 +1,4 @@
 source/**
+.asset-studio/**
+asset-studio.json
 **/Thumbs.db

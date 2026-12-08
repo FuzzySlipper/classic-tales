@@ -1,4 +1,5 @@
 .tales/
+.asset-studio/
 imported/
 *.rpak
 *.save.json
