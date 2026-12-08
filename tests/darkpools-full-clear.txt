@@ -1,0 +1,48 @@
+look
+interact
+pool 1
+swap 4 1
+leave
+east
+interact
+east
+interact
+buy 1
+buy 2
+buy 6
+leave
+unequip 1 steel_longsword
+equip 1 silver_warhammer
+equip 1 cloak_of_fire_ward
+south
+interact east
+cast 2 bless
+east
+interact north
+north
+north
+search west
+open west
+west
+interact
+unequip 4 steel_longsword
+equip 4 sunblade_longsword
+equip 2 ring_of_iron_will
+east
+south
+south
+act make_camp
+cast 4 protection_from_fire
+cast 2 bless
+east
+east
+south
+south
+north
+north
+act make_camp
+cast 4 protection_from_fire
+cast 2 bless
+east
+interact east
+east

@@ -1,0 +1,91 @@
+[
+  {
+    "type": "class",
+    "id": "fighter",
+    "name": "Fighter",
+    "levels": [
+      { "xp": 0, "hp": "46" },
+      { "xp": 500, "hp": "1d10 + 4" },
+      { "xp": 1200, "hp": "1d10 + 4" }
+    ],
+    "actions": [
+      { "action": "move_advance" },
+      { "action": "melee_strike", "from_item": "melee" },
+      { "action": "ranged_shot", "from_item": "ranged" },
+      { "action": "guard_stance" },
+      { "action": "move_withdraw" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "paladin",
+    "name": "Paladin",
+    "prepares_spells": true,
+    "levels": [
+      { "xp": 0, "hp": "42" },
+      { "xp": 550, "hp": "1d10 + 3" },
+      { "xp": 1300, "hp": "1d10 + 3" }
+    ],
+    "actions": [
+      { "action": "move_advance" },
+      { "action": "divine_smite", "from_item": "melee" },
+      { "action": "melee_strike", "from_item": "melee" },
+      { "action": "guard_stance" },
+      { "action": "move_to_ally" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "cleric",
+    "name": "Cleric",
+    "prepares_spells": true,
+    "levels": [
+      { "xp": 0, "hp": "34" },
+      { "xp": 500, "hp": "1d8 + 3" },
+      { "xp": 1200, "hp": "1d8 + 3" }
+    ],
+    "actions": [
+      { "action": "move_advance" },
+      { "action": "melee_strike", "from_item": "melee" },
+      { "action": "ranged_shot", "from_item": "ranged" },
+      { "action": "guard_stance" },
+      { "action": "move_to_ally" },
+      { "action": "move_withdraw" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "mage",
+    "name": "Mage",
+    "prepares_spells": true,
+    "levels": [
+      { "xp": 0, "hp": "26" },
+      { "xp": 550, "hp": "1d6 + 2" },
+      { "xp": 1300, "hp": "1d6 + 2" }
+    ],
+    "actions": [
+      { "action": "ranged_shot", "from_item": "ranged" },
+      { "action": "move_withdraw" },
+      { "action": "move_advance" },
+      { "action": "melee_strike", "from_item": "melee" },
+      { "action": "guard_stance" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "ranger",
+    "name": "Ranger",
+    "levels": [
+      { "xp": 0, "hp": "36" },
+      { "xp": 500, "hp": "1d8 + 3" },
+      { "xp": 1200, "hp": "1d8 + 3" }
+    ],
+    "actions": [
+      { "action": "ranged_shot", "from_item": "ranged" },
+      { "action": "move_withdraw" },
+      { "action": "move_advance" },
+      { "action": "melee_strike", "from_item": "melee" },
+      { "action": "guard_stance" }
+    ]
+  }
+]

@@ -1,0 +1,228 @@
+[
+  {
+    "type": "combat-behavior",
+    "id": "frontliner",
+    "name": "Armored Frontliner",
+    "fallback": "end-turn",
+    "rules": [
+      {
+        "priority": "20",
+        "commit": "plan",
+        "steps": [
+          {
+            "destination": { "kind": "toward", "distance": "1" },
+            "action": { "action": "move_advance" },
+            "target": "enemy",
+            "target_score": "0 - combat.distance * 10 - target.hp"
+          },
+          {
+            "action": { "action": "foe_melee", "damage": "1d10 + 4" },
+            "target": "enemy",
+            "target_score": "0 - target.hp"
+          }
+        ],
+        "fallback": "next"
+      },
+      {
+        "priority": "10",
+        "steps": [
+          {
+            "action": { "action": "foe_melee", "damage": "1d10 + 4" },
+            "target": "enemy",
+            "target_score": "0 - target.hp"
+          }
+        ],
+        "fallback": "end-turn"
+      }
+    ]
+  },
+  {
+    "type": "combat-behavior",
+    "id": "kiter_sniper",
+    "name": "Dark Crossbow Kiter",
+    "fallback": "end-turn",
+    "rules": [
+      {
+        "when": "combat.distance <= 2",
+        "priority": "30",
+        "commit": "plan",
+        "steps": [
+          {
+            "destination": { "kind": "away", "distance": "4" },
+            "action": { "action": "move_withdraw" },
+            "target": "enemy",
+            "target_score": "0 - combat.distance"
+          },
+          {
+            "action": { "action": "foe_venom_bolt", "damage": "1d8 + 3" },
+            "target": "enemy",
+            "target_score": "0 - target.hp"
+          }
+        ],
+        "fallback": "next"
+      },
+      {
+        "priority": "15",
+        "steps": [
+          {
+            "action": { "action": "foe_venom_bolt", "damage": "1d8 + 3" },
+            "target": "enemy",
+            "target_score": "0 - target.hp"
+          }
+        ],
+        "fallback": "end-turn"
+      }
+    ]
+  },
+  {
+    "type": "combat-behavior",
+    "id": "dark_healer",
+    "name": "Dark Cleric Support",
+    "fallback": "end-turn",
+    "rules": [
+      {
+        "priority": "35",
+        "steps": [
+          {
+            "action": { "action": "foe_heal_ally", "amount": "2d6 + 6" },
+            "target": "hurt_ally",
+            "target_score": "target.max_hp - target.hp"
+          }
+        ],
+        "fallback": "next"
+      },
+      {
+        "priority": "20",
+        "steps": [
+          {
+            "action": { "action": "foe_bane_curse" },
+            "target": "enemy",
+            "target_score": "target.hp"
+          }
+        ],
+        "fallback": "next"
+      },
+      {
+        "priority": "10",
+        "steps": [
+          {
+            "action": { "action": "foe_melee", "damage": "1d8 + 3" },
+            "target": "enemy"
+          }
+        ],
+        "fallback": "end-turn"
+      }
+    ]
+  },
+  {
+    "type": "combat-behavior",
+    "id": "flame_artillery",
+    "name": "Cinder Evoker",
+    "fallback": "end-turn",
+    "rules": [
+      {
+        "when": "combat.distance <= 2",
+        "priority": "30",
+        "commit": "plan",
+        "steps": [
+          {
+            "destination": { "kind": "away", "distance": "4" },
+            "action": { "action": "move_withdraw" },
+            "target": "enemy"
+          },
+          {
+            "action": { "action": "foe_fireball" },
+            "target": "enemy"
+          }
+        ],
+        "fallback": "next"
+      },
+      {
+        "priority": "20",
+        "steps": [
+          {
+            "action": { "action": "foe_fireball" },
+            "target": "enemy"
+          }
+        ],
+        "fallback": "end-turn"
+      }
+    ]
+  },
+  {
+    "type": "combat-behavior",
+    "id": "conduit_repair",
+    "name": "Construct Repair Conduit",
+    "fallback": "end-turn",
+    "rules": [
+      {
+        "priority": "40",
+        "steps": [
+          {
+            "action": { "action": "foe_heal_ally", "amount": "2d6 + 8" },
+            "target": "hurt_ally",
+            "target_score": "target.max_hp - target.hp"
+          }
+        ],
+        "fallback": "next"
+      },
+      {
+        "priority": "10",
+        "steps": [
+          {
+            "action": { "action": "foe_bane_curse" },
+            "target": "enemy"
+          }
+        ],
+        "fallback": "end-turn"
+      }
+    ]
+  },
+  {
+    "type": "combat-behavior",
+    "id": "sovereign_ai",
+    "name": "Sovereign Malakor AI",
+    "fallback": "end-turn",
+    "rules": [
+      {
+        "when": "combat.distance <= 2",
+        "priority": "40",
+        "commit": "plan",
+        "steps": [
+          {
+            "destination": { "kind": "away", "distance": "4" },
+            "action": { "action": "move_withdraw" },
+            "target": "enemy"
+          },
+          {
+            "action": { "action": "foe_sovereign_hold" },
+            "target": "enemy",
+            "target_score": "target.hp"
+          }
+        ],
+        "fallback": "next"
+      },
+      {
+        "priority": "30",
+        "steps": [
+          {
+            "action": { "action": "foe_sovereign_hold" },
+            "target": "enemy",
+            "target_score": "target.hp"
+          }
+        ],
+        "fallback": "next"
+      },
+      {
+        "priority": "20",
+        "steps": [
+          {
+            "action": { "action": "foe_fireball" },
+            "target": "enemy"
+          }
+        ],
+        "fallback": "end-turn"
+      }
+    ]
+  }
+]

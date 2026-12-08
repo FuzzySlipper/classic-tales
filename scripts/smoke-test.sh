@@ -351,4 +351,30 @@ assert "You pass straight through an illusory wall!" in after_part, "Expected pa
 print("    verified Detect Secrets reveals Sense Shimmering Masonry at [4, 1] east before crossing")
 PY
 
+echo "==> Validating darkpools-rules"
+run_tales module validate modules/darkpools-rules
+
+echo "==> Validating darkpools-art"
+run_tales module validate modules/darkpools-art
+
+echo "==> Validating darkpools-cover"
+run_tales module validate modules/darkpools-cover
+
+echo "==> Checking darkpools-cover module graph diagnostics"
+run_tales module graph modules/darkpools-cover --json | python3 -c '
+import json, sys
+g = json.load(sys.stdin)
+areas = len(g.get("areas", []))
+events = len(g.get("events", []))
+bad = [d for d in g.get("issues", []) if d.get("severity") in ("error", "warning")]
+print(f"Graph: {areas} areas, {events} events, {len(bad)} errors/warnings")
+if bad:
+    for d in bad:
+        print("  ISSUE:", d)
+    sys.exit(1)
+'
+
+check_golden "darkpools-full-clear" 42 "tests/darkpools-full-clear.txt" "modules/darkpools-cover"
+check_golden "darkpools-naive-wipe" 42 "tests/darkpools-naive-wipe.txt" "modules/darkpools-cover"
+
 echo "==> All classic-tales checks passed."

@@ -1,0 +1,868 @@
+seed 42
+  The party is in Forward Muster Outpost at [0, 0], facing east.
+  You stand in the Forward Muster Outpost before the Sealed Obsidian Portal of Citadel Malakor. Five fortified wings lie beyond, and the portal seals one-way behind you. Inspect the Muster Roll here at [0,0] (2 reserve specialists wait on the bench: Sera the Paladin and Orin the Control Mage), read the Scouting Brief at [1,0], spend your gold at the Quartermaster at [2,0], and cross east at [2,1] when ready. You carry only 2 Camp Rations for the entire delve.
+> look
+  Forward Muster Outpost [0, 0], facing east. east: open; south: open; west: wall; north: wall; Here: Muster Roll (Swap Heroes / Pool Gold) (use read, press, or interact).
+> interact
+  The Forward Muster Roll lists your 4 active veterans and 2 ready specialists on the bench: Sera (Paladin — Protection from Fire, Divine Smite, heavy plate) and Orin (Control Mage — 2x Hold Person, 2x Frost Lance, Scroll of Hold). Swap specialists or pool coin for the Quartermaster. Party: [1] Kaelen (Fighter 1); [2] Lyra (Cleric 1); [3] Toren (Mage 1); [4] Vex (Ranger 1). Roster: [1] Sera (Paladin 1); [2] Orin (Mage 1). Commands: add <roster>, remove <member>, swap <member> <roster>, pool [member], divvy, leave.
+> pool 1
+  The party pools 240 gold onto Kaelen.
+  The Forward Muster Roll lists your 4 active veterans and 2 ready specialists on the bench: Sera (Paladin — Protection from Fire, Divine Smite, heavy plate) and Orin (Control Mage — 2x Hold Person, 2x Frost Lance, Scroll of Hold). Swap specialists or pool coin for the Quartermaster. Party: [1] Kaelen (Fighter 1); [2] Lyra (Cleric 1); [3] Toren (Mage 1); [4] Vex (Ranger 1). Roster: [1] Sera (Paladin 1); [2] Orin (Mage 1). Commands: add <roster>, remove <member>, swap <member> <roster>, pool [member], divvy, leave.
+> swap 4 1
+  Party roster swapped: Vex <-> Sera.
+  The Forward Muster Roll lists your 4 active veterans and 2 ready specialists on the bench: Sera (Paladin — Protection from Fire, Divine Smite, heavy plate) and Orin (Control Mage — 2x Hold Person, 2x Frost Lance, Scroll of Hold). Swap specialists or pool coin for the Quartermaster. Party: [1] Kaelen (Fighter 1); [2] Lyra (Cleric 1); [3] Toren (Mage 1); [4] Sera (Paladin 1). Roster: [1] Vex (Ranger 1); [2] Orin (Mage 1). Commands: add <roster>, remove <member>, swap <member> <roster>, pool [member], divvy, leave.
+> leave
+  The party leaves the tavern.
+> east
+  The party moves to [1, 0], facing east.
+> interact
+  brief_read is now true.
+  SCOUTING BRIEF (recorded in Codex): 1) Gatehouse [1,2]: Blackguards hold the pillars while Shadow Crossbowmen kite and shoot Venom Bolts—bring Antitoxin or Hold/focus the snipers. 2) Reliquary [1,0] (north of [1,2] once unlocked): Wraiths halve physical blows and take 2x Radiant (Turn Undead / Divine Smite); SEARCH the west masonry of [1,0] for a hidden Counter-Cache (Sunblade of Dawn, Wand of Frost Lance, Ring of Iron Will). 3) Cinder Nave [3,2]: Bane-Priest heals allies while twin Pyromancers hurl Fireballs—use Protection from Fire / Fire Ward Cloak and kill the healer & mages fast. 4) Golem Foundry [3,4] (south of [3,2]): Obsidian Golem is IMMUNE to fire and halves physical blades, but takes 1.5x from Blunt and Cold—destroy its two Forge Repair Conduits FIRST! 5) Throne [5,2]: Sovereign Malakor commands Hold & Inferno alongside a Dread Knight, Bane-Priest, and Sniper; Radiant & Will saves decide survival.
+> east
+  The party moves to [2, 0], facing east.
+> interact
+  Quartermaster Dain lays rare counter-gear across the oiled counter: 'Spend every coin wisely—once that violet gate shuts, there's no coming back.' Balances: 240 gold. Buy: [1] Silvered Warhammer 110 gold  [2] Cloak of Fire Warding 85 gold  [3] Scroll of Hold Person 55 gold  [4] Scroll of Frost Lance 55 gold  [5] Scroll of Fireball 65 gold  [6] Potion of Greater Healing 45 gold  [7] Antitoxin Vial 30 gold. Sell: [1] Potion of Greater Healing 22.5 gold  [2] Antitoxin Vial 15 gold  [3] Potion of Greater Healing 22.5 gold  [4] Antitoxin Vial 15 gold  [5] Potion of Greater Healing 22.5 gold  [6] Steel Longsword (Kaelen) 17.5 gold  [7] Citadel Plate (Kaelen) 75 gold  [8] Tower Shield (Kaelen) 25 gold  [9] Heavy Mace (Lyra) 20 gold  [10] Riveted Chainmail (Lyra) 40 gold  [11] Tower Shield (Lyra) 25 gold  [12] Light Crossbow (Toren) 22.5 gold  [13] Runed Staff (Toren) 10 gold  [14] Warded Mage Robe (Toren) 22.5 gold  [15] Steel Longsword (Sera) 17.5 gold  [16] Citadel Plate (Sera) 75 gold  [17] Tower Shield (Sera) 25 gold. Commands: buy <n>, sell <n>, leave.
+> buy 1
+  The party buys Silvered Warhammer for 110 gold.
+  Quartermaster Dain lays rare counter-gear across the oiled counter: 'Spend every coin wisely—once that violet gate shuts, there's no coming back.' Balances: 130 gold. Buy: [1] Silvered Warhammer 110 gold  [2] Cloak of Fire Warding 85 gold  [3] Scroll of Hold Person 55 gold  [4] Scroll of Frost Lance 55 gold  [5] Scroll of Fireball 65 gold  [6] Potion of Greater Healing 45 gold  [7] Antitoxin Vial 30 gold. Sell: [1] Potion of Greater Healing 22.5 gold  [2] Antitoxin Vial 15 gold  [3] Potion of Greater Healing 22.5 gold  [4] Antitoxin Vial 15 gold  [5] Potion of Greater Healing 22.5 gold  [6] Silvered Warhammer 55 gold  [7] Steel Longsword (Kaelen) 17.5 gold  [8] Citadel Plate (Kaelen) 75 gold  [9] Tower Shield (Kaelen) 25 gold  [10] Heavy Mace (Lyra) 20 gold  [11] Riveted Chainmail (Lyra) 40 gold  [12] Tower Shield (Lyra) 25 gold  [13] Light Crossbow (Toren) 22.5 gold  [14] Runed Staff (Toren) 10 gold  [15] Warded Mage Robe (Toren) 22.5 gold  [16] Steel Longsword (Sera) 17.5 gold  [17] Citadel Plate (Sera) 75 gold  [18] Tower Shield (Sera) 25 gold. Commands: buy <n>, sell <n>, leave.
+> buy 2
+  The party buys Cloak of Fire Warding for 85 gold.
+  Quartermaster Dain lays rare counter-gear across the oiled counter: 'Spend every coin wisely—once that violet gate shuts, there's no coming back.' Balances: 45 gold. Buy: [1] Silvered Warhammer 110 gold  [2] Cloak of Fire Warding 85 gold  [3] Scroll of Hold Person 55 gold  [4] Scroll of Frost Lance 55 gold  [5] Scroll of Fireball 65 gold  [6] Potion of Greater Healing 45 gold  [7] Antitoxin Vial 30 gold. Sell: [1] Potion of Greater Healing 22.5 gold  [2] Antitoxin Vial 15 gold  [3] Potion of Greater Healing 22.5 gold  [4] Antitoxin Vial 15 gold  [5] Potion of Greater Healing 22.5 gold  [6] Silvered Warhammer 55 gold  [7] Cloak of Fire Warding 42.5 gold  [8] Steel Longsword (Kaelen) 17.5 gold  [9] Citadel Plate (Kaelen) 75 gold  [10] Tower Shield (Kaelen) 25 gold  [11] Heavy Mace (Lyra) 20 gold  [12] Riveted Chainmail (Lyra) 40 gold  [13] Tower Shield (Lyra) 25 gold  [14] Light Crossbow (Toren) 22.5 gold  [15] Runed Staff (Toren) 10 gold  [16] Warded Mage Robe (Toren) 22.5 gold  [17] Steel Longsword (Sera) 17.5 gold  [18] Citadel Plate (Sera) 75 gold  [19] Tower Shield (Sera) 25 gold. Commands: buy <n>, sell <n>, leave.
+> buy 6
+  The party buys Potion of Greater Healing for 45 gold.
+  Quartermaster Dain lays rare counter-gear across the oiled counter: 'Spend every coin wisely—once that violet gate shuts, there's no coming back.' Balances: 0 gold. Buy: [1] Silvered Warhammer 110 gold  [2] Cloak of Fire Warding 85 gold  [3] Scroll of Hold Person 55 gold  [4] Scroll of Frost Lance 55 gold  [5] Scroll of Fireball 65 gold  [6] Potion of Greater Healing 45 gold  [7] Antitoxin Vial 30 gold. Sell: [1] Potion of Greater Healing 22.5 gold  [2] Antitoxin Vial 15 gold  [3] Potion of Greater Healing 22.5 gold  [4] Antitoxin Vial 15 gold  [5] Potion of Greater Healing 22.5 gold  [6] Silvered Warhammer 55 gold  [7] Cloak of Fire Warding 42.5 gold  [8] Potion of Greater Healing 22.5 gold  [9] Steel Longsword (Kaelen) 17.5 gold  [10] Citadel Plate (Kaelen) 75 gold  [11] Tower Shield (Kaelen) 25 gold  [12] Heavy Mace (Lyra) 20 gold  [13] Riveted Chainmail (Lyra) 40 gold  [14] Tower Shield (Lyra) 25 gold  [15] Light Crossbow (Toren) 22.5 gold  [16] Runed Staff (Toren) 10 gold  [17] Warded Mage Robe (Toren) 22.5 gold  [18] Steel Longsword (Sera) 17.5 gold  [19] Citadel Plate (Sera) 75 gold  [20] Tower Shield (Sera) 25 gold. Commands: buy <n>, sell <n>, leave.
+> leave
+  The party leaves the shop.
+> unequip 1 steel_longsword
+  Kaelen unequips Steel Longsword.
+> equip 1 silver_warhammer
+  Kaelen equips Silvered Warhammer.
+> equip 1 cloak_of_fire_ward
+  Kaelen equips Cloak of Fire Warding.
+> south
+  The party moves to [2, 1], facing south.
+> interact east
+  The party is in Citadel of the Dark Pools at [0, 2], facing east.
+  You step through the shimmering obsidian arch. Behind you, the portal collapses into solid black stone—only victory opens the way out. Ahead to the east lies the Sunken Gatehouse [1,2].
+> cast 2 bless
+  Lyra casts Bless on the party (2 spell power, 16 left).
+  A resolute battle-hymn steadies every arm (+2 attack & Will saves).
+  Kaelen is Blessed.
+  Lyra is Blessed.
+  Toren is Blessed.
+  Sera is Blessed.
+> east
+  The party moves to [1, 2], facing east.
+  Steel scrapes across obsidian! Two Blackguard Sentinels lock the central pillar lane while two Shadow Crossbowmen level venom-tipped bolts from cover!
+    Round 1.
+    Kaelen rolls 5 for initiative.  [1d10: 4 = 4]
+    Lyra rolls 2 for initiative.  [1d10: 1 = 1]
+    Toren rolls 12 for initiative.  [1d10: 9 = 9]
+    Sera rolls 7 for initiative.  [1d10: 6 = 6]
+    Blackguard Sentinel 1 rolls 11 for initiative.  [1d10: 10 = 10]
+    Blackguard Sentinel 2 rolls 9 for initiative.  [1d10: 8 = 8]
+    Shadow Crossbowman 1 rolls 10 for initiative.  [1d10: 6 = 6]
+    Shadow Crossbowman 2 rolls 6 for initiative.  [1d10: 2 = 2]
+    Toren uses Arcane Shield on Toren.
+    Toren spends 2 spell power (19 left).
+    Toren is Arcane Shield for 4 rounds.
+    Toren uses Move on Blackguard Sentinel 1.
+    Toren moves 4 cells to (4, 4).
+    Shadow Crossbowman 1 uses Venom Crossbow on Toren.
+    Shadow Crossbowman 1 rolls Foe Strike: 6 + 5 = 11 against 19: failure.  [1d20: 6 = 6]
+    Sera uses Protection from Fire on Kaelen, Lyra, Toren, Sera.
+    Sera spends 3 spell power (12 left).
+    Kaelen is Fire Warded for 6 rounds.
+    Lyra is Fire Warded for 6 rounds.
+    Toren is Fire Warded for 6 rounds.
+    Sera is Fire Warded for 6 rounds.
+    Sera uses Move on Blackguard Sentinel 1.
+    Sera moves 4 cells to (4, 2).
+    Shadow Crossbowman 2 uses Venom Crossbow on Toren.
+    Shadow Crossbowman 2 rolls Foe Strike: 3 + 5 = 8 against 19: failure.  [1d20: 3 = 3]
+    Kaelen uses Move on Blackguard Sentinel 1.
+    Kaelen moves 4 cells to (4, 6).
+    Kaelen uses Shield Wall on Kaelen.
+    Kaelen is Shield Wall for 1 round.
+    Lyra uses Move on Blackguard Sentinel 1.
+    Lyra moves 4 cells to (4, 0).
+    Lyra uses Hold Person on Shadow Crossbowman 2.
+    Lyra spends 3 spell power (13 left).
+    Lyra rolls Will Save: 5 + 3 + 2 modifiers = 10 against 15: failure.  [1d20: 5 = 5]
+    Shadow Crossbowman 2 is Held for 2 rounds.
+    Round 2.
+    Toren uses Fireball on Blackguard Sentinel 1, Blackguard Sentinel 2, Shadow Crossbowman 1.
+    Toren spends 4 spell power (15 left).
+    Toren rolls Reflex Save: 19 + 1 = 20 against 16: success.  [1d20: 19 = 19]
+    Blackguard Sentinel 1 loses 8 hit points (fire, 24 left).  [2d6: 2+4 = 6]
+    Toren rolls Reflex Save: 5 + 1 = 6 against 16: failure.  [1d20: 5 = 5]
+    Blackguard Sentinel 2 loses 18 hit points (fire, 14 left).  [4d6: 3+2+6+3 = 14]
+    Toren rolls Reflex Save: 10 + 4 = 14 against 16: failure.  [1d20: 10 = 10]
+    Shadow Crossbowman 1 loses 12 hit points (fire, 12 left).  [4d6: 2+3+1+2 = 8]
+    Toren uses Move on Blackguard Sentinel 1.
+    Toren moves 4 cells to (8, 4).
+    Blackguard Sentinel 1 uses Move on Toren.
+    Blackguard Sentinel 1 moves 1 cell to (9, 3).
+    Blackguard Sentinel 1 uses Black Halberd on Toren.
+    Blackguard Sentinel 1 rolls Foe Strike: 18 + 5 = 23 against 19: success.  [1d20: 18 = 18]
+    Toren loses 9 hit points (physical, 17 left).  [1d10: 5 = 5]
+    Shadow Crossbowman 1 uses Withdraw on Toren.
+    Shadow Crossbowman 1 moves 4 cells to (7, 0).
+    Shadow Crossbowman 1 uses Venom Crossbow on Toren.
+    Shadow Crossbowman 1 rolls Foe Strike: 12 + 5 = 17 against 19: failure.  [1d20: 12 = 12]
+    Blackguard Sentinel 2 uses Move on Toren.
+    Blackguard Sentinel 2 moves 2 cells to (8, 3).
+    Blackguard Sentinel 2 uses Black Halberd on Toren.
+    Blackguard Sentinel 2 rolls Foe Strike: 8 + 5 = 13 against 19: failure.  [1d20: 8 = 8]
+    Sera uses Move on Shadow Crossbowman 1.
+    Sera moves 2 cells to (6, 0).
+    Sera uses Strike (Steel Longsword) on Shadow Crossbowman 1.
+    Sera rolls Melee Strike: 1 + 6 + 2 modifiers = 9 against 14: failure.  [1d20: 1 = 1]
+    Shadow Crossbowman 2 doesn't act (held).
+    Kaelen uses Move on Blackguard Sentinel 2.
+    Kaelen moves 3 cells to (7, 4).
+    Kaelen uses Strike (Silvered Warhammer) on Blackguard Sentinel 2.
+    Kaelen rolls Melee Strike: 13 + 6 + 3 modifiers = 22 against 15: success.  [1d20: 13 = 13]
+    Blackguard Sentinel 2 loses 16 hit points (blunt, -2 left).  [1d10: 10 = 10]
+    Blackguard Sentinel 2 is out of the fight.
+    Kaelen is no longer Shield Wall.
+    Lyra uses Move on Shadow Crossbowman 1.
+    Lyra moves 3 cells to (7, 1).
+    Lyra uses Strike (Heavy Mace) on Shadow Crossbowman 1.
+    Lyra rolls Melee Strike: 10 + 4 + 2 modifiers = 16 against 14: success.  [1d20: 10 = 10]
+    Shadow Crossbowman 1 loses 8 hit points (blunt, 4 left).  [1d8: 6 = 6]
+    Round 3.
+    Toren uses Fireball on Blackguard Sentinel 1, Shadow Crossbowman 1, Shadow Crossbowman 2.
+    Toren spends 4 spell power (11 left).
+    Toren rolls Reflex Save: 10 + 1 = 11 against 16: failure.  [1d20: 10 = 10]
+    Blackguard Sentinel 1 loses 19 hit points (fire, 5 left).  [4d6: 3+3+4+5 = 15]
+    Toren rolls Reflex Save: 18 + 4 = 22 against 16: success.  [1d20: 18 = 18]
+    Shadow Crossbowman 1 loses 12 hit points (fire, -8 left).  [2d6: 6+4 = 10]
+    Shadow Crossbowman 1 is out of the fight.
+    Toren rolls Reflex Save: 16 + 4 = 20 against 16: success.  [1d20: 16 = 16]
+    Shadow Crossbowman 2 loses 6 hit points (fire, 18 left).  [2d6: 3+1 = 4]
+    Toren uses Move on Shadow Crossbowman 2.
+    Toren moves 2 cells to (9, 2).
+    Blackguard Sentinel 1 uses Move on Lyra.
+    Blackguard Sentinel 1 moves 1 cell to (8, 2).
+    Blackguard Sentinel 1 uses Black Halberd on Toren.
+    Blackguard Sentinel 1 rolls Foe Strike: 6 + 5 = 11 against 19: failure.  [1d20: 6 = 6]
+    Sera uses Move on Blackguard Sentinel 1.
+    Sera moves 2 cells to (8, 1).
+    Sera uses Strike (Steel Longsword) on Blackguard Sentinel 1.
+    Sera rolls Melee Strike: 14 + 6 + 2 modifiers = 22 against 15: success.  [1d20: 14 = 14]
+    Blackguard Sentinel 1 loses 12 hit points (physical, -7 left).  [1d8: 7 = 7]
+    Blackguard Sentinel 1 is out of the fight.
+    Shadow Crossbowman 2 doesn't act (held).
+    Shadow Crossbowman 2 is no longer Held.
+    Kaelen uses Move on Shadow Crossbowman 2.
+    Kaelen moves 3 cells to (10, 2).
+    Kaelen uses Strike (Silvered Warhammer) on Shadow Crossbowman 2.
+    Kaelen rolls Melee Strike: 19 + 6 + 3 modifiers = 28 against 14: success.  [1d20: 19 = 19]
+    Shadow Crossbowman 2 loses 15 hit points (blunt, 3 left).  [1d10: 9 = 9]
+    Lyra uses Move on Shadow Crossbowman 2.
+    Lyra moves 2 cells to (9, 1).
+    Lyra uses Strike (Heavy Mace) on Shadow Crossbowman 2.
+    Lyra rolls Melee Strike: 4 + 4 + 2 modifiers = 10 against 14: failure.  [1d20: 4 = 4]
+    Round 4.
+    Toren uses Frost Lance on Shadow Crossbowman 2.
+    Toren spends 3 spell power (8 left).
+    Shadow Crossbowman 2 loses 21 hit points (cold, -18 left).  [3d6: 4+4+4 = 12]
+    Shadow Crossbowman 2 is out of the fight.
+    Party wins after 4 rounds.
+  Combat with Sunken Gatehouse Garrison: the party wins.
+  Experience: Kaelen 82, Lyra 82, Toren 82, Sera 82.
+  milestones is now 1.
+  gatehouse_cleared is now true.
+  The party receives 1 × Reliquary Brass Key.
+  MILESTONE 1/5 CLEARED! You claim the Reliquary Brass Key from the fallen captain. The northern gate at [1,2] leads to the Forged Reliquary (where ancient counter-relics lie hidden), while the eastern corridor leads straight toward the Cinder Nave [3,2].
+> interact north
+  The Reliquary Brass Key turns with a hollow click! The northern gate swings open.
+  The party opens the door north (event).
+> north
+  The party moves to [1, 1], facing north.
+> north
+  The party moves to [1, 0], facing north.
+  Icy mist coils around the sanctuary pillars! Two Reliquary Wraiths phase from the walls behind a Blackguard warden!
+    Round 1.
+    Kaelen rolls 3 for initiative.  [1d10: 2 = 2]
+    Lyra rolls 5 for initiative.  [1d10: 4 = 4]
+    Toren rolls 10 for initiative.  [1d10: 7 = 7]
+    Sera rolls 9 for initiative.  [1d10: 8 = 8]
+    Reliquary Wraith 1 rolls 9 for initiative.  [1d10: 6 = 6]
+    Reliquary Wraith 2 rolls 4 for initiative.  [1d10: 1 = 1]
+    Blackguard Sentinel rolls 6 for initiative.  [1d10: 5 = 5]
+    Toren uses Move on Reliquary Wraith 1.
+    Toren moves 4 cells to (4, 4).
+    Toren uses Frost Lance on Reliquary Wraith 1.
+    Toren spends 3 spell power (5 left).
+    Reliquary Wraith 1 loses 0 hit points (cold, 30 left).  [3d6: 1+3+4 = 8]
+    Sera uses Move on Reliquary Wraith 1.
+    Sera moves 4 cells to (4, 2).
+    Sera uses Shield Wall on Sera.
+    Sera is Shield Wall for 1 round.
+    Reliquary Wraith 1 uses Move on Toren.
+    Reliquary Wraith 1 moves 5 cells to (5, 4).
+    Reliquary Wraith 1 uses Spectral Touch on Toren.
+    Reliquary Wraith 1 rolls Foe Strike: 4 + 5 = 9 against 19: failure.  [1d20: 4 = 4]
+    Lyra uses Turn Undead on Reliquary Wraith 1.
+    Lyra spends 3 spell power (10 left).
+    Reliquary Wraith 1 loses 30 hit points (radiant, 0 left).  [2d8: 1+6 = 7]
+    Reliquary Wraith 1 is out of the fight.
+    Lyra uses Move on Reliquary Wraith 2.
+    Lyra moves 4 cells to (4, 3).
+    Reliquary Wraith 2 uses Move on Lyra.
+    Reliquary Wraith 2 moves 5 cells to (5, 2).
+    Reliquary Wraith 2 uses Spectral Touch on Lyra.
+    Reliquary Wraith 2 rolls Foe Strike: 13 + 5 = 18 against 17: success.  [1d20: 13 = 13]
+    Lyra loses 8 hit points (cold, 26 left).  [2d6: 1+5 = 6]
+    Kaelen uses Move on Reliquary Wraith 2.
+    Kaelen moves 4 cells to (4, 1).
+    Kaelen uses Strike (Silvered Warhammer) on Reliquary Wraith 2.
+    Kaelen rolls Melee Strike: 9 + 6 + 3 modifiers = 18 against 14: success.  [1d20: 9 = 9]
+    Reliquary Wraith 2 loses 9 hit points (blunt, 21 left).  [1d10: 3 = 3]
+    Round 2.
+    Toren uses Magic Missile on Blackguard Sentinel.
+    Toren spends 2 spell power (3 left).
+    Magic Missile 1 of 3 goes to Blackguard Sentinel.
+    Blackguard Sentinel loses 5 hit points (arcane, 27 left).  [1d4: 3 = 3]
+    Magic Missile 2 of 3 goes to Blackguard Sentinel.
+    Blackguard Sentinel loses 5 hit points (arcane, 22 left).  [1d4: 3 = 3]
+    Magic Missile 3 of 3 goes to Blackguard Sentinel.
+    Blackguard Sentinel loses 5 hit points (arcane, 17 left).  [1d4: 3 = 3]
+    Toren uses Move on Reliquary Wraith 2.
+    Toren moves 2 cells to (6, 3).
+    Sera uses Divine Smite (Steel Longsword) on Reliquary Wraith 2.
+    Sera rolls Melee Strike: 9 + 6 + 2 modifiers = 17 against 14: success.  [1d20: 9 = 9]
+    Reliquary Wraith 2 loses 34 hit points (radiant, -13 left).  [1d8: 6 = 6; 1d6: 6 = 6]
+    Reliquary Wraith 2 is out of the fight.
+    Sera uses Move on Blackguard Sentinel.
+    Sera moves 4 cells to (8, 2).
+    Sera is no longer Shield Wall.
+    Blackguard Sentinel uses Move on Toren.
+    Blackguard Sentinel moves 3 cells to (7, 2).
+    Blackguard Sentinel uses Black Halberd on Toren.
+    Blackguard Sentinel rolls Foe Strike: 17 + 5 = 22 against 19: success.  [1d20: 17 = 17]
+    Toren loses 6 hit points (physical, 11 left).  [1d10: 2 = 2]
+    Lyra uses Move on Blackguard Sentinel.
+    Lyra moves 2 cells to (6, 2).
+    Lyra uses Cure Moderate Wounds on Toren.
+    Lyra spends 2 spell power (8 left).
+    Toren regains 15 hit points (26).  [2d8: 7+6 = 13]
+    Kaelen uses Move on Blackguard Sentinel.
+    Kaelen moves 2 cells to (6, 1).
+    Kaelen uses Strike (Silvered Warhammer) on Blackguard Sentinel.
+    Kaelen rolls Melee Strike: 11 + 6 + 3 modifiers = 20 against 15: success.  [1d20: 11 = 11]
+    Blackguard Sentinel loses 11 hit points (blunt, 6 left).  [1d10: 5 = 5]
+    Round 3.
+    Toren uses Strike (Runed Staff) on Blackguard Sentinel.
+    Toren rolls Melee Strike: 15 + 2 + 2 modifiers = 19 against 15: success.  [1d20: 15 = 15]
+    Blackguard Sentinel loses 6 hit points (blunt, 0 left).  [1d6: 6 = 6]
+    Blackguard Sentinel is out of the fight.
+    Party wins after 3 rounds.
+  Combat with Reliquary Wraith Watch: the party wins.
+  Experience: Kaelen 75, Lyra 75, Toren 75, Sera 75.
+  milestones is now 2.
+  reliquary_cleared is now true.
+  MILESTONE 2/5 CLEARED! Cold drafts whisper through hairline cracks along the WESTERN wall of [1,0]—use `search west` to uncover the secret Reliquary Counter-Cache!
+> search west
+  The party searches the wall west and finds a secret door.  [1d20: 11 = 11]
+> open west
+> west
+  The party moves to [0, 0], facing west.
+> interact
+  cache_claimed is now true.
+  The party receives 1 × Sunblade of Dawn.
+  The party receives 1 × Wand of Frost Lance.
+  The party receives 1 × Ring of Iron Will.
+  You lift three gleaming relics from the hidden altar: the Sunblade of Dawn (Radiant +2 blade), the Wand of Frost Lance (3 charges vs the Obsidian Golem), and the Ring of Iron Will (+4 Will Saves)! Equip them before heading east to the Cinder Nave [3,2].
+> unequip 4 steel_longsword
+  Sera unequips Steel Longsword.
+> equip 4 sunblade_longsword
+  Sera equips Sunblade of Dawn.
+> equip 2 ring_of_iron_will
+  Lyra equips Ring of Iron Will.
+> east
+  The party moves to [1, 0], facing east.
+> south
+  The party moves to [1, 1], facing south.
+> south
+  The party moves to [1, 2], facing south.
+> act make_camp
+  camp_rations is now 1.
+  rests_used is now 1.
+  You barricade a shadowed alcove, tend every wound, and re-memorize all daily spells (-1 Camp Ration).
+> cast 4 protection_from_fire
+  Sera casts Protection from Fire on the party (3 spell power, 12 left).
+  A shimmering frost-blue ward wraps the company, halving incoming fire damage.
+  Kaelen is Fire Warded.
+  Lyra is Fire Warded.
+  Toren is Fire Warded.
+  Sera is Fire Warded.
+> cast 2 bless
+  Lyra casts Bless on the party (2 spell power, 16 left).
+  A resolute battle-hymn steadies every arm (+2 attack & Will saves).
+  Kaelen is Blessed.
+  Lyra is Blessed.
+  Toren is Blessed.
+  Sera is Blessed.
+> east
+  The party moves to [2, 2], facing east.
+> east
+  The party moves to [3, 2], facing east.
+  Heat roars across glowing cinder rubble! A Bane-Priest chants dark prayers while twin Cinder Pyromancers gather fireballs behind a Blackguard shield!
+    Round 1.
+    Kaelen rolls 4 for initiative.  [1d10: 3 = 3]
+    Lyra rolls 9 for initiative.  [1d10: 8 = 8]
+    Toren rolls 12 for initiative.  [1d10: 9 = 9]
+    Sera rolls 9 for initiative.  [1d10: 8 = 8]
+    Blackguard Sentinel rolls 7 for initiative.  [1d10: 6 = 6]
+    Bane-Priest Acolyte rolls 10 for initiative.  [1d10: 8 = 8]
+    Cinder Pyromancer 1 rolls 10 for initiative.  [1d10: 7 = 7]
+    Cinder Pyromancer 2 rolls 11 for initiative.  [1d10: 8 = 8]
+    Toren uses Move on Blackguard Sentinel.
+    Toren moves 4 cells to (4, 6).
+    Toren uses Fireball on Blackguard Sentinel, Cinder Pyromancer 1, Cinder Pyromancer 2.
+    Toren spends 4 spell power (17 left).
+    Toren rolls Reflex Save: 7 + 1 = 8 against 16: failure.  [1d20: 7 = 7]
+    Blackguard Sentinel loses 17 hit points (fire, 15 left).  [4d6: 6+3+3+1 = 13]
+    Toren rolls Reflex Save: 20 + 3 = 23 against 16: success.  [1d20: 20 = 20]
+    Cinder Pyromancer 1 loses 5 hit points (fire, 23 left).  [2d6: 4+4 = 8]
+    Toren rolls Reflex Save: 19 + 3 = 22 against 16: success.  [1d20: 19 = 19]
+    Cinder Pyromancer 2 loses 6 hit points (fire, 22 left).  [2d6: 6+4 = 10]
+    Cinder Pyromancer 2 uses Cinder Fireball on Toren.
+    Cinder Pyromancer 2 rolls Reflex Save: 10 + 4 = 14 against 15: failure.  [1d20: 10 = 10]
+    Toren loses 9 hit points (fire, 17 left).  [3d6: 5+3+6 = 14]
+    Cinder Pyromancer 1 uses Cinder Fireball on Toren.
+    Cinder Pyromancer 1 rolls Reflex Save: 6 + 4 = 10 against 15: failure.  [1d20: 6 = 6]
+    Toren loses 8 hit points (fire, 9 left).  [3d6: 6+1+5 = 12]
+    Lyra uses Move on Blackguard Sentinel.
+    Lyra moves 4 cells to (4, 4).
+    Lyra uses Cure Moderate Wounds on Toren.
+    Lyra spends 2 spell power (14 left).
+    Toren regains 17 hit points (26).  [2d8: 4+7 = 11]
+    Sera uses Move on Blackguard Sentinel.
+    Sera moves 4 cells to (4, 2).
+    Sera uses Wand of Frost Lance on Blackguard Sentinel.
+    Blackguard Sentinel loses 15 hit points (cold, 0 left).  [3d6: 1+2+5 = 8]
+    Blackguard Sentinel is out of the fight.
+    Kaelen uses Move on Bane-Priest Acolyte.
+    Kaelen moves 4 cells to (4, 0).
+    Kaelen uses Wand of Frost Lance on Cinder Pyromancer 2.
+    Cinder Pyromancer 2 loses 24 hit points (cold, -2 left).  [3d6: 4+2+4 = 10]
+    Cinder Pyromancer 2 is out of the fight.
+    Round 2.
+    Toren uses Fireball on Cinder Pyromancer 1.
+    Toren spends 4 spell power (13 left).
+    Toren rolls Reflex Save: 4 + 3 = 7 against 16: failure.  [1d20: 4 = 4]
+    Cinder Pyromancer 1 loses 6 hit points (fire, 17 left).  [4d6: 1+5+1+1 = 8]
+    Toren uses Move on Bane-Priest Acolyte.
+    Toren moves 4 cells to (8, 4).
+    Bane-Priest Acolyte uses Bane Curse on Kaelen.
+    Bane-Priest Acolyte rolls Will Save: 6 + 2 = 8 against 14: failure.  [1d20: 6 = 6]
+    Kaelen loses 4 hit points (arcane, 42 left).  [1d6: 2 = 2]
+    Kaelen is Bane Curse for 3 rounds.
+    Cinder Pyromancer 1 uses Withdraw on Toren.
+    Cinder Pyromancer 1 moves 4 cells to (6, 0).
+    Cinder Pyromancer 1 uses Cinder Fireball on Kaelen, Lyra, Sera.
+    Cinder Pyromancer 1 rolls Reflex Save: 19 + 2 = 21 against 15: success.  [1d20: 19 = 19]
+    Kaelen loses 2 hit points (fire, 40 left).  [1d8: 6 = 6]
+    Cinder Pyromancer 1 rolls Reflex Save: 8 + 2 = 10 against 15: failure.  [1d20: 8 = 8]
+    Lyra loses 7 hit points (fire, 27 left).  [3d6: 1+6+3 = 10]
+    Cinder Pyromancer 1 rolls Reflex Save: 20 + 2 = 22 against 15: success.  [1d20: 20 = 20]
+    Sera loses 5 hit points (fire, 37 left).  [1d8: 7 = 7]
+    Lyra uses Hold Person on Cinder Pyromancer 1.
+    Lyra spends 3 spell power (11 left).
+    Lyra rolls Will Save: 11 + 3 + 6 modifiers = 20 against 15: success.  [1d20: 11 = 11]
+    Lyra uses Move on Cinder Pyromancer 1.
+    Lyra moves 3 cells to (7, 1).
+    Sera uses Wand of Frost Lance on Cinder Pyromancer 1.
+    Sera's Wand of Frost Lance is spent.
+    Cinder Pyromancer 1 loses 28 hit points (cold, -11 left).  [3d6: 6+4+2 = 12]
+    Cinder Pyromancer 1 is out of the fight.
+    Sera uses Move on Bane-Priest Acolyte.
+    Sera moves 4 cells to (8, 3).
+    Kaelen uses Move on Bane-Priest Acolyte.
+    Kaelen moves 4 cells to (8, 0).
+    Kaelen uses Shield Wall on Kaelen.
+    Kaelen is Shield Wall for 1 round.
+    Round 3.
+    Toren uses Frost Lance on Bane-Priest Acolyte.
+    Toren spends 3 spell power (10 left).
+    Bane-Priest Acolyte loses 24 hit points (cold, 10 left).  [3d6: 4+5+6 = 15]
+    Toren uses Move on Bane-Priest Acolyte.
+    Toren moves 1 cell to (9, 3).
+    Bane-Priest Acolyte uses Bane Curse on Sera.
+    Bane-Priest Acolyte rolls Will Save: 8 + 3 = 11 against 14: failure.  [1d20: 8 = 8]
+    Sera loses 6 hit points (arcane, 31 left).  [1d6: 4 = 4]
+    Sera is Bane Curse for 3 rounds.
+    Lyra uses Move on Bane-Priest Acolyte.
+    Lyra moves 2 cells to (9, 1).
+    Lyra uses Strike (Heavy Mace) on Bane-Priest Acolyte.
+    Lyra rolls Melee Strike: 5 + 4 + 2 modifiers = 11 against 14: failure.  [1d20: 5 = 5]
+    Sera uses Move on Bane-Priest Acolyte.
+    Sera moves 1 cell to (9, 2).
+    Sera uses Strike (Sunblade of Dawn) on Bane-Priest Acolyte.
+    Sera rolls Melee Strike: 7 + 6 + 2 modifiers = 15 against 14: success.  [1d20: 7 = 7]
+    Bane-Priest Acolyte loses 16 hit points (radiant, -6 left).  [1d10: 9 = 9]
+    Bane-Priest Acolyte is out of the fight.
+    Party wins after 3 rounds.
+  Combat with Cinder Nave Conclave: the party wins.
+  Experience: Kaelen 112, Lyra 112, Toren 112, Sera 112.
+  milestones is now 3.
+  nave_cleared is now true.
+  MILESTONE 3/5 CLEARED! The Cinder Nave falls silent. Ahead to the east waits the locked Obsidian Throne Gate at [4,2]—descend south to [3,4] to claim the Obsidian Throne Seal from the Golem Foundry!
+> south
+  The party moves to [3, 3], facing south.
+> south
+  The party moves to [3, 4], facing south.
+  The forge floor trembles! A towering magma-veined Obsidian Golem strides forward while two humming Forge Repair Conduits channel mending arcs into its stone frame!
+    Round 1.
+    Kaelen rolls 5 for initiative.  [1d10: 4 = 4]
+    Lyra rolls 2 for initiative.  [1d10: 1 = 1]
+    Toren rolls 12 for initiative.  [1d10: 9 = 9]
+    Sera rolls 6 for initiative.  [1d10: 5 = 5]
+    Obsidian Golem rolls 2 for initiative.  [1d10: 2 = 2]
+    Forge Repair Conduit 1 rolls 4 for initiative.  [1d10: 2 = 2]
+    Forge Repair Conduit 2 rolls 9 for initiative.  [1d10: 7 = 7]
+    Toren uses Move on Obsidian Golem.
+    Toren moves 4 cells to (4, 6).
+    Toren uses Shield Wall on Toren.
+    Toren is Shield Wall for 1 round.
+    Sera uses Move on Obsidian Golem.
+    Sera moves 4 cells to (4, 2).
+    Sera uses Shield Wall on Sera.
+    Sera is Shield Wall for 1 round.
+    Kaelen uses Move on Obsidian Golem.
+    Kaelen moves 4 cells to (4, 3).
+    Kaelen uses Shield Wall on Kaelen.
+    Kaelen is Shield Wall for 1 round.
+    Lyra uses Move on Obsidian Golem.
+    Lyra moves 4 cells to (4, 4).
+    Lyra uses Shield Wall on Lyra.
+    Lyra is Shield Wall for 1 round.
+    Obsidian Golem uses Move on Kaelen.
+    Obsidian Golem moves 3 cells to (7, 3).
+    Round 2.
+    Toren uses Frost Lance on Obsidian Golem.
+    Toren spends 3 spell power (7 left).
+    Obsidian Golem loses 30 hit points (cold, 46 left).  [3d6: 5+3+3 = 11]
+    Toren uses Move on Obsidian Golem.
+    Toren moves 2 cells to (6, 4).
+    Toren is no longer Shield Wall.
+    Forge Repair Conduit 2 uses Static Arc on Toren.
+    Forge Repair Conduit 2 rolls Will Save: 3 + 2 = 5 against 14: failure.  [1d20: 3 = 3]
+    Toren loses 4 hit points (arcane, 22 left).  [1d6: 2 = 2]
+    Toren is Bane Curse for 3 rounds.
+    Sera uses Move on Obsidian Golem.
+    Sera moves 2 cells to (6, 2).
+    Sera uses Strike (Sunblade of Dawn) on Obsidian Golem.
+    Sera rolls Melee Strike: 1 + 6 + 2 modifiers = 9 against 16: failure.  [1d20: 1 = 1]
+    Sera is no longer Shield Wall.
+    Kaelen uses Move on Obsidian Golem.
+    Kaelen moves 2 cells to (6, 3).
+    Kaelen uses Strike (Silvered Warhammer) on Obsidian Golem.
+    Kaelen rolls Melee Strike: 16 + 6 + 1 modifiers = 23 against 16: success.  [1d20: 16 = 16]
+    Obsidian Golem loses 16 hit points (blunt, 30 left).  [1d10: 5 = 5]
+    Kaelen is no longer Shield Wall.
+    Forge Repair Conduit 1 uses Static Arc on Lyra.
+    Forge Repair Conduit 1 rolls Will Save: 18 + 4 = 22 against 14: success.  [1d20: 18 = 18]
+    Lyra loses 2 hit points (arcane, 25 left).  [1d4: 2 = 2]
+    Lyra uses Move on Obsidian Golem.
+    Lyra moves 4 cells to (8, 4).
+    Lyra uses Strike (Heavy Mace) on Obsidian Golem.
+    Lyra rolls Melee Strike: 18 + 4 + 2 modifiers = 24 against 16: success.  [1d20: 18 = 18]
+    Obsidian Golem loses 9 hit points (blunt, 21 left).  [1d8: 4 = 4]
+    Lyra is no longer Shield Wall.
+    Obsidian Golem uses Obsidian Slam on Toren.
+    Obsidian Golem rolls Foe Strike: 13 + 7 = 20 against 17: success.  [1d20: 13 = 13]
+    Toren loses 16 hit points (physical, 6 left).  [2d8: 5+5 = 10]
+    Round 3.
+    Toren uses Magic Missile on Obsidian Golem.
+    Toren spends 2 spell power (5 left).
+    Magic Missile 1 of 3 goes to Obsidian Golem.
+    Obsidian Golem loses 6 hit points (arcane, 15 left).  [1d4: 4 = 4]
+    Magic Missile 2 of 3 goes to Obsidian Golem.
+    Obsidian Golem loses 3 hit points (arcane, 12 left).  [1d4: 1 = 1]
+    Magic Missile 3 of 3 goes to Obsidian Golem.
+    Obsidian Golem loses 4 hit points (arcane, 8 left).  [1d4: 2 = 2]
+    Toren uses Move on Forge Repair Conduit 1.
+    Toren moves 3 cells to (9, 3).
+    Forge Repair Conduit 2 uses Static Arc on Lyra.
+    Forge Repair Conduit 2 rolls Will Save: 18 + 4 = 22 against 14: success.  [1d20: 18 = 18]
+    Lyra loses 3 hit points (arcane, 22 left).  [1d4: 3 = 3]
+    Sera uses Cure Moderate Wounds on Toren.
+    Sera spends 2 spell power (10 left).
+    Toren regains 20 hit points (26).  [2d8: 8+5 = 13]
+    Sera uses Move on Forge Repair Conduit 1.
+    Sera moves 3 cells to (9, 1).
+    Kaelen uses Strike (Silvered Warhammer) on Obsidian Golem.
+    Kaelen rolls Melee Strike: 5 + 6 + 1 modifiers = 12 against 16: failure.  [1d20: 5 = 5]
+    Kaelen uses Move on Forge Repair Conduit 1.
+    Kaelen moves 4 cells to (9, 2).
+    Forge Repair Conduit 1 uses Static Arc on Lyra.
+    Forge Repair Conduit 1 rolls Will Save: 20 + 4 = 24 against 14: success.  [1d20: 20 = 20]
+    Lyra loses 1 hit points (arcane, 21 left).  [1d4: 1 = 1]
+    Lyra uses Strike (Heavy Mace) on Obsidian Golem.
+    Lyra rolls Melee Strike: 1 + 4 + 2 modifiers = 7 against 16: failure.  [1d20: 1 = 1]
+    Lyra uses Move on Forge Repair Conduit 1.
+    Lyra moves 2 cells to (10, 3).
+    Obsidian Golem uses Move on Kaelen.
+    Obsidian Golem moves 1 cell to (8, 3).
+    Obsidian Golem uses Obsidian Slam on Toren.
+    Obsidian Golem rolls Foe Strike: 4 + 7 = 11 against 17: failure.  [1d20: 4 = 4]
+    Round 4.
+    Toren uses Strike (Runed Staff) on Obsidian Golem.
+    Toren rolls Melee Strike: 2 + 2 = 4 against 16: failure.  [1d20: 2 = 2]
+    Toren uses Withdraw on Obsidian Golem.
+    Forge Repair Conduit 2 uses Static Arc on Lyra.
+    Forge Repair Conduit 2 rolls Will Save: 15 + 4 = 19 against 14: success.  [1d20: 15 = 15]
+    Lyra loses 1 hit points (arcane, 20 left).  [1d4: 1 = 1]
+    Sera uses Strike (Sunblade of Dawn) on Forge Repair Conduit 1.
+    Sera rolls Melee Strike: 11 + 6 + 2 modifiers = 19 against 13: success.  [1d20: 11 = 11]
+    Forge Repair Conduit 1 loses 9 hit points (radiant, 15 left).  [1d10: 2 = 2]
+    Sera uses Move on Obsidian Golem.
+    Sera moves 1 cell to (8, 2).
+    Kaelen uses Strike (Silvered Warhammer) on Obsidian Golem.
+    Kaelen rolls Melee Strike: 4 + 6 + 1 modifiers = 11 against 16: failure.  [1d20: 4 = 4]
+    Kaelen uses Move on Forge Repair Conduit 2.
+    Kaelen moves 4 cells to (7, 3).
+    Forge Repair Conduit 1 uses Static Arc on Lyra.
+    Forge Repair Conduit 1 rolls Will Save: 1 + 4 = 5 against 14: failure.  [1d20: 1 = 1]
+    Lyra loses 6 hit points (arcane, 14 left).  [1d6: 4 = 4]
+    Lyra is Bane Curse for 3 rounds.
+    Lyra uses Cure Moderate Wounds on Lyra.
+    Lyra spends 2 spell power (9 left).
+    Lyra regains 20 hit points (34).  [2d8: 4+4 = 8]
+    Lyra uses Move on Obsidian Golem.
+    Lyra moves 1 cell to (9, 4).
+    Obsidian Golem uses Obsidian Slam on Toren.
+    Obsidian Golem rolls Foe Strike: 14 + 7 = 21 against 17: success.  [1d20: 14 = 14]
+    Toren loses 20 hit points (physical, 6 left).  [2d8: 7+7 = 14]
+    Round 5.
+    Toren uses Strike (Runed Staff) on Obsidian Golem.
+    Toren rolls Melee Strike: 17 + 2 = 19 against 16: success.  [1d20: 17 = 17]
+    Obsidian Golem loses 7 hit points (blunt, 1 left).  [1d6: 5 = 5]
+    Toren uses Withdraw on Obsidian Golem.
+    Toren moves 1 cell to (10, 3).
+    Toren is no longer Bane Curse.
+    Forge Repair Conduit 2 uses Static Arc on Toren.
+    Forge Repair Conduit 2 rolls Will Save: 17 + 2 = 19 against 14: success.  [1d20: 17 = 17]
+    Toren loses 1 hit points (arcane, 5 left).  [1d4: 1 = 1]
+    Sera uses Cure Moderate Wounds on Toren.
+    Sera spends 2 spell power (8 left).
+    Toren regains 14 hit points (19).  [2d8: 2+1 = 3]
+    Sera uses Move on Forge Repair Conduit 1.
+    Sera moves 1 cell to (9, 2).
+    Kaelen uses Strike (Silvered Warhammer) on Obsidian Golem.
+    Kaelen rolls Melee Strike: 11 + 6 + 1 modifiers = 18 against 16: success.  [1d20: 11 = 11]
+    Obsidian Golem loses 10 hit points (blunt, -9 left).  [1d10: 1 = 1]
+    Obsidian Golem is out of the fight.
+    Kaelen uses Move on Forge Repair Conduit 1.
+    Kaelen moves 2 cells to (9, 3).
+    Forge Repair Conduit 1 uses Static Arc on Toren.
+    Forge Repair Conduit 1 rolls Will Save: 11 + 2 = 13 against 14: failure.  [1d20: 11 = 11]
+    Toren loses 4 hit points (arcane, 15 left).  [1d6: 2 = 2]
+    Toren is Bane Curse for 3 rounds.
+    Lyra uses Strike (Heavy Mace) on Forge Repair Conduit 2.
+    Lyra rolls Melee Strike: 9 + 4 = 13 against 13: success.  [1d20: 9 = 9]
+    Forge Repair Conduit 2 loses 9 hit points (blunt, 15 left).  [1d8: 4 = 4]
+    Lyra uses Move on Forge Repair Conduit 1.
+    Lyra moves 3 cells to (9, 1).
+    Round 6.
+    Toren uses Strike (Runed Staff) on Forge Repair Conduit 1.
+    Toren rolls Melee Strike: 12 + 2 = 14 against 13: success.  [1d20: 12 = 12]
+    Forge Repair Conduit 1 loses 1 hit points (blunt, 14 left).  [1d6: 1 = 1]
+    Toren uses Withdraw on Forge Repair Conduit 1.
+    Toren moves 3 cells to (9, 6).
+    Sera uses Strike (Sunblade of Dawn) on Forge Repair Conduit 1.
+    Sera rolls Melee Strike: 14 + 6 + 2 modifiers = 22 against 13: success.  [1d20: 14 = 14]
+    Forge Repair Conduit 1 loses 13 hit points (radiant, 1 left).  [1d10: 6 = 6]
+    Sera uses Move on Forge Repair Conduit 2.
+    Sera moves 1 cell to (10, 3).
+    Kaelen uses Strike (Silvered Warhammer) on Forge Repair Conduit 1.
+    Kaelen rolls Melee Strike: 13 + 6 + 1 modifiers = 20 against 13: success.  [1d20: 13 = 13]
+    Forge Repair Conduit 1 loses 22 hit points (blunt, -21 left).  [1d10: 9 = 9]
+    Forge Repair Conduit 1 is out of the fight.
+    Kaelen uses Withdraw on Forge Repair Conduit 2.
+    Kaelen moves 3 cells to (6, 3).
+    Lyra uses Move on Forge Repair Conduit 2.
+    Lyra moves 2 cells to (9, 3).
+    Lyra uses Strike (Heavy Mace) on Forge Repair Conduit 2.
+    Lyra rolls Melee Strike: 10 + 4 = 14 against 13: success.  [1d20: 10 = 10]
+    Forge Repair Conduit 2 loses 9 hit points (blunt, 6 left).  [1d8: 4 = 4]
+    Lyra is no longer Bane Curse.
+    Round 7.
+    Toren uses Loose (Light Crossbow) on Forge Repair Conduit 2.
+    Toren rolls Ranged Shot: 15 + 6 = 21 against 13: success.  [1d20: 15 = 15]
+    Forge Repair Conduit 2 loses 8 hit points (physical, -2 left).  [1d8: 7 = 7]
+    Forge Repair Conduit 2 is out of the fight.
+    Party wins after 7 rounds.
+  Combat with Obsidian Foundry Guardians: the party wins.
+  Experience: Kaelen 107, Lyra 107, Toren 107, Sera 107.
+  milestones is now 4.
+  foundry_cleared is now true.
+  The party receives 1 × Obsidian Throne Seal.
+  MILESTONE 4/5 CLEARED! Amid cooling obsidian shards you recover the Obsidian Throne Seal! Return north to [3,2], step east to [4,2], and unseal the Obsidian Throne Gate for the final showdown.
+> north
+  The party moves to [3, 3], facing north.
+> north
+  The party moves to [3, 2], facing north.
+> act make_camp
+  camp_rations is now 0.
+  rests_used is now 2.
+  You barricade a shadowed alcove, tend every wound, and re-memorize all daily spells (-1 Camp Ration).
+> cast 4 protection_from_fire
+  Sera casts Protection from Fire on the party (3 spell power, 12 left).
+  A shimmering frost-blue ward wraps the company, halving incoming fire damage.
+  Kaelen is Fire Warded.
+  Lyra is Fire Warded.
+  Toren is Fire Warded.
+  Sera is Fire Warded.
+> cast 2 bless
+  Lyra casts Bless on the party (2 spell power, 16 left).
+  A resolute battle-hymn steadies every arm (+2 attack & Will saves).
+  Kaelen is Blessed.
+  Lyra is Blessed.
+  Toren is Blessed.
+  Sera is Blessed.
+> east
+  The party moves to [4, 2], facing east.
+> interact east
+  The Obsidian Throne Seal flares violet and splits the final vault doors wide open! Beyond waits Sovereign Malakor.
+  The party opens the door east (event).
+> east
+  The party moves to [5, 2], facing east.
+  Violet lightning arcs from the Obsidian Throne! Sovereign Malakor rises flanked by a Dread Knight Champion, a Bane-Priest, and a Shadow Crossbowman: 'YOUR EXPEDITION ENDS IN THE DARK POOL!'
+    Round 1.
+    Kaelen rolls 8 for initiative.  [1d10: 7 = 7]
+    Lyra rolls 6 for initiative.  [1d10: 5 = 5]
+    Toren rolls 5 for initiative.  [1d10: 2 = 2]
+    Sera rolls 5 for initiative.  [1d10: 4 = 4]
+    Dread Knight Champion rolls 5 for initiative.  [1d10: 3 = 3]
+    Bane-Priest Acolyte rolls 9 for initiative.  [1d10: 7 = 7]
+    Shadow Crossbowman rolls 5 for initiative.  [1d10: 1 = 1]
+    Sovereign Malakor rolls 13 for initiative.  [1d10: 9 = 9]
+    Kaelen uses Move on Dread Knight Champion.
+    Kaelen moves 4 cells to (4, 4).
+    Kaelen uses Shield Wall on Kaelen.
+    Kaelen is Shield Wall for 1 round.
+    Lyra uses Move on Dread Knight Champion.
+    Lyra moves 4 cells to (4, 2).
+    Lyra uses Turn Undead on Dread Knight Champion, Sovereign Malakor.
+    Lyra spends 3 spell power (13 left).
+    Dread Knight Champion loses 34 hit points (radiant, 18 left).  [2d8: 2+7 = 9]
+    Sovereign Malakor loses 32 hit points (radiant, 60 left).  [2d8: 7+1 = 8]
+    Toren uses Move on Dread Knight Champion.
+    Toren moves 4 cells to (4, 5).
+    Toren uses Fireball on Dread Knight Champion, Bane-Priest Acolyte, Shadow Crossbowman.
+    Toren spends 4 spell power (17 left).
+    Toren rolls Reflex Save: 19 + 2 = 21 against 16: success.  [1d20: 19 = 19]
+    Dread Knight Champion loses 8 hit points (fire, 10 left).  [2d6: 2+4 = 6]
+    Toren rolls Reflex Save: 20 + 1 = 21 against 16: success.  [1d20: 20 = 20]
+    Bane-Priest Acolyte loses 9 hit points (fire, 25 left).  [2d6: 2+5 = 7]
+    Toren rolls Reflex Save: 4 + 4 = 8 against 16: failure.  [1d20: 4 = 4]
+    Shadow Crossbowman loses 15 hit points (fire, 9 left).  [4d6: 1+4+4+2 = 11]
+    Sera uses Move on Dread Knight Champion.
+    Sera moves 4 cells to (4, 1).
+    Sera uses Shield Wall on Sera.
+    Sera is Shield Wall for 1 round.
+    Shadow Crossbowman uses Venom Crossbow on Toren.
+    Shadow Crossbowman rolls Foe Strike: 10 + 5 = 15 against 17: failure.  [1d20: 10 = 10]
+    Round 2.
+    Sovereign Malakor uses Sovereign's Command on Kaelen.
+    Sovereign Malakor rolls Will Save: 11 + 2 = 13 against 16: failure.  [1d20: 11 = 11]
+    Kaelen loses 8 hit points (arcane, 38 left).  [1d8: 5 = 5]
+    Kaelen is Held for 2 rounds.
+    Bane-Priest Acolyte uses Bane Curse on Lyra.
+    Bane-Priest Acolyte rolls Will Save: 5 + 4 = 9 against 14: failure.  [1d20: 5 = 5]
+    Lyra loses 4 hit points (arcane, 30 left).  [1d6: 2 = 2]
+    Lyra is Bane Curse for 3 rounds.
+    Kaelen doesn't act (held).
+    Kaelen is no longer Shield Wall.
+    Lyra uses Hold Person on Shadow Crossbowman.
+    Lyra spends 3 spell power (10 left).
+    Lyra rolls Will Save: 15 + 3 + 6 modifiers = 24 against 15: success.  [1d20: 15 = 15]
+    Lyra uses Move on Dread Knight Champion.
+    Lyra moves 4 cells to (8, 2).
+    Toren uses Fireball on Dread Knight Champion, Bane-Priest Acolyte, Shadow Crossbowman.
+    Toren spends 4 spell power (13 left).
+    Toren rolls Reflex Save: 6 + 2 = 8 against 16: failure.  [1d20: 6 = 6]
+    Dread Knight Champion loses 11 hit points (fire, -1 left).  [4d6: 1+2+1+3 = 7]
+    Dread Knight Champion is out of the fight.
+    Toren rolls Reflex Save: 17 + 1 = 18 against 16: success.  [1d20: 17 = 17]
+    Bane-Priest Acolyte loses 6 hit points (fire, 19 left).  [2d6: 2+2 = 4]
+    Toren rolls Reflex Save: 14 + 4 = 18 against 16: success.  [1d20: 14 = 14]
+    Shadow Crossbowman loses 7 hit points (fire, 2 left).  [2d6: 3+2 = 5]
+    Toren uses Move on Bane-Priest Acolyte.
+    Toren moves 4 cells to (8, 4).
+    Sera uses Move on Bane-Priest Acolyte.
+    Sera moves 4 cells to (8, 3).
+    Sera uses Shield Wall on Sera.
+    Sera is Shield Wall for 1 round.
+    Shadow Crossbowman uses Withdraw on Lyra.
+    Shadow Crossbowman moves 2 cells to (8, 6).
+    Shadow Crossbowman uses Venom Crossbow on Toren.
+    Shadow Crossbowman rolls Foe Strike: 12 + 5 = 17 against 17: success.  [1d20: 12 = 12]
+    Toren loses 5 hit points (physical, 21 left).  [1d8: 2 = 2]
+    Toren is Venomous Bolt for 2 rounds.
+    Round 3.
+    Sovereign Malakor uses Sovereign's Command on Sera.
+    Sovereign Malakor rolls Will Save: 18 + 3 = 21 against 16: success.  [1d20: 18 = 18]
+    Sera loses 3 hit points (arcane, 39 left).  [1d6: 2 = 2]
+    Kaelen doesn't act (held).
+    Kaelen is no longer Held.
+    Lyra uses Move on Bane-Priest Acolyte.
+    Lyra moves 1 cell to (9, 2).
+    Lyra uses Strike (Heavy Mace) on Bane-Priest Acolyte.
+    Lyra rolls Melee Strike: 20 + 4 = 24 against 14: critical.  [1d20: 20 = 20]
+    Bane-Priest Acolyte loses 10 hit points (blunt, 9 left).  [1d8: 2 = 2; 1d8: 5 = 5]
+    Toren uses Frost Lance on Shadow Crossbowman.
+    Toren spends 3 spell power (10 left).
+    Shadow Crossbowman loses 17 hit points (cold, -15 left).  [3d6: 1+5+2 = 8]
+    Shadow Crossbowman is out of the fight.
+    Toren uses Move on Bane-Priest Acolyte.
+    Toren moves 1 cell to (9, 3).
+    Toren loses 3 hit points (poison, 18 left).
+    Sera uses Move on Bane-Priest Acolyte.
+    Sera moves 2 cells to (9, 1).
+    Sera uses Divine Smite (Sunblade of Dawn) on Sovereign Malakor.
+    Sera rolls Melee Strike: 4 + 6 + 2 modifiers = 12 against 16: failure.  [1d20: 4 = 4]
+    Sera is no longer Shield Wall.
+    Round 4.
+    Sovereign Malakor uses Sovereign's Command on Sera.
+    Sovereign Malakor rolls Will Save: 7 + 3 = 10 against 16: failure.  [1d20: 7 = 7]
+    Sera loses 6 hit points (arcane, 33 left).  [1d8: 3 = 3]
+    Sera is Held for 2 rounds.
+    Bane-Priest Acolyte uses Spiked Flail on Toren.
+    Bane-Priest Acolyte rolls Foe Strike: 18 + 4 = 22 against 17: success.  [1d20: 18 = 18]
+    Toren loses 5 hit points (physical, 13 left).  [1d8: 2 = 2]
+    Kaelen uses Move on Bane-Priest Acolyte.
+    Kaelen moves 4 cells to (8, 5).
+    Kaelen uses Shield Wall on Kaelen.
+    Kaelen is Shield Wall for 1 round.
+    Lyra uses Cure Moderate Wounds on Toren.
+    Lyra spends 2 spell power (8 left).
+    Toren regains 13 hit points (26).  [2d8: 3+5 = 8]
+    Lyra uses Withdraw on Bane-Priest Acolyte.
+    Lyra moves 3 cells to (6, 2).
+    Lyra is no longer Bane Curse.
+    Toren uses Frost Lance on Bane-Priest Acolyte.
+    Toren spends 3 spell power (7 left).
+    Bane-Priest Acolyte loses 27 hit points (cold, -18 left).  [3d6: 6+6+6 = 18]
+    Bane-Priest Acolyte is out of the fight.
+    Toren uses Move on Sovereign Malakor.
+    Toren moves 1 cell to (9, 2).
+    Toren loses 3 hit points (poison, 23 left).
+    Toren is no longer Venomous Bolt.
+    Sera doesn't act (held).
+    Round 5.
+    Sovereign Malakor uses Sovereign's Command on Kaelen.
+    Sovereign Malakor rolls Will Save: 1 + 2 = 3 against 16: failure.  [1d20: 1 = 1]
+    Kaelen loses 5 hit points (arcane, 33 left).  [1d8: 2 = 2]
+    Kaelen is Held for 2 rounds.
+    Kaelen doesn't act (held).
+    Kaelen is no longer Shield Wall.
+    Lyra uses Move on Sovereign Malakor.
+    Lyra moves 3 cells to (9, 0).
+    Lyra uses Strike (Heavy Mace) on Sovereign Malakor.
+    Lyra rolls Melee Strike: 7 + 4 + 2 modifiers = 13 against 16: failure.  [1d20: 7 = 7]
+    Toren uses Magic Missile on Sovereign Malakor.
+    Toren spends 2 spell power (5 left).
+    Magic Missile 1 of 3 goes to Sovereign Malakor.
+    Sovereign Malakor loses 6 hit points (arcane, 54 left).  [1d4: 4 = 4]
+    Magic Missile 2 of 3 goes to Sovereign Malakor.
+    Sovereign Malakor loses 4 hit points (arcane, 50 left).  [1d4: 2 = 2]
+    Magic Missile 3 of 3 goes to Sovereign Malakor.
+    Sovereign Malakor loses 4 hit points (arcane, 46 left).  [1d4: 2 = 2]
+    Toren uses Withdraw on Sovereign Malakor.
+    Toren moves 3 cells to (6, 2).
+    Sera doesn't act (held).
+    Sera is no longer Held.
+    Round 6.
+    Sovereign Malakor uses Withdraw on Lyra.
+    Sovereign Malakor moves 3 cells to (7, 4).
+    Sovereign Malakor uses Sovereign's Command on Sera.
+    Sovereign Malakor rolls Will Save: 8 + 3 = 11 against 16: failure.  [1d20: 8 = 8]
+    Sera loses 7 hit points (arcane, 26 left).  [1d8: 4 = 4]
+    Sera is Held for 2 rounds.
+    Kaelen doesn't act (held).
+    Kaelen is no longer Held.
+    Lyra uses Move on Sovereign Malakor.
+    Lyra moves 3 cells to (8, 3).
+    Lyra uses Strike (Heavy Mace) on Sovereign Malakor.
+    Lyra rolls Melee Strike: 18 + 4 + 2 modifiers = 24 against 16: success.  [1d20: 18 = 18]
+    Sovereign Malakor loses 10 hit points (blunt, 36 left).  [1d8: 8 = 8]
+    Toren uses Loose (Light Crossbow) on Sovereign Malakor.
+    Toren rolls Ranged Shot: 13 + 6 = 19 against 16: success.  [1d20: 13 = 13]
+    Sovereign Malakor loses 8 hit points (physical, 28 left).  [1d8: 7 = 7]
+    Toren uses Move on Sovereign Malakor.
+    Toren moves 1 cell to (6, 3).
+    Sera doesn't act (held).
+    Round 7.
+    Sovereign Malakor uses Withdraw on Toren.
+    Sovereign Malakor moves 3 cells to (10, 2).
+    Sovereign Malakor uses Sovereign's Command on Kaelen.
+    Sovereign Malakor rolls Will Save: 12 + 2 = 14 against 16: failure.  [1d20: 12 = 12]
+    Kaelen loses 11 hit points (arcane, 22 left).  [1d8: 8 = 8]
+    Kaelen is Held for 2 rounds.
+    Kaelen doesn't act (held).
+    Lyra uses Cure Moderate Wounds on Kaelen.
+    Lyra spends 2 spell power (6 left).
+    Kaelen regains 23 hit points (45).  [2d8: 8+3 = 11]
+    Lyra uses Move on Sovereign Malakor.
+    Lyra moves 1 cell to (9, 3).
+    Toren uses Loose (Light Crossbow) on Sovereign Malakor.
+    Toren rolls Ranged Shot: 5 + 6 = 11 against 16: failure.  [1d20: 5 = 5]
+    Toren uses Move on Sovereign Malakor.
+    Toren moves 3 cells to (9, 2).
+    Sera doesn't act (held).
+    Sera is no longer Held.
+    Round 8.
+    Sovereign Malakor uses Withdraw on Toren.
+    Sovereign Malakor moves 4 cells to (8, 6).
+    Sovereign Malakor uses Sovereign's Command on Lyra.
+    Sovereign Malakor rolls Will Save: 7 + 4 = 11 against 16: failure.  [1d20: 7 = 7]
+    Lyra loses 8 hit points (arcane, 22 left).  [1d8: 5 = 5]
+    Lyra is Held for 2 rounds.
+    Kaelen doesn't act (held).
+    Kaelen is no longer Held.
+    Lyra doesn't act (held).
+    Toren uses Loose (Light Crossbow) on Sovereign Malakor.
+    Toren rolls Ranged Shot: 4 + 6 = 10 against 16: failure.  [1d20: 4 = 4]
+    Toren uses Move on Sovereign Malakor.
+    Toren moves 3 cells to (9, 5).
+    Sera uses Move on Sovereign Malakor.
+    Sera moves 4 cells to (10, 5).
+    Sera uses Shield Wall on Sera.
+    Sera is Shield Wall for 1 round.
+    Round 9.
+    Sovereign Malakor uses Sovereign's Command on Kaelen.
+    Sovereign Malakor rolls Will Save: 2 + 2 = 4 against 16: failure.  [1d20: 2 = 2]
+    Kaelen loses 8 hit points (arcane, 37 left).  [1d8: 5 = 5]
+    Kaelen is Held for 2 rounds.
+    Kaelen doesn't act (held).
+    Lyra doesn't act (held).
+    Lyra is no longer Held.
+    Toren uses Strike (Runed Staff) on Sovereign Malakor.
+    Toren rolls Melee Strike: 6 + 2 = 8 against 16: failure.  [1d20: 6 = 6]
+    Toren uses Withdraw on Sovereign Malakor.
+    Toren moves 3 cells to (10, 2).
+    Sera uses Move on Sovereign Malakor.
+    Sera moves 1 cell to (9, 5).
+    Sera uses Divine Smite (Sunblade of Dawn) on Sovereign Malakor.
+    Sera rolls Melee Strike: 19 + 6 + 2 modifiers = 27 against 16: success.  [1d20: 19 = 19]
+    Sovereign Malakor loses 32 hit points (radiant, -4 left).  [1d10: 8 = 8; 1d6: 1 = 1]
+    Sovereign Malakor is out of the fight.
+    Sera is no longer Shield Wall.
+    Party wins after 9 rounds.
+  Combat with Throne of Sovereign Malakor: the party wins.
+  Experience: Kaelen 218, Lyra 218, Toren 218, Sera 218.
+  Kaelen has the experience for a new level; use train 1 at a training event.
+  Lyra has the experience for a new level; use train 2 at a training event.
+  Toren has the experience for a new level; use train 3 at a training event.
+  Sera has the experience for a new level; use train 4 at a training event.
+  milestones is now 5.
+  victory is now true.
+  The party receives 1 × Shattered Crown of Malakor.
+  The adventure ends. MILESTONE 5/5 — CITADEL CONQUERED! Sovereign Malakor shatters in a blinding burst of dawnlight as the Shattered Crown of Malakor clatters onto the basalt steps. The dark seal breaks and daylight floods the obsidian halls. You have cleared Citadel of the Dark Pools!

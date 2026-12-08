@@ -1,0 +1,144 @@
+[
+  {
+    "type": "spell",
+    "id": "magic_missile",
+    "name": "Magic Missile",
+    "lists": { "mage": 1 },
+    "range": "8 cells",
+    "duration": "Instantaneous",
+    "area": "3 arcane bolts",
+    "casting_time": "1 action",
+    "cost": { "mp": "2" },
+    "effect": { "action": "spell_magic_missile" },
+    "description": "Fires 3 unerring arcane bolts (1d4+2 each, split across up to 3 foes; 2 MP)."
+  },
+  {
+    "type": "spell",
+    "id": "fireball",
+    "name": "Fireball",
+    "lists": { "mage": 3 },
+    "range": "8 cells",
+    "duration": "Instantaneous",
+    "area": "Up to 3 enemies",
+    "casting_time": "1 action",
+    "save": "reflex_save",
+    "cost": { "mp": "4" },
+    "effect": { "action": "spell_fireball" },
+    "description": "Detonates a sphere of flame hitting up to 3 foes for 4d6+4 fire (Reflex half; useless vs fire-immune Obsidian Golems; 4 MP)."
+  },
+  {
+    "type": "spell",
+    "id": "frost_lance",
+    "name": "Frost Lance",
+    "lists": { "mage": 2 },
+    "range": "8 cells",
+    "duration": "Instantaneous",
+    "area": "Single enemy",
+    "casting_time": "1 action",
+    "cost": { "mp": "3" },
+    "effect": { "action": "spell_frost_lance" },
+    "description": "Hurls an icy spear dealing 3d6+4+Spell Power cold damage (1.5x vs Obsidian Golems and Flame Acolytes; 3 MP)."
+  },
+  {
+    "type": "spell",
+    "id": "hold_person",
+    "name": "Hold Person",
+    "lists": { "cleric": 2, "mage": 2 },
+    "range": "7 cells",
+    "duration": "2 rounds",
+    "area": "Single non-construct foe",
+    "casting_time": "1 action",
+    "save": "will_save",
+    "cost": { "mp": "3" },
+    "effect": { "action": "spell_hold_person" },
+    "description": "Paralyzes one non-construct enemy for 2 rounds (-3 AC, cannot act) on a failed Will save (3 MP)."
+  },
+  {
+    "type": "spell",
+    "id": "arcane_shield",
+    "name": "Arcane Shield",
+    "lists": { "mage": 1 },
+    "range": "Self",
+    "duration": "4 rounds",
+    "area": "Caster",
+    "casting_time": "1 action",
+    "cost": { "mp": "2" },
+    "effect": { "action": "spell_arcane_shield" },
+    "description": "Surrounds the caster in force armor (+4 AC for 4 rounds; 2 MP)."
+  },
+  {
+    "type": "spell",
+    "id": "cure_moderate",
+    "name": "Cure Moderate Wounds",
+    "lists": { "cleric": 1, "paladin": 1 },
+    "range": "3 cells",
+    "duration": "Instantaneous",
+    "area": "One ally",
+    "casting_time": "1 action",
+    "cost": { "mp": "2" },
+    "effect": { "action": "spell_cure_moderate" },
+    "field": {
+      "target": "ally",
+      "operations": [
+        { "op": "heal", "track": "hp", "amount": "2d8 + 8 + self.spell_power" }
+      ],
+      "text": "Warm golden light seals your companion's wounds."
+    },
+    "description": "Restores 2d8+8+Spell Power HP to an ally in combat or exploration (2 MP)."
+  },
+  {
+    "type": "spell",
+    "id": "bless",
+    "name": "Bless",
+    "lists": { "cleric": 1, "paladin": 1 },
+    "range": "Party",
+    "duration": "5 rounds / 16 steps",
+    "area": "All allies",
+    "casting_time": "1 action",
+    "cost": { "mp": "2" },
+    "effect": { "action": "spell_bless_combat" },
+    "field": {
+      "target": "party",
+      "duration_steps": 16,
+      "operations": [
+        { "op": "apply_condition", "condition": "blessed" }
+      ],
+      "text": "A resolute battle-hymn steadies every arm (+2 attack & Will saves)."
+    },
+    "description": "Grants the party +2 to melee/ranged attacks and Will saves (2 MP)."
+  },
+  {
+    "type": "spell",
+    "id": "turn_undead",
+    "name": "Turn Undead",
+    "lists": { "cleric": 2 },
+    "range": "7 cells",
+    "duration": "Instantaneous",
+    "area": "Up to 3 undead foes",
+    "casting_time": "1 action",
+    "cost": { "mp": "3" },
+    "effect": { "action": "spell_turn_undead" },
+    "description": "Channels searing radiant light at up to 3 undead foes (2d8+4+Spell Power radiant; 2x vs Wraiths and Dread Knights; 3 MP)."
+  },
+  {
+    "type": "spell",
+    "id": "protection_from_fire",
+    "name": "Protection from Fire",
+    "lists": { "paladin": 1, "cleric": 2 },
+    "range": "Party",
+    "duration": "6 rounds / 16 steps",
+    "area": "All allies",
+    "casting_time": "1 action",
+    "cost": { "mp": "3" },
+    "effect": { "action": "spell_fire_ward_combat" },
+    "field": {
+      "target": "party",
+      "duration_steps": 16,
+      "operations": [
+        { "op": "apply_condition", "condition": "fire_warded" }
+      ],
+      "text": "A shimmering frost-blue ward wraps the company, halving incoming fire damage."
+    },
+    "description": "Halves incoming fire damage for the whole party (3 MP)."
+  }
+]

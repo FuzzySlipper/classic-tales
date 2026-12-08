@@ -1,0 +1,349 @@
+seed 42
+  The party is in Forward Muster Outpost at [0, 0], facing east.
+  You stand in the Forward Muster Outpost before the Sealed Obsidian Portal of Citadel Malakor. Five fortified wings lie beyond, and the portal seals one-way behind you. Inspect the Muster Roll here at [0,0] (2 reserve specialists wait on the bench: Sera the Paladin and Orin the Control Mage), read the Scouting Brief at [1,0], spend your gold at the Quartermaster at [2,0], and cross east at [2,1] when ready. You carry only 2 Camp Rations for the entire delve.
+> east
+  The party moves to [1, 0], facing east.
+> east
+  The party moves to [2, 0], facing east.
+> south
+  The party moves to [2, 1], facing south.
+> interact east
+  The party is in Citadel of the Dark Pools at [0, 2], facing east.
+  You step through the shimmering obsidian arch. Behind you, the portal collapses into solid black stone—only victory opens the way out. Ahead to the east lies the Sunken Gatehouse [1,2].
+> east
+  The party moves to [1, 2], facing east.
+  Steel scrapes across obsidian! Two Blackguard Sentinels lock the central pillar lane while two Shadow Crossbowmen level venom-tipped bolts from cover!
+    Round 1.
+    Kaelen rolls 5 for initiative.  [1d10: 4 = 4]
+    Lyra rolls 2 for initiative.  [1d10: 1 = 1]
+    Toren rolls 12 for initiative.  [1d10: 9 = 9]
+    Vex rolls 10 for initiative.  [1d10: 6 = 6]
+    Blackguard Sentinel 1 rolls 11 for initiative.  [1d10: 10 = 10]
+    Blackguard Sentinel 2 rolls 9 for initiative.  [1d10: 8 = 8]
+    Shadow Crossbowman 1 rolls 10 for initiative.  [1d10: 6 = 6]
+    Shadow Crossbowman 2 rolls 6 for initiative.  [1d10: 2 = 2]
+    Toren uses Arcane Shield on Toren.
+    Toren spends 2 spell power (19 left).
+    Toren is Arcane Shield for 4 rounds.
+    Toren uses Move on Blackguard Sentinel 1.
+    Toren moves 4 cells to (4, 4).
+    Vex uses Move on Blackguard Sentinel 1.
+    Vex moves 5 cells to (5, 2).
+    Vex uses Loose (Recurve Longbow) on Shadow Crossbowman 1.
+    Vex rolls Ranged Shot: 6 + 7 = 13 against 14: failure.  [1d20: 6 = 6]
+    Shadow Crossbowman 1 uses Venom Crossbow on Toren.
+    Shadow Crossbowman 1 rolls Foe Strike: 3 + 5 = 8 against 19: failure.  [1d20: 3 = 3]
+    Shadow Crossbowman 2 uses Venom Crossbow on Toren.
+    Shadow Crossbowman 2 rolls Foe Strike: 5 + 5 = 10 against 19: failure.  [1d20: 5 = 5]
+    Kaelen uses Move on Blackguard Sentinel 1.
+    Kaelen moves 4 cells to (4, 2).
+    Kaelen uses Shield Wall on Kaelen.
+    Kaelen is Shield Wall for 1 round.
+    Lyra uses Bless on Kaelen, Lyra, Toren, Vex.
+    Lyra spends 2 spell power (16 left).
+    Kaelen is Blessed for 5 rounds.
+    Lyra is Blessed for 5 rounds.
+    Toren is Blessed for 5 rounds.
+    Vex is Blessed for 5 rounds.
+    Lyra uses Move on Blackguard Sentinel 1.
+    Lyra moves 4 cells to (4, 0).
+    Round 2.
+    Toren uses Fireball on Blackguard Sentinel 1, Blackguard Sentinel 2, Shadow Crossbowman 1.
+    Toren spends 4 spell power (15 left).
+    Toren rolls Reflex Save: 19 + 1 = 20 against 16: success.  [1d20: 19 = 19]
+    Blackguard Sentinel 1 loses 8 hit points (fire, 24 left).  [2d6: 2+4 = 6]
+    Toren rolls Reflex Save: 5 + 1 = 6 against 16: failure.  [1d20: 5 = 5]
+    Blackguard Sentinel 2 loses 18 hit points (fire, 14 left).  [4d6: 3+2+6+3 = 14]
+    Toren rolls Reflex Save: 10 + 4 = 14 against 16: failure.  [1d20: 10 = 10]
+    Shadow Crossbowman 1 loses 12 hit points (fire, 12 left).  [4d6: 2+3+1+2 = 8]
+    Toren uses Move on Blackguard Sentinel 1.
+    Toren moves 4 cells to (8, 4).
+    Blackguard Sentinel 1 uses Move on Toren.
+    Blackguard Sentinel 1 moves 1 cell to (9, 3).
+    Blackguard Sentinel 1 uses Black Halberd on Toren.
+    Blackguard Sentinel 1 rolls Foe Strike: 18 + 5 = 23 against 19: success.  [1d20: 18 = 18]
+    Toren loses 9 hit points (physical, 17 left).  [1d10: 5 = 5]
+    Vex uses Loose (Recurve Longbow) on Shadow Crossbowman 1.
+    Vex rolls Ranged Shot: 12 + 7 + 2 modifiers = 21 against 14: success.  [1d20: 12 = 12]
+    Shadow Crossbowman 1 loses 7 hit points (physical, 5 left).  [1d8: 4 = 4]
+    Vex uses Move on Blackguard Sentinel 1.
+    Vex moves 3 cells to (8, 2).
+    Shadow Crossbowman 1 uses Withdraw on Toren.
+    Shadow Crossbowman 1 moves 4 cells to (7, 0).
+    Shadow Crossbowman 1 uses Venom Crossbow on Toren.
+    Shadow Crossbowman 1 rolls Foe Strike: 1 + 5 = 6 against 19: failure.  [1d20: 1 = 1]
+    Blackguard Sentinel 2 uses Move on Toren.
+    Blackguard Sentinel 2 moves 2 cells to (8, 3).
+    Blackguard Sentinel 2 uses Black Halberd on Toren.
+    Blackguard Sentinel 2 rolls Foe Strike: 13 + 5 = 18 against 19: failure.  [1d20: 13 = 13]
+    Shadow Crossbowman 2 uses Withdraw on Vex.
+    Shadow Crossbowman 2 moves 5 cells to (7, 6).
+    Shadow Crossbowman 2 uses Venom Crossbow on Toren.
+    Shadow Crossbowman 2 rolls Foe Strike: 20 + 5 = 25 against 19: critical.  [1d20: 20 = 20]
+    Toren loses 14 hit points (physical, 3 left).  [1d8: 2 = 2; 1d8: 6 = 6]
+    Toren is Venomous Bolt for 3 rounds.
+    Kaelen uses Move on Shadow Crossbowman 1.
+    Kaelen moves 2 cells to (6, 0).
+    Kaelen uses Strike (Steel Longsword) on Shadow Crossbowman 1.
+    Kaelen rolls Melee Strike: 10 + 6 + 2 modifiers = 18 against 14: success.  [1d20: 10 = 10]
+    Shadow Crossbowman 1 loses 6 hit points (physical, -1 left).  [1d8: 1 = 1]
+    Shadow Crossbowman 1 is out of the fight.
+    Kaelen is no longer Shield Wall.
+    Lyra uses Hold Person on Blackguard Sentinel 2.
+    Lyra spends 3 spell power (13 left).
+    Lyra rolls Will Save: 13 + 2 + 2 modifiers = 17 against 15: success.  [1d20: 13 = 13]
+    Lyra uses Move on Blackguard Sentinel 2.
+    Lyra moves 3 cells to (7, 2).
+    Round 3.
+    Toren uses Fireball on Blackguard Sentinel 1, Blackguard Sentinel 2, Shadow Crossbowman 2.
+    Toren spends 4 spell power (11 left).
+    Toren rolls Reflex Save: 12 + 1 = 13 against 16: failure.  [1d20: 12 = 12]
+    Blackguard Sentinel 1 loses 21 hit points (fire, 3 left).  [4d6: 5+2+6+4 = 17]
+    Toren rolls Reflex Save: 16 + 1 = 17 against 16: success.  [1d20: 16 = 16]
+    Blackguard Sentinel 2 loses 6 hit points (fire, 8 left).  [2d6: 3+1 = 4]
+    Toren rolls Reflex Save: 6 + 4 = 10 against 16: failure.  [1d20: 6 = 6]
+    Shadow Crossbowman 2 loses 15 hit points (fire, 9 left).  [4d6: 2+3+5+1 = 11]
+    Toren uses Move on Shadow Crossbowman 2.
+    Toren moves 1 cell to (8, 5).
+    Toren loses 3 hit points (poison, 0 left).
+    Toren is out of the fight.
+    Blackguard Sentinel 1 uses Move on Lyra.
+    Blackguard Sentinel 1 moves 2 cells to (7, 3).
+    Blackguard Sentinel 1 uses Black Halberd on Lyra.
+    Blackguard Sentinel 1 rolls Foe Strike: 4 + 5 = 9 against 17: failure.  [1d20: 4 = 4]
+    Vex uses Strike (Steel Longsword) on Blackguard Sentinel 1.
+    Vex rolls Melee Strike: 6 + 4 + 2 modifiers = 12 against 15: failure.  [1d20: 6 = 6]
+    Vex uses Move on Shadow Crossbowman 2.
+    Vex moves 3 cells to (8, 5).
+    Blackguard Sentinel 2 uses Move on Vex.
+    Blackguard Sentinel 2 moves 1 cell to (7, 4).
+    Blackguard Sentinel 2 uses Black Halberd on Vex.
+    Blackguard Sentinel 2 rolls Foe Strike: 20 + 5 = 25 against 17: critical.  [1d20: 20 = 20]
+    Vex loses 14 hit points (physical, 22 left).  [1d10: 4 = 4; 1d10: 2 = 2]
+    Shadow Crossbowman 2 uses Withdraw on Vex.
+    Shadow Crossbowman 2 moves 3 cells to (4, 4).
+    Shadow Crossbowman 2 uses Venom Crossbow on Vex.
+    Shadow Crossbowman 2 rolls Foe Strike: 2 + 5 = 7 against 17: failure.  [1d20: 2 = 2]
+    Kaelen uses Move on Blackguard Sentinel 1.
+    Kaelen moves 2 cells to (8, 2).
+    Kaelen uses Strike (Steel Longsword) on Blackguard Sentinel 1.
+    Kaelen rolls Melee Strike: 6 + 6 + 2 modifiers = 14 against 15: failure.  [1d20: 6 = 6]
+    Lyra uses Strike (Heavy Mace) on Blackguard Sentinel 1.
+    Lyra rolls Melee Strike: 1 + 4 + 2 modifiers = 7 against 15: failure.  [1d20: 1 = 1]
+    Lyra uses Move on Blackguard Sentinel 2.
+    Lyra moves 1 cell to (8, 3).
+    Round 4.
+    Blackguard Sentinel 1 uses Move on Vex.
+    Blackguard Sentinel 1 moves 1 cell to (8, 4).
+    Blackguard Sentinel 1 uses Black Halberd on Vex.
+    Blackguard Sentinel 1 rolls Foe Strike: 3 + 5 = 8 against 17: failure.  [1d20: 3 = 3]
+    Vex uses Strike (Steel Longsword) on Blackguard Sentinel 1.
+    Vex rolls Melee Strike: 7 + 4 + 2 modifiers = 13 against 15: failure.  [1d20: 7 = 7]
+    Vex uses Move on Shadow Crossbowman 2.
+    Vex moves 3 cells to (5, 5).
+    Blackguard Sentinel 2 uses Move on Vex.
+    Blackguard Sentinel 2 moves 1 cell to (6, 4).
+    Blackguard Sentinel 2 uses Black Halberd on Vex.
+    Blackguard Sentinel 2 rolls Foe Strike: 7 + 5 = 12 against 17: failure.  [1d20: 7 = 7]
+    Shadow Crossbowman 2 uses Withdraw on Vex.
+    Shadow Crossbowman 2 moves 3 cells to (1, 1).
+    Shadow Crossbowman 2 uses Venom Crossbow on Vex.
+    Shadow Crossbowman 2 rolls Foe Strike: 4 + 5 = 9 against 17: failure.  [1d20: 4 = 4]
+    Kaelen uses Move on Blackguard Sentinel 1.
+    Kaelen moves 1 cell to (9, 3).
+    Kaelen uses Strike (Steel Longsword) on Blackguard Sentinel 1.
+    Kaelen rolls Melee Strike: 4 + 6 + 2 modifiers = 12 against 15: failure.  [1d20: 4 = 4]
+    Lyra uses Strike (Heavy Mace) on Blackguard Sentinel 1.
+    Lyra rolls Melee Strike: 7 + 4 + 2 modifiers = 13 against 15: failure.  [1d20: 7 = 7]
+    Lyra uses Move on Blackguard Sentinel 2.
+    Lyra moves 1 cell to (7, 3).
+    Round 5.
+    Blackguard Sentinel 1 uses Move on Vex.
+    Blackguard Sentinel 1 moves 2 cells to (6, 6).
+    Blackguard Sentinel 1 uses Black Halberd on Vex.
+    Blackguard Sentinel 1 rolls Foe Strike: 12 + 5 = 17 against 17: success.  [1d20: 12 = 12]
+    Vex loses 9 hit points (physical, 13 left).  [1d10: 5 = 5]
+    Vex uses Strike (Steel Longsword) on Blackguard Sentinel 1.
+    Vex rolls Melee Strike: 5 + 4 + 2 modifiers = 11 against 15: failure.  [1d20: 5 = 5]
+    Vex uses Move on Shadow Crossbowman 2.
+    Vex moves 3 cells to (2, 2).
+    Blackguard Sentinel 2 uses Move on Vex.
+    Blackguard Sentinel 2 moves 3 cells to (3, 1).
+    Blackguard Sentinel 2 uses Black Halberd on Vex.
+    Blackguard Sentinel 2 rolls Foe Strike: 2 + 5 = 7 against 17: failure.  [1d20: 2 = 2]
+    Shadow Crossbowman 2 uses Withdraw on Vex.
+    Shadow Crossbowman 2 moves 5 cells to (0, 6).
+    Shadow Crossbowman 2 uses Venom Crossbow on Vex.
+    Shadow Crossbowman 2 rolls Foe Strike: 20 + 5 = 25 against 17: critical.  [1d20: 20 = 20]
+    Vex loses 14 hit points (physical, -1 left).  [1d8: 4 = 4; 1d8: 4 = 4]
+    Vex is out of the fight.
+    Vex is Venomous Bolt for 3 rounds.
+    Kaelen uses Move on Blackguard Sentinel 1.
+    Kaelen moves 2 cells to (7, 5).
+    Kaelen uses Strike (Steel Longsword) on Blackguard Sentinel 1.
+    Kaelen rolls Melee Strike: 1 + 6 + 2 modifiers = 9 against 15: failure.  [1d20: 1 = 1]
+    Lyra uses Protection from Fire on Kaelen, Lyra.
+    Lyra spends 3 spell power (10 left).
+    Kaelen is Fire Warded for 6 rounds.
+    Lyra is Fire Warded for 6 rounds.
+    Lyra uses Move on Blackguard Sentinel 1.
+    Lyra moves 2 cells to (5, 5).
+    Round 6.
+    Blackguard Sentinel 1 uses Black Halberd on Lyra.
+    Blackguard Sentinel 1 rolls Foe Strike: 2 + 5 = 7 against 17: failure.  [1d20: 2 = 2]
+    Blackguard Sentinel 2 uses Move on Lyra.
+    Blackguard Sentinel 2 moves 3 cells to (4, 4).
+    Blackguard Sentinel 2 uses Black Halberd on Lyra.
+    Blackguard Sentinel 2 rolls Foe Strike: 16 + 5 = 21 against 17: success.  [1d20: 16 = 16]
+    Lyra loses 6 hit points (physical, 28 left).  [1d10: 2 = 2]
+    Kaelen uses Strike (Steel Longsword) on Blackguard Sentinel 1.
+    Kaelen rolls Melee Strike: 2 + 6 + 2 modifiers = 10 against 15: failure.  [1d20: 2 = 2]
+    Kaelen uses Move on Blackguard Sentinel 2.
+    Kaelen moves 2 cells to (5, 4).
+    Kaelen is no longer Blessed.
+    Lyra uses Strike (Heavy Mace) on Blackguard Sentinel 1.
+    Lyra rolls Melee Strike: 16 + 4 + 2 modifiers = 22 against 15: success.  [1d20: 16 = 16]
+    Blackguard Sentinel 1 loses 6 hit points (blunt, -3 left).  [1d8: 4 = 4]
+    Blackguard Sentinel 1 is out of the fight.
+    Lyra uses Move on Shadow Crossbowman 2.
+    Lyra moves 4 cells to (1, 6).
+    Lyra is no longer Blessed.
+    Round 7.
+    Blackguard Sentinel 2 uses Move on Lyra.
+    Blackguard Sentinel 2 moves 2 cells to (2, 5).
+    Blackguard Sentinel 2 uses Black Halberd on Lyra.
+    Blackguard Sentinel 2 rolls Foe Strike: 9 + 5 = 14 against 17: failure.  [1d20: 9 = 9]
+    Shadow Crossbowman 2 uses Withdraw on Lyra.
+    Shadow Crossbowman 2 moves 4 cells to (0, 2).
+    Shadow Crossbowman 2 uses Venom Crossbow on Lyra.
+    Shadow Crossbowman 2 rolls Foe Strike: 20 + 5 = 25 against 17: critical.  [1d20: 20 = 20]
+    Lyra loses 11 hit points (physical, 17 left).  [1d8: 2 = 2; 1d8: 3 = 3]
+    Lyra is Venomous Bolt for 3 rounds.
+    Kaelen uses Move on Blackguard Sentinel 2.
+    Kaelen moves 2 cells to (3, 4).
+    Kaelen uses Strike (Steel Longsword) on Blackguard Sentinel 2.
+    Kaelen rolls Melee Strike: 14 + 6 = 20 against 15: success.  [1d20: 14 = 14]
+    Blackguard Sentinel 2 loses 10 hit points (physical, -2 left).  [1d8: 5 = 5]
+    Blackguard Sentinel 2 is out of the fight.
+    Lyra uses Cure Moderate Wounds on Lyra.
+    Lyra spends 2 spell power (8 left).
+    Lyra regains 17 hit points (34).  [2d8: 5+1 = 6]
+    Lyra uses Move on Shadow Crossbowman 2.
+    Lyra moves 3 cells to (1, 3).
+    Lyra loses 3 hit points (poison, 31 left).
+    Round 8.
+    Shadow Crossbowman 2 uses Withdraw on Lyra.
+    Shadow Crossbowman 2 moves 5 cells to (5, 0).
+    Shadow Crossbowman 2 uses Venom Crossbow on Kaelen.
+    Shadow Crossbowman 2 rolls Foe Strike: 16 + 5 = 21 against 19: success.  [1d20: 16 = 16]
+    Kaelen loses 11 hit points (physical, 35 left).  [1d8: 8 = 8]
+    Kaelen is Venomous Bolt for 2 rounds.
+    Kaelen uses Move on Shadow Crossbowman 2.
+    Kaelen moves 3 cells to (5, 1).
+    Kaelen uses Strike (Steel Longsword) on Shadow Crossbowman 2.
+    Kaelen rolls Melee Strike: 6 + 6 - 1 modifiers = 11 against 14: failure.  [1d20: 6 = 6]
+    Kaelen loses 3 hit points (poison, 32 left).
+    Lyra uses Move on Shadow Crossbowman 2.
+    Lyra moves 3 cells to (4, 0).
+    Lyra uses Strike (Heavy Mace) on Shadow Crossbowman 2.
+    Lyra rolls Melee Strike: 20 + 4 - 1 modifiers = 23 against 14: critical.  [1d20: 20 = 20]
+    Shadow Crossbowman 2 loses 12 hit points (blunt, -3 left).  [1d8: 7 = 7; 1d8: 2 = 2]
+    Shadow Crossbowman 2 is out of the fight.
+    Lyra loses 3 hit points (poison, 28 left).
+    Party wins after 8 rounds.
+  Combat with Sunken Gatehouse Garrison: the party wins.
+  Experience: Kaelen 165, Lyra 165.
+  milestones is now 1.
+  gatehouse_cleared is now true.
+  The party receives 1 × Reliquary Brass Key.
+  MILESTONE 1/5 CLEARED! You claim the Reliquary Brass Key from the fallen captain. The northern gate at [1,2] leads to the Forged Reliquary (where ancient counter-relics lie hidden), while the eastern corridor leads straight toward the Cinder Nave [3,2].
+> east
+  The party moves to [2, 2], facing east.
+> east
+  The party moves to [3, 2], facing east.
+  Heat roars across glowing cinder rubble! A Bane-Priest chants dark prayers while twin Cinder Pyromancers gather fireballs behind a Blackguard shield!
+    Toren is out of the fight.
+    Vex is out of the fight.
+    Round 1.
+    Kaelen rolls 6 for initiative.  [1d10: 5 = 5]
+    Lyra rolls 4 for initiative.  [1d10: 3 = 3]
+    Blackguard Sentinel rolls 6 for initiative.  [1d10: 5 = 5]
+    Bane-Priest Acolyte rolls 3 for initiative.  [1d10: 1 = 1]
+    Cinder Pyromancer 1 rolls 12 for initiative.  [1d10: 9 = 9]
+    Cinder Pyromancer 2 rolls 5 for initiative.  [1d10: 2 = 2]
+    Kaelen uses Move on Blackguard Sentinel.
+    Kaelen moves 4 cells to (4, 4).
+    Kaelen uses Shield Wall on Kaelen.
+    Kaelen is Shield Wall for 1 round.
+    Kaelen loses 3 hit points (poison, 29 left).
+    Cinder Pyromancer 2 uses Cinder Fireball on Kaelen.
+    Cinder Pyromancer 2 rolls Reflex Save: 10 + 2 = 12 against 15: failure.  [1d20: 10 = 10]
+    Kaelen loses 5 hit points (fire, 24 left).  [3d6: 1+2+3 = 6]
+    Lyra uses Move on Blackguard Sentinel.
+    Lyra moves 4 cells to (4, 2).
+    Lyra uses Shield Wall on Lyra.
+    Lyra is Shield Wall for 1 round.
+    Lyra loses 3 hit points (poison, 25 left).
+    Bane-Priest Acolyte uses Bane Curse on Kaelen.
+    Bane-Priest Acolyte rolls Will Save: 5 + 2 = 7 against 14: failure.  [1d20: 5 = 5]
+    Kaelen loses 6 hit points (arcane, 18 left).  [1d6: 4 = 4]
+    Kaelen is Bane Curse for 3 rounds.
+    Round 2.
+    Cinder Pyromancer 1 uses Cinder Fireball on Lyra.
+    Cinder Pyromancer 1 rolls Reflex Save: 13 + 2 = 15 against 15: success.  [1d20: 13 = 13]
+    Lyra loses 2 hit points (fire, 23 left).  [1d8: 1 = 1]
+    Kaelen uses Move on Blackguard Sentinel.
+    Kaelen moves 4 cells to (8, 5).
+    Kaelen uses Shield Wall on Kaelen.
+    Kaelen is Shield Wall for 1 round.
+    Kaelen loses 3 hit points (poison, 15 left).
+    Blackguard Sentinel uses Move on Kaelen.
+    Blackguard Sentinel moves 1 cell to (9, 4).
+    Blackguard Sentinel uses Black Halberd on Kaelen.
+    Blackguard Sentinel rolls Foe Strike: 20 + 5 = 25 against 20: critical.  [1d20: 20 = 20]
+    Kaelen loses 13 hit points (physical, 2 left).  [1d10: 2 = 2; 1d10: 3 = 3]
+    Cinder Pyromancer 2 uses Cinder Fireball on Kaelen, Lyra.
+    Cinder Pyromancer 2 rolls Reflex Save: 12 + 2 = 14 against 15: failure.  [1d20: 12 = 12]
+    Kaelen loses 8 hit points (fire, -6 left).  [3d6: 6+2+4 = 12]
+    Kaelen is out of the fight.
+    Cinder Pyromancer 2 rolls Reflex Save: 12 + 2 = 14 against 15: failure.  [1d20: 12 = 12]
+    Lyra loses 9 hit points (fire, 14 left).  [3d6: 5+5+4 = 14]
+    Lyra uses Cure Moderate Wounds on Lyra.
+    Lyra spends 2 spell power (6 left).
+    Lyra regains 20 hit points (34).  [2d8: 5+5 = 10]
+    Lyra uses Move on Blackguard Sentinel.
+    Lyra moves 4 cells to (8, 3).
+    Lyra loses 3 hit points (poison, 31 left).
+    Lyra is no longer Shield Wall.
+    Bane-Priest Acolyte uses Bane Curse on Lyra.
+    Bane-Priest Acolyte rolls Will Save: 1 + 4 = 5 against 14: failure.  [1d20: 1 = 1]
+    Lyra loses 6 hit points (arcane, 25 left).  [1d6: 4 = 4]
+    Lyra is Bane Curse for 3 rounds.
+    Round 3.
+    Cinder Pyromancer 1 uses Cinder Fireball on Lyra.
+    Cinder Pyromancer 1 rolls Reflex Save: 5 + 2 = 7 against 15: failure.  [1d20: 5 = 5]
+    Lyra loses 8 hit points (fire, 17 left).  [3d6: 3+4+6 = 13]
+    Blackguard Sentinel uses Black Halberd on Lyra.
+    Blackguard Sentinel rolls Foe Strike: 9 + 5 = 14 against 15: failure.  [1d20: 9 = 9]
+    Cinder Pyromancer 2 uses Cinder Fireball on Lyra.
+    Cinder Pyromancer 2 rolls Reflex Save: 19 + 2 = 21 against 15: success.  [1d20: 19 = 19]
+    Lyra loses 2 hit points (fire, 15 left).  [1d8: 1 = 1]
+    Lyra uses Strike (Heavy Mace) on Blackguard Sentinel.
+    Lyra rolls Melee Strike: 20 + 4 - 3 modifiers = 21 against 15: critical.  [1d20: 20 = 20]
+    Blackguard Sentinel loses 15 hit points (blunt, 17 left).  [1d8: 8 = 8; 1d8: 4 = 4]
+    Lyra uses Move on Bane-Priest Acolyte.
+    Lyra moves 1 cell to (9, 3).
+    Lyra loses 3 hit points (poison, 12 left).
+    Bane-Priest Acolyte uses Spiked Flail on Lyra.
+    Bane-Priest Acolyte rolls Foe Strike: 2 + 4 = 6 against 15: failure.  [1d20: 2 = 2]
+    Round 4.
+    Cinder Pyromancer 1 uses Cinder Fireball on Lyra.
+    Cinder Pyromancer 1 rolls Reflex Save: 20 + 2 = 22 against 15: success.  [1d20: 20 = 20]
+    Lyra loses 4 hit points (fire, 8 left).  [1d8: 5 = 5]
+    Blackguard Sentinel uses Black Halberd on Lyra.
+    Blackguard Sentinel rolls Foe Strike: 20 + 5 = 25 against 15: critical.  [1d20: 20 = 20]
+    Lyra loses 20 hit points (physical, -12 left).  [1d10: 7 = 7; 1d10: 5 = 5]
+    Lyra is out of the fight.
+    Cinder Nave Conclave wins after 4 rounds.
+  Combat with Cinder Nave Conclave: the party loses.
+  The adventure ends. DEFEAT — Your expedition falls within Citadel Malakor. The Dark Pool claims another company.

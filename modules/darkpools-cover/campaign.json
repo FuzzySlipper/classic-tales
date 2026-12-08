@@ -1,0 +1,67 @@
+[
+  { "type": "variable", "id": "milestones", "scope": "campaign", "value_type": "number", "initial": "0" },
+  { "type": "variable", "id": "camp_rations", "scope": "campaign", "value_type": "number", "initial": "2" },
+  { "type": "variable", "id": "rests_used", "scope": "campaign", "value_type": "number", "initial": "0" },
+  { "type": "variable", "id": "brief_read", "scope": "campaign", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "gatehouse_cleared", "scope": "campaign", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "reliquary_cleared", "scope": "campaign", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "cache_claimed", "scope": "campaign", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "nave_cleared", "scope": "campaign", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "foundry_cleared", "scope": "campaign", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "victory", "scope": "campaign", "value_type": "boolean", "initial": "false" },
+
+  {
+    "type": "campaign",
+    "id": "main",
+    "name": "Citadel of the Dark Pools",
+    "intro": "outpost_intro",
+    "combat_presentation": "tactical",
+    "fog_of_war": "explored",
+    "sight_radius": 6,
+    "start": { "area": "muster_outpost", "entry": "start" },
+    "party": { "min": 1, "max": 4 },
+    "starting_party": ["kaelen", "lyra", "toren", "vex"],
+    "starting_roster": ["sera", "orin"],
+    "inventory": {
+      "shared": true,
+      "spaces": 24,
+      "columns": 6
+    },
+    "hud": [
+      { "id": "hud_milestones", "label": "Milestones", "value": "campaign.var.milestones" },
+      { "id": "hud_rations", "label": "Camp Rations", "value": "campaign.var.camp_rations" },
+      { "id": "hud_rests", "label": "Rests Used", "value": "campaign.var.rests_used" },
+      { "id": "hud_status", "label": "Citadel", "value": "if campaign.var.victory then 'Conquered' else 'Sealed'" }
+    ],
+    "actions": [
+      {
+        "id": "make_camp",
+        "label": "Make Camp (-1 Ration)",
+        "when": "campaign.var.camp_rations > 0",
+        "event": "make_camp_event"
+      }
+    ],
+    "codex": [
+      {
+        "id": "gauntlet_rules",
+        "category": "Mandate",
+        "title": "Citadel of the Dark Pools",
+        "text": "Clear the 5 fortified wings of Citadel Malakor and defeat Sovereign Malakor. All spells are memorized daily (prepares_spells) and you carry only 2 Camp Rations (act make_camp) for the entire delve—spend spells, scrolls, and gold wisely before crossing the one-way portal at [2,1]."
+      },
+      {
+        "id": "scouting_codex",
+        "category": "Intelligence",
+        "title": "Five-Wing Scouting Report",
+        "when": "campaign.var.brief_read == true",
+        "text": "M1 Gatehouse [1,2]: Blackguards + Venom Crossbowmen (kiters). M2 Reliquary [1,0]: Wraiths (0.5x physical, 2x radiant) + secret west wall (`search west`) hiding Sunblade of Dawn, Wand of Frost Lance, and Ring of Iron Will. M3 Cinder Nave [3,2]: Bane-Priest healer + twin Cinder Pyromancers (AoE Fireball; counter with Protection from Fire / Fire Ward Cloak). M4 Golem Foundry [3,4]: Obsidian Golem (0x fire, 0.5x physical, 1.5x blunt & cold) + 2 Forge Repair Conduits (kill conduits FIRST). M5 Throne [5,2]: Sovereign Malakor (Hold + Inferno, 2x radiant) + Dread Knight + Bane-Priest + Sniper."
+      },
+      {
+        "id": "relic_note",
+        "category": "Intelligence",
+        "title": "Hidden Reliquary Vault",
+        "when": "campaign.var.reliquary_cleared == true",
+        "text": "Cold air seeps through the western wall of [1,0]—search west and open the secret door to claim the Sunblade of Dawn, Wand of Frost Lance, and Ring of Iron Will."
+      }
+    ]
+  }
+]

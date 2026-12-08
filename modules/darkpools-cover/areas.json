@@ -1,0 +1,152 @@
+[
+  {
+    "type": "area",
+    "id": "muster_outpost",
+    "name": "Forward Muster Outpost",
+    "view": "first_person",
+    "wall_set": "darkpools-art:muster_hall_wall",
+    "fog_of_war": "explored",
+    "sight_radius": 6,
+    "map": [
+      "+--+--+--+",
+      "|        |",
+      "+  +  +  +",
+      "|        |",
+      "+--+--+--+"
+    ],
+    "entries": {
+      "start": { "at": [0, 0], "facing": "east" }
+    },
+    "triggers": [
+      {
+        "id": "muster_roll_trigger",
+        "at": [0, 0],
+        "interact": true,
+        "once": false,
+        "label": "Muster Roll (Swap Heroes / Pool Gold)",
+        "event": "muster_tavern"
+      },
+      {
+        "id": "quartermaster_trigger",
+        "at": [2, 0],
+        "interact": true,
+        "once": false,
+        "label": "Quartermaster Armoury",
+        "event": "quartermaster_shop"
+      },
+      {
+        "id": "enter_citadel_portal",
+        "at": [2, 1],
+        "facing": "east",
+        "interact": true,
+        "once": false,
+        "label": "Cross Sealed Portal (One-Way)",
+        "event": "enter_citadel_event"
+      }
+    ],
+    "cells": [
+      {
+        "at": [1, 0],
+        "prop": { "sprite": "darkpools-art:scouting_table_prop" },
+        "interact": true,
+        "once": false,
+        "label": "Read Scouting Brief",
+        "event": "scouting_brief_event"
+      }
+    ]
+  },
+
+  {
+    "type": "area",
+    "id": "citadel_vault",
+    "name": "Citadel of the Dark Pools",
+    "view": "first_person",
+    "wall_set": "darkpools-art:obsidian_citadel_wall",
+    "fog_of_war": "explored",
+    "sight_radius": 5,
+    "map": [
+      "+--+--+--+--+--+--+",
+      "|  S  |  |  |  |  |",
+      "+--+  +--+--+--+--+",
+      "|  |  |  |  |  |  |",
+      "+--+DD+--+--+--+--+",
+      "|              D  |",
+      "+--+--+--+  +--+--+",
+      "|  |  |  |  |  |  |",
+      "+--+--+--+  +--+--+",
+      "|  |  |  |  |  |  |",
+      "+--+--+--+--+--+--+"
+    ],
+    "entries": {
+      "portal_in": { "at": [0, 2], "facing": "east" }
+    },
+    "doors": [
+      { "id": "reliquary_door", "at": [1, 2], "facing": "north", "locked": true, "key": "darkpools-rules:reliquary_key" },
+      { "id": "throne_seal_door", "at": [4, 2], "facing": "east", "locked": true, "key": "darkpools-rules:obsidian_throne_key" }
+    ],
+    "triggers": [
+      {
+        "id": "unlock_reliquary_keyhole",
+        "at": [1, 2],
+        "facing": "north",
+        "interact": true,
+        "once": true,
+        "label": "Unlock Reliquary Gate",
+        "requires_item": "darkpools-rules:reliquary_key",
+        "consume_item": true,
+        "missing_item_text": "The northern iron gate is sealed with a brass reliquary lock.",
+        "text": "The Reliquary Brass Key turns with a hollow click! The northern gate swings open.",
+        "open": "reliquary_door"
+      },
+      {
+        "id": "unlock_throne_seal",
+        "at": [4, 2],
+        "facing": "east",
+        "interact": true,
+        "once": true,
+        "label": "Unseal Obsidian Throne Gate",
+        "requires_item": "darkpools-rules:obsidian_throne_key",
+        "consume_item": true,
+        "missing_item_text": "Twin runes lock the Obsidian Throne Gate—it demands the Obsidian Throne Seal forged in the southern Golem Foundry.",
+        "text": "The Obsidian Throne Seal flares violet and splits the final vault doors wide open! Beyond waits Sovereign Malakor.",
+        "open": "throne_seal_door"
+      }
+    ],
+    "cells": [
+      {
+        "at": [1, 2],
+        "event": "m1_gatehouse_intro",
+        "once": true
+      },
+      {
+        "at": [1, 0],
+        "event": "m2_reliquary_intro",
+        "once": true
+      },
+      {
+        "at": [0, 0],
+        "prop": { "sprite": "darkpools-art:reliquary_altar_prop", "when": "campaign.var.cache_claimed == false" },
+        "interact": true,
+        "once": true,
+        "label": "Claim Reliquary Counter-Cache",
+        "event": "claim_reliquary_cache"
+      },
+      {
+        "at": [3, 2],
+        "event": "m3_nave_intro",
+        "once": true
+      },
+      {
+        "at": [3, 4],
+        "event": "m4_foundry_intro",
+        "once": true
+      },
+      {
+        "at": [5, 2],
+        "prop": { "sprite": "darkpools-art:dark_pool_throne_prop" },
+        "event": "m5_throne_intro",
+        "once": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "darkpools-cover",
+  "kind": "campaign",
+  "version": "0.1.0",
+  "title": "Citadel of the Dark Pools (Pools of Darkness Cover)",
+  "requires": [
+    { "id": "darkpools-rules", "version": "^0.1.0" },
+    { "id": "darkpools-art", "version": "^0.1.0" }
+  ],
+  "provenance": "Clean-room Gold Box / Pools of Darkness-keyed tactical gauntlet campaign authored for Rusty Tales."
+}

@@ -1,0 +1,487 @@
+[
+  {
+    "type": "combat",
+    "id": "delve_tactical",
+    "name": "Dark Pools Tactical Skirmish",
+    "initiative": "1d10 + self.initiative_mod",
+    "initiative_by": "creature",
+    "initiative_order": "highest-first",
+    "initiative_each": "combat",
+    "round_seconds": 6,
+    "round_limit": 24,
+    "field": {
+      "width": 11,
+      "height": 7,
+      "mode": "grid",
+      "metric": "chebyshev",
+      "terrain": {
+        "#": { "name": "Obsidian Pillar", "passable": false, "blocks_sight": true },
+        "~": { "name": "Cinder Rubble", "passable": true, "cost": 2 }
+      }
+    },
+    "budget": [
+      { "id": "move", "per_turn": 1 },
+      { "id": "action", "per_turn": 1 }
+    ],
+    "track": "hp",
+    "defeated": "self.hp <= 0",
+    "presentation": "tactical"
+  },
+
+  {
+    "type": "check",
+    "id": "melee_attack",
+    "name": "Melee Strike",
+    "roll": "1d20",
+    "bonus": "self.melee_bonus + 2",
+    "target": "target.ac",
+    "succeeds": "at-least",
+    "tiers": [
+      { "name": "critical", "when": "check.roll == 20" }
+    ]
+  },
+  {
+    "type": "check",
+    "id": "ranged_attack",
+    "name": "Ranged Shot",
+    "roll": "1d20",
+    "bonus": "self.ranged_bonus + 2",
+    "target": "target.ac",
+    "succeeds": "at-least",
+    "tiers": [
+      { "name": "critical", "when": "check.roll == 20" }
+    ]
+  },
+  {
+    "type": "check",
+    "id": "monster_attack",
+    "name": "Foe Strike",
+    "roll": "1d20",
+    "bonus": "self.melee_bonus",
+    "target": "target.ac",
+    "succeeds": "at-least",
+    "tiers": [
+      { "name": "critical", "when": "check.roll == 20" }
+    ]
+  },
+  {
+    "type": "check",
+    "id": "will_save",
+    "name": "Will Save",
+    "roll": "1d20",
+    "bonus": "target.will_bonus",
+    "target": "11 + self.spell_power",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "reflex_save",
+    "name": "Reflex Save",
+    "roll": "1d20",
+    "bonus": "target.reflex_bonus",
+    "target": "11 + self.spell_power",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "search",
+    "name": "Inspect Masonry",
+    "roll": "1d20",
+    "bonus": "floor((self.wisdom - 10) / 2) + 4",
+    "target": "12",
+    "succeeds": "at-least"
+  },
+
+  {
+    "type": "action",
+    "id": "move_advance",
+    "name": "Move",
+    "cost": { "move": 1 },
+    "target": "enemy",
+    "valid_target": "combat.distance > 1 or not combat.sight",
+    "prefer": "0 - combat.distance",
+    "score": "5",
+    "always": [
+      { "op": "move", "distance": "self.move_speed", "within": "1" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "move_withdraw",
+    "name": "Withdraw",
+    "cost": { "move": 1 },
+    "target": "enemy",
+    "valid_target": "combat.distance < 4",
+    "score": "4",
+    "always": [
+      { "op": "move", "toward": "away", "distance": "self.move_speed", "beyond": "4" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "move_to_ally",
+    "name": "Move to Ally",
+    "cost": { "move": 1 },
+    "target": "hurt_ally",
+    "valid_target": "combat.distance > 1",
+    "score": "2",
+    "always": [
+      { "op": "move", "distance": "self.move_speed", "within": "1" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "guard_stance",
+    "name": "Shield Wall",
+    "cost": { "action": 1 },
+    "target": "self",
+    "score": "1",
+    "always": [
+      { "op": "apply_condition", "condition": "guarding", "rounds": "1" }
+    ]
+  },
+
+  {
+    "type": "action",
+    "id": "melee_strike",
+    "name": "Strike",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "1",
+    "score": "10",
+    "parameters": ["damage", "kind_tag"],
+    "check": "melee_attack",
+    "outcomes": {
+      "critical": [
+        { "op": "if", "when": "use.kind_tag == 2", "then": [
+          { "op": "damage", "track": "hp", "amount": "max(2, use.damage + use.damage + self.damage_bonus)", "damage_type": "radiant" }
+        ], "else": [
+          { "op": "if", "when": "use.kind_tag == 1", "then": [
+            { "op": "damage", "track": "hp", "amount": "max(2, use.damage + use.damage + self.damage_bonus)", "damage_type": "blunt" }
+          ], "else": [
+            { "op": "damage", "track": "hp", "amount": "max(2, use.damage + use.damage + self.damage_bonus)", "damage_type": "physical" }
+          ]}
+        ]}
+      ],
+      "success": [
+        { "op": "if", "when": "use.kind_tag == 2", "then": [
+          { "op": "damage", "track": "hp", "amount": "max(1, use.damage + self.damage_bonus)", "damage_type": "radiant" }
+        ], "else": [
+          { "op": "if", "when": "use.kind_tag == 1", "then": [
+            { "op": "damage", "track": "hp", "amount": "max(1, use.damage + self.damage_bonus)", "damage_type": "blunt" }
+          ], "else": [
+            { "op": "damage", "track": "hp", "amount": "max(1, use.damage + self.damage_bonus)", "damage_type": "physical" }
+          ]}
+        ]}
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "divine_smite",
+    "name": "Divine Smite",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "1",
+    "score": "14",
+    "parameters": ["damage", "kind_tag"],
+    "valid_target": "target.tag.undead or target.tag.fiend",
+    "check": "melee_attack",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "max(4, use.damage + use.damage + 2d6 + self.damage_bonus)", "damage_type": "radiant" }
+      ],
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(2, use.damage + 1d6 + self.damage_bonus)", "damage_type": "radiant" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "ranged_shot",
+    "name": "Loose",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "use.range",
+    "score": "9",
+    "parameters": ["damage", "range"],
+    "check": "ranged_attack",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "max(2, use.damage + use.damage)", "damage_type": "physical" }
+      ],
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(1, use.damage)", "damage_type": "physical" }
+      ]
+    }
+  },
+
+  {
+    "type": "action",
+    "id": "spell_magic_missile",
+    "name": "Magic Missile",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "8",
+    "portions": "3",
+    "score": "13",
+    "always": [
+      { "op": "damage", "track": "hp", "amount": "1d4 + 2", "damage_type": "arcane" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_fireball",
+    "name": "Fireball",
+    "cost": { "action": 1 },
+    "target": "all_enemies",
+    "range": "8",
+    "max_targets": "3",
+    "score": "if target.tag.construct then 2 else 18",
+    "check": "reflex_save",
+    "outcomes": {
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "2d6 + 2", "damage_type": "fire" }
+      ],
+      "failure": [
+        { "op": "damage", "track": "hp", "amount": "4d6 + 4", "damage_type": "fire" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "spell_frost_lance",
+    "name": "Frost Lance",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "8",
+    "score": "if target.tag.construct then 21 else 15",
+    "always": [
+      { "op": "damage", "track": "hp", "amount": "3d6 + 4 + self.spell_power", "damage_type": "cold" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_hold_person",
+    "name": "Hold Person",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "7",
+    "valid_target": "not target.tag.construct and not target.condition.held",
+    "score": "17",
+    "check": "will_save",
+    "outcomes": {
+      "failure": [
+        { "op": "apply_condition", "condition": "held", "rounds": "2" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "spell_turn_undead",
+    "name": "Turn Undead",
+    "cost": { "action": 1 },
+    "target": "all_enemies",
+    "range": "7",
+    "max_targets": "3",
+    "valid_target": "target.tag.undead",
+    "score": "20",
+    "always": [
+      { "op": "damage", "track": "hp", "amount": "2d8 + 4 + self.spell_power", "damage_type": "radiant" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_cure_moderate",
+    "name": "Cure Moderate Wounds",
+    "cost": { "action": 1 },
+    "target": "hurt_ally",
+    "range": "3",
+    "score": "if target.hp * 2 <= target.max_hp then 22 else -1",
+    "always": [
+      { "op": "heal", "track": "hp", "amount": "2d8 + 8 + self.spell_power" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_bless_combat",
+    "name": "Bless",
+    "cost": { "action": 1 },
+    "target": "all_allies",
+    "valid_target": "not target.condition.blessed",
+    "score": "16",
+    "always": [
+      { "op": "apply_condition", "condition": "blessed", "rounds": "5" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_fire_ward_combat",
+    "name": "Protection from Fire",
+    "cost": { "action": 1 },
+    "target": "all_allies",
+    "valid_target": "not target.condition.fire_warded",
+    "score": "8",
+    "always": [
+      { "op": "apply_condition", "condition": "fire_warded", "rounds": "6" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "spell_arcane_shield",
+    "name": "Arcane Shield",
+    "cost": { "action": 1 },
+    "target": "self",
+    "valid_target": "not self.condition.arcane_shield",
+    "score": "6",
+    "always": [
+      { "op": "apply_condition", "condition": "arcane_shield", "rounds": "4" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "item_heal_potion",
+    "name": "Drink Healing Potion",
+    "cost": { "action": 1 },
+    "target": "self",
+    "always": [
+      { "op": "heal", "track": "hp", "amount": "2d8 + 10" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "item_antitoxin",
+    "name": "Drink Antitoxin",
+    "cost": { "action": 1 },
+    "target": "self",
+    "always": [
+      { "op": "remove_condition", "condition": "poisoned" },
+      { "op": "heal", "track": "hp", "amount": "1d6 + 4" }
+    ]
+  },
+
+  {
+    "type": "action",
+    "id": "foe_melee",
+    "name": "Strike",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "1",
+    "parameters": ["damage"],
+    "check": "monster_attack",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "max(2, use.damage + use.damage)", "damage_type": "physical" }
+      ],
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(1, use.damage)", "damage_type": "physical" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "foe_venom_bolt",
+    "name": "Venom Bolt",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "8",
+    "parameters": ["damage"],
+    "check": "monster_attack",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "max(2, use.damage + use.damage)", "damage_type": "physical" },
+        { "op": "apply_condition", "condition": "poisoned", "rounds": "3" }
+      ],
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(1, use.damage)", "damage_type": "physical" },
+        { "op": "apply_condition", "condition": "poisoned", "rounds": "2" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "foe_life_drain",
+    "name": "Spectral Drain",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "1",
+    "parameters": ["damage"],
+    "check": "monster_attack",
+    "outcomes": {
+      "critical": [
+        { "op": "damage", "track": "hp", "amount": "max(3, use.damage + use.damage)", "damage_type": "cold" }
+      ],
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "max(2, use.damage)", "damage_type": "cold" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "foe_heal_ally",
+    "name": "Dark Mend",
+    "cost": { "action": 1 },
+    "target": "hurt_ally",
+    "range": "6",
+    "parameters": ["amount"],
+    "always": [
+      { "op": "heal", "track": "hp", "amount": "use.amount" }
+    ]
+  },
+  {
+    "type": "action",
+    "id": "foe_fireball",
+    "name": "Cinder Fireball",
+    "cost": { "action": 1 },
+    "target": "all_enemies",
+    "range": "8",
+    "max_targets": "3",
+    "check": "reflex_save",
+    "outcomes": {
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "1d8 + 3", "damage_type": "fire" }
+      ],
+      "failure": [
+        { "op": "damage", "track": "hp", "amount": "3d6 + 4", "damage_type": "fire" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "foe_bane_curse",
+    "name": "Bane Curse",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "7",
+    "valid_target": "not target.condition.cursed_weakness",
+    "check": "will_save",
+    "outcomes": {
+      "failure": [
+        { "op": "damage", "track": "hp", "amount": "1d6 + 2", "damage_type": "arcane" },
+        { "op": "apply_condition", "condition": "cursed_weakness", "rounds": "3" }
+      ],
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "1d4", "damage_type": "arcane" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "foe_sovereign_hold",
+    "name": "Sovereign's Command",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "range": "8",
+    "valid_target": "not target.condition.held",
+    "check": "will_save",
+    "outcomes": {
+      "failure": [
+        { "op": "damage", "track": "hp", "amount": "1d8 + 3", "damage_type": "arcane" },
+        { "op": "apply_condition", "condition": "held", "rounds": "2" }
+      ],
+      "success": [
+        { "op": "damage", "track": "hp", "amount": "1d6 + 1", "damage_type": "arcane" }
+      ]
+    }
+  }
+]

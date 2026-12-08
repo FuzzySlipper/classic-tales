@@ -38,3 +38,8 @@
 - **Reference inspirations:** Classic *Eye of the Beholder* and *Dungeon Master* first-person real-time grid crawlers (2×2 four-hero formation, per-hero attack/spell cooldowns, dodgeable corridor projectiles, weighted floor pressure plates, wall buttons, illusory masonry walls, keyholes, multi-level vertical pit drops, and ration-gated camp resting).
 - **Content & artwork:** 100% clean-room original rules, maps, prose, and procedural VGA pixel art (`modules/eob-art/source/generate_art.py`) with no copied text, artwork, or third-party trademarks.
 - **Cover notes:** See `modules/eob-cover/COVER_NOTES.md`.
+
+### `darkpools-rules`, `darkpools-art` & `darkpools-cover`
+- **Reference inspirations:** Classic SSI Gold Box tactical RPGs (especially *Pools of Darkness*): turn-based 1st-person sealed citadel exploration paired with hand-crafted 2D tactical grid combat (LOS pillars, rough terrain, memorized spells, elemental resistances/vulnerabilities, combined-arms AI behaviors, and strict camp-ration attrition).
+- **Content & artwork:** 100% clean-room original rules, maps, encounters, prose, and procedural VGA pixel art (`modules/darkpools-art/source/generate_art.py`) with no copied text, artwork, or third-party trademarks.
+- **Cover notes:** See `modules/darkpools-cover/COVER_NOTES.md`.

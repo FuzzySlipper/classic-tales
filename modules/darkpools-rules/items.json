@@ -1,0 +1,289 @@
+[
+  {
+    "type": "item",
+    "id": "steel_longsword",
+    "name": "Steel Longsword",
+    "kind": "melee",
+    "weight": 4,
+    "cost": 35,
+    "currency": "gold",
+    "parameters": { "damage": "1d8 + 2", "kind_tag": "0" }
+  },
+  {
+    "type": "item",
+    "id": "battle_mace",
+    "name": "Heavy Mace",
+    "kind": "melee",
+    "weight": 5,
+    "cost": 40,
+    "currency": "gold",
+    "tags": ["blunt"],
+    "parameters": { "damage": "1d8 + 1", "kind_tag": "1" }
+  },
+  {
+    "type": "item",
+    "id": "silver_warhammer",
+    "name": "Silvered Warhammer",
+    "kind": "melee",
+    "weight": 5,
+    "cost": 110,
+    "currency": "gold",
+    "tags": ["blunt", "silver"],
+    "modifiers": [
+      { "check": "melee_attack", "value": "1" }
+    ],
+    "parameters": { "damage": "1d10 + 3", "kind_tag": "1" }
+  },
+  {
+    "type": "item",
+    "id": "sunblade_longsword",
+    "name": "Sunblade of Dawn",
+    "kind": "melee",
+    "weight": 3,
+    "cost": 260,
+    "currency": "gold",
+    "tags": ["radiant", "silver"],
+    "modifiers": [
+      { "check": "melee_attack", "value": "2" }
+    ],
+    "parameters": { "damage": "1d10 + 4", "kind_tag": "2" }
+  },
+  {
+    "type": "item",
+    "id": "war_longbow",
+    "name": "Recurve Longbow",
+    "kind": "ranged",
+    "weight": 3,
+    "cost": 60,
+    "currency": "gold",
+    "parameters": { "damage": "1d8 + 3", "range": "8" }
+  },
+  {
+    "type": "item",
+    "id": "light_crossbow",
+    "name": "Light Crossbow",
+    "kind": "ranged",
+    "weight": 4,
+    "cost": 45,
+    "currency": "gold",
+    "parameters": { "damage": "1d8 + 1", "range": "7" }
+  },
+  {
+    "type": "item",
+    "id": "oak_staff",
+    "name": "Runed Staff",
+    "kind": "melee",
+    "weight": 3,
+    "cost": 20,
+    "currency": "gold",
+    "tags": ["blunt"],
+    "parameters": { "damage": "1d6", "kind_tag": "1" }
+  },
+  {
+    "type": "item",
+    "id": "plate_armour",
+    "name": "Citadel Plate",
+    "kind": "armour",
+    "weight": 14,
+    "cost": 150,
+    "currency": "gold",
+    "modifiers": [
+      { "stat": "ac", "value": "6" }
+    ]
+  },
+  {
+    "type": "item",
+    "id": "chain_armour",
+    "name": "Riveted Chainmail",
+    "kind": "armour",
+    "weight": 10,
+    "cost": 80,
+    "currency": "gold",
+    "modifiers": [
+      { "stat": "ac", "value": "4" }
+    ]
+  },
+  {
+    "type": "item",
+    "id": "studded_leather",
+    "name": "Scout Studded Leather",
+    "kind": "armour",
+    "weight": 5,
+    "cost": 55,
+    "currency": "gold",
+    "modifiers": [
+      { "stat": "ac", "value": "3" },
+      { "stat": "move_speed", "value": "1" }
+    ]
+  },
+  {
+    "type": "item",
+    "id": "warden_robe",
+    "name": "Warded Mage Robe",
+    "kind": "armour",
+    "weight": 2,
+    "cost": 45,
+    "currency": "gold",
+    "modifiers": [
+      { "stat": "ac", "value": "2" },
+      { "check": "will_save", "value": "1" }
+    ]
+  },
+  {
+    "type": "item",
+    "id": "tower_shield",
+    "name": "Tower Shield",
+    "kind": "shield",
+    "weight": 6,
+    "cost": 50,
+    "currency": "gold",
+    "modifiers": [
+      { "stat": "ac", "value": "2" }
+    ]
+  },
+  {
+    "type": "item",
+    "id": "cloak_of_fire_ward",
+    "name": "Cloak of Fire Warding",
+    "kind": "cloak",
+    "weight": 1,
+    "cost": 85,
+    "currency": "gold",
+    "modifiers": [
+      { "damage_type": "fire", "multiplier": "0.5" },
+      { "stat": "ac", "value": "1" }
+    ]
+  },
+  {
+    "type": "item",
+    "id": "ring_of_iron_will",
+    "name": "Ring of Iron Will",
+    "kind": "ring",
+    "weight": 0,
+    "cost": 160,
+    "currency": "gold",
+    "modifiers": [
+      { "check": "will_save", "value": "4" },
+      { "stat": "ac", "value": "1" }
+    ]
+  },
+
+  {
+    "type": "item",
+    "id": "potion_of_healing",
+    "name": "Potion of Greater Healing",
+    "kind": "consumable",
+    "weight": 1,
+    "cost": 45,
+    "currency": "gold",
+    "use": {
+      "target": "self",
+      "operations": [
+        { "op": "heal", "track": "hp", "amount": "2d8 + 10" }
+      ],
+      "text": "Ruby elixir surges through your veins, knitting deep wounds."
+    },
+    "combat_use": {
+      "action": { "action": "item_heal_potion" }
+    }
+  },
+  {
+    "type": "item",
+    "id": "antitoxin_vial",
+    "name": "Antitoxin Vial",
+    "kind": "consumable",
+    "weight": 1,
+    "cost": 30,
+    "currency": "gold",
+    "use": {
+      "target": "self",
+      "operations": [
+        { "op": "remove_condition", "condition": "poisoned" },
+        { "op": "heal", "track": "hp", "amount": "1d6 + 4" }
+      ],
+      "text": "Bitter herbal draft neutralizes dark venom."
+    },
+    "combat_use": {
+      "action": { "action": "item_antitoxin" }
+    }
+  },
+  {
+    "type": "item",
+    "id": "scroll_of_hold",
+    "name": "Scroll of Hold Person",
+    "kind": "consumable",
+    "weight": 0,
+    "cost": 55,
+    "currency": "gold",
+    "combat_use": { "spell": "hold_person" }
+  },
+  {
+    "type": "item",
+    "id": "scroll_of_frost_lance",
+    "name": "Scroll of Frost Lance",
+    "kind": "consumable",
+    "weight": 0,
+    "cost": 55,
+    "currency": "gold",
+    "combat_use": { "spell": "frost_lance" }
+  },
+  {
+    "type": "item",
+    "id": "scroll_of_fireball",
+    "name": "Scroll of Fireball",
+    "kind": "consumable",
+    "weight": 0,
+    "cost": 65,
+    "currency": "gold",
+    "combat_use": { "spell": "fireball" }
+  },
+  {
+    "type": "item",
+    "id": "wand_of_frost",
+    "name": "Wand of Frost Lance",
+    "kind": "consumable",
+    "weight": 1,
+    "cost": 220,
+    "currency": "gold",
+    "charges": 3,
+    "combat_use": { "spell": "frost_lance" }
+  },
+
+  {
+    "type": "item",
+    "id": "heavy_censer",
+    "name": "Iron Reliquary Censer",
+    "kind": "gear",
+    "weight": 8,
+    "cost": 5,
+    "currency": "gold",
+    "tags": ["weight"]
+  },
+  {
+    "type": "item",
+    "id": "reliquary_key",
+    "name": "Reliquary Brass Key",
+    "kind": "key",
+    "weight": 0,
+    "cost": 0,
+    "currency": "gold"
+  },
+  {
+    "type": "item",
+    "id": "obsidian_throne_key",
+    "name": "Obsidian Throne Seal",
+    "kind": "key",
+    "weight": 0,
+    "cost": 0,
+    "currency": "gold"
+  },
+  {
+    "type": "item",
+    "id": "crown_of_the_pool",
+    "name": "Shattered Crown of Malakor",
+    "kind": "quest",
+    "weight": 1,
+    "cost": 1000,
+    "currency": "gold"
+  }
+]

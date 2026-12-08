@@ -1,0 +1,7 @@
+east
+east
+south
+interact east
+east
+east
+east

@@ -1,0 +1,95 @@
+[
+  {
+    "type": "encounter",
+    "id": "enc_gatehouse",
+    "name": "Sunken Gatehouse Garrison",
+    "monsters": [
+      { "monster": "darkpools-rules:blackguard_sentinel", "count": "2" },
+      { "monster": "darkpools-rules:drow_crossbowman", "count": "2" }
+    ],
+    "terrain": [
+      "...........",
+      "....#.#....",
+      "...........",
+      "....~.~....",
+      "...........",
+      "....#.#....",
+      "..........."
+    ]
+  },
+  {
+    "type": "encounter",
+    "id": "enc_reliquary",
+    "name": "Reliquary Wraith Watch",
+    "monsters": [
+      { "monster": "darkpools-rules:reliquary_wraith", "count": "2" },
+      { "monster": "darkpools-rules:blackguard_sentinel", "count": "1" }
+    ],
+    "terrain": [
+      "...........",
+      "...#...#...",
+      "...........",
+      ".....#.....",
+      "...........",
+      "...#...#...",
+      "..........."
+    ]
+  },
+  {
+    "type": "encounter",
+    "id": "enc_cinder_nave",
+    "name": "Cinder Nave Conclave",
+    "monsters": [
+      { "monster": "darkpools-rules:blackguard_sentinel", "count": "1" },
+      { "monster": "darkpools-rules:dark_cleric", "count": "1" },
+      { "monster": "darkpools-rules:flame_acolyte", "count": "2" }
+    ],
+    "terrain": [
+      "...........",
+      "....~~~....",
+      "...#...#...",
+      "....~~~....",
+      "...#...#...",
+      "....~~~....",
+      "..........."
+    ]
+  },
+  {
+    "type": "encounter",
+    "id": "enc_golem_foundry",
+    "name": "Obsidian Foundry Guardians",
+    "monsters": [
+      { "monster": "darkpools-rules:obsidian_golem", "count": "1" },
+      { "monster": "darkpools-rules:arcane_conduit", "count": "2" }
+    ],
+    "terrain": [
+      "...........",
+      "....#.#....",
+      "...~...~...",
+      ".....~.....",
+      "...~...~...",
+      "....#.#....",
+      "..........."
+    ]
+  },
+  {
+    "type": "encounter",
+    "id": "enc_throne",
+    "name": "Throne of Sovereign Malakor",
+    "monsters": [
+      { "monster": "darkpools-rules:dread_knight", "count": "1" },
+      { "monster": "darkpools-rules:dark_cleric", "count": "1" },
+      { "monster": "darkpools-rules:drow_crossbowman", "count": "1" },
+      { "monster": "darkpools-rules:sovereign_malakor", "count": "1" }
+    ],
+    "terrain": [
+      "...........",
+      "...#...#...",
+      ".....~.....",
+      "...~.~.~...",
+      ".....~.....",
+      "...#...#...",
+      "..........."
+    ]
+  }
+]

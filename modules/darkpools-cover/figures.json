@@ -1,0 +1,34 @@
+[
+  { "type": "figure", "id": "cls_fighter", "class": "darkpools-rules:fighter", "sprite": "darkpools-art:hero_fighter_sprite" },
+  { "type": "figure", "id": "cls_paladin", "class": "darkpools-rules:paladin", "sprite": "darkpools-art:hero_paladin_sprite" },
+  { "type": "figure", "id": "cls_cleric", "class": "darkpools-rules:cleric", "sprite": "darkpools-art:hero_cleric_sprite" },
+  { "type": "figure", "id": "cls_mage", "class": "darkpools-rules:mage", "sprite": "darkpools-art:hero_mage_sprite" },
+  { "type": "figure", "id": "cls_ranger", "class": "darkpools-rules:ranger", "sprite": "darkpools-art:hero_ranger_sprite" },
+
+  { "type": "figure", "id": "mon_blackguard", "monster": "darkpools-rules:blackguard_sentinel", "sprite": "darkpools-art:blackguard_sprite" },
+  { "type": "figure", "id": "mon_drow", "monster": "darkpools-rules:drow_crossbowman", "sprite": "darkpools-art:drow_crossbowman_sprite" },
+  { "type": "figure", "id": "mon_wraith", "monster": "darkpools-rules:reliquary_wraith", "sprite": "darkpools-art:reliquary_wraith_sprite" },
+  { "type": "figure", "id": "mon_dark_cleric", "monster": "darkpools-rules:dark_cleric", "sprite": "darkpools-art:dark_cleric_sprite" },
+  { "type": "figure", "id": "mon_flame_acolyte", "monster": "darkpools-rules:flame_acolyte", "sprite": "darkpools-art:flame_acolyte_sprite" },
+  { "type": "figure", "id": "mon_obsidian_golem", "monster": "darkpools-rules:obsidian_golem", "sprite": "darkpools-art:obsidian_golem_sprite" },
+  { "type": "figure", "id": "mon_arcane_conduit", "monster": "darkpools-rules:arcane_conduit", "sprite": "darkpools-art:arcane_conduit_sprite" },
+  { "type": "figure", "id": "mon_dread_knight", "monster": "darkpools-rules:dread_knight", "sprite": "darkpools-art:dread_knight_sprite" },
+  { "type": "figure", "id": "mon_sovereign", "monster": "darkpools-rules:sovereign_malakor", "sprite": "darkpools-art:sovereign_malakor_sprite" },
+
+  { "type": "figure", "id": "terr_pillar", "combat": "darkpools-rules:delve_tactical", "terrain": "#", "sprite": "darkpools-art:obsidian_pillar_sprite" },
+  { "type": "figure", "id": "terr_rubble", "combat": "darkpools-rules:delve_tactical", "terrain": "~", "sprite": "darkpools-art:cinder_rubble_sprite" },
+
+  { "type": "figure", "id": "ico_silver_warhammer", "item": "darkpools-rules:silver_warhammer", "icon": "darkpools-art:silver_warhammer_icon" },
+  { "type": "figure", "id": "ico_sunblade", "item": "darkpools-rules:sunblade_longsword", "icon": "darkpools-art:sunblade_icon" },
+  { "type": "figure", "id": "ico_cloak_fire", "item": "darkpools-rules:cloak_of_fire_ward", "icon": "darkpools-art:cloak_fire_ward_icon" },
+  { "type": "figure", "id": "ico_ring_will", "item": "darkpools-rules:ring_of_iron_will", "icon": "darkpools-art:ring_iron_will_icon" },
+  { "type": "figure", "id": "ico_wand_frost", "item": "darkpools-rules:wand_of_frost", "icon": "darkpools-art:wand_frost_icon" },
+  { "type": "figure", "id": "ico_scroll_hold", "item": "darkpools-rules:scroll_of_hold", "icon": "darkpools-art:scroll_arcane_icon" },
+  { "type": "figure", "id": "ico_scroll_frost", "item": "darkpools-rules:scroll_of_frost_lance", "icon": "darkpools-art:scroll_arcane_icon" },
+  { "type": "figure", "id": "ico_scroll_fire", "item": "darkpools-rules:scroll_of_fireball", "icon": "darkpools-art:scroll_arcane_icon" },
+  { "type": "figure", "id": "ico_potion", "item": "darkpools-rules:potion_of_healing", "icon": "darkpools-art:potion_healing_icon" },
+  { "type": "figure", "id": "ico_antitoxin", "item": "darkpools-rules:antitoxin_vial", "icon": "darkpools-art:antitoxin_icon" },
+  { "type": "figure", "id": "ico_reliquary_key", "item": "darkpools-rules:reliquary_key", "icon": "darkpools-art:obsidian_seal_key_icon" },
+  { "type": "figure", "id": "ico_throne_key", "item": "darkpools-rules:obsidian_throne_key", "icon": "darkpools-art:obsidian_seal_key_icon" },
+  { "type": "figure", "id": "ico_crown", "item": "darkpools-rules:crown_of_the_pool", "icon": "darkpools-art:crown_of_the_pool_icon" }
+]

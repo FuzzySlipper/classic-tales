@@ -1,0 +1,353 @@
+[
+  {
+    "type": "event",
+    "id": "outpost_intro",
+    "kind": "text",
+    "text": "You stand in the Forward Muster Outpost before the Sealed Obsidian Portal of Citadel Malakor. Five fortified wings lie beyond, and the portal seals one-way behind you. Inspect the Muster Roll here at [0,0] (2 reserve specialists wait on the bench: Sera the Paladin and Orin the Control Mage), read the Scouting Brief at [1,0], spend your gold at the Quartermaster at [2,0], and cross east at [2,1] when ready. You carry only 2 Camp Rations for the entire delve."
+  },
+  {
+    "type": "event",
+    "id": "muster_tavern",
+    "kind": "tavern",
+    "text": "The Forward Muster Roll lists your 4 active veterans and 2 ready specialists on the bench: Sera (Paladin — Protection from Fire, Divine Smite, heavy plate) and Orin (Control Mage — 2x Hold Person, 2x Frost Lance, Scroll of Hold). Swap specialists or pool coin for the Quartermaster.",
+    "currency": "darkpools-rules:gold"
+  },
+  {
+    "type": "event",
+    "id": "scouting_brief_event",
+    "kind": "set",
+    "variable": "brief_read",
+    "value": "true",
+    "next": "scouting_brief_text"
+  },
+  {
+    "type": "event",
+    "id": "scouting_brief_text",
+    "kind": "text",
+    "text": "SCOUTING BRIEF (recorded in Codex): 1) Gatehouse [1,2]: Blackguards hold the pillars while Shadow Crossbowmen kite and shoot Venom Bolts—bring Antitoxin or Hold/focus the snipers. 2) Reliquary [1,0] (north of [1,2] once unlocked): Wraiths halve physical blows and take 2x Radiant (Turn Undead / Divine Smite); SEARCH the west masonry of [1,0] for a hidden Counter-Cache (Sunblade of Dawn, Wand of Frost Lance, Ring of Iron Will). 3) Cinder Nave [3,2]: Bane-Priest heals allies while twin Pyromancers hurl Fireballs—use Protection from Fire / Fire Ward Cloak and kill the healer & mages fast. 4) Golem Foundry [3,4] (south of [3,2]): Obsidian Golem is IMMUNE to fire and halves physical blades, but takes 1.5x from Blunt and Cold—destroy its two Forge Repair Conduits FIRST! 5) Throne [5,2]: Sovereign Malakor commands Hold & Inferno alongside a Dread Knight, Bane-Priest, and Sniper; Radiant & Will saves decide survival."
+  },
+  {
+    "type": "event",
+    "id": "quartermaster_shop",
+    "kind": "shop",
+    "text": "Quartermaster Dain lays rare counter-gear across the oiled counter: 'Spend every coin wisely—once that violet gate shuts, there's no coming back.'",
+    "items": [
+      { "item": "darkpools-rules:silver_warhammer" },
+      { "item": "darkpools-rules:cloak_of_fire_ward" },
+      { "item": "darkpools-rules:scroll_of_hold" },
+      { "item": "darkpools-rules:scroll_of_frost_lance" },
+      { "item": "darkpools-rules:scroll_of_fireball" },
+      { "item": "darkpools-rules:potion_of_healing" },
+      { "item": "darkpools-rules:antitoxin_vial" }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "enter_citadel_event",
+    "kind": "teleport",
+    "area": "citadel_vault",
+    "entry": "portal_in",
+    "next": "enter_citadel_text"
+  },
+  {
+    "type": "event",
+    "id": "enter_citadel_text",
+    "kind": "text",
+    "text": "You step through the shimmering obsidian arch. Behind you, the portal collapses into solid black stone—only victory opens the way out. Ahead to the east lies the Sunken Gatehouse [1,2]."
+  },
+
+  {
+    "type": "event",
+    "id": "make_camp_event",
+    "kind": "set",
+    "variable": "camp_rations",
+    "value": "max(0, campaign.var.camp_rations - 1)",
+    "next": "make_camp_count"
+  },
+  {
+    "type": "event",
+    "id": "make_camp_count",
+    "kind": "set",
+    "variable": "rests_used",
+    "value": "campaign.var.rests_used + 1",
+    "next": "make_camp_rest"
+  },
+  {
+    "type": "event",
+    "id": "make_camp_rest",
+    "kind": "rest",
+    "tracks": ["darkpools-rules:hp", "darkpools-rules:mp"],
+    "prepare": true,
+    "text": "You barricade a shadowed alcove, tend every wound, and re-memorize all daily spells (-1 Camp Ration)."
+  },
+
+  {
+    "type": "event",
+    "id": "m1_gatehouse_intro",
+    "kind": "text",
+    "text": "Steel scrapes across obsidian! Two Blackguard Sentinels lock the central pillar lane while two Shadow Crossbowmen level venom-tipped bolts from cover!",
+    "next": "m1_gatehouse_combat"
+  },
+  {
+    "type": "event",
+    "id": "m1_gatehouse_combat",
+    "kind": "combat",
+    "combat": "darkpools-rules:delve_tactical",
+    "encounter": "enc_gatehouse",
+    "on_win": "m1_win_milestone",
+    "on_lose": "party_wiped",
+    "on_flee": "tactical_retreat"
+  },
+  {
+    "type": "event",
+    "id": "m1_win_milestone",
+    "kind": "set",
+    "variable": "milestones",
+    "value": "max(campaign.var.milestones, 1)",
+    "next": "m1_win_flag"
+  },
+  {
+    "type": "event",
+    "id": "m1_win_flag",
+    "kind": "set",
+    "variable": "gatehouse_cleared",
+    "value": "true",
+    "next": "m1_win_key"
+  },
+  {
+    "type": "event",
+    "id": "m1_win_key",
+    "kind": "give",
+    "item": "darkpools-rules:reliquary_key",
+    "next": "m1_win_text"
+  },
+  {
+    "type": "event",
+    "id": "m1_win_text",
+    "kind": "text",
+    "text": "MILESTONE 1/5 CLEARED! You claim the Reliquary Brass Key from the fallen captain. The northern gate at [1,2] leads to the Forged Reliquary (where ancient counter-relics lie hidden), while the eastern corridor leads straight toward the Cinder Nave [3,2]."
+  },
+
+  {
+    "type": "event",
+    "id": "m2_reliquary_intro",
+    "kind": "text",
+    "text": "Icy mist coils around the sanctuary pillars! Two Reliquary Wraiths phase from the walls behind a Blackguard warden!",
+    "next": "m2_reliquary_combat"
+  },
+  {
+    "type": "event",
+    "id": "m2_reliquary_combat",
+    "kind": "combat",
+    "combat": "darkpools-rules:delve_tactical",
+    "encounter": "enc_reliquary",
+    "on_win": "m2_win_milestone",
+    "on_lose": "party_wiped",
+    "on_flee": "tactical_retreat"
+  },
+  {
+    "type": "event",
+    "id": "m2_win_milestone",
+    "kind": "set",
+    "variable": "milestones",
+    "value": "campaign.var.milestones + 1",
+    "next": "m2_win_flag"
+  },
+  {
+    "type": "event",
+    "id": "m2_win_flag",
+    "kind": "set",
+    "variable": "reliquary_cleared",
+    "value": "true",
+    "next": "m2_win_text"
+  },
+  {
+    "type": "event",
+    "id": "m2_win_text",
+    "kind": "text",
+    "text": "MILESTONE 2/5 CLEARED! Cold drafts whisper through hairline cracks along the WESTERN wall of [1,0]—use `search west` to uncover the secret Reliquary Counter-Cache!"
+  },
+
+  {
+    "type": "event",
+    "id": "claim_reliquary_cache",
+    "kind": "set",
+    "variable": "cache_claimed",
+    "value": "true",
+    "next": "give_sunblade"
+  },
+  {
+    "type": "event",
+    "id": "give_sunblade",
+    "kind": "give",
+    "item": "darkpools-rules:sunblade_longsword",
+    "next": "give_wand_frost"
+  },
+  {
+    "type": "event",
+    "id": "give_wand_frost",
+    "kind": "give",
+    "item": "darkpools-rules:wand_of_frost",
+    "next": "give_ring_will"
+  },
+  {
+    "type": "event",
+    "id": "give_ring_will",
+    "kind": "give",
+    "item": "darkpools-rules:ring_of_iron_will",
+    "next": "claim_cache_text"
+  },
+  {
+    "type": "event",
+    "id": "claim_cache_text",
+    "kind": "text",
+    "text": "You lift three gleaming relics from the hidden altar: the Sunblade of Dawn (Radiant +2 blade), the Wand of Frost Lance (3 charges vs the Obsidian Golem), and the Ring of Iron Will (+4 Will Saves)! Equip them before heading east to the Cinder Nave [3,2]."
+  },
+
+  {
+    "type": "event",
+    "id": "m3_nave_intro",
+    "kind": "text",
+    "text": "Heat roars across glowing cinder rubble! A Bane-Priest chants dark prayers while twin Cinder Pyromancers gather fireballs behind a Blackguard shield!",
+    "next": "m3_nave_combat"
+  },
+  {
+    "type": "event",
+    "id": "m3_nave_combat",
+    "kind": "combat",
+    "combat": "darkpools-rules:delve_tactical",
+    "encounter": "enc_cinder_nave",
+    "on_win": "m3_win_milestone",
+    "on_lose": "party_wiped",
+    "on_flee": "tactical_retreat"
+  },
+  {
+    "type": "event",
+    "id": "m3_win_milestone",
+    "kind": "set",
+    "variable": "milestones",
+    "value": "campaign.var.milestones + 1",
+    "next": "m3_win_flag"
+  },
+  {
+    "type": "event",
+    "id": "m3_win_flag",
+    "kind": "set",
+    "variable": "nave_cleared",
+    "value": "true",
+    "next": "m3_win_text"
+  },
+  {
+    "type": "event",
+    "id": "m3_win_text",
+    "kind": "text",
+    "text": "MILESTONE 3/5 CLEARED! The Cinder Nave falls silent. Ahead to the east waits the locked Obsidian Throne Gate at [4,2]—descend south to [3,4] to claim the Obsidian Throne Seal from the Golem Foundry!"
+  },
+
+  {
+    "type": "event",
+    "id": "m4_foundry_intro",
+    "kind": "text",
+    "text": "The forge floor trembles! A towering magma-veined Obsidian Golem strides forward while two humming Forge Repair Conduits channel mending arcs into its stone frame!",
+    "next": "m4_foundry_combat"
+  },
+  {
+    "type": "event",
+    "id": "m4_foundry_combat",
+    "kind": "combat",
+    "combat": "darkpools-rules:delve_tactical",
+    "encounter": "enc_golem_foundry",
+    "on_win": "m4_win_milestone",
+    "on_lose": "party_wiped",
+    "on_flee": "tactical_retreat"
+  },
+  {
+    "type": "event",
+    "id": "m4_win_milestone",
+    "kind": "set",
+    "variable": "milestones",
+    "value": "campaign.var.milestones + 1",
+    "next": "m4_win_flag"
+  },
+  {
+    "type": "event",
+    "id": "m4_win_flag",
+    "kind": "set",
+    "variable": "foundry_cleared",
+    "value": "true",
+    "next": "m4_win_key"
+  },
+  {
+    "type": "event",
+    "id": "m4_win_key",
+    "kind": "give",
+    "item": "darkpools-rules:obsidian_throne_key",
+    "next": "m4_win_text"
+  },
+  {
+    "type": "event",
+    "id": "m4_win_text",
+    "kind": "text",
+    "text": "MILESTONE 4/5 CLEARED! Amid cooling obsidian shards you recover the Obsidian Throne Seal! Return north to [3,2], step east to [4,2], and unseal the Obsidian Throne Gate for the final showdown."
+  },
+
+  {
+    "type": "event",
+    "id": "m5_throne_intro",
+    "kind": "text",
+    "text": "Violet lightning arcs from the Obsidian Throne! Sovereign Malakor rises flanked by a Dread Knight Champion, a Bane-Priest, and a Shadow Crossbowman: 'YOUR EXPEDITION ENDS IN THE DARK POOL!'",
+    "next": "m5_throne_combat"
+  },
+  {
+    "type": "event",
+    "id": "m5_throne_combat",
+    "kind": "combat",
+    "combat": "darkpools-rules:delve_tactical",
+    "encounter": "enc_throne",
+    "on_win": "m5_win_milestone",
+    "on_lose": "party_wiped",
+    "on_flee": "tactical_retreat"
+  },
+  {
+    "type": "event",
+    "id": "m5_win_milestone",
+    "kind": "set",
+    "variable": "milestones",
+    "value": "5",
+    "next": "m5_win_victory"
+  },
+  {
+    "type": "event",
+    "id": "m5_win_victory",
+    "kind": "set",
+    "variable": "victory",
+    "value": "true",
+    "next": "m5_win_crown"
+  },
+  {
+    "type": "event",
+    "id": "m5_win_crown",
+    "kind": "give",
+    "item": "darkpools-rules:crown_of_the_pool",
+    "next": "victory_epilogue"
+  },
+  {
+    "type": "event",
+    "id": "victory_epilogue",
+    "kind": "end",
+    "text": "MILESTONE 5/5 — CITADEL CONQUERED! Sovereign Malakor shatters in a blinding burst of dawnlight as the Shattered Crown of Malakor clatters onto the basalt steps. The dark seal breaks and daylight floods the obsidian halls. You have cleared Citadel of the Dark Pools!"
+  },
+
+  {
+    "type": "event",
+    "id": "tactical_retreat",
+    "kind": "text",
+    "text": "You disengage in good order, falling back from the room to tend wounds or reconsider your tactics."
+  },
+  {
+    "type": "event",
+    "id": "party_wiped",
+    "kind": "end",
+    "text": "DEFEAT — Your expedition falls within Citadel Malakor. The Dark Pool claims another company."
+  }
+]

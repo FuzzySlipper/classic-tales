@@ -1,0 +1,8 @@
+[
+  { "type": "slot", "id": "weapon", "name": "Main Weapon", "kinds": ["melee", "ranged"] },
+  { "type": "slot", "id": "sidearm", "name": "Backup Weapon", "kinds": ["melee", "ranged"] },
+  { "type": "slot", "id": "armour", "name": "Armour", "kinds": ["armour"] },
+  { "type": "slot", "id": "shield", "name": "Shield", "kinds": ["shield"] },
+  { "type": "slot", "id": "cloak", "name": "Cloak", "kinds": ["cloak"] },
+  { "type": "slot", "id": "ring", "name": "Ring", "kinds": ["ring"] }
+]

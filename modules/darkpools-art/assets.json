@@ -1,0 +1,60 @@
+[
+  {
+    "type": "asset",
+    "id": "obsidian_citadel_wall",
+    "media": "image",
+    "file": "walls/obsidian_citadel.png",
+    "regions": {
+      "wall": [0, 0, 128, 128],
+      "door": [128, 0, 128, 128],
+      "floor": [256, 0, 128, 128],
+      "ceiling": [384, 0, 128, 128]
+    }
+  },
+  {
+    "type": "asset",
+    "id": "muster_hall_wall",
+    "media": "image",
+    "file": "walls/muster_hall.png",
+    "regions": {
+      "wall": [0, 0, 128, 128],
+      "door": [128, 0, 128, 128],
+      "floor": [256, 0, 128, 128],
+      "ceiling": [384, 0, 128, 128]
+    }
+  },
+
+  { "type": "asset", "id": "hero_fighter_sprite", "media": "sheet", "file": "sprites/hero_fighter.png", "frame_size": [32, 32], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "hero_paladin_sprite", "media": "sheet", "file": "sprites/hero_paladin.png", "frame_size": [32, 32], "faces": "right", "height": 0.96 },
+  { "type": "asset", "id": "hero_cleric_sprite", "media": "sheet", "file": "sprites/hero_cleric.png", "frame_size": [32, 32], "faces": "right", "height": 0.94 },
+  { "type": "asset", "id": "hero_mage_sprite", "media": "sheet", "file": "sprites/hero_mage.png", "frame_size": [32, 32], "faces": "right", "height": 0.92 },
+  { "type": "asset", "id": "hero_ranger_sprite", "media": "sheet", "file": "sprites/hero_ranger.png", "frame_size": [32, 32], "faces": "right", "height": 0.94 },
+
+  { "type": "asset", "id": "blackguard_sprite", "media": "sheet", "file": "sprites/blackguard.png", "frame_size": [32, 32], "faces": "left", "height": 1.0 },
+  { "type": "asset", "id": "drow_crossbowman_sprite", "media": "sheet", "file": "sprites/drow_crossbowman.png", "frame_size": [32, 32], "faces": "left", "height": 0.92 },
+  { "type": "asset", "id": "reliquary_wraith_sprite", "media": "sheet", "file": "sprites/reliquary_wraith.png", "frame_size": [32, 32], "faces": "left", "height": 0.98 },
+  { "type": "asset", "id": "dark_cleric_sprite", "media": "sheet", "file": "sprites/dark_cleric.png", "frame_size": [32, 32], "faces": "left", "height": 0.96 },
+  { "type": "asset", "id": "flame_acolyte_sprite", "media": "sheet", "file": "sprites/flame_acolyte.png", "frame_size": [32, 32], "faces": "left", "height": 0.94 },
+  { "type": "asset", "id": "obsidian_golem_sprite", "media": "sheet", "file": "sprites/obsidian_golem.png", "frame_size": [32, 32], "faces": "left", "height": 1.18 },
+  { "type": "asset", "id": "arcane_conduit_sprite", "media": "sheet", "file": "sprites/arcane_conduit.png", "frame_size": [32, 32], "faces": "left", "height": 0.85 },
+  { "type": "asset", "id": "dread_knight_sprite", "media": "sheet", "file": "sprites/dread_knight.png", "frame_size": [32, 32], "faces": "left", "height": 1.06 },
+  { "type": "asset", "id": "sovereign_malakor_sprite", "media": "sheet", "file": "sprites/sovereign_malakor.png", "frame_size": [32, 32], "faces": "left", "height": 1.18 },
+
+  { "type": "asset", "id": "obsidian_pillar_sprite", "media": "sheet", "file": "sprites/obsidian_pillar.png", "frame_size": [32, 32], "faces": "right", "height": 1.1 },
+  { "type": "asset", "id": "cinder_rubble_sprite", "media": "sheet", "file": "sprites/cinder_rubble.png", "frame_size": [32, 32], "faces": "right", "height": 0.5 },
+
+  { "type": "asset", "id": "scouting_table_prop", "media": "sheet", "file": "sprites/scouting_table.png", "frame_size": [32, 32], "faces": "right", "height": 0.78 },
+  { "type": "asset", "id": "reliquary_altar_prop", "media": "sheet", "file": "sprites/reliquary_altar.png", "frame_size": [32, 32], "faces": "right", "height": 0.92 },
+  { "type": "asset", "id": "dark_pool_throne_prop", "media": "sheet", "file": "sprites/dark_pool_throne.png", "frame_size": [32, 32], "faces": "right", "height": 1.08 },
+
+  { "type": "asset", "id": "silver_warhammer_icon", "media": "image", "file": "sprites/silver_warhammer.png" },
+  { "type": "asset", "id": "sunblade_icon", "media": "image", "file": "sprites/sunblade.png" },
+  { "type": "asset", "id": "cloak_fire_ward_icon", "media": "image", "file": "sprites/cloak_fire_ward.png" },
+  { "type": "asset", "id": "ring_iron_will_icon", "media": "image", "file": "sprites/ring_iron_will.png" },
+  { "type": "asset", "id": "wand_frost_icon", "media": "image", "file": "sprites/wand_frost.png" },
+  { "type": "asset", "id": "scroll_arcane_icon", "media": "image", "file": "sprites/scroll_arcane.png" },
+  { "type": "asset", "id": "potion_healing_icon", "media": "image", "file": "sprites/potion_healing.png" },
+  { "type": "asset", "id": "antitoxin_icon", "media": "image", "file": "sprites/antitoxin.png" },
+  { "type": "asset", "id": "obsidian_seal_key_icon", "media": "image", "file": "sprites/obsidian_seal_key.png" },
+  { "type": "asset", "id": "crown_of_the_pool_icon", "media": "image", "file": "sprites/crown_of_the_pool.png" }
+]

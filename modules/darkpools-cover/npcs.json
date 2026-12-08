@@ -1,0 +1,163 @@
+[
+  {
+    "type": "npc",
+    "id": "kaelen",
+    "character": {
+      "name": "Kaelen",
+      "creation": "darkpools-rules:standard",
+      "race": "darkpools-rules:dwarf",
+      "levels": [{ "class": "darkpools-rules:fighter", "gain": 46 }],
+      "experience": 0,
+      "attributes": { "strength": 17, "dexterity": 12, "constitution": 16, "intelligence": 10, "wisdom": 12, "charisma": 10 },
+      "tracks": { "hp": { "current": 46, "max": 46 }, "mp": { "current": 0, "max": 0 } },
+      "balances": { "gold": 60 },
+      "equipment": ["darkpools-rules:steel_longsword", "darkpools-rules:plate_armour", "darkpools-rules:tower_shield"],
+      "pack": ["darkpools-rules:potion_of_healing"],
+      "spells": [],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "lyra",
+    "character": {
+      "name": "Lyra",
+      "creation": "darkpools-rules:standard",
+      "race": "darkpools-rules:human",
+      "levels": [{ "class": "darkpools-rules:cleric", "gain": 34 }],
+      "experience": 0,
+      "attributes": { "strength": 13, "dexterity": 12, "constitution": 14, "intelligence": 12, "wisdom": 17, "charisma": 14 },
+      "tracks": { "hp": { "current": 34, "max": 34 }, "mp": { "current": 18, "max": 18 } },
+      "balances": { "gold": 60 },
+      "equipment": ["darkpools-rules:battle_mace", "darkpools-rules:chain_armour", "darkpools-rules:tower_shield"],
+      "pack": ["darkpools-rules:antitoxin_vial"],
+      "spells": [
+        "darkpools-rules:cure_moderate",
+        "darkpools-rules:bless",
+        "darkpools-rules:turn_undead",
+        "darkpools-rules:hold_person",
+        "darkpools-rules:protection_from_fire"
+      ],
+      "memorised": [
+        "darkpools-rules:cure_moderate",
+        "darkpools-rules:cure_moderate",
+        "darkpools-rules:bless",
+        "darkpools-rules:turn_undead",
+        "darkpools-rules:hold_person",
+        "darkpools-rules:protection_from_fire"
+      ],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "toren",
+    "character": {
+      "name": "Toren",
+      "creation": "darkpools-rules:standard",
+      "race": "darkpools-rules:elf",
+      "levels": [{ "class": "darkpools-rules:mage", "gain": 26 }],
+      "experience": 0,
+      "attributes": { "strength": 9, "dexterity": 15, "constitution": 12, "intelligence": 18, "wisdom": 13, "charisma": 11 },
+      "tracks": { "hp": { "current": 26, "max": 26 }, "mp": { "current": 21, "max": 21 } },
+      "balances": { "gold": 60 },
+      "equipment": ["darkpools-rules:light_crossbow", "darkpools-rules:oak_staff", "darkpools-rules:warden_robe"],
+      "pack": ["darkpools-rules:potion_of_healing"],
+      "spells": [
+        "darkpools-rules:magic_missile",
+        "darkpools-rules:fireball",
+        "darkpools-rules:frost_lance",
+        "darkpools-rules:hold_person",
+        "darkpools-rules:arcane_shield"
+      ],
+      "memorised": [
+        "darkpools-rules:fireball",
+        "darkpools-rules:fireball",
+        "darkpools-rules:frost_lance",
+        "darkpools-rules:frost_lance",
+        "darkpools-rules:magic_missile",
+        "darkpools-rules:arcane_shield"
+      ],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "vex",
+    "character": {
+      "name": "Vex",
+      "creation": "darkpools-rules:standard",
+      "race": "darkpools-rules:elf",
+      "levels": [{ "class": "darkpools-rules:ranger", "gain": 36 }],
+      "experience": 0,
+      "attributes": { "strength": 13, "dexterity": 17, "constitution": 13, "intelligence": 12, "wisdom": 14, "charisma": 11 },
+      "tracks": { "hp": { "current": 36, "max": 36 }, "mp": { "current": 0, "max": 0 } },
+      "balances": { "gold": 60 },
+      "equipment": ["darkpools-rules:war_longbow", "darkpools-rules:steel_longsword", "darkpools-rules:studded_leather"],
+      "pack": ["darkpools-rules:antitoxin_vial"],
+      "spells": [],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "sera",
+    "character": {
+      "name": "Sera",
+      "creation": "darkpools-rules:standard",
+      "race": "darkpools-rules:human",
+      "levels": [{ "class": "darkpools-rules:paladin", "gain": 42 }],
+      "experience": 0,
+      "attributes": { "strength": 16, "dexterity": 12, "constitution": 15, "intelligence": 11, "wisdom": 15, "charisma": 16 },
+      "tracks": { "hp": { "current": 42, "max": 42 }, "mp": { "current": 15, "max": 15 } },
+      "balances": { "gold": 0 },
+      "equipment": ["darkpools-rules:steel_longsword", "darkpools-rules:plate_armour", "darkpools-rules:tower_shield"],
+      "pack": ["darkpools-rules:potion_of_healing"],
+      "spells": [
+        "darkpools-rules:cure_moderate",
+        "darkpools-rules:bless",
+        "darkpools-rules:protection_from_fire"
+      ],
+      "memorised": [
+        "darkpools-rules:protection_from_fire",
+        "darkpools-rules:protection_from_fire",
+        "darkpools-rules:bless",
+        "darkpools-rules:cure_moderate",
+        "darkpools-rules:cure_moderate"
+      ],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "orin",
+    "character": {
+      "name": "Orin",
+      "creation": "darkpools-rules:standard",
+      "race": "darkpools-rules:elf",
+      "levels": [{ "class": "darkpools-rules:mage", "gain": 28 }],
+      "experience": 0,
+      "attributes": { "strength": 10, "dexterity": 15, "constitution": 13, "intelligence": 18, "wisdom": 14, "charisma": 12 },
+      "tracks": { "hp": { "current": 28, "max": 28 }, "mp": { "current": 21, "max": 21 } },
+      "balances": { "gold": 0 },
+      "equipment": ["darkpools-rules:light_crossbow", "darkpools-rules:oak_staff", "darkpools-rules:warden_robe"],
+      "pack": ["darkpools-rules:scroll_of_hold"],
+      "spells": [
+        "darkpools-rules:hold_person",
+        "darkpools-rules:frost_lance",
+        "darkpools-rules:magic_missile",
+        "darkpools-rules:arcane_shield"
+      ],
+      "memorised": [
+        "darkpools-rules:hold_person",
+        "darkpools-rules:hold_person",
+        "darkpools-rules:frost_lance",
+        "darkpools-rules:frost_lance",
+        "darkpools-rules:magic_missile",
+        "darkpools-rules:magic_missile",
+        "darkpools-rules:arcane_shield"
+      ],
+      "conditions": []
+    }
+  }
+]

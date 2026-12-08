@@ -1,0 +1,166 @@
+[
+  {
+    "type": "monster",
+    "id": "blackguard_sentinel",
+    "name": "Blackguard Sentinel",
+    "level": 3,
+    "tags": ["humanoid"],
+    "tracks": { "hp": "32" },
+    "stats": { "ac": "15", "melee_bonus": "5", "will_bonus": "2", "reflex_bonus": "1", "move_speed": "4", "initiative_mod": "1" },
+    "behavior": "frontliner",
+    "actions": [
+      { "action": "move_advance" },
+      { "action": "foe_melee", "name": "Black Halberd", "damage": "1d10 + 4" }
+    ],
+    "xp": 80
+  },
+  {
+    "type": "monster",
+    "id": "drow_crossbowman",
+    "name": "Shadow Crossbowman",
+    "level": 3,
+    "tags": ["humanoid"],
+    "tracks": { "hp": "24" },
+    "stats": { "ac": "14", "melee_bonus": "5", "will_bonus": "3", "reflex_bonus": "4", "move_speed": "5", "initiative_mod": "4" },
+    "behavior": "kiter_sniper",
+    "actions": [
+      { "action": "move_withdraw" },
+      { "action": "foe_venom_bolt", "name": "Venom Crossbow", "damage": "1d8 + 3" }
+    ],
+    "xp": 85
+  },
+  {
+    "type": "monster",
+    "id": "reliquary_wraith",
+    "name": "Reliquary Wraith",
+    "level": 4,
+    "tags": ["undead"],
+    "tracks": { "hp": "30" },
+    "stats": { "ac": "14", "melee_bonus": "5", "will_bonus": "4", "reflex_bonus": "3", "move_speed": "5", "initiative_mod": "3" },
+    "modifiers": [
+      { "damage_type": "physical", "multiplier": "0.5" },
+      { "damage_type": "cold", "multiplier": "0" },
+      { "damage_type": "radiant", "multiplier": "2" }
+    ],
+    "actions": [
+      { "action": "move_advance" },
+      { "action": "foe_life_drain", "name": "Spectral Touch", "damage": "2d6 + 2" }
+    ],
+    "xp": 110
+  },
+  {
+    "type": "monster",
+    "id": "dark_cleric",
+    "name": "Bane-Priest Acolyte",
+    "level": 4,
+    "tags": ["humanoid"],
+    "tracks": { "hp": "34" },
+    "stats": { "ac": "14", "melee_bonus": "4", "spell_power": "3", "will_bonus": "5", "reflex_bonus": "1", "move_speed": "4", "initiative_mod": "2" },
+    "behavior": "dark_healer",
+    "actions": [
+      { "action": "foe_heal_ally", "name": "Dark Mend", "amount": "2d6 + 8" },
+      { "action": "foe_bane_curse", "name": "Bane Curse" },
+      { "action": "foe_melee", "name": "Spiked Flail", "damage": "1d8 + 3" }
+    ],
+    "xp": 120
+  },
+  {
+    "type": "monster",
+    "id": "flame_acolyte",
+    "name": "Cinder Pyromancer",
+    "level": 4,
+    "tags": ["humanoid"],
+    "tracks": { "hp": "28" },
+    "stats": { "ac": "13", "melee_bonus": "3", "spell_power": "4", "will_bonus": "3", "reflex_bonus": "3", "move_speed": "4", "initiative_mod": "3" },
+    "modifiers": [
+      { "damage_type": "fire", "multiplier": "0.5" },
+      { "damage_type": "cold", "multiplier": "1.5" }
+    ],
+    "behavior": "flame_artillery",
+    "actions": [
+      { "action": "move_withdraw" },
+      { "action": "foe_fireball", "name": "Cinder Fireball" }
+    ],
+    "xp": 125
+  },
+  {
+    "type": "monster",
+    "id": "obsidian_golem",
+    "name": "Obsidian Golem",
+    "level": 6,
+    "tags": ["construct"],
+    "tracks": { "hp": "76" },
+    "stats": { "ac": "16", "melee_bonus": "7", "will_bonus": "8", "reflex_bonus": "0", "move_speed": "3", "initiative_mod": "0" },
+    "modifiers": [
+      { "damage_type": "fire", "multiplier": "0" },
+      { "damage_type": "physical", "multiplier": "0.5" },
+      { "damage_type": "blunt", "multiplier": "1.5" },
+      { "damage_type": "cold", "multiplier": "1.5" }
+    ],
+    "actions": [
+      { "action": "move_advance" },
+      { "action": "foe_melee", "name": "Obsidian Slam", "damage": "2d8 + 6" }
+    ],
+    "xp": 240
+  },
+  {
+    "type": "monster",
+    "id": "arcane_conduit",
+    "name": "Forge Repair Conduit",
+    "level": 3,
+    "tags": ["construct"],
+    "tracks": { "hp": "24" },
+    "stats": { "ac": "13", "melee_bonus": "3", "spell_power": "3", "will_bonus": "6", "reflex_bonus": "2", "move_speed": "3", "initiative_mod": "2" },
+    "modifiers": [
+      { "damage_type": "fire", "multiplier": "0" },
+      { "damage_type": "cold", "multiplier": "1.5" },
+      { "damage_type": "blunt", "multiplier": "1.5" }
+    ],
+    "behavior": "conduit_repair",
+    "actions": [
+      { "action": "foe_heal_ally", "name": "Forge Repair", "amount": "2d6 + 9" },
+      { "action": "foe_bane_curse", "name": "Static Arc" }
+    ],
+    "xp": 95
+  },
+  {
+    "type": "monster",
+    "id": "dread_knight",
+    "name": "Dread Knight Champion",
+    "level": 6,
+    "tags": ["undead"],
+    "tracks": { "hp": "52" },
+    "stats": { "ac": "16", "melee_bonus": "7", "will_bonus": "4", "reflex_bonus": "2", "move_speed": "4", "initiative_mod": "2" },
+    "modifiers": [
+      { "damage_type": "physical", "multiplier": "0.5" },
+      { "damage_type": "radiant", "multiplier": "2" }
+    ],
+    "behavior": "frontliner",
+    "actions": [
+      { "action": "move_advance" },
+      { "action": "foe_melee", "name": "Runeblade Cleave", "damage": "1d12 + 6" }
+    ],
+    "xp": 220
+  },
+  {
+    "type": "monster",
+    "id": "sovereign_malakor",
+    "name": "Sovereign Malakor",
+    "level": 7,
+    "tags": ["undead", "boss"],
+    "tracks": { "hp": "92" },
+    "stats": { "ac": "16", "melee_bonus": "6", "spell_power": "5", "will_bonus": "6", "reflex_bonus": "4", "move_speed": "4", "initiative_mod": "4" },
+    "modifiers": [
+      { "damage_type": "cold", "multiplier": "0" },
+      { "damage_type": "fire", "multiplier": "0.5" },
+      { "damage_type": "radiant", "multiplier": "2" }
+    ],
+    "behavior": "sovereign_ai",
+    "actions": [
+      { "action": "move_withdraw" },
+      { "action": "foe_sovereign_hold", "name": "Sovereign's Command" },
+      { "action": "foe_fireball", "name": "Dark Pool Inferno" }
+    ],
+    "xp": 450
+  }
+]

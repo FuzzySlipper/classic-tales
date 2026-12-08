@@ -1,0 +1,125 @@
+[
+  { "type": "attribute", "id": "strength", "name": "Strength", "min": 3, "max": 25, "default": 12 },
+  { "type": "attribute", "id": "dexterity", "name": "Dexterity", "min": 3, "max": 25, "default": 12 },
+  { "type": "attribute", "id": "constitution", "name": "Constitution", "min": 3, "max": 25, "default": 12 },
+  { "type": "attribute", "id": "intelligence", "name": "Intelligence", "min": 3, "max": 25, "default": 12 },
+  { "type": "attribute", "id": "wisdom", "name": "Wisdom", "min": 3, "max": 25, "default": 12 },
+  { "type": "attribute", "id": "charisma", "name": "Charisma", "min": 3, "max": 25, "default": 10 },
+
+  { "type": "derived", "id": "ac", "name": "Armour Class", "value": "10 + floor((self.dexterity - 10) / 2)" },
+  { "type": "derived", "id": "melee_bonus", "name": "Melee Bonus", "value": "floor((self.strength - 10) / 2) + floor((self.level + 1) / 2)" },
+  { "type": "derived", "id": "ranged_bonus", "name": "Ranged Bonus", "value": "floor((self.dexterity - 10) / 2) + floor((self.level + 1) / 2)" },
+  { "type": "derived", "id": "damage_bonus", "name": "Damage Bonus", "value": "max(0, floor((self.strength - 10) / 2))" },
+  { "type": "derived", "id": "spell_power", "name": "Spell Power", "value": "max(1, max(floor((self.intelligence - 10) / 2), floor((self.wisdom - 10) / 2)) + 1)" },
+  { "type": "derived", "id": "will_bonus", "name": "Will Save", "value": "floor((self.wisdom - 10) / 2) + floor((self.level + 1) / 2)" },
+  { "type": "derived", "id": "reflex_bonus", "name": "Reflex Save", "value": "floor((self.dexterity - 10) / 2) + floor((self.level + 1) / 2)" },
+  { "type": "derived", "id": "move_speed", "name": "Move Speed", "value": "4" },
+  { "type": "derived", "id": "initiative_mod", "name": "Initiative", "value": "floor((self.dexterity - 10) / 2)" },
+
+  { "type": "track", "id": "hp", "name": "Hit Points", "from_levels": true },
+  { "type": "track", "id": "mp", "name": "Spell Power", "max": "6 + self.spell_power * 3" },
+
+  { "type": "currency", "id": "gold", "name": "Gold" },
+  { "type": "economy", "id": "standard", "sell_fraction": 0.5 },
+
+  {
+    "type": "character-creation",
+    "id": "standard",
+    "name": "Citadel Veteran",
+    "default": true,
+    "attributes": ["strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"],
+    "attribute_roll": "3d6",
+    "assignment": "in-order"
+  },
+  {
+    "type": "advancement",
+    "id": "xp_levels",
+    "name": "Experience",
+    "kind": "experience",
+    "experience": "class",
+    "experience_to": "survivors",
+    "training": { "cost": "self.level * 200", "currency": "gold", "days": "1" }
+  },
+  {
+    "type": "resting",
+    "id": "camp",
+    "unit": "days",
+    "restore": [
+      { "track": "hp", "amount": "self.max_hp" },
+      { "track": "mp", "amount": "self.max_mp" }
+    ]
+  },
+
+  {
+    "type": "condition",
+    "id": "blessed",
+    "name": "Blessed",
+    "tags": ["magic", "buff"],
+    "modifiers": [
+      { "check": "melee_attack", "value": "2" },
+      { "check": "ranged_attack", "value": "2" },
+      { "check": "will_save", "value": "2" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "guarding",
+    "name": "Shield Wall",
+    "tags": ["stance"],
+    "modifiers": [
+      { "stat": "ac", "value": "3" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "arcane_shield",
+    "name": "Arcane Shield",
+    "tags": ["magic", "buff"],
+    "modifiers": [
+      { "stat": "ac", "value": "4" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "fire_warded",
+    "name": "Fire Warded",
+    "tags": ["magic", "buff"],
+    "modifiers": [
+      { "damage_type": "fire", "multiplier": "0.5" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "held",
+    "name": "Held",
+    "tags": ["magic", "control"],
+    "prevents_actions": true,
+    "modifiers": [
+      { "stat": "ac", "value": "-3" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "poisoned",
+    "name": "Venomous Bolt",
+    "tags": ["poison"],
+    "modifiers": [
+      { "check": "melee_attack", "value": "-1" },
+      { "check": "ranged_attack", "value": "-1" }
+    ],
+    "end_of_turn": [
+      { "op": "damage", "track": "hp", "amount": "3", "damage_type": "poison" }
+    ]
+  },
+  {
+    "type": "condition",
+    "id": "cursed_weakness",
+    "name": "Bane Curse",
+    "tags": ["magic", "curse"],
+    "modifiers": [
+      { "check": "melee_attack", "value": "-2" },
+      { "check": "ranged_attack", "value": "-2" },
+      { "stat": "ac", "value": "-2" }
+    ]
+  }
+]
