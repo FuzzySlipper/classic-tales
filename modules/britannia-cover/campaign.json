@@ -54,6 +54,7 @@
     ],
     "actions": [
       { "id": "disembark", "label": "Disembark", "when": "campaign.var.transport != 'foot'", "event": "disembark_vehicle" },
+      { "id": "eat_rations", "label": "Unpack Rations (+10 Food)", "when": "carried(item.id == 'rations') > 0", "event": "unpack_rations" },
       { "id": "camp", "label": "Make Camp", "when": "campaign.var.food > 0", "event": "field_camp" },
       { "id": "virtues", "label": "Virtues", "event": "virtue_scroll" }
     ],

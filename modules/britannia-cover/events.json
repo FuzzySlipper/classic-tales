@@ -45,9 +45,32 @@
     "id": "food_upkeep",
     "kind": "branch",
     "branches": [
-      { "when": "campaign.var.food > 0", "next": "food_eat" }
+      { "when": "campaign.var.food > 0", "next": "food_eat" },
+      { "when": "carried(item.id == 'rations') > 0", "next": "unpack_rations" }
     ],
     "otherwise": "food_starve"
+  },
+  {
+    "type": "event",
+    "id": "unpack_rations",
+    "kind": "take",
+    "item": "britannia-rules:rations",
+    "count": 1,
+    "next": "unpack_rations_add_food"
+  },
+  {
+    "type": "event",
+    "id": "unpack_rations_add_food",
+    "kind": "set",
+    "variable": "food",
+    "value": "campaign.var.food + 10",
+    "next": "unpack_rations_text"
+  },
+  {
+    "type": "event",
+    "id": "unpack_rations_text",
+    "kind": "text",
+    "text": "You unpack a bundle of Food Rations (+10 provisions)."
   },
   {
     "type": "event",

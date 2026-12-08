@@ -43,9 +43,9 @@
       { "at": [16, 11], "event": "enter_hythloth" },
       { "at": [15, 6], "prop": { "sprite": "britannia-art:shrine_ankh" }, "event": "shrine_compassion_scene" },
 
-      { "at": [10, 7], "event": "harbor_ship_menu" },
-      { "at": [9, 8], "event": "stables_horse_menu" },
-      { "at": [10, 2], "event": "plateau_balloon_menu" },
+      { "at": [10, 7], "when": "campaign.var.transport != 'balloon' and campaign.var.transport != 'ship'", "event": "harbor_ship_menu" },
+      { "at": [9, 8], "when": "campaign.var.transport == 'foot'", "event": "stables_horse_menu" },
+      { "at": [10, 2], "when": "campaign.var.transport != 'balloon'", "event": "plateau_balloon_menu" },
       { "at": [11, 11], "event": "overworld_skirmish", "once": true },
 
       {
