@@ -598,7 +598,7 @@ seed 42
   Stranger has the experience for a new level; use train 1 at a training event.
   Shamino has the experience for a new level; use train 3 at a training event.
   The party finds 85 gold pieces, Nightshade, Mandrake Root, Pitch Torch.  [5d10: 3+10+1+8+6 = 28; 1d10: 5 = 5; 1d10: 1 = 1; 2d10: 2+5 = 7; 1d11: 11 = 11]
-  Beyond the shattered barrier, you lift the ancient Bell of Courage from its obsidian dais!
+  Beyond the shattered barrier, you lift the ancient Bell of Courage from its obsidian dais! You now carry the Bell of Courage — return to Lord British in Castle Britannia once you have also attained Avatarhood at the Shrine of Compassion.
   The party finds Bell of Courage.
   bell_recovered is now true.
   virtue_valor is now 80.

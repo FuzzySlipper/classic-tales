@@ -58,6 +58,47 @@
       { "id": "camp", "label": "Make Camp", "when": "campaign.var.food > 0", "event": "field_camp" },
       { "id": "virtues", "label": "Virtues", "event": "virtue_scroll" }
     ],
+    "codex": [
+      {
+        "id": "quest_avatar",
+        "category": "Quests",
+        "title": "Quest of the Avatar",
+        "text": "Attain Avatarhood at the eastern Shrine of Compassion, recover the Bell of Courage from Dungeon Hythloth, and report back to Lord British in Castle Britannia.",
+        "done": "false",
+        "steps": [
+          { "text": "Learn the Mantra of Compassion (Iolo or Hawkwind in Britain)", "done": "campaign.var.heard_mantra" },
+          { "text": "Obtain the Rune of Compassion from the Elder Druid in Yew", "done": "carried(item.id == 'rune_compassion') > 0 or campaign.var.has_compassion_avatar" },
+          { "text": "Meditate at the eastern Shrine of Compassion", "done": "campaign.var.has_compassion_avatar" },
+          { "text": "Recover the Bell of Courage from Dungeon Hythloth", "done": "campaign.var.bell_recovered" },
+          { "text": "Return to Lord British in Castle Britannia to finish your quest", "when": "campaign.var.has_compassion_avatar and campaign.var.bell_recovered", "done": "false" }
+        ]
+      },
+      {
+        "id": "quest_companions",
+        "category": "Quests",
+        "title": "Companions of Britannia",
+        "text": "Seek loyal companions across Britain, Yew, and Trinsic to strengthen your party.",
+        "steps": [
+          { "text": "Recruit Iolo the Bard in Britain", "done": "campaign.var.iolo_joined" },
+          { "text": "Recruit Shamino the Ranger in Yew", "done": "campaign.var.shamino_joined" },
+          { "text": "Recruit Dupre the Paladin in Trinsic", "done": "campaign.var.dupre_joined" }
+        ]
+      },
+      {
+        "id": "clue_mantra",
+        "category": "Clues",
+        "title": "Mantra of Compassion — MU",
+        "text": "Meditate upon the mantra 'MU' at the eastern Shrine of Compassion while carrying the Rune of Compassion from Yew.",
+        "when": "campaign.var.heard_mantra"
+      },
+      {
+        "id": "clue_bell",
+        "category": "Clues",
+        "title": "Bell of Courage Recovered",
+        "text": "You already hold the Bell of Courage from Dungeon Hythloth. Once you also hold Avatarhood from the Shrine of Compassion, return to Lord British in Castle Britannia.",
+        "when": "campaign.var.bell_recovered"
+      }
+    ],
     "party_sprites": [
       { "when": "campaign.var.transport == 'ship'", "sprite": "britannia-art:ship_sprite" },
       { "when": "campaign.var.transport == 'horse'", "sprite": "britannia-art:horse_sprite" },

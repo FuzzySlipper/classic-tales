@@ -702,7 +702,7 @@
     "type": "event",
     "id": "hythloth_sanctum_victory",
     "kind": "text",
-    "text": "Beyond the shattered barrier, you lift the ancient Bell of Courage from its obsidian dais!",
+    "text": "Beyond the shattered barrier, you lift the ancient Bell of Courage from its obsidian dais! You now carry the Bell of Courage — return to Lord British in Castle Britannia once you have also attained Avatarhood at the Shrine of Compassion.",
     "next": "hythloth_grant_bell"
   },
   {
