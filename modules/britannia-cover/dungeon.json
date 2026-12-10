@@ -63,7 +63,7 @@
       "tileset": "hythloth_room_tiles",
       "layers": [
         [
-          ".........",
+          "....#....",
           ".^^.#..^.",
           "..^.#....",
           "..P.#....",
@@ -81,8 +81,7 @@
         "once": true,
         "text": "The golden floor switch clicks home — the central stone wall grinds open, exposing the sanctum guardians!",
         "open": [[4, 2], [4, 3], [4, 4]],
-        "set": { "hythloth_seal_broken": "true" },
-        "event": "hythloth_sanctum_victory"
+        "set": { "hythloth_seal_broken": "true" }
       }
     ]
   }

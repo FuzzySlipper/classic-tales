@@ -34,7 +34,7 @@
         "at": [5, 1],
         "sprite": "britannia-art:lord_british",
         "movement": "still",
-        "scene": "lord_british_talk"
+        "event": "lord_british_entry"
       },
       {
         "id": "hawkwind",

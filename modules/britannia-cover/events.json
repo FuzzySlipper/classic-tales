@@ -306,7 +306,7 @@
         "event": "shrine_blessing_heal"
       },
       "reflect_only": {
-        "say": "Seek the Rune of Compassion from the Elder Druid in Yew, and ask Iolo in Britain of the [mantra], then return to meditate."
+        "say": "Seek the Rune of Compassion from the Elder Druid in Yew, and ask Iolo or Hawkwind in Britain of the [mantra], then return to meditate."
       }
     }
   },
@@ -321,6 +321,21 @@
     ]
   },
 
+  {
+    "type": "event",
+    "id": "lord_british_entry",
+    "kind": "branch",
+    "branches": [
+      { "when": "campaign.var.has_compassion_avatar and campaign.var.bell_recovered", "next": "britannia_victory_end" }
+    ],
+    "otherwise": "lord_british_talk"
+  },
+  {
+    "type": "event",
+    "id": "britannia_victory_end",
+    "kind": "end",
+    "text": "Lord British rises as the Bell of Courage chimes through Castle Britannia. 'Thou hast attained Avatarhood in Compassion and claimed the Bell from Hythloth's depths! Hail to thee, Avatar of Britannia — thy quest is complete!'"
+  },
   {
     "type": "scene",
     "id": "lord_british_talk",
@@ -346,7 +361,7 @@
               "say": "Honesty, Compassion, Valor, Justice, Sacrifice, Honor, Spirituality, and Humility! Speak with Hawkwind to weigh thy standing, or seek the [shrine] of Compassion across the eastern bay."
             },
             "quest": {
-              "say": "Seek companions in Britain, Yew, and Trinsic. Gather [reagents] to mix spells, visit the [shrine] of Compassion, and recover the Bell of Courage from Dungeon [hythloth]!"
+              "say": "Seek companions in Britain, Yew, and Trinsic. Gather [reagents] to mix spells, attain Avatarhood at the [shrine] of Compassion, recover the Bell of Courage from Dungeon [hythloth], and return to me when both are complete!"
             },
             "reagents": {
               "say": "Our Apothecary in the western hall sells Sulfurous Ash, Black Pearl, Ginseng, Garlic, and rarer roots. Use 'recipes' and 'mix' to prepare potent spell mixtures!"
@@ -392,7 +407,7 @@
       "greet": {
         "ask": {
           "prompt": "Iolo tunes his lute beside the square. 'Hail, friend! What wouldst thou ask?'",
-          "suggested": ["name", "job", "health"],
+          "suggested": ["name", "job", "health", "mantra", "rune"],
           "keywords": {
             "name": {
               "say": "I am Iolo the Bard! I know the old songs of the [mantra] and the [rune] of Compassion."
@@ -451,7 +466,7 @@
       "greet": {
         "ask": {
           "prompt": "Hawkwind gazes into starlight. 'Speak thy inquiry: [name], [job], [virtue], or [shrine].'",
-          "suggested": ["name", "job", "health", "virtue"],
+          "suggested": ["name", "job", "health", "virtue", "shrine"],
           "keywords": {
             "name": {
               "say": "I am Hawkwind, Seer of Souls."
@@ -466,7 +481,8 @@
               "say": "Seek Honesty in speech, Compassion at the eastern [shrine], and Valor within the stone halls of Hythloth!"
             },
             "shrine": {
-              "say": "Carry the Rune from Yew and Iolo's mantra 'MU' to the Shrine of Compassion to advance upon the path of the Avatar."
+              "say": "Carry the Rune from Yew and Iolo's mantra 'MU' to the Shrine of Compassion to advance upon the path of the Avatar.",
+              "set": { "heard_mantra": "true" }
             }
           },
           "_default": {
@@ -680,7 +696,7 @@
     "encounter": "hythloth_puzzle_room",
     "party_start": [1, 3],
     "monsters_start": [7, 3],
-    "on_win": "hythloth_victory_note"
+    "on_win": "hythloth_sanctum_victory"
   },
   {
     "type": "event",
@@ -709,13 +725,14 @@
     "id": "hythloth_valor_boost",
     "kind": "set",
     "variable": "virtue_valor",
-    "value": "campaign.var.virtue_valor + 20"
+    "value": "campaign.var.virtue_valor + 20",
+    "next": "hythloth_victory_note"
   },
   {
     "type": "event",
     "id": "hythloth_victory_note",
     "kind": "text",
-    "text": "Silence returns to the Hall of the Switch. The path out of Dungeon Hythloth stands clear."
+    "text": "Silence returns to the Hall of the Switch. The path out of Dungeon Hythloth stands clear — head south from the entrance at [0, 0] or cast Gate Travel to return to Lord British."
   },
   {
     "type": "event",
@@ -796,6 +813,6 @@
     "type": "event",
     "id": "virtue_scroll",
     "kind": "text",
-    "text": "You consult your codex of the Eight Virtues: seek the Rune of Compassion in Britain, learn its mantra from Iolo, meditate at the eastern Shrine, and claim the Bell of Courage from Dungeon Hythloth."
+    "text": "You consult your codex of the Eight Virtues: seek the Rune of Compassion from the Elder Druid in Yew, learn its mantra from Iolo or Hawkwind in Britain, meditate at the eastern Shrine, claim the Bell of Courage from Dungeon Hythloth, and report back to Lord British to complete your quest."
   }
 ]
