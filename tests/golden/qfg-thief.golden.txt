@@ -1,0 +1,217 @@
+seed 7
+  The party is in Adventurers' Guild Hall at [4, 4], facing north.
+  [picture qfg-art:valley_intro]
+  Spring snow melts along the alpine pass as you step into the timbered Adventurers' Guild of Aldervale. A roaring hearth warms the hall, pinned notices rustle on the quest board, and Guildmaster Wolfgang eyes you from behind his oak desk. Whether you walk the path of the Fighter (Roland), the Magic User (Lyra), or the Thief (Vesper — switch anytime at the Guild Registry via `act hero_roster`), Aldervale needs a hero!
+> act hero_roster
+  Adventurers' Guild Registry — choose which solo hero answers Aldervale's call (`swap 1 1` for Lyra the Magic User, `swap 1 2` for Vesper the Thief, or `leave` to keep your current hero). Party: [1] Roland (Fighter 1). Roster: [1] Lyra (Magic User 1); [2] Vesper (Thief 1). Commands: add <roster>, remove <member>, swap <member> <roster>, pool [member], divvy, leave.
+> swap 1 2
+  Party roster swapped: Roland <-> Vesper.
+  Adventurers' Guild Registry — choose which solo hero answers Aldervale's call (`swap 1 1` for Lyra the Magic User, `swap 1 2` for Vesper the Thief, or `leave` to keep your current hero). Party: [1] Vesper (Thief 1). Roster: [1] Lyra (Magic User 1); [2] Roland (Fighter 1). Commands: add <roster>, remove <member>, swap <member> <roster>, pool [member], divvy, leave.
+> leave
+  The party leaves the tavern.
+> north
+  The party moves to [4, 3], facing north.
+> north
+  The party moves to [4, 2], facing north.
+> west
+  The party moves to [3, 2], facing west.
+> west
+  The party moves to [2, 2], facing west.
+> read board
+  Three parchment notices are pinned with red wax: (1) Healer Maren's Gold Ring — stolen by a magpie atop the Healer's Oak east of town. (2) Moonpetal Herb — guarded by an Enchanted Bear across the glade brook. (3) The Baron's Silver Signet — locked inside the Brigand Strongbox on Brigand Ridge!
+  read_board is now true.
+> east
+  The party moves to [3, 2], facing east.
+> east
+  The party moves to [4, 2], facing east.
+> east
+  The party moves to [5, 2], facing east.
+> north
+  The party moves to [5, 1], facing north.
+> sign logbook
+  You dip the goose quill in oak-gall ink and sign your name with a flourish! (+10 Hero Points)
+  signed_logbook is now true.
+  hero_points is now 10.
+> south
+  The party moves to [5, 2], facing south.
+> west
+  The party moves to [4, 2], facing west.
+> south
+  The party moves to [4, 3], facing south.
+> south
+  The party moves to [4, 4], facing south.
+> south
+  The party moves to [4, 5], facing south.
+> south
+  The party moves to [4, 6], facing south.
+  The party is in Aldervale Town Square at [5, 1], facing south.
+> south
+  The party moves to [5, 2], facing south.
+> south
+  The party moves to [5, 3], facing south.
+> south
+  The party moves to [5, 4], facing south.
+> east
+  The party moves to [6, 4], facing east.
+> east
+  The party moves to [7, 4], facing east.
+> east
+  The party moves to [8, 4], facing east.
+> east
+  The party moves to [9, 4], facing east.
+> east
+  The party moves to [10, 4], facing east.
+  The party is in Healer's Glade & Moonpetal Grove at [1, 4], facing east.
+> east
+  The party moves to [2, 4], facing east.
+> east
+  The party moves to [3, 4], facing east.
+> east
+  The party moves to [4, 4], facing east.
+> east
+  The party moves to [5, 4], facing east.
+> east
+  The party moves to [6, 4], facing east.
+> east
+  The party moves to [7, 4], facing east.
+> climb oak
+  Vesper rolls Climb Oak (member 1): 48 + 0 + 0 = 48, needs 52: failure.
+  Vesper's Climbing improves by +6 (now 54)!
+  Your boot slips on the mossy bark and you slide back to the grass — bruised pride, but your climbing grip feels sharper already!
+> climb oak
+  Vesper rolls Climb Oak (member 1): 54 + 0 + 0 = 54, needs 52: success.
+  Vesper's Climbing improves by +6 (now 60)!
+  Hand over hand, you scale the rough oak bark, reach into the magpie's nest, and pluck Healer Maren's Gold Ring! (+20 Hero Points)
+  ring_found is now true.
+  hero_points is now 30.
+  The party receives 1 × Healer's Gold Ring.
+> west
+  The party moves to [6, 4], facing west.
+> west
+  The party moves to [5, 4], facing west.
+> west
+  The party moves to [4, 4], facing west.
+> give healer_ring to healer
+  The party hands over 1 × Healer's Gold Ring.
+  ring_returned is now true.
+  hero_points is now 55.
+  The party receives 2 × Healer's Draught.
+  [picture qfg-art:healer_glade_pic]
+  Healer Maren gasps with delight as she slips the gold band back onto her finger. "You actually got it down from the magpie's nest! Please take these Healer's Draughts — and if you seek greater renown, the Enchanted Bear across the northern footbridge guards rare Moonpetal Herb!"
+> east
+  The party moves to [5, 4], facing east.
+> north
+  The party moves to [5, 3], facing north.
+> north
+  The party moves to [5, 2], facing north.
+> sneak bear
+  Vesper rolls Sneak Past Bear (member 1): 65 + 0 + 0 = 65, needs 55: success.  [1d10: 4 = 4]
+  Vesper's Stealth improves by +6 (now 67)!
+  Light as pine needles on moss, you glide behind the Enchanted Bear's back and pluck a glowing sprig of Moonpetal Herb unseen! (+30 Hero Points)
+  bear_resolved is now true.
+  hero_points is now 85.
+  The party receives 1 × Moonpetal Herb.
+> south
+  The party moves to [5, 3], facing south.
+> south
+  The party moves to [5, 4], facing south.
+> east
+  The party moves to [6, 4], facing east.
+> east
+  The party moves to [7, 4], facing east.
+> east
+  The party moves to [8, 4], facing east.
+> east
+  The party moves to [9, 4], facing east.
+> east
+  The party moves to [10, 4], facing east.
+  The party is in Brigand Ridge Outpost at [1, 4], facing east.
+> east
+  The party moves to [2, 4], facing east.
+> east
+  The party moves to [3, 4], facing east.
+> east
+  The party moves to [4, 4], facing east.
+> east
+  The party moves to [5, 4], facing east.
+> sneak lookout
+  Vesper rolls Sneak Past Lookout (member 1): 75 + 0 + 0 = 75, needs 58: success.  [1d10: 8 = 8]
+  Vesper's Stealth improves by +6 (now 73)!
+  Hugging the shadows of the timber palisade, you slip past the lookout without a whisper! (+25 Hero Points)
+  lookout_passed is now true.
+  hero_points is now 110.
+> east
+  The party moves to [6, 4], facing east.
+> east
+  The party moves to [7, 4], facing east.
+> pick strongbox
+  Vesper rolls Pick Strongbox (member 1): 62 + 0 + 0 = 62, needs 55: success.  [1d10: 6 = 6]
+  Vesper's Lockpicking improves by +6 (now 62)!
+  Click... click... click! Your lockpick dances through all three brass tumblers and the lid pops open, revealing the Baron's Silver Signet! (+40 Hero Points)
+  signet_recovered is now true.
+  hero_points is now 150.
+  The party receives 1 × Baron's Silver Signet.
+> west
+  The party moves to [6, 4], facing west.
+> west
+  The party moves to [5, 4], facing west.
+> west
+  The party moves to [4, 4], facing west.
+> west
+  The party moves to [3, 4], facing west.
+> west
+  The party moves to [2, 4], facing west.
+> west
+  The party moves to [1, 4], facing west.
+> west
+  The party moves to [0, 4], facing west.
+  The party is in Healer's Glade & Moonpetal Grove at [9, 4], facing west.
+> west
+  The party moves to [8, 4], facing west.
+> west
+  The party moves to [7, 4], facing west.
+> west
+  The party moves to [6, 4], facing west.
+> west
+  The party moves to [5, 4], facing west.
+> west
+  The party moves to [4, 4], facing west.
+> west
+  The party moves to [3, 4], facing west.
+> west
+  The party moves to [2, 4], facing west.
+> west
+  The party moves to [1, 4], facing west.
+> west
+  The party moves to [0, 4], facing west.
+  The party is in Aldervale Town Square at [9, 4], facing west.
+> west
+  The party moves to [8, 4], facing west.
+> west
+  The party moves to [7, 4], facing west.
+> west
+  The party moves to [6, 4], facing west.
+> west
+  The party moves to [5, 4], facing west.
+> north
+  The party moves to [5, 3], facing north.
+> north
+  The party moves to [5, 2], facing north.
+> north
+  The party moves to [5, 1], facing north.
+> north
+  The party moves to [5, 0], facing north.
+  The party is in Adventurers' Guild Hall at [4, 5], facing north.
+> north
+  The party moves to [4, 4], facing north.
+> north
+  The party moves to [4, 3], facing north.
+> north
+  The party moves to [4, 2], facing north.
+> give baron_signet to wolfgang
+  The party hands over 1 × Baron's Silver Signet.
+  victory is now true.
+  hero_points is now 200.
+  [picture qfg-art:hero_victory_pic]
+  Guildmaster Wolfgang holds the Baron's Silver Signet aloft as cheers echo through the timbered hall! Healer Maren's ring gleams again, the enchanted glade rests at peace, and the brigands of the ridge are broken.
+  The adventure ends. Your name is inscribed in gold leaf atop the Adventurers' Logbook: Hero of Aldervale!

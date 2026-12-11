@@ -1,0 +1,29 @@
+[
+  {
+    "type": "monster",
+    "id": "goblin_scout",
+    "name": "Goblin Scout",
+    "xp": 15,
+    "stats": { "strength": 24, "intelligence": 15, "agility": 28, "vitality": 20, "luck": 15 },
+    "tracks": { "hp": 18, "stamina": 30, "mp": 0 },
+    "actions": [{ "action": "claw_swipe" }]
+  },
+  {
+    "type": "monster",
+    "id": "cave_bear",
+    "name": "Enchanted Bear",
+    "xp": 40,
+    "stats": { "strength": 42, "intelligence": 18, "agility": 24, "vitality": 36, "luck": 20 },
+    "tracks": { "hp": 32, "stamina": 50, "mp": 0 },
+    "actions": [{ "action": "claw_swipe" }]
+  },
+  {
+    "type": "monster",
+    "id": "brigand_enforcer",
+    "name": "Brigand Enforcer",
+    "xp": 45,
+    "stats": { "strength": 38, "intelligence": 22, "agility": 30, "vitality": 32, "luck": 20 },
+    "tracks": { "hp": 28, "stamina": 45, "mp": 0 },
+    "actions": [{ "action": "sword_strike" }]
+  }
+]

@@ -1,0 +1,55 @@
+[
+  { "type": "asset", "id": "valley_tiles", "media": "sheet", "sampling": "nearest", "file": "tiles/valley_tiles.png", "frame_size": [32, 32] },
+
+  { "type": "asset", "id": "hero_fighter", "media": "sheet", "sampling": "nearest", "file": "sprites/hero_fighter.png", "frame_size": [32, 32], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "hero_mage", "media": "sheet", "sampling": "nearest", "file": "sprites/hero_mage.png", "frame_size": [32, 32], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "hero_thief", "media": "sheet", "sampling": "nearest", "file": "sprites/hero_thief.png", "frame_size": [32, 32], "faces": "right", "height": 0.95 },
+
+  { "type": "asset", "id": "npc_wolfgang", "media": "sheet", "sampling": "nearest", "file": "sprites/npc_wolfgang.png", "frame_size": [32, 32], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "npc_healer", "media": "sheet", "sampling": "nearest", "file": "sprites/npc_healer.png", "frame_size": [32, 32], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "npc_sheriff", "media": "sheet", "sampling": "nearest", "file": "sprites/npc_sheriff.png", "frame_size": [32, 32], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "npc_innkeeper", "media": "sheet", "sampling": "nearest", "file": "sprites/npc_innkeeper.png", "frame_size": [32, 32], "faces": "right", "height": 0.95 },
+
+  { "type": "asset", "id": "obj_oak", "media": "sheet", "sampling": "nearest", "file": "sprites/obj_oak.png", "frame_size": [32, 32], "faces": "right", "height": 1.15 },
+  { "type": "asset", "id": "obj_board", "media": "sheet", "sampling": "nearest", "file": "sprites/obj_board.png", "frame_size": [32, 32], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "obj_logbook", "media": "sheet", "sampling": "nearest", "file": "sprites/obj_logbook.png", "frame_size": [32, 32], "faces": "right", "height": 0.85 },
+  { "type": "asset", "id": "obj_dummy", "media": "sheet", "sampling": "nearest", "file": "sprites/obj_dummy.png", "frame_size": [32, 32], "faces": "right", "height": 0.95 },
+  { "type": "asset", "id": "obj_strongbox", "media": "sheet", "sampling": "nearest", "file": "sprites/obj_strongbox.png", "frame_size": [32, 32], "faces": "right", "height": 0.85 },
+  { "type": "asset", "id": "obj_well", "media": "sheet", "sampling": "nearest", "file": "sprites/obj_well.png", "frame_size": [32, 32], "faces": "right", "height": 0.95 },
+
+  { "type": "asset", "id": "monster_bear", "media": "sheet", "sampling": "nearest", "file": "sprites/monster_bear.png", "frame_size": [32, 32], "faces": "left", "height": 1.1 },
+  { "type": "asset", "id": "monster_brigand", "media": "sheet", "sampling": "nearest", "file": "sprites/monster_brigand.png", "frame_size": [32, 32], "faces": "left", "height": 1.0 },
+  { "type": "asset", "id": "monster_goblin", "media": "sheet", "sampling": "nearest", "file": "sprites/monster_goblin.png", "frame_size": [32, 32], "faces": "left", "height": 0.9 },
+
+  { "type": "asset", "id": "portrait_fighter", "media": "image", "sampling": "nearest", "file": "portraits/portrait_fighter.png" },
+  { "type": "asset", "id": "portrait_mage", "media": "image", "sampling": "nearest", "file": "portraits/portrait_mage.png" },
+  { "type": "asset", "id": "portrait_thief", "media": "image", "sampling": "nearest", "file": "portraits/portrait_thief.png" },
+
+  { "type": "asset", "id": "valley_intro", "media": "image", "sampling": "nearest", "file": "pictures/valley_intro.png" },
+  { "type": "asset", "id": "healer_glade_pic", "media": "image", "sampling": "nearest", "file": "pictures/healer_glade.png" },
+  { "type": "asset", "id": "brigand_ridge_pic", "media": "image", "sampling": "nearest", "file": "pictures/brigand_ridge.png" },
+  { "type": "asset", "id": "hero_victory_pic", "media": "image", "sampling": "nearest", "file": "pictures/hero_victory.png" },
+
+  { "type": "asset", "id": "qfg_panel", "media": "image", "sampling": "nearest", "file": "skins/qfg_panel.png" },
+  { "type": "asset", "id": "qfg_frame", "media": "image", "sampling": "nearest", "file": "skins/qfg_frame.png" },
+  { "type": "asset", "id": "qfg_button", "media": "image", "sampling": "nearest", "file": "skins/qfg_button.png" },
+
+  {
+    "type": "skin",
+    "id": "qfg_storybook",
+    "name": "Aldervale Storybook",
+    "colors": {
+      "background": "#15211bf0",
+      "text": "#f7eed8",
+      "muted": "#b8c7a9",
+      "accent": "#f2c14e",
+      "border": "#c99a3c",
+      "inset": "#ffffff14",
+      "button": "#21382b00",
+      "button_text": "#fbf3df"
+    },
+    "panel": "qfg_panel",
+    "frame": { "picture": "qfg_frame", "slice": 8 },
+    "button": { "picture": "qfg_button", "slice": 4 }
+  }
+]

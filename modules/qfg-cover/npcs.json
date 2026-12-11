@@ -1,0 +1,68 @@
+[
+  {
+    "type": "npc",
+    "id": "roland",
+    "character": {
+      "name": "Roland",
+      "creation": "qfg-rules:standard",
+      "race": "qfg-rules:human",
+      "levels": [{ "class": "qfg-rules:fighter", "gain": 60 }],
+      "experience": 0,
+      "portrait": "qfg-art:portrait_fighter",
+      "look": { "sprite": "qfg-art:hero_fighter" },
+      "attributes": { "strength": 44, "intelligence": 24, "agility": 34, "vitality": 42, "luck": 28 },
+      "tracks": { "hp": { "current": 60, "max": 60 }, "stamina": { "current": 84, "max": 84 }, "mp": { "current": 0, "max": 0 } },
+      "balances": { "silver": 25 },
+      "equipment": ["qfg-rules:broadsword", "qfg-rules:chain_hauberk", "qfg-rules:oak_shield"],
+      "pack": ["qfg-rules:rock", "qfg-rules:rock", "qfg-rules:rock", "qfg-rules:healing_potion"],
+      "spells": [],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "lyra",
+    "character": {
+      "name": "Lyra",
+      "creation": "qfg-rules:standard",
+      "race": "qfg-rules:human",
+      "levels": [{ "class": "qfg-rules:magic_user", "gain": 42 }],
+      "experience": 0,
+      "portrait": "qfg-art:portrait_mage",
+      "look": { "sprite": "qfg-art:hero_mage" },
+      "attributes": { "strength": 22, "intelligence": 48, "agility": 30, "vitality": 28, "luck": 36 },
+      "tracks": { "hp": { "current": 42, "max": 42 }, "stamina": { "current": 56, "max": 56 }, "mp": { "current": 96, "max": 96 } },
+      "balances": { "silver": 25 },
+      "equipment": ["qfg-rules:mage_staff"],
+      "pack": ["qfg-rules:mana_potion", "qfg-rules:healing_potion"],
+      "spells": [
+        "qfg-rules:fetch",
+        "qfg-rules:calm",
+        "qfg-rules:open",
+        "qfg-rules:flame_dart",
+        "qfg-rules:zap"
+      ],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "vesper",
+    "character": {
+      "name": "Vesper",
+      "creation": "qfg-rules:standard",
+      "race": "qfg-rules:human",
+      "levels": [{ "class": "qfg-rules:thief", "gain": 48 }],
+      "experience": 0,
+      "portrait": "qfg-art:portrait_thief",
+      "look": { "sprite": "qfg-art:hero_thief" },
+      "attributes": { "strength": 28, "intelligence": 34, "agility": 34, "vitality": 30, "luck": 42 },
+      "tracks": { "hp": { "current": 48, "max": 48 }, "stamina": { "current": 60, "max": 60 }, "mp": { "current": 0, "max": 0 } },
+      "balances": { "silver": 25 },
+      "equipment": ["qfg-rules:thief_dagger", "qfg-rules:leather_jerkin"],
+      "pack": ["qfg-rules:lockpick", "qfg-rules:rock", "qfg-rules:rock", "qfg-rules:healing_potion"],
+      "spells": [],
+      "conditions": []
+    }
+  }
+]

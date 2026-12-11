@@ -1,0 +1,368 @@
+[
+  {
+    "type": "event",
+    "id": "valley_arrival",
+    "kind": "text",
+    "picture": "qfg-art:valley_intro",
+    "text": "Spring snow melts along the alpine pass as you step into the timbered Adventurers' Guild of Aldervale. A roaring hearth warms the hall, pinned notices rustle on the quest board, and Guildmaster Wolfgang eyes you from behind his oak desk. Whether you walk the path of the Fighter (Roland), the Magic User (Lyra), or the Thief (Vesper — switch anytime at the Guild Registry via `act hero_roster`), Aldervale needs a hero!"
+  },
+  {
+    "type": "event",
+    "id": "guild_roster",
+    "kind": "tavern",
+    "text": "Adventurers' Guild Registry — choose which solo hero answers Aldervale's call (`swap 1 1` for Lyra the Magic User, `swap 1 2` for Vesper the Thief, or `leave` to keep your current hero)."
+  },
+  {
+    "type": "event",
+    "id": "bide_valley_time",
+    "kind": "set",
+    "variable": "clock_offset",
+    "value": "campaign.var.clock_offset + 12",
+    "next": "bide_valley_text"
+  },
+  {
+    "type": "event",
+    "id": "bide_valley_text",
+    "kind": "text",
+    "text": "Hours drift across the alpine peaks of Aldervale as shadows lengthen and town schedules turn."
+  },
+  {
+    "type": "event",
+    "id": "wolfgang_scene",
+    "kind": "ask",
+    "speaker": "Guildmaster Wolfgang",
+    "text": "Wolfgang strokes his snowy beard. \"Welcome to the Guild, fledgling! Sign the logbook, read the notice board, and ask me about [quests], [brigands], or the [signet].\"",
+    "suggested": ["quests", "brigands", "signet", "hero"],
+    "topics": [
+      {
+        "keywords": ["hero", "class", "guild", "logbook"],
+        "text": "\"A true hero grows stronger by doing — every swing, climb, lockpick, or spell sharpens your craft, even when you stumble! Sign the [logbook] to enter your name, or use the Guild Registry (`act hero_roster`) to pick your calling.\""
+      },
+      {
+        "keywords": ["quests", "board", "deeds", "work"],
+        "text": "\"Three urgent deeds are pinned to our board: Healer Maren lost her [ring] in the glade oak, an enchanted [bear] guards the Moonpetal grove north of her cottage, and [brigands] on the eastern ridge hold the Baron's Silver [signet].\""
+      },
+      {
+        "keywords": ["ring", "healer", "maren"],
+        "text": "\"Healer Maren lives in the sunlit glade east of Aldervale Square. A brazen magpie carried her gold ring into the top of the old oak — a good arm, nimble fingers, or a Fetch spell will get it down.\""
+      },
+      {
+        "keywords": ["bear", "moonpetal", "grove"],
+        "text": "\"Across the brook north of the Healer's cottage prowls an enchanted bear. Fighters test their steel against it, Magic Users lull it with Calm, and Thieves slip past in total silence.\""
+      },
+      {
+        "keywords": ["brigands", "ridge", "bandits", "outpost"],
+        "text": "\"Brigands fortified the rocky ridge east of the glade. Their lookout watches the footbridge, and their stolen loot sits in an ironbound strongbox beyond.\""
+      },
+      {
+        "keywords": ["signet", "baron", "reward"],
+        "when": "not campaign.var.signet_recovered",
+        "text": "\"Recover the Baron's Silver Signet from Brigand Ridge and bring it straight to my desk (`give baron_signet to wolfgang`). Do that, and all Aldervale will hail you as a true Hero!\""
+      },
+      {
+        "keywords": ["signet", "baron", "reward"],
+        "when": "campaign.var.signet_recovered",
+        "exit": true,
+        "text": "\"By the peaks — you recovered the Baron's Silver Signet!\"",
+        "next": "hero_victory_set"
+      }
+    ],
+    "default_text": "\"Stick to the Guild Charter: ask about [quests], [brigands], [ring], [bear], or the [signet].\"",
+    "bye_text": "\"Fortune favor your steel, spells, and wits, young hero.\""
+  },
+  {
+    "type": "event",
+    "id": "sheriff_scene",
+    "kind": "ask",
+    "speaker": "Sheriff Otto",
+    "text": "Sheriff Otto rests a gloved hand on his halberd. \"Keep your eyes sharp in Aldervale, traveler. What can the Watch tell you?\"",
+    "suggested": ["brigands", "town", "baron", "ring"],
+    "topics": [
+      {
+        "keywords": ["brigands", "ridge", "outpost"],
+        "text": "\"Those cutthroats camp on the ridge past Healer's Glade. Their lookout keeps watch by the footbridge, and their strongbox has a nasty triple-tumbler brass lock.\""
+      },
+      {
+        "keywords": ["town", "aldervale", "inn", "schedule"],
+        "text": "\"I patrol the cobblestone square while the sun is high, then stand watch by Hilda's Inn come dusk. Hilda sells rocks, lockpicks, and draughts if your pack runs thin.\""
+      },
+      {
+        "keywords": ["baron", "signet"],
+        "text": "\"Since the Baron's Silver Signet vanished, trade through the pass has dried up. Bring it back to Wolfgang and you'll earn a hero's renown.\""
+      },
+      {
+        "keywords": ["ring", "healer"],
+        "text": "\"Poor Maren! Check the stones around the town well if you need a couple of good throwing rocks before heading east.\""
+      }
+    ],
+    "default_text": "\"I keep order in the square — ask me about [brigands], [town], or the [baron].\"",
+    "bye_text": "\"Walk safely, adventurer.\""
+  },
+  {
+    "type": "event",
+    "id": "hilda_scene",
+    "kind": "ask",
+    "speaker": "Innkeeper Hilda",
+    "text": "Hilda wipes a pewter mug behind the Hero's Rest counter. \"Warm hearth, cold cider, and honest supplies! Ask about [shop], [rest], or [rumors].\"",
+    "suggested": ["shop", "rest", "rumors"],
+    "topics": [
+      {
+        "keywords": ["shop", "buy", "supplies", "gear"],
+        "text": "\"Take a look at what I've got on the shelf!\"",
+        "next": "aldervale_shop"
+      },
+      {
+        "keywords": ["rest", "inn", "sleep", "heal"],
+        "text": "\"A soft featherbed and hot stew will set you right!\"",
+        "next": "inn_rest"
+      },
+      {
+        "keywords": ["rumors", "gossip", "news", "brigands"],
+        "text": "\"Word says a bright spark of magic calms the glade bear faster than any blade, and a nimble thief can pick the ridge strongbox without waking a soul.\""
+      }
+    ],
+    "default_text": "\"Ask me about [shop], [rest], or valley [rumors].\"",
+    "bye_text": "\"Come back whenever you need a bed or a fresh flask!\""
+  },
+  {
+    "type": "event",
+    "id": "aldervale_shop",
+    "kind": "shop",
+    "text": "Hero's Rest Provisions — stock up on rocks, lockpicks, and potions.",
+    "items": [
+      { "item": "qfg-rules:rock" },
+      { "item": "qfg-rules:lockpick" },
+      { "item": "qfg-rules:healing_potion" },
+      { "item": "qfg-rules:mana_potion" }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "inn_rest",
+    "kind": "rest",
+    "tracks": ["qfg-rules:hp", "qfg-rules:stamina", "qfg-rules:mp"],
+    "text": "You rest soundly at the Hero's Rest Inn; your health, stamina, and mana are fully restored."
+  },
+  {
+    "type": "event",
+    "id": "healer_scene",
+    "kind": "ask",
+    "speaker": "Healer Maren",
+    "text": "Healer Maren looks up from bundling fresh sprigs of sage. \"Good day, traveler! Have you heard about my [ring] or the [bear] in the northern grove?\"",
+    "suggested": ["ring", "bear", "herbs", "potion"],
+    "topics": [
+      {
+        "keywords": ["ring", "oak", "nest", "magpie"],
+        "when": "not campaign.var.ring_returned",
+        "text": "\"A shiny-eyed magpie snatched my gold wedding ring and tucked it into the nest atop the old oak just east of here! Bring it back to me (`give healer_ring to healer`) and I will reward you handsomely.\""
+      },
+      {
+        "keywords": ["ring", "oak", "nest", "magpie"],
+        "when": "campaign.var.ring_returned",
+        "text": "\"My ring sparkles on my finger again thanks to you! May the valley bless your journey.\""
+      },
+      {
+        "keywords": ["bear", "moonpetal", "grove"],
+        "text": "\"Just across the wooden footbridge north of the trail grows Moonpetal Herb, guarded by a restless enchanted bear. Whether you face it bravely, cast Calm, or sneak past it, the herb is proof of true heroic mettle.\""
+      },
+      {
+        "keywords": ["herbs", "potion", "heal"],
+        "text": "\"Fresh Moonpetal and alpine sage make the finest healing draughts in the valley.\""
+      }
+    ],
+    "default_text": "\"I tend the glade and brew draughts — ask about my [ring], the [bear], or [herbs].\"",
+    "bye_text": "\"Walk gently beneath the oaks, hero.\""
+  },
+  {
+    "type": "event",
+    "id": "healer_ring_reward",
+    "kind": "text",
+    "picture": "qfg-art:healer_glade_pic",
+    "text": "Healer Maren gasps with delight as she slips the gold band back onto her finger. \"You actually got it down from the magpie's nest! Please take these Healer's Draughts — and if you seek greater renown, the Enchanted Bear across the northern footbridge guards rare Moonpetal Herb!\""
+  },
+  {
+    "type": "encounter",
+    "id": "enc_cave_bear",
+    "name": "Enchanted Bear",
+    "monsters": [{ "monster": "qfg-rules:cave_bear", "count": "1" }]
+  },
+  {
+    "type": "event",
+    "id": "bear_combat_intro",
+    "kind": "text",
+    "text": "You step boldly into the Moonpetal meadow and draw your blade! The Enchanted Bear rises on its hind legs with a thunderous roar — time to prove your warrior's steel!",
+    "next": "bear_combat_fight"
+  },
+  {
+    "type": "event",
+    "id": "bear_combat_fight",
+    "kind": "combat",
+    "combat": "qfg-rules:duel",
+    "encounter": "enc_cave_bear",
+    "picture": "qfg-art:healer_glade_pic",
+    "on_win": "bear_combat_win",
+    "on_lose": "hero_defeat"
+  },
+  {
+    "type": "event",
+    "id": "bear_combat_win",
+    "kind": "set",
+    "variable": "bear_resolved",
+    "value": "true",
+    "next": "bear_combat_points"
+  },
+  {
+    "type": "event",
+    "id": "bear_combat_points",
+    "kind": "set",
+    "variable": "hero_points",
+    "value": "campaign.var.hero_points + 30",
+    "next": "bear_combat_give"
+  },
+  {
+    "type": "event",
+    "id": "bear_combat_give",
+    "kind": "give",
+    "item": "qfg-rules:dispel_herb",
+    "count": 1,
+    "next": "bear_combat_done"
+  },
+  {
+    "type": "event",
+    "id": "bear_combat_done",
+    "kind": "text",
+    "text": "Your final strike shatters the frantic spell clouding the bear's eyes! It shakes its shaggy head, bows gently, and pads into the pines, leaving you free to gather the glowing Moonpetal Herb."
+  },
+  {
+    "type": "encounter",
+    "id": "enc_brigand_enforcer",
+    "name": "Brigand Enforcer",
+    "monsters": [{ "monster": "qfg-rules:brigand_enforcer", "count": "1" }]
+  },
+  {
+    "type": "event",
+    "id": "brigand_combat_intro",
+    "kind": "text",
+    "picture": "qfg-art:brigand_ridge_pic",
+    "text": "The masked Brigand Lookout whips out a notched saber beside the ridge footbridge! \"Stand and deliver, guild pup!\"",
+    "next": "brigand_combat_fight"
+  },
+  {
+    "type": "event",
+    "id": "brigand_combat_fight",
+    "kind": "combat",
+    "combat": "qfg-rules:duel",
+    "encounter": "enc_brigand_enforcer",
+    "picture": "qfg-art:brigand_ridge_pic",
+    "on_win": "brigand_combat_win",
+    "on_lose": "hero_defeat"
+  },
+  {
+    "type": "event",
+    "id": "brigand_combat_win",
+    "kind": "set",
+    "variable": "lookout_passed",
+    "value": "true",
+    "next": "brigand_combat_points"
+  },
+  {
+    "type": "event",
+    "id": "brigand_combat_points",
+    "kind": "set",
+    "variable": "hero_points",
+    "value": "campaign.var.hero_points + 25",
+    "next": "brigand_combat_give"
+  },
+  {
+    "type": "event",
+    "id": "brigand_combat_give",
+    "kind": "give",
+    "item": "qfg-rules:brigand_badge",
+    "count": 1,
+    "next": "brigand_combat_done"
+  },
+  {
+    "type": "event",
+    "id": "brigand_combat_done",
+    "kind": "text",
+    "text": "The Brigand Lookout drops his saber and flees down the scree slope, leaving behind a Brigand Crest and a clear path to the ironbound strongbox!"
+  },
+  {
+    "type": "event",
+    "id": "tp_guild_to_town",
+    "kind": "teleport",
+    "area": "town_square",
+    "entry": "from_guild"
+  },
+  {
+    "type": "event",
+    "id": "tp_town_to_guild",
+    "kind": "teleport",
+    "area": "guild_hall",
+    "entry": "from_town"
+  },
+  {
+    "type": "event",
+    "id": "tp_town_to_glade",
+    "kind": "teleport",
+    "area": "healer_glade",
+    "entry": "from_town"
+  },
+  {
+    "type": "event",
+    "id": "tp_glade_to_town",
+    "kind": "teleport",
+    "area": "town_square",
+    "entry": "from_glade"
+  },
+  {
+    "type": "event",
+    "id": "tp_glade_to_ridge",
+    "kind": "teleport",
+    "area": "brigand_ridge",
+    "entry": "from_glade"
+  },
+  {
+    "type": "event",
+    "id": "tp_ridge_to_glade",
+    "kind": "teleport",
+    "area": "healer_glade",
+    "entry": "from_ridge"
+  },
+  {
+    "type": "event",
+    "id": "hero_victory_set",
+    "kind": "set",
+    "variable": "victory",
+    "value": "true",
+    "next": "hero_victory_points"
+  },
+  {
+    "type": "event",
+    "id": "hero_victory_points",
+    "kind": "set",
+    "variable": "hero_points",
+    "value": "campaign.var.hero_points + 50",
+    "next": "hero_victory_event"
+  },
+  {
+    "type": "event",
+    "id": "hero_victory_event",
+    "kind": "text",
+    "picture": "qfg-art:hero_victory_pic",
+    "text": "Guildmaster Wolfgang holds the Baron's Silver Signet aloft as cheers echo through the timbered hall! Healer Maren's ring gleams again, the enchanted glade rests at peace, and the brigands of the ridge are broken.",
+    "next": "hero_victory_end"
+  },
+  {
+    "type": "event",
+    "id": "hero_victory_end",
+    "kind": "end",
+    "text": "Your name is inscribed in gold leaf atop the Adventurers' Logbook: Hero of Aldervale!"
+  },
+  {
+    "type": "event",
+    "id": "hero_defeat",
+    "kind": "end",
+    "text": "Battered and spent, you retreat down the mountain pass to mend your wounds — Aldervale still waits for a hero."
+  }
+]

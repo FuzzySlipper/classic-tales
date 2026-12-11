@@ -1,0 +1,47 @@
+[
+  {
+    "type": "class",
+    "id": "fighter",
+    "name": "Fighter",
+    "levels": [{ "xp": 0, "hp": "60" }],
+    "modifiers": [
+      { "stat": "weapon_use", "value": "20" },
+      { "stat": "parry", "value": "15" },
+      { "stat": "throwing", "value": "15" }
+    ],
+    "actions": [
+      { "action": "sword_strike" },
+      { "action": "parry_riposte" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "magic_user",
+    "name": "Magic User",
+    "levels": [{ "xp": 0, "hp": "42" }],
+    "modifiers": [
+      { "stat": "magic", "value": "22" },
+      { "stat": "dodge", "value": "8" }
+    ],
+    "actions": [
+      { "action": "dagger_thrust" }
+    ]
+  },
+  {
+    "type": "class",
+    "id": "thief",
+    "name": "Thief",
+    "levels": [{ "xp": 0, "hp": "48" }],
+    "modifiers": [
+      { "stat": "climbing", "value": "14" },
+      { "stat": "lockpicking", "value": "22" },
+      { "stat": "stealth", "value": "22" },
+      { "stat": "throwing", "value": "15" },
+      { "stat": "dodge", "value": "12" }
+    ],
+    "actions": [
+      { "action": "dagger_thrust" },
+      { "action": "throw_stone" }
+    ]
+  }
+]

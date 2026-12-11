@@ -1,0 +1,8 @@
+[
+  { "type": "figure", "id": "class_fighter", "class": "qfg-rules:fighter", "sprite": "qfg-art:hero_fighter" },
+  { "type": "figure", "id": "class_magic_user", "class": "qfg-rules:magic_user", "sprite": "qfg-art:hero_mage" },
+  { "type": "figure", "id": "class_thief", "class": "qfg-rules:thief", "sprite": "qfg-art:hero_thief" },
+  { "type": "figure", "id": "monster_goblin_scout", "monster": "qfg-rules:goblin_scout", "sprite": "qfg-art:monster_goblin" },
+  { "type": "figure", "id": "monster_cave_bear", "monster": "qfg-rules:cave_bear", "sprite": "qfg-art:monster_bear" },
+  { "type": "figure", "id": "monster_brigand_enforcer", "monster": "qfg-rules:brigand_enforcer", "sprite": "qfg-art:monster_brigand" }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "type": "spell", "id": "fetch", "name": "Fetch",
+    "lists": { "magic_user": 1 },
+    "range": "40 feet", "duration": "Instant", "area": "One small object", "casting_time": "1 action",
+    "cost": { "mp": "8" },
+    "skill": "magic",
+    "field": {
+      "target": "none",
+      "text": "A glowing thread of telekinetic force curls from your fingertips."
+    },
+    "description": "Draws a distant small object (such as a ring in a high nest) straight into your palm."
+  },
+  {
+    "type": "spell", "id": "calm", "name": "Calm",
+    "lists": { "magic_user": 1 },
+    "range": "30 feet", "duration": "Minutes", "area": "One creature", "casting_time": "1 action",
+    "cost": { "mp": "10" },
+    "skill": "magic",
+    "field": {
+      "target": "none",
+      "text": "A hush of pale blue magic ripples outward, soothing jagged nerves."
+    },
+    "description": "Quiets an agitated beast or guardian without spilling blood."
+  },
+  {
+    "type": "spell", "id": "open", "name": "Open",
+    "lists": { "magic_user": 1 },
+    "range": "20 feet", "duration": "Instant", "area": "One lock or latch", "casting_time": "1 action",
+    "cost": { "mp": "8" },
+    "skill": "magic",
+    "field": {
+      "target": "none",
+      "text": "A sharp arcane chime pulses against hidden bolts and springs."
+    },
+    "description": "Springs stubborn locks, chests, and strongboxes open with a pulse of force."
+  },
+  {
+    "type": "spell", "id": "flame_dart", "name": "Flame Dart",
+    "lists": { "magic_user": 1 },
+    "range": "50 feet", "duration": "Instant", "area": "One foe", "casting_time": "1 action",
+    "cost": { "mp": "10" },
+    "skill": "magic",
+    "effect": { "action": "spell_flame_dart" },
+    "description": "Hurls a searing lance of crimson fire across the clearing."
+  },
+  {
+    "type": "spell", "id": "zap", "name": "Zap",
+    "lists": { "magic_user": 1 },
+    "range": "Self", "duration": "1 fight", "area": "Caster's weapon", "casting_time": "1 action",
+    "cost": { "mp": "6" },
+    "skill": "magic",
+    "field": {
+      "target": "self",
+      "text": "Blue sparks crackle briefly along your staff."
+    },
+    "description": "Charges your weapon with crackling sparks."
+  }
+]

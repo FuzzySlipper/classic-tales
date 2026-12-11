@@ -377,4 +377,31 @@ if bad:
 check_golden "darkpools-full-clear" 42 "tests/darkpools-full-clear.txt" "modules/darkpools-cover"
 check_golden "darkpools-naive-wipe" 42 "tests/darkpools-naive-wipe.txt" "modules/darkpools-cover"
 
+echo "==> Validating qfg-rules"
+run_tales module validate modules/qfg-rules
+
+echo "==> Validating qfg-art"
+run_tales module validate modules/qfg-art
+
+echo "==> Validating qfg-cover"
+run_tales module validate modules/qfg-cover
+
+echo "==> Checking qfg-cover module graph diagnostics"
+run_tales module graph modules/qfg-cover --json | python3 -c '
+import json, sys
+g = json.load(sys.stdin)
+areas = len(g.get("areas", []))
+events = len(g.get("events", []))
+bad = [d for d in g.get("issues", []) if d.get("severity") in ("error", "warning")]
+print(f"Graph: {areas} areas, {events} events, {len(bad)} errors/warnings")
+if bad:
+    for d in bad:
+        print("  ISSUE:", d)
+    sys.exit(1)
+'
+
+check_golden "qfg-fighter" 7 "tests/qfg-fighter.txt" "modules/qfg-cover"
+check_golden "qfg-mage" 7 "tests/qfg-mage.txt" "modules/qfg-cover"
+check_golden "qfg-thief" 7 "tests/qfg-thief.txt" "modules/qfg-cover"
+
 echo "==> All classic-tales checks passed."

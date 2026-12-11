@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "id": "qfg-rules",
+  "kind": "ruleset",
+  "version": "0.1.0",
+  "title": "Hero's Valley Practice-Based Adventure Rules",
+  "requires": [],
+  "provenance": "Clean-room original 0-100 practice-based skill ruleset inspired by classic Sierra adventure-RPGs (Quest for Glory). Zero copied text, tables, or formulas; see PROVENANCE.md."
+}

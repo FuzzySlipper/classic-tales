@@ -1,0 +1,98 @@
+look
+west
+west
+north
+look at dummy
+spar dummy
+north
+read board
+east
+east
+ask wolfgang about quests
+east
+north
+sign logbook
+south
+west
+south
+south
+south
+south
+look
+south
+south
+look at well
+drink well
+take well
+east
+south
+ask sheriff about brigands
+east
+east
+east
+east
+look
+east
+east
+east
+ask healer about ring
+east
+east
+east
+look at oak
+throw rock at oak
+west
+west
+west
+give healer_ring to healer
+east
+north
+north
+look at bear
+duel bear
+south
+south
+east
+east
+east
+east
+east
+look
+east
+east
+east
+east
+look at lookout
+duel lookout
+east
+east
+look at strongbox
+force strongbox
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+north
+north
+north
+north
+north
+north
+north
+give baron_signet to wolfgang

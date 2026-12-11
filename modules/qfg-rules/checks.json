@@ -1,0 +1,101 @@
+[
+  {
+    "type": "check",
+    "id": "melee_attack",
+    "name": "Weapon Strike",
+    "roll": "1d100",
+    "skill": "weapon_use",
+    "target": "min(92, max(15, 35 + self.weapon_use - floor(target.dodge / 2)))",
+    "succeeds": "at-most"
+  },
+  {
+    "type": "check",
+    "id": "thrown_attack",
+    "name": "Thrown Strike",
+    "roll": "1d100",
+    "skill": "throwing",
+    "target": "min(92, max(20, 35 + self.throwing - floor(target.dodge / 2)))",
+    "succeeds": "at-most"
+  },
+  {
+    "type": "check",
+    "id": "parry_guard",
+    "name": "Parry Stance",
+    "roll": "1d100",
+    "skill": "parry",
+    "target": "min(95, 40 + self.parry)",
+    "succeeds": "at-most"
+  },
+  {
+    "type": "check",
+    "id": "climb_oak",
+    "name": "Climb Oak",
+    "roll": "self.climbing",
+    "skill": "climbing",
+    "target": "52",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "throw_nest",
+    "name": "Throw at Nest",
+    "roll": "self.throwing + 1d10",
+    "skill": "throwing",
+    "target": "50",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "sneak_bear",
+    "name": "Sneak Past Bear",
+    "roll": "self.stealth + 1d10",
+    "skill": "stealth",
+    "target": "55",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "sneak_lookout",
+    "name": "Sneak Past Lookout",
+    "roll": "self.stealth + 1d10",
+    "skill": "stealth",
+    "target": "58",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "pick_strongbox",
+    "name": "Pick Strongbox",
+    "roll": "self.lockpicking + 1d10",
+    "skill": "lockpicking",
+    "target": "55",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "force_strongbox",
+    "name": "Force Strongbox",
+    "roll": "self.weapon_use + floor(self.strength / 2)",
+    "skill": "weapon_use",
+    "target": "65",
+    "succeeds": "at-least"
+  },
+  {
+    "type": "check",
+    "id": "spar_dummy",
+    "name": "Practice Strike",
+    "roll": "1d100",
+    "skill": "weapon_use",
+    "target": "min(95, 50 + self.weapon_use)",
+    "succeeds": "at-most"
+  },
+  {
+    "type": "check",
+    "id": "search",
+    "name": "Search",
+    "roll": "1d100",
+    "skill": "lockpicking",
+    "target": "min(95, 40 + self.intelligence)",
+    "succeeds": "at-most"
+  }
+]

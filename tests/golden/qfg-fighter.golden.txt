@@ -1,0 +1,312 @@
+seed 7
+  The party is in Adventurers' Guild Hall at [4, 4], facing north.
+  [picture qfg-art:valley_intro]
+  Spring snow melts along the alpine pass as you step into the timbered Adventurers' Guild of Aldervale. A roaring hearth warms the hall, pinned notices rustle on the quest board, and Guildmaster Wolfgang eyes you from behind his oak desk. Whether you walk the path of the Fighter (Roland), the Magic User (Lyra), or the Thief (Vesper — switch anytime at the Guild Registry via `act hero_roster`), Aldervale needs a hero!
+> look
+  Adventurers' Guild Hall [4, 4], facing north. north: open; east: open; south: open; west: open.
+> west
+  The party moves to [3, 4], facing west.
+> west
+  The party moves to [2, 4], facing west.
+> north
+  The party moves to [2, 3], facing north.
+> look at dummy
+  A straw-stuffed training dummy painted with a crimson bullseye — built for practicing steel and aim.
+> spar dummy
+  Roland rolls Practice Strike (member 1): 49 + 0 + 0 = 49, needs 95: success.  [1d100: 49 = 49]
+  Roland's Weapon Use improves by +4 (now 71)!  [1d100: 36 = 36]
+  Your blade snaps cleanly into the straw bullseye — crisp form!
+> north
+  The party moves to [2, 2], facing north.
+> read board
+  Three parchment notices are pinned with red wax: (1) Healer Maren's Gold Ring — stolen by a magpie atop the Healer's Oak east of town. (2) Moonpetal Herb — guarded by an Enchanted Bear across the glade brook. (3) The Baron's Silver Signet — locked inside the Brigand Strongbox on Brigand Ridge!
+  read_board is now true.
+> east
+  The party moves to [3, 2], facing east.
+> east
+  The party moves to [4, 2], facing east.
+> ask wolfgang about quests
+  "Three urgent deeds are pinned to our board: Healer Maren lost her [ring] in the glade oak, an enchanted [bear] guards the Moonpetal grove north of her cottage, and [brigands] on the eastern ridge hold the Baron's Silver [signet]."
+> east
+  The party moves to [5, 2], facing east.
+> north
+  The party moves to [5, 1], facing north.
+> sign logbook
+  You dip the goose quill in oak-gall ink and sign your name with a flourish! (+10 Hero Points)
+  signed_logbook is now true.
+  hero_points is now 10.
+> south
+  The party moves to [5, 2], facing south.
+> west
+  The party moves to [4, 2], facing west.
+> south
+  The party moves to [4, 3], facing south.
+> south
+  The party moves to [4, 4], facing south.
+> south
+  The party moves to [4, 5], facing south.
+> south
+  The party moves to [4, 6], facing south.
+  The party is in Aldervale Town Square at [5, 1], facing south.
+> look
+  Aldervale Town Square [5, 1], facing south. south: open; west: open; north: door; east: open.
+> south
+  The party moves to [5, 2], facing south.
+> south
+  The party moves to [5, 3], facing south.
+> look at well
+  A mossy cobblestone well at the heart of the square. Smooth throwing stones scatter along its rim.
+> drink well
+  Crisp snowmelt water from the alpine spring refreshes your spirit.
+> take well
+  You scoop two smooth, palm-sized throwing rocks from the base of the well.
+  The party receives 2 × Throwing Rock.
+> east
+  The party moves to [6, 3], facing east.
+> south
+  The party moves to [6, 4], facing south.
+> ask sheriff about brigands
+  "Those cutthroats camp on the ridge past Healer's Glade. Their lookout keeps watch by the footbridge, and their strongbox has a nasty triple-tumbler brass lock."
+> east
+  The party moves to [7, 4], facing east.
+> east
+  The party moves to [8, 4], facing east.
+> east
+  The party moves to [9, 4], facing east.
+> east
+  The party moves to [10, 4], facing east.
+  The party is in Healer's Glade & Moonpetal Grove at [1, 4], facing east.
+> look
+  Healer's Glade & Moonpetal Grove [1, 4], facing east. east: open; south: open; west: open; north: open.
+> east
+  The party moves to [2, 4], facing east.
+> east
+  The party moves to [3, 4], facing east.
+> east
+  The party moves to [4, 4], facing east.
+> ask healer about ring
+  "A shiny-eyed magpie snatched my gold wedding ring and tucked it into the nest atop the old oak just east of here! Bring it back to me (`give healer_ring to healer`) and I will reward you handsomely."
+> east
+  The party moves to [5, 4], facing east.
+> east
+  The party moves to [6, 4], facing east.
+> east
+  The party moves to [7, 4], facing east.
+> look at oak
+  A gnarled ancient oak overlooking the glade. High in its boughs glints a magpie's nest holding a bright gold ring!
+> throw rock at oak
+  The party hands over 1 × Throwing Rock.
+  Roland rolls Throw at Nest (member 1): 58 + 0 + 0 = 58, needs 50: success.  [1d10: 4 = 4]
+  Roland's Throwing improves by +6 (now 60)!
+  Crack! Your stone clips the edge of the magpie's nest and Healer Maren's Gold Ring tumbles straight into your palm! (+20 Hero Points)
+  ring_found is now true.
+  hero_points is now 30.
+  The party receives 1 × Healer's Gold Ring.
+> west
+  The party moves to [6, 4], facing west.
+> west
+  The party moves to [5, 4], facing west.
+> west
+  The party moves to [4, 4], facing west.
+> give healer_ring to healer
+  The party hands over 1 × Healer's Gold Ring.
+  ring_returned is now true.
+  hero_points is now 55.
+  The party receives 2 × Healer's Draught.
+  [picture qfg-art:healer_glade_pic]
+  Healer Maren gasps with delight as she slips the gold band back onto her finger. "You actually got it down from the magpie's nest! Please take these Healer's Draughts — and if you seek greater renown, the Enchanted Bear across the northern footbridge guards rare Moonpetal Herb!"
+> east
+  The party moves to [5, 4], facing east.
+> north
+  The party moves to [5, 3], facing north.
+> north
+  The party moves to [5, 2], facing north.
+> look at bear
+  A towering brown woodland bear with shimmering cyan eyes paces before a patch of glowing Moonpetal Herb.
+> duel bear
+  You step boldly into the Moonpetal meadow and draw your blade! The Enchanted Bear rises on its hind legs with a thunderous roar — time to prove your warrior's steel!
+  [picture qfg-art:healer_glade_pic]
+    Round 1.
+    Roland rolls 41 for initiative.  [1d10: 7 = 7]
+    Enchanted Bear rolls 25 for initiative.  [1d10: 1 = 1]
+    Roland uses Sword Strike on Enchanted Bear.
+    Roland rolls Weapon Strike: 42 against 92: success.  [1d100: 42 = 42]
+    Roland's Weapon Use improves by +4 (now 75)!  [1d100: 25 = 25]
+    Enchanted Bear loses 13 health (19 left).  [1d8: 8 = 8]
+    Enchanted Bear uses Heavy Swipe on Roland.
+    Enchanted Bear rolls Weapon Strike: 98 against 51: failure.  [1d100: 98 = 98]
+    Round 2.
+    Roland uses Sword Strike on Enchanted Bear.
+    Roland rolls Weapon Strike: 81 against 92: success.  [1d100: 81 = 81]
+    Roland's Weapon Use improves by +4 (now 79)!  [1d100: 29 = 29]
+    Enchanted Bear loses 8 health (11 left).  [1d8: 3 = 3]
+    Enchanted Bear uses Heavy Swipe on Roland.
+    Enchanted Bear rolls Weapon Strike: 57 against 51: failure.  [1d100: 57 = 57]
+    Round 3.
+    Roland uses Sword Strike on Enchanted Bear.
+    Roland rolls Weapon Strike: 73 against 92: success.  [1d100: 73 = 73]
+    Roland's Weapon Use improves by +4 (now 83)!  [1d100: 92 = 92]
+    Enchanted Bear loses 9 health (2 left).  [1d8: 4 = 4]
+    Enchanted Bear uses Heavy Swipe on Roland.
+    Enchanted Bear rolls Weapon Strike: 76 against 51: failure.  [1d100: 76 = 76]
+    Round 4.
+    Roland uses Sword Strike on Enchanted Bear.
+    Roland rolls Weapon Strike: 25 against 92: success.  [1d100: 25 = 25]
+    Roland's Weapon Use improves by +4 (now 87)!  [1d100: 68 = 68]
+    Enchanted Bear loses 2 health (0 left).  [1d8: 3 = 3]
+    Enchanted Bear is out of the fight.
+    Party wins after 4 rounds.
+  Combat with Enchanted Bear: the party wins.
+  Experience: Roland 40.
+  bear_resolved is now true.
+  hero_points is now 85.
+  The party receives 1 × Moonpetal Herb.
+  Your final strike shatters the frantic spell clouding the bear's eyes! It shakes its shaggy head, bows gently, and pads into the pines, leaving you free to gather the glowing Moonpetal Herb.
+> south
+  The party moves to [5, 3], facing south.
+> south
+  The party moves to [5, 4], facing south.
+> east
+  The party moves to [6, 4], facing east.
+> east
+  The party moves to [7, 4], facing east.
+> east
+  The party moves to [8, 4], facing east.
+> east
+  The party moves to [9, 4], facing east.
+> east
+  The party moves to [10, 4], facing east.
+  The party is in Brigand Ridge Outpost at [1, 4], facing east.
+> look
+  Brigand Ridge Outpost [1, 4], facing east. east: open; south: wall; west: open; north: wall.
+> east
+  The party moves to [2, 4], facing east.
+> east
+  The party moves to [3, 4], facing east.
+> east
+  The party moves to [4, 4], facing east.
+> east
+  The party moves to [5, 4], facing east.
+> look at lookout
+  A masked highwayman wearing a crimson bandana stands watch beside the outpost bridge.
+> duel lookout
+  [picture qfg-art:brigand_ridge_pic]
+  The masked Brigand Lookout whips out a notched saber beside the ridge footbridge! "Stand and deliver, guild pup!"
+  [picture qfg-art:brigand_ridge_pic]
+    Round 1.
+    Roland rolls 43 for initiative.  [1d10: 9 = 9]
+    Brigand Enforcer rolls 36 for initiative.  [1d10: 6 = 6]
+    Roland uses Sword Strike on Brigand Enforcer.
+    Roland rolls Weapon Strike: 96 against 92: failure.  [1d100: 96 = 96]
+    Roland's Weapon Use improves by +4 (now 91)!  [1d100: 93 = 93]
+    Brigand Enforcer uses Sword Strike on Roland.
+    Brigand Enforcer rolls Weapon Strike: 58 against 52: failure.  [1d100: 58 = 58]
+    Round 2.
+    Roland uses Sword Strike on Brigand Enforcer.
+    Roland rolls Weapon Strike: 82 against 92: success.  [1d100: 82 = 82]
+    Roland's Weapon Use improves by +4 (now 95)!  [1d100: 78 = 78]
+    Brigand Enforcer loses 9 health (19 left).  [1d8: 4 = 4]
+    Brigand Enforcer uses Sword Strike on Roland.
+    Brigand Enforcer rolls Weapon Strike: 42 against 52: success.  [1d100: 42 = 42]
+    Roland loses 6 health (54 left).  [1d8: 8 = 8]
+    Round 3.
+    Roland uses Sword Strike on Brigand Enforcer.
+    Roland rolls Weapon Strike: 20 against 92: success.  [1d100: 20 = 20]
+    Brigand Enforcer loses 10 health (9 left).  [1d8: 5 = 5]
+    Brigand Enforcer uses Sword Strike on Roland.
+    Brigand Enforcer rolls Weapon Strike: 68 against 52: failure.  [1d100: 68 = 68]
+    Round 4.
+    Roland uses Sword Strike on Brigand Enforcer.
+    Roland rolls Weapon Strike: 98 against 92: failure.  [1d100: 98 = 98]
+    Roland's Weapon Use improves by +4 (now 99)!  [1d100: 94 = 94]
+    Brigand Enforcer uses Sword Strike on Roland.
+    Brigand Enforcer rolls Weapon Strike: 72 against 52: failure.  [1d100: 72 = 72]
+    Round 5.
+    Roland uses Sword Strike on Brigand Enforcer.
+    Roland rolls Weapon Strike: 34 against 92: success.  [1d100: 34 = 34]
+    Roland's Weapon Use improves by +1 (now 100)!  [1d100: 50 = 50]
+    Brigand Enforcer loses 9 health (0 left).  [1d8: 8 = 8]
+    Brigand Enforcer is out of the fight.
+    Party wins after 5 rounds.
+  Combat with Brigand Enforcer: the party wins.
+  Experience: Roland 45.
+  lookout_passed is now true.
+  hero_points is now 110.
+  The party receives 1 × Brigand Crest.
+  The Brigand Lookout drops his saber and flees down the scree slope, leaving behind a Brigand Crest and a clear path to the ironbound strongbox!
+> east
+  The party moves to [6, 4], facing east.
+> east
+  The party moves to [7, 4], facing east.
+> look at strongbox
+  An ironbound brigand strongbox sealed with a heavy brass triple-tumbler lock.
+> force strongbox
+  Roland rolls Force Strongbox (member 1): 122 + 0 + 0 = 122, needs 65: success.
+  With a mighty heave of steel and shoulder, you wrench the iron hasp apart! Nestled on velvet inside gleams the Baron's Silver Signet! (+40 Hero Points)
+  signet_recovered is now true.
+  hero_points is now 150.
+  The party receives 1 × Baron's Silver Signet.
+> west
+  The party moves to [6, 4], facing west.
+> west
+  The party moves to [5, 4], facing west.
+> west
+  The party moves to [4, 4], facing west.
+> west
+  The party moves to [3, 4], facing west.
+> west
+  The party moves to [2, 4], facing west.
+> west
+  The party moves to [1, 4], facing west.
+> west
+  The party moves to [0, 4], facing west.
+  The party is in Healer's Glade & Moonpetal Grove at [9, 4], facing west.
+> west
+  The party moves to [8, 4], facing west.
+> west
+  The party moves to [7, 4], facing west.
+> west
+  The party moves to [6, 4], facing west.
+> west
+  The party moves to [5, 4], facing west.
+> west
+  The party moves to [4, 4], facing west.
+> west
+  The party moves to [3, 4], facing west.
+> west
+  The party moves to [2, 4], facing west.
+> west
+  The party moves to [1, 4], facing west.
+> west
+  The party moves to [0, 4], facing west.
+  The party is in Aldervale Town Square at [9, 4], facing west.
+> west
+  The party moves to [8, 4], facing west.
+> west
+  The party moves to [7, 4], facing west.
+> west
+  The party moves to [6, 4], facing west.
+> west
+  The party moves to [5, 4], facing west.
+> north
+  The party moves to [5, 3], facing north.
+> north
+  The party moves to [5, 2], facing north.
+> north
+  The party moves to [5, 1], facing north.
+> north
+  The party moves to [5, 0], facing north.
+  The party is in Adventurers' Guild Hall at [4, 5], facing north.
+> north
+  The party moves to [4, 4], facing north.
+> north
+  The party moves to [4, 3], facing north.
+> north
+  The party moves to [4, 2], facing north.
+> give baron_signet to wolfgang
+  The party hands over 1 × Baron's Silver Signet.
+  victory is now true.
+  hero_points is now 200.
+  [picture qfg-art:hero_victory_pic]
+  Guildmaster Wolfgang holds the Baron's Silver Signet aloft as cheers echo through the timbered hall! Healer Maren's ring gleams again, the enchanted glade rests at peace, and the brigands of the ridge are broken.
+  The adventure ends. Your name is inscribed in gold leaf atop the Adventurers' Logbook: Hero of Aldervale!

@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "qfg-cover",
+  "kind": "campaign",
+  "version": "0.1.0",
+  "title": "So You Want to Be a Hero (in a Minor Key)",
+  "requires": [
+    { "id": "qfg-rules", "version": "^0.1.0" },
+    { "id": "qfg-art", "version": "^0.1.0" }
+  ],
+  "provenance": "Clean-room original adventure-RPG campaign inspired by Quest for Glory I: So You Want to Be a Hero, built for Rusty Tales with 0-100 practice-based skills and declarative verb-noun puzzles. See PROVENANCE.md."
+}

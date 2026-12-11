@@ -1,0 +1,26 @@
+[
+  {
+    "type": "tileset",
+    "id": "aldervale_tiles",
+    "name": "Aldervale Valley Tiles",
+    "sheet": "qfg-art:valley_tiles",
+    "tiles": {
+      ".": { "name": "Cobblestone", "tile": 0, "passable": true, "color": "#8e8478" },
+      ",": { "name": "Valley Grass", "tile": 1, "passable": true, "color": "#387e38" },
+      "#": { "name": "Timbered Wall", "tile": 2, "passable": false, "blocks_sight": true, "color": "#d6c8ac" },
+      "D": { "name": "Oak Door", "tile": 3, "passable": true, "door": true, "color": "#8e5c34" },
+      "f": { "name": "Guild Floorboards", "tile": 4, "passable": true, "color": "#92643a" },
+      "r": { "name": "Hearth Carpet", "tile": 5, "passable": true, "color": "#92242a" },
+      "T": { "name": "Alpine Pine", "tile": 6, "passable": false, "blocks_sight": true, "color": "#1e5c2e" },
+      "p": { "name": "Forest Trail", "tile": 7, "passable": true, "color": "#a48454" },
+      "^": { "name": "Mountain Cliff", "tile": 8, "passable": false, "blocks_sight": true, "color": "#646878" },
+      "~": { "name": "Mountain Brook", "tile": 9, "passable": false, "color": "#2260a8" },
+      "=": { "name": "Wooden Bridge", "tile": 10, "passable": true, "color": "#8e6238" },
+      "s": { "name": "Bastion Flagstone", "tile": 11, "passable": true, "color": "#6e707c" },
+      "C": { "name": "Mossy Cave Wall", "tile": 12, "passable": false, "blocks_sight": true, "color": "#484440" },
+      "*": { "name": "Moonpetal Meadow", "tile": 13, "passable": true, "color": "#4ea864" },
+      "H": { "name": "Guild Hearth", "tile": 14, "passable": false, "blocks_sight": true, "color": "#e87824" },
+      "X": { "name": "Brigand Palisade", "tile": 15, "passable": false, "blocks_sight": true, "color": "#744e2c" }
+    }
+  }
+]

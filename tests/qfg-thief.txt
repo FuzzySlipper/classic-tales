@@ -1,0 +1,86 @@
+act hero_roster
+swap 1 2
+leave
+north
+north
+west
+west
+read board
+east
+east
+east
+north
+sign logbook
+south
+west
+south
+south
+south
+south
+south
+south
+south
+east
+east
+east
+east
+east
+east
+east
+east
+east
+east
+east
+climb oak
+climb oak
+west
+west
+west
+give healer_ring to healer
+east
+north
+north
+sneak bear
+south
+south
+east
+east
+east
+east
+east
+east
+east
+east
+east
+sneak lookout
+east
+east
+pick strongbox
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+north
+north
+north
+north
+north
+north
+north
+give baron_signet to wolfgang

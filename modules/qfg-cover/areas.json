@@ -1,0 +1,598 @@
+[
+  {
+    "type": "area",
+    "id": "guild_hall",
+    "name": "Adventurers' Guild Hall",
+    "view": "overhead",
+    "tilemap": {
+      "tileset": "aldervale_tiles",
+      "zoom": 9,
+      "layers": [
+        [
+          "###H#####",
+          "#fffffff#",
+          "#ffrrrff#",
+          "#ffrrrff#",
+          "#ffrrrff#",
+          "#fffffff#",
+          "####D####"
+        ]
+      ]
+    },
+    "entries": {
+      "start": { "at": [4, 4], "facing": "north" },
+      "from_town": { "at": [4, 5], "facing": "north" }
+    },
+    "actors": [
+      {
+        "id": "wolfgang",
+        "name": "Guildmaster Wolfgang",
+        "at": [4, 1],
+        "sprite": "qfg-art:npc_wolfgang",
+        "event": "wolfgang_scene"
+      }
+    ],
+    "objects": [
+      {
+        "id": "notice_board",
+        "name": "Adventurers' Notice Board",
+        "at": [2, 1],
+        "aliases": ["board", "notices", "quests", "bulletin"],
+        "sprite": "qfg-art:obj_board",
+        "description": "A heavy oak bulletin board pinned with wax-sealed Valley Deeds.",
+        "verbs": [
+          {
+            "verb": "read",
+            "aliases": ["inspect", "check"],
+            "label": "Read Notice Board",
+            "text": "Three parchment notices are pinned with red wax: (1) Healer Maren's Gold Ring — stolen by a magpie atop the Healer's Oak east of town. (2) Moonpetal Herb — guarded by an Enchanted Bear across the glade brook. (3) The Baron's Silver Signet — locked inside the Brigand Strongbox on Brigand Ridge!",
+            "set": { "read_board": "true" }
+          }
+        ]
+      },
+      {
+        "id": "hero_logbook",
+        "name": "Hero's Logbook",
+        "at": [6, 1],
+        "aliases": ["logbook", "book", "ledger", "register"],
+        "sprite": "qfg-art:obj_logbook",
+        "description": "A leather-bound register listing every adventurer who has served Aldervale.",
+        "verbs": [
+          {
+            "verb": "sign",
+            "aliases": ["write", "inscribe"],
+            "label": "Sign Hero's Logbook",
+            "once": true,
+            "text": "You dip the goose quill in oak-gall ink and sign your name with a flourish! (+10 Hero Points)",
+            "set": {
+              "signed_logbook": "true",
+              "hero_points": "campaign.var.hero_points + 10"
+            }
+          },
+          {
+            "verb": "use",
+            "aliases": ["roster", "switch"],
+            "label": "Guild Hero Registry",
+            "when": "campaign.var.hero_points == 0 and not campaign.var.ring_found",
+            "event": "guild_roster"
+          }
+        ]
+      },
+      {
+        "id": "sparring_dummy",
+        "name": "Sparring Dummy",
+        "at": [1, 3],
+        "aliases": ["dummy", "straw", "target"],
+        "sprite": "qfg-art:obj_dummy",
+        "description": "A straw-stuffed training dummy painted with a crimson bullseye — built for practicing steel and aim.",
+        "verbs": [
+          {
+            "verb": "spar",
+            "aliases": ["practice", "hit", "strike"],
+            "label": "Spar with Dummy",
+            "check": "qfg-rules:spar_dummy",
+            "on_success": { "text": "Your blade snaps cleanly into the straw bullseye — crisp form!" },
+            "on_failure": { "text": "Your swing glances off the shoulder post — useful footwork practice." }
+          },
+          {
+            "verb": "throw",
+            "label": "Throw Rock at Dummy",
+            "requires_item": "qfg-rules:rock",
+            "missing_item_text": "You need a Throwing Rock to practice your aim.",
+            "check": "qfg-rules:throw_nest",
+            "on_success": { "text": "Thwack! Your stone nails the painted center ring and rolls back to your boots." },
+            "on_failure": { "text": "Your stone clips the straw rim — you retrieve it and adjust your grip." }
+          }
+        ]
+      },
+      {
+        "id": "wolfgang_desk",
+        "name": "Guildmaster's Desk",
+        "at": [4, 2],
+        "aliases": ["desk", "wolfgang", "guildmaster"],
+        "description": "Guildmaster Wolfgang's polished oak desk, stacked with maps of Aldervale.",
+        "verbs": [
+          {
+            "verb": "give",
+            "label": "Present Baron's Signet",
+            "once": true,
+            "requires_item": "qfg-rules:baron_signet",
+            "consume_item": true,
+            "missing_item_text": "You haven't recovered the Baron's Silver Signet from Brigand Ridge yet.",
+            "set": {
+              "victory": "true",
+              "hero_points": "campaign.var.hero_points + 50"
+            },
+            "event": "hero_victory_event"
+          }
+        ]
+      }
+    ],
+    "cells": [
+      { "at": [4, 6], "event": "tp_guild_to_town" }
+    ]
+  },
+  {
+    "type": "area",
+    "id": "town_square",
+    "name": "Aldervale Town Square",
+    "view": "overhead",
+    "tilemap": {
+      "tileset": "aldervale_tiles",
+      "zoom": 11,
+      "layers": [
+        [
+          "#####D#####",
+          "#..#...#..#",
+          "#..#...#..#",
+          "#.........#",
+          "#.......,pp",
+          "#.........#",
+          "#..#...#..#",
+          "#..D...#..#",
+          "###########"
+        ]
+      ]
+    },
+    "lighting": {
+      "tint": [
+        { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 0", "color": "#ffe8b824" },
+        { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 2", "color": "#ff984c32" },
+        { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 3", "color": "#22366858" }
+      ]
+    },
+    "entries": {
+      "from_guild": { "at": [5, 1], "facing": "south" },
+      "from_glade": { "at": [9, 4], "facing": "west" }
+    },
+    "actors": [
+      {
+        "id": "sheriff",
+        "name": "Sheriff Otto",
+        "at": [6, 5],
+        "sprite": "qfg-art:npc_sheriff",
+        "event": "sheriff_scene",
+        "schedule": [
+          {
+            "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 < 2",
+            "at": [6, 5],
+            "movement": "patrol",
+            "waypoints": [[4, 5], [6, 5], [7, 5]]
+          },
+          {
+            "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 >= 2",
+            "at": [4, 6],
+            "movement": "still"
+          }
+        ]
+      },
+      {
+        "id": "hilda",
+        "name": "Innkeeper Hilda",
+        "at": [3, 7],
+        "sprite": "qfg-art:npc_innkeeper",
+        "event": "hilda_scene"
+      }
+    ],
+    "objects": [
+      {
+        "id": "town_well",
+        "name": "Aldervale Well",
+        "at": [5, 4],
+        "aliases": ["well", "fountain", "stones"],
+        "sprite": "qfg-art:obj_well",
+        "description": "A mossy cobblestone well at the heart of the square. Smooth throwing stones scatter along its rim.",
+        "verbs": [
+          {
+            "verb": "drink",
+            "label": "Drink Cool Water",
+            "text": "Crisp snowmelt water from the alpine spring refreshes your spirit."
+          },
+          {
+            "verb": "take",
+            "aliases": ["get", "gather", "search"],
+            "label": "Gather Throwing Rocks",
+            "once": true,
+            "text": "You scoop two smooth, palm-sized throwing rocks from the base of the well.",
+            "give": "qfg-rules:rock",
+            "give_count": 2
+          }
+        ]
+      },
+      {
+        "id": "heros_rest",
+        "name": "Hero's Rest Inn",
+        "at": [3, 6],
+        "aliases": ["inn", "tavern", "shop"],
+        "description": "Warm lantern light spills from the Hero's Rest Inn & Provisioner.",
+        "verbs": [
+          {
+            "verb": "trade",
+            "aliases": ["shop", "buy", "enter"],
+            "label": "Browse Provisions",
+            "event": "aldervale_shop"
+          },
+          {
+            "verb": "rest",
+            "aliases": ["sleep"],
+            "label": "Rest at Inn",
+            "event": "inn_rest"
+          }
+        ]
+      }
+    ],
+    "cells": [
+      { "at": [5, 0], "event": "tp_town_to_guild" },
+      { "at": [10, 4], "event": "tp_town_to_glade" }
+    ]
+  },
+  {
+    "type": "area",
+    "id": "healer_glade",
+    "name": "Healer's Glade & Moonpetal Grove",
+    "view": "overhead",
+    "tilemap": {
+      "tileset": "aldervale_tiles",
+      "zoom": 11,
+      "layers": [
+        [
+          "TTTTCCCCTTT",
+          "TTT,***,TTT",
+          "TT,,p*p,,TT",
+          "T,,,~=~,,,T",
+          "ppppppppppp",
+          "T,,#D#,,,,T",
+          "T,,###,,,,T",
+          "T,,,,,,,,,T",
+          "TTTTTTTTTTT"
+        ]
+      ]
+    },
+    "lighting": {
+      "tint": [
+        { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 0", "color": "#ffe8b820" },
+        { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 2", "color": "#ff984c30" },
+        { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 3", "color": "#22366858" }
+      ]
+    },
+    "entries": {
+      "from_town": { "at": [1, 4], "facing": "east" },
+      "from_ridge": { "at": [9, 4], "facing": "west" }
+    },
+    "actors": [
+      {
+        "id": "healer",
+        "name": "Healer Maren",
+        "at": [4, 5],
+        "sprite": "qfg-art:npc_healer",
+        "event": "healer_scene"
+      }
+    ],
+    "objects": [
+      {
+        "id": "healer_oak",
+        "name": "Healer's Oak",
+        "at": [7, 5],
+        "aliases": ["oak", "tree", "nest", "magpie nest"],
+        "sprite": "qfg-art:obj_oak",
+        "description": "A gnarled ancient oak overlooking the glade. High in its boughs glints a magpie's nest holding a bright gold ring!",
+        "verbs": [
+          {
+            "verb": "climb",
+            "aliases": ["scale", "ascend"],
+            "label": "Climb Healer's Oak",
+            "when": "not campaign.var.ring_found",
+            "once": true,
+            "check": "qfg-rules:climb_oak",
+            "on_success": {
+              "text": "Hand over hand, you scale the rough oak bark, reach into the magpie's nest, and pluck Healer Maren's Gold Ring! (+20 Hero Points)",
+              "set": {
+                "ring_found": "true",
+                "hero_points": "campaign.var.hero_points + 20"
+              },
+              "give": "qfg-rules:healer_ring"
+            },
+            "on_failure": {
+              "text": "Your boot slips on the mossy bark and you slide back to the grass — bruised pride, but your climbing grip feels sharper already!"
+            }
+          },
+          {
+            "verb": "throw",
+            "label": "Throw Rock at Nest",
+            "when": "not campaign.var.ring_found",
+            "once": true,
+            "requires_item": "qfg-rules:rock",
+            "consume_item": true,
+            "missing_item_text": "You need a Throwing Rock to knock the ring loose (gather stones at the Town Well or buy them from Hilda).",
+            "check": "qfg-rules:throw_nest",
+            "on_success": {
+              "text": "Crack! Your stone clips the edge of the magpie's nest and Healer Maren's Gold Ring tumbles straight into your palm! (+20 Hero Points)",
+              "set": {
+                "ring_found": "true",
+                "hero_points": "campaign.var.hero_points + 20"
+              },
+              "give": "qfg-rules:healer_ring"
+            },
+            "on_failure": {
+              "text": "Your stone whistles through the leaves just wide of the nest — good throwing practice!"
+            }
+          },
+          {
+            "verb": "cast",
+            "label": "Cast Fetch at Nest",
+            "when": "not campaign.var.ring_found",
+            "once": true,
+            "requires_spell": "qfg-rules:fetch",
+            "text": "A shimmering lasso of telekinetic light curls into the branches and gently draws Healer Maren's Gold Ring into your waiting hand! (+20 Hero Points)",
+            "set": {
+              "ring_found": "true",
+              "hero_points": "campaign.var.hero_points + 20"
+            },
+            "give": "qfg-rules:healer_ring"
+          }
+        ]
+      },
+      {
+        "id": "healer_counter",
+        "name": "Healer's Herb Basket",
+        "at": [4, 4],
+        "aliases": ["healer", "maren", "basket", "counter"],
+        "description": "Healer Maren's woven herb basket sits beside her cottage door.",
+        "verbs": [
+          {
+            "verb": "give",
+            "label": "Give Ring to Healer",
+            "when": "not campaign.var.ring_returned",
+            "once": true,
+            "requires_item": "qfg-rules:healer_ring",
+            "consume_item": true,
+            "missing_item_text": "You don't have Healer Maren's Gold Ring yet — check the oak tree to the east!",
+            "set": {
+              "ring_returned": "true",
+              "hero_points": "campaign.var.hero_points + 25"
+            },
+            "give": "qfg-rules:healing_potion",
+            "give_count": 2,
+            "event": "healer_ring_reward"
+          }
+        ]
+      },
+      {
+        "id": "cave_bear_obj",
+        "name": "Enchanted Bear",
+        "at": [5, 1],
+        "aliases": ["bear", "beast", "guardian", "moonpetal", "shrine"],
+        "sprite": "qfg-art:monster_bear",
+        "when": "not campaign.var.bear_resolved",
+        "description": "A towering brown woodland bear with shimmering cyan eyes paces before a patch of glowing Moonpetal Herb.",
+        "verbs": [
+          {
+            "verb": "duel",
+            "aliases": ["brawl", "challenge", "fight", "attack"],
+            "label": "Duel Enchanted Bear",
+            "once": true,
+            "event": "bear_combat_intro"
+          },
+          {
+            "verb": "cast",
+            "label": "Cast Calm at Bear",
+            "once": true,
+            "requires_spell": "qfg-rules:calm",
+            "text": "Pale blue calm washes over the clearing. The Enchanted Bear lets out a long, contented sigh, curls up in the clover, and drifts off to sleep! You gather a sprig of Moonpetal Herb. (+30 Hero Points)",
+            "set": {
+              "bear_resolved": "true",
+              "hero_points": "campaign.var.hero_points + 30"
+            },
+            "give": "qfg-rules:dispel_herb"
+          },
+          {
+            "verb": "sneak",
+            "aliases": ["slip", "stealth", "creep"],
+            "label": "Sneak Past Bear",
+            "once": true,
+            "check": "qfg-rules:sneak_bear",
+            "on_success": {
+              "text": "Light as pine needles on moss, you glide behind the Enchanted Bear's back and pluck a glowing sprig of Moonpetal Herb unseen! (+30 Hero Points)",
+              "set": {
+                "bear_resolved": "true",
+                "hero_points": "campaign.var.hero_points + 30"
+              },
+              "give": "qfg-rules:dispel_herb"
+            },
+            "on_failure": {
+              "text": "A dry twig snaps underfoot and the bear growls — you dart back behind the footbridge, learning to tread lighter."
+            }
+          }
+        ]
+      }
+    ],
+    "cells": [
+      { "at": [0, 4], "event": "tp_glade_to_town" },
+      { "at": [10, 4], "event": "tp_glade_to_ridge" }
+    ]
+  },
+  {
+    "type": "area",
+    "id": "brigand_ridge",
+    "name": "Brigand Ridge Outpost",
+    "view": "overhead",
+    "tilemap": {
+      "tileset": "aldervale_tiles",
+      "zoom": 11,
+      "layers": [
+        [
+          "^^^XXXXX^^^",
+          "^^XsssssX^^",
+          "^XXsssssXX^",
+          "^XsssssssX^",
+          "ppppp=ssss^",
+          "^XsssssssX^",
+          "^XXsssssXX^",
+          "^^XXXXXXX^^",
+          "^^^^^^^^^^^"
+        ]
+      ]
+    },
+    "lighting": {
+      "tint": [
+        { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 2", "color": "#ff984c34" },
+        { "when": "floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 3", "color": "#2236685c" }
+      ]
+    },
+    "entries": {
+      "from_glade": { "at": [1, 4], "facing": "east" }
+    },
+    "objects": [
+      {
+        "id": "brigand_lookout",
+        "name": "Brigand Lookout",
+        "at": [5, 3],
+        "aliases": ["lookout", "sentry", "brigand", "guard"],
+        "sprite": "qfg-art:monster_brigand",
+        "when": "not campaign.var.lookout_passed",
+        "description": "A masked highwayman wearing a crimson bandana stands watch beside the outpost bridge.",
+        "verbs": [
+          {
+            "verb": "duel",
+            "aliases": ["challenge", "fight", "attack"],
+            "label": "Duel Lookout",
+            "once": true,
+            "event": "brigand_combat_intro"
+          },
+          {
+            "verb": "cast",
+            "label": "Cast Flame Dart at Lookout",
+            "once": true,
+            "requires_spell": "qfg-rules:flame_dart",
+            "text": "A blazing lance of crimson fire scorches the palisade inches from the lookout's boots! \"Witchcraft!\" he yelps, dropping his Brigand Crest and bolting down the ridge! (+25 Hero Points)",
+            "set": {
+              "lookout_passed": "true",
+              "hero_points": "campaign.var.hero_points + 25"
+            },
+            "give": "qfg-rules:brigand_badge"
+          },
+          {
+            "verb": "sneak",
+            "aliases": ["slip", "stealth", "creep"],
+            "label": "Sneak Past Lookout",
+            "once": true,
+            "check": "qfg-rules:sneak_lookout",
+            "on_success": {
+              "text": "Hugging the shadows of the timber palisade, you slip past the lookout without a whisper! (+25 Hero Points)",
+              "set": {
+                "lookout_passed": "true",
+                "hero_points": "campaign.var.hero_points + 25"
+              }
+            },
+            "on_failure": {
+              "text": "Loose gravel shifts beneath your heel — you freeze in the shadows until the lookout turns away."
+            }
+          }
+        ]
+      },
+      {
+        "id": "brigand_strongbox",
+        "name": "Brigand Strongbox",
+        "at": [8, 4],
+        "aliases": ["strongbox", "box", "chest", "coffer", "lock"],
+        "sprite": "qfg-art:obj_strongbox",
+        "when": "not campaign.var.signet_recovered",
+        "description": "An ironbound brigand strongbox sealed with a heavy brass triple-tumbler lock.",
+        "verbs": [
+          {
+            "verb": "force",
+            "aliases": ["smash", "pry", "bash", "break"],
+            "label": "Force Strongbox",
+            "once": true,
+            "check": "qfg-rules:force_strongbox",
+            "on_success": {
+              "text": "With a mighty heave of steel and shoulder, you wrench the iron hasp apart! Nestled on velvet inside gleams the Baron's Silver Signet! (+40 Hero Points)",
+              "set": {
+                "signet_recovered": "true",
+                "hero_points": "campaign.var.hero_points + 40"
+              },
+              "give": "qfg-rules:baron_signet"
+            },
+            "on_failure": {
+              "text": "The iron clasp groans under your levering blow but holds fast — try again!"
+            }
+          },
+          {
+            "verb": "cast",
+            "label": "Cast Open at Strongbox",
+            "once": true,
+            "requires_spell": "qfg-rules:open",
+            "text": "A resonant arcane chime rings through the brass mechanism — all three tumblers snap open at once, revealing the Baron's Silver Signet! (+40 Hero Points)",
+            "set": {
+              "signet_recovered": "true",
+              "hero_points": "campaign.var.hero_points + 40"
+            },
+            "give": "qfg-rules:baron_signet"
+          },
+          {
+            "verb": "pick",
+            "aliases": ["unlock"],
+            "label": "Pick Strongbox Lock",
+            "once": true,
+            "requires_item": "qfg-rules:lockpick",
+            "missing_item_text": "You need a Thief's Lockpick to work the brass tumblers.",
+            "check": "qfg-rules:pick_strongbox",
+            "on_success": {
+              "text": "Click... click... click! Your lockpick dances through all three brass tumblers and the lid pops open, revealing the Baron's Silver Signet! (+40 Hero Points)",
+              "set": {
+                "signet_recovered": "true",
+                "hero_points": "campaign.var.hero_points + 40"
+              },
+              "give": "qfg-rules:baron_signet"
+            },
+            "on_failure": {
+              "text": "A spring slips inside the lock — you steady your fingers and feel the tumblers better now."
+            }
+          },
+          {
+            "verb": "use",
+            "label": "Use Lockpick on Strongbox",
+            "once": true,
+            "requires_item": "qfg-rules:lockpick",
+            "missing_item_text": "You need a Thief's Lockpick to work the brass tumblers.",
+            "check": "qfg-rules:pick_strongbox",
+            "on_success": {
+              "text": "Click... click... click! Your lockpick dances through all three brass tumblers and the lid pops open, revealing the Baron's Silver Signet! (+40 Hero Points)",
+              "set": {
+                "signet_recovered": "true",
+                "hero_points": "campaign.var.hero_points + 40"
+              },
+              "give": "qfg-rules:baron_signet"
+            },
+            "on_failure": {
+              "text": "A spring slips inside the lock — you steady your fingers and feel the tumblers better now."
+            }
+          }
+        ]
+      }
+    ],
+    "cells": [
+      { "at": [0, 4], "event": "tp_ridge_to_glade" }
+    ]
+  }
+]

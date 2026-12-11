@@ -1,0 +1,102 @@
+[
+  { "type": "variable", "id": "hero_points", "value_type": "number", "initial": "0" },
+  { "type": "variable", "id": "clock_offset", "value_type": "number", "initial": "4" },
+  { "type": "variable", "id": "read_board", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "signed_logbook", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "ring_found", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "ring_returned", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "bear_resolved", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "lookout_passed", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "signet_recovered", "value_type": "boolean", "initial": "false" },
+  { "type": "variable", "id": "victory", "value_type": "boolean", "initial": "false" },
+
+  {
+    "type": "campaign",
+    "id": "main",
+    "name": "So You Want to Be a Hero (in a Minor Key)",
+    "intro": "valley_arrival",
+    "combat_presentation": "side_view",
+    "fog_of_war": "explored",
+    "sight_radius": 7,
+    "start": { "area": "guild_hall", "entry": "start" },
+    "party": { "min": 1, "max": 1 },
+    "starting_party": ["roland"],
+    "starting_roster": ["lyra", "vesper"],
+    "inventory": { "shared": true, "spaces": 24, "columns": 6 },
+    "skin": "qfg-art:qfg_storybook",
+    "hud": [
+      {
+        "id": "time_of_day",
+        "label": "Time",
+        "value": "if floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 0 then 'Morning' else if floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 1 then 'Midday' else if floor((campaign.steps + campaign.var.clock_offset) / 12) % 4 == 2 then 'Dusk' else 'Night'",
+        "slot": "top"
+      },
+      {
+        "id": "hero_score",
+        "label": "Hero Points",
+        "value": "campaign.var.hero_points",
+        "slot": "top"
+      },
+      {
+        "id": "valley_deeds",
+        "label": "Deeds",
+        "value": "(if campaign.var.ring_returned then 1 else 0) + (if campaign.var.bear_resolved then 1 else 0) + (if campaign.var.signet_recovered then 1 else 0)",
+        "slot": "top"
+      }
+    ],
+    "actions": [
+      {
+        "id": "hero_roster",
+        "label": "Choose Hero Class",
+        "when": "campaign.var.hero_points == 0 and not campaign.var.ring_found",
+        "event": "guild_roster"
+      },
+      {
+        "id": "pass_time",
+        "label": "Rest / Pass Time",
+        "event": "bide_valley_time"
+      }
+    ],
+    "codex": [
+      {
+        "id": "hero_calling",
+        "category": "Guild Charter",
+        "title": "So You Want to Be a Hero",
+        "text": "Welcome to Aldervale! Sign the Hero's Logbook (`sign logbook`), read the Adventurers' Notice Board (`read board`), and talk to Guildmaster Wolfgang (`ask wolfgang about quests`). Swap between Fighter (Roland), Magic User (Lyra), and Thief (Vesper) at the Guild Registry (`act hero_roster`) before setting out. Every skill rises through practice — even failed climbs or swings teach you!"
+      },
+      {
+        "id": "deed_ring",
+        "category": "Valley Deeds",
+        "title": "1. The Healer's Stolen Ring",
+        "when": "campaign.var.read_board or campaign.var.ring_found or campaign.var.ring_returned",
+        "done": "campaign.var.ring_returned",
+        "text": "Healer Maren lost her gold wedding ring to a thieving magpie high in the Healer's Oak east of town. Knock it down with a rock (`throw rock at oak`), climb the trunk (`climb oak`), or pull it down with magic (`cast fetch at oak`), then return it (`give healer_ring to healer`).",
+        "steps": [
+          { "text": "Recover the ring from the Healer's Oak", "done": "campaign.var.ring_found" },
+          { "text": "Return the ring to Healer Maren", "when": "campaign.var.ring_found", "done": "campaign.var.ring_returned" }
+        ]
+      },
+      {
+        "id": "deed_bear",
+        "category": "Valley Deeds",
+        "title": "2. The Enchanted Bear & Moonpetal",
+        "when": "campaign.var.read_board or campaign.var.ring_returned or campaign.var.bear_resolved",
+        "done": "campaign.var.bear_resolved",
+        "text": "North across the glade brook, an Enchanted Bear guards the rare Moonpetal Herb. Duel the beast (`duel bear`), soothe it with magic (`cast calm at bear`), or slip past in silence (`sneak bear`)."
+      },
+      {
+        "id": "deed_signet",
+        "category": "Valley Deeds",
+        "title": "3. The Baron's Silver Signet",
+        "when": "campaign.var.read_board or campaign.var.signet_recovered",
+        "done": "campaign.var.victory",
+        "text": "Brigands on the eastern ridge stole the Baron's Silver Signet and locked it inside an ironbound strongbox. Bypass the Brigand Lookout (`duel lookout`, `cast flame_dart at lookout`, or `sneak lookout`), crack the strongbox (`force strongbox`, `cast open at strongbox`, or `pick strongbox`), and deliver the Signet to Guildmaster Wolfgang (`give baron_signet to wolfgang`).",
+        "steps": [
+          { "text": "Pass the Brigand Lookout on the ridge", "done": "campaign.var.lookout_passed" },
+          { "text": "Recover the Baron's Silver Signet from the strongbox", "done": "campaign.var.signet_recovered" },
+          { "text": "Present the Signet to Guildmaster Wolfgang", "when": "campaign.var.signet_recovered", "done": "campaign.var.victory" }
+        ]
+      }
+    ]
+  }
+]

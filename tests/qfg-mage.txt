@@ -1,0 +1,89 @@
+act hero_roster
+swap 1 1
+leave
+north
+north
+east
+north
+sign logbook
+south
+west
+west
+west
+read board
+east
+east
+ask wolfgang about brigands
+south
+south
+south
+south
+act pass_time
+act pass_time
+south
+south
+south
+east
+east
+east
+east
+east
+east
+east
+east
+east
+east
+east
+look at oak
+cast fetch at oak
+west
+west
+west
+give healer_ring to healer
+east
+north
+north
+cast calm at bear
+south
+south
+east
+east
+east
+east
+east
+east
+east
+east
+east
+cast flame_dart at lookout
+east
+east
+cast open at strongbox
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+west
+north
+north
+north
+north
+north
+north
+north
+give baron_signet to wolfgang

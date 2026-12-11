@@ -1,0 +1,28 @@
+[
+  { "type": "attribute", "id": "strength", "name": "Strength", "min": 1, "max": 100 },
+  { "type": "attribute", "id": "intelligence", "name": "Intelligence", "min": 1, "max": 100 },
+  { "type": "attribute", "id": "agility", "name": "Agility", "min": 1, "max": 100 },
+  { "type": "attribute", "id": "vitality", "name": "Vitality", "min": 1, "max": 100 },
+  { "type": "attribute", "id": "luck", "name": "Luck", "min": 1, "max": 100 },
+
+  { "type": "derived", "id": "weapon_use", "name": "Weapon Use", "value": "floor((self.strength + self.agility) / 2)", "show_on_sheet": true },
+  { "type": "derived", "id": "parry", "name": "Parry", "value": "floor((self.agility + self.strength) / 2)", "show_on_sheet": true },
+  { "type": "derived", "id": "dodge", "name": "Dodge", "value": "self.agility", "show_on_sheet": true },
+  { "type": "derived", "id": "climbing", "name": "Climbing", "value": "self.agility", "show_on_sheet": true },
+  { "type": "derived", "id": "lockpicking", "name": "Lockpicking", "value": "floor((self.agility + self.intelligence) / 2)", "show_on_sheet": true },
+  { "type": "derived", "id": "stealth", "name": "Stealth", "value": "self.agility", "show_on_sheet": true },
+  { "type": "derived", "id": "throwing", "name": "Throwing", "value": "floor((self.strength + self.agility) / 2)", "show_on_sheet": true },
+  { "type": "derived", "id": "magic", "name": "Magic", "value": "self.intelligence", "show_on_sheet": true },
+  { "type": "derived", "id": "armor", "name": "Armor", "value": "0", "show_on_sheet": true },
+
+  { "type": "track", "id": "hp", "name": "Health", "from_levels": true, "min": "0" },
+  { "type": "track", "id": "stamina", "name": "Stamina", "max": "self.vitality * 2", "min": "0" },
+  { "type": "track", "id": "mp", "name": "Mana", "max": "self.intelligence * 2", "min": "0" },
+
+  { "type": "currency", "id": "silver", "name": "Silver" },
+  { "type": "economy", "id": "valley_trade", "sell_fraction": 0.5, "exchange": { "silver": 1 } },
+
+  { "type": "slot", "id": "weapon", "name": "Weapon", "kinds": ["weapon"], "count": 1 },
+  { "type": "slot", "id": "armour", "name": "Armour", "kinds": ["armour"], "count": 1 },
+  { "type": "slot", "id": "shield", "name": "Shield", "kinds": ["shield"], "count": 1 }
+]

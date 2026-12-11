@@ -1,0 +1,35 @@
+[
+  {
+    "type": "advancement",
+    "id": "practice_by_doing",
+    "name": "Practice by Doing",
+    "kind": "improvement",
+    "improvement": {
+      "immediate": true,
+      "on_failure": true,
+      "checks": [
+        { "skill": "weapon_use", "when": "1d100 > floor(self.weapon_use / 3)", "amount": "4", "max": "100" },
+        { "skill": "parry", "when": "1d100 > floor(self.parry / 3)", "amount": "4", "max": "100" },
+        { "skill": "dodge", "when": "1d100 > floor(self.dodge / 3)", "amount": "4", "max": "100" },
+        { "skill": "climbing", "when": "true", "amount": "6", "max": "100" },
+        { "skill": "lockpicking", "when": "true", "amount": "6", "max": "100" },
+        { "skill": "stealth", "when": "true", "amount": "6", "max": "100" },
+        { "skill": "throwing", "when": "true", "amount": "6", "max": "100" },
+        { "skill": "magic", "when": "true", "amount": "6", "max": "100" }
+      ]
+    }
+  },
+  {
+    "type": "character-creation",
+    "id": "standard",
+    "name": "Hero of Aldervale",
+    "attributes": ["strength", "intelligence", "agility", "vitality", "luck"],
+    "attribute_roll": "20 + 2d6",
+    "default": true
+  },
+  {
+    "type": "race",
+    "id": "human",
+    "name": "Human"
+  }
+]

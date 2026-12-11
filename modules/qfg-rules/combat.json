@@ -1,0 +1,88 @@
+[
+  {
+    "type": "condition",
+    "id": "parrying",
+    "name": "Parrying",
+    "modifiers": [{ "stat": "armor", "value": "3" }]
+  },
+  {
+    "type": "action",
+    "id": "sword_strike",
+    "name": "Sword Strike",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "check": "melee_attack",
+    "outcomes": {
+      "success": [{ "op": "damage", "track": "hp", "amount": "max(4, 1d8 + floor(self.strength / 8) - target.armor)" }]
+    }
+  },
+  {
+    "type": "action",
+    "id": "dagger_thrust",
+    "name": "Quick Thrust",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "check": "melee_attack",
+    "outcomes": {
+      "success": [{ "op": "damage", "track": "hp", "amount": "max(3, 1d6 + floor(self.agility / 8) - target.armor)" }]
+    }
+  },
+  {
+    "type": "action",
+    "id": "throw_stone",
+    "name": "Throw Stone",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "check": "thrown_attack",
+    "outcomes": {
+      "success": [{ "op": "damage", "track": "hp", "amount": "max(3, 1d6 + floor(self.throwing / 12) - target.armor)" }]
+    }
+  },
+  {
+    "type": "action",
+    "id": "parry_riposte",
+    "name": "Parry & Riposte",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "check": "parry_guard",
+    "outcomes": {
+      "success": [
+        { "op": "apply_condition", "condition": "parrying", "to": "self", "rounds": "1" },
+        { "op": "damage", "track": "hp", "amount": "max(3, 1d6 + floor(self.strength / 10) - target.armor)" }
+      ]
+    }
+  },
+  {
+    "type": "action",
+    "id": "spell_flame_dart",
+    "name": "Flame Dart",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "always": [{ "op": "damage", "track": "hp", "amount": "2d6 + floor(self.magic / 6)", "damage_type": "fire" }]
+  },
+  {
+    "type": "action",
+    "id": "claw_swipe",
+    "name": "Heavy Swipe",
+    "cost": { "action": 1 },
+    "target": "enemy",
+    "check": "melee_attack",
+    "outcomes": {
+      "success": [{ "op": "damage", "track": "hp", "amount": "max(2, 1d6 + 2 - target.armor)" }]
+    }
+  },
+  {
+    "type": "combat",
+    "id": "duel",
+    "name": "Valley Skirmish",
+    "presentation": "side_view",
+    "round_seconds": 6,
+    "initiative": "self.agility + 1d10",
+    "initiative_order": "highest-first",
+    "initiative_by": "creature",
+    "initiative_each": "combat",
+    "budget": [{ "id": "action", "per_turn": 1 }],
+    "track": "hp",
+    "defeated": "self.hp <= 0"
+  }
+]

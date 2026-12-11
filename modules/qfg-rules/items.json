@@ -1,0 +1,81 @@
+[
+  {
+    "type": "item", "id": "broadsword", "name": "Broadsword", "kind": "weapon",
+    "cost": 35, "currency": "silver", "weight": 6,
+    "modifiers": [{ "stat": "weapon_use", "value": "8" }]
+  },
+  {
+    "type": "item", "id": "thief_dagger", "name": "Balanced Dagger", "kind": "weapon",
+    "cost": 20, "currency": "silver", "weight": 2,
+    "modifiers": [{ "stat": "throwing", "value": "6" }]
+  },
+  {
+    "type": "item", "id": "mage_staff", "name": "Ashwood Staff", "kind": "weapon",
+    "cost": 25, "currency": "silver", "weight": 4,
+    "modifiers": [{ "stat": "magic", "value": "6" }]
+  },
+  {
+    "type": "item", "id": "chain_hauberk", "name": "Chain Hauberk", "kind": "armour",
+    "cost": 45, "currency": "silver", "weight": 10,
+    "modifiers": [{ "stat": "armor", "value": "4" }]
+  },
+  {
+    "type": "item", "id": "leather_jerkin", "name": "Supple Leather Jerkin", "kind": "armour",
+    "cost": 20, "currency": "silver", "weight": 4,
+    "modifiers": [{ "stat": "armor", "value": "2" }, { "stat": "stealth", "value": "5" }]
+  },
+  {
+    "type": "item", "id": "oak_shield", "name": "Ironbound Shield", "kind": "shield",
+    "cost": 25, "currency": "silver", "weight": 5,
+    "modifiers": [{ "stat": "armor", "value": "2" }, { "stat": "parry", "value": "8" }]
+  },
+  {
+    "type": "item", "id": "rock", "name": "Throwing Rock", "kind": "gear",
+    "cost": 1, "currency": "silver", "weight": 1,
+    "tags": ["thrown"]
+  },
+  {
+    "type": "item", "id": "lockpick", "name": "Thief's Lockpick", "kind": "gear",
+    "cost": 15, "currency": "silver", "weight": 0,
+    "tags": ["lockpick"],
+    "modifiers": [{ "stat": "lockpicking", "value": "8" }]
+  },
+  {
+    "type": "item", "id": "healing_potion", "name": "Healer's Draught", "kind": "consumable",
+    "cost": 12, "currency": "silver", "weight": 1,
+    "use": {
+      "target": "self",
+      "text": "Warm emerald herbs mend your bruises and restore your vigor.",
+      "operations": [{ "op": "heal", "track": "hp", "amount": "24" }]
+    }
+  },
+  {
+    "type": "item", "id": "mana_potion", "name": "Starlight Elixir", "kind": "consumable",
+    "cost": 15, "currency": "silver", "weight": 1,
+    "use": {
+      "target": "self",
+      "text": "Cool silver radiance replenishes your arcane reserves.",
+      "operations": [{ "op": "heal", "track": "mp", "amount": "30" }]
+    }
+  },
+  {
+    "type": "item", "id": "healer_ring", "name": "Healer's Gold Ring", "kind": "quest",
+    "cost": 0, "currency": "silver", "weight": 0,
+    "tags": ["quest", "ring"]
+  },
+  {
+    "type": "item", "id": "dispel_herb", "name": "Moonpetal Herb", "kind": "quest",
+    "cost": 0, "currency": "silver", "weight": 0,
+    "tags": ["quest", "herb"]
+  },
+  {
+    "type": "item", "id": "baron_signet", "name": "Baron's Silver Signet", "kind": "quest",
+    "cost": 0, "currency": "silver", "weight": 0,
+    "tags": ["quest", "signet"]
+  },
+  {
+    "type": "item", "id": "brigand_badge", "name": "Brigand Crest", "kind": "quest",
+    "cost": 0, "currency": "silver", "weight": 0,
+    "tags": ["quest", "badge"]
+  }
+]
