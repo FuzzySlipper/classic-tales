@@ -36,6 +36,7 @@
     "title": "ABCC Telemetry",
     "source": "scripts",
     "placement": "hud",
+    "dock": "beside_log",
     "body": [
       { "kind": "text", "style": "mono", "text": "{status_line}" },
       { "kind": "text", "style": "note", "text": "Hostiles neutralised: {hostiles_down}" },

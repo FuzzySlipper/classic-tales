@@ -1,0 +1,71 @@
+[
+  {
+    "type": "tactics",
+    "id": "sector_a1_tactics",
+    "area": "sector_a1",
+    "bodies": [
+      { "id": "party", "body": "xeen-rules:xeen_party", "party": true },
+      {
+        "id": "goblin_raiders",
+        "name": "Goblin Raiders",
+        "body": "xeen-rules:goblin_body",
+        "at": [3, 4],
+        "facing": "west",
+        "behavior": "xeen-rules:xeen_raider_ai",
+        "route": [[3, 4], [2, 4], [3, 4], [3, 3]],
+        "on_defeat": "goblins_cleared",
+        "members": [
+          { "id": "goblin_1", "name": "Goblin Raider 1", "monster": "xeen-rules:goblin" },
+          { "id": "goblin_2", "name": "Goblin Raider 2", "monster": "xeen-rules:goblin" }
+        ]
+      },
+      {
+        "id": "orc_archers",
+        "name": "Orc Archers",
+        "body": "xeen-rules:orc_archer_body",
+        "at": [7, 4],
+        "facing": "west",
+        "behavior": "xeen-rules:xeen_archer_ai",
+        "route": [[7, 4], [8, 4]],
+        "on_defeat": "orcs_cleared",
+        "members": [
+          { "id": "orc_1", "name": "Orc Archer 1", "monster": "xeen-rules:orc_archer" },
+          { "id": "orc_2", "name": "Orc Archer 2", "monster": "xeen-rules:orc_archer" }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "tactics",
+    "id": "dwarven_mine_tactics",
+    "area": "dwarven_mine",
+    "bodies": [
+      { "id": "party", "body": "xeen-rules:xeen_party", "party": true },
+      {
+        "id": "mine_skeletons",
+        "name": "Mine Skeletons",
+        "body": "xeen-rules:skeleton_body",
+        "at": [2, 2],
+        "facing": "west",
+        "behavior": "xeen-rules:xeen_skeleton_ai",
+        "on_defeat": "skeletons_cleared",
+        "members": [
+          { "id": "skel_1", "name": "Mine Skeleton 1", "monster": "xeen-rules:skeleton" },
+          { "id": "skel_2", "name": "Mine Skeleton 2", "monster": "xeen-rules:skeleton" }
+        ]
+      },
+      {
+        "id": "mine_minotaur",
+        "name": "Mine Minotaur",
+        "body": "xeen-rules:minotaur_body",
+        "at": [6, 2],
+        "facing": "west",
+        "behavior": "xeen-rules:xeen_minotaur_ai",
+        "on_defeat": "minotaur_slain",
+        "members": [
+          { "id": "minotaur_1", "name": "Mine Minotaur", "monster": "xeen-rules:minotaur" }
+        ]
+      }
+    ]
+  }
+]

@@ -4,16 +4,24 @@ seed 77
 > take heavy_stone
   Bram picks up Heavy Stone.
 > east
+  Sewer Company steps from [0, 0] to [1, 0] (0-340 ms).
   The party moves to [1, 0], facing east.
   A recessed flagstone sinks with a damp clunk! The iron sewer grate ahead grinds open.
   The party opens the door east (event).
   grate_open is now true.
+  Sewer Company reaches [1, 0] at 340 ms.
 > drop 1 heavy_stone
   Bram drops Heavy Stone onto the floor.
 > east
+  Sewer Company steps from [1, 0] to [2, 0] (340-680 ms).
+  Kobold Raiders goes from guard to chase at 400 ms, after Sewer Company.
+  Sewer Leech-Slime goes from guard to chase at 400 ms, after Sewer Company.
   The party moves to [2, 0], facing east.
+  Sewer Company reaches [2, 0] at 680 ms.
 > east
+  Sewer Company steps from [2, 0] to [3, 0] (680-1020 ms).
   The party moves to [3, 0], facing east.
+  Sewer Company reaches [3, 0] at 1020 ms.
 > cast 3 bless
   Aldous casts Bless on the party (2 mana, 18 left).
   A steady golden ward settles over the company, steadying blade and bow (+2 attack).
@@ -21,167 +29,306 @@ seed 77
   Serah is Blessed.
   Aldous is Blessed.
   Vesper is Blessed.
-> cast 4 flame_bolt kobold_pack
-  Vesper uses Flame Bolt on Kobold Raiders 1.
-  Kobold Raiders 1 loses 14 hit points (fire, -4 left).  [2d6: 5+2 = 7]
-  Kobold Raiders 1 is out of the fight.
-> shoot 3 kobold_pack
-  Aldous uses Loose (Leather Sling) on Kobold Raiders 2.
-  Aldous rolls Ranged Shot: 6 + 4 + 2 modifiers = 12 against 11: success.  [1d20: 6 = 6]
-  Kobold Raiders 2 loses 5 hit points (physical, 5 left).  [1d4: 3 = 3]
-> tick 2
-  Kobold Raiders 2 uses Rusty Spear on Bram.
-  Kobold Raiders 2 rolls Foe Strike: 9 + 1 = 10 against 17: failure.  [1d20: 9 = 9]
-  Sewer Leech-Slime uses Acid Pseudopod on Bram.
-  Sewer Leech-Slime rolls Foe Strike: 2 + 2 = 4 against 17: failure.  [1d20: 2 = 2]
-  Kobold Slinger fires Pebble Sling west!
-> attack 1 kobold_pack
-  Bram uses Strike (Dwarven Axe) on Kobold Raiders 2.
-  Bram rolls Melee Strike: 16 + 5 + 2 modifiers = 23 against 11: success.  [1d20: 16 = 16]
-  Kobold Raiders 2 loses 9 hit points (physical, -4 left).  [1d10: 4 = 4]
-  Kobold Raiders 2 is out of the fight.
+> act flame_bolt_cast 4
+  Vesper's Flame Bolt: windup (1020-1260 ms).
+  Vesper's Flame Bolt aims at Kobold Raiders.
+  Kobold Raider 1's Rusty Spear: windup (1200-1560 ms).
+  Kobold Raider 1's Rusty Spear aims at Sewer Company.
+  Sewer Leech-Slime's Acid Pseudopod: windup (1200-1620 ms).
+  Sewer Leech-Slime's Acid Pseudopod aims at Sewer Company.
+  Vesper's Flame Bolt: commit (1260-1320 ms).
+  Vesper loses 3 mana (20 left).
+  Vesper's Flame Bolt: effect (1320-1420 ms).
+  Vesper strikes Kobold Raider 1 of Kobold Raiders at [4, 0] at 1320 ms.
+  Kobold Raider 1 loses 14 hit points (fire, -4 left).  [2d8: 3+7 = 10]
+  Kobold Raider 1's Rusty Spear is cut short in its windup at 1320 ms (down).
+  Kobold Raider 1 of Kobold Raiders is down at 1320 ms.
+  Vesper strikes Kobold Raider 2 of Kobold Raiders at [4, 0] at 1320 ms.
+  Kobold Raider 2 loses 8 hit points (fire, 2 left).  [2d8: 3+1 = 4]
+  Vesper strikes Sewer Leech-Slime at [4, 0] at 1320 ms.
+  Sewer Leech-Slime loses 12 hit points (fire, 3 left).  [2d8: 7+1 = 8]
+  Kobold Raider 2's Rusty Spear: windup (1400-1760 ms).
+  Kobold Raider 2's Rusty Spear aims at Sewer Company.
+  Vesper's Flame Bolt: recovery (1420-1700 ms).
+  Sewer Leech-Slime's Acid Pseudopod: commit (1620-1620 ms).
+  Sewer Leech-Slime's Acid Pseudopod: effect (1620-1720 ms).
+  Sewer Leech-Slime strikes Bram of Sewer Company at [3, 0] at 1620 ms.
+  Bram loses 3 hit points (acid, 39 left).  [1d4: 2 = 2]
+  Vesper finishes Flame Bolt at 1700 ms.
+> act magic_missile_cast 4
+  Vesper's Magic Missile: windup (1700-1920 ms).
+  Vesper's Magic Missile aims at Kobold Raiders.
+  Sewer Leech-Slime's Acid Pseudopod: recovery (1720-2240 ms).
+  Kobold Raider 2's Rusty Spear: commit (1760-1760 ms).
+  Kobold Raider 2's Rusty Spear: effect (1760-1860 ms).
+  Kobold Raider 2 strikes Bram of Sewer Company at [3, 0] at 1760 ms.
+  Bram loses 3 hit points (physical, 36 left).  [1d4: 2 = 2]
+  Kobold Raider 2's Rusty Spear: recovery (1860-2340 ms).
+  Vesper's Magic Missile: commit (1920-1980 ms).
+  Vesper loses 2 mana (18 left).
+  Vesper's Magic Missile: effect (1980-2060 ms).
+  Shot 1 flies from [3, 0] toward [6, 0] (1980-2220 ms).
+  Vesper's Magic Missile: recovery (2060-2320 ms).
+  Shot 1 (Vesper) strikes Kobold Raider 2 of Kobold Raiders at [4, 0] at 2060 ms.
+  Kobold Raider 2 loses 11 hit points (magic, -9 left).  [2d6: 6+1 = 7]
+  Kobold Raider 2's Rusty Spear is cut short in its recovery at 2060 ms (down).
+  Kobold Raider 2 of Kobold Raiders is down at 2060 ms.
+  Kobold Raiders is defeated at [4, 0] at 2060 ms.
   Experience: Bram 17, Serah 17, Aldous 17, Vesper 17.
-> attack 2 sewer_slime_1
-  Serah uses Strike (Longsword) on Sewer Leech-Slime.
-  Serah rolls Melee Strike: 10 + 5 + 2 modifiers = 17 against 9: success.  [1d20: 10 = 10]
-  Sewer Leech-Slime loses 8 hit points (physical, 7 left).  [1d8: 3 = 3]
-> cast 4 magic_missile sewer_slime_1
-  Vesper uses Magic Missile on Sewer Leech-Slime.
-  Sewer Leech-Slime loses 14 hit points (arcane, -7 left).  [2d4: 4+3 = 7]
-  Sewer Leech-Slime is out of the fight.
+  Sewer Leech-Slime finishes Acid Pseudopod at 2240 ms.
+  Vesper finishes Magic Missile at 2320 ms.
+> act ranged_shot 3
+  Aldous's Ranged Shot: windup (2320-2520 ms).
+  Aldous's Ranged Shot aims at Sewer Leech-Slime.
+  Aldous's Ranged Shot: commit (2520-2580 ms).
+  Aldous's Ranged Shot: effect (2580-2660 ms).
+  Shot 2 flies from [3, 0] toward [6, 0] (2580-2850 ms).
+  Aldous's Ranged Shot: recovery (2660-2920 ms).
+  Shot 2 (Aldous) strikes Sewer Leech-Slime at [4, 0] at 2670 ms.
+  Sewer Leech-Slime loses 9 hit points (physical, -6 left).  [1d6: 6 = 6]
+  Sewer Leech-Slime is down at 2670 ms.
+  Sewer Leech-Slime is defeated at [4, 0] at 2670 ms.
   Experience: Bram 13, Serah 13, Aldous 13, Vesper 13.
-> tick 2
-  Kobold Slinger uses Pebble Sling on Serah.
-  Kobold Slinger rolls Foe Strike: 6 + 2 = 8 against 18: failure.  [1d20: 6 = 6]
-  Kobold Slinger fires Pebble Sling west!
+  Kobold Slinger goes from guard to shoot at 2800 ms, after Sewer Company.
+  Kobold Slinger's Pebble Sling: windup (2800-3200 ms).
+  Kobold Slinger's Pebble Sling aims at Sewer Company.
+  Aldous finishes Ranged Shot at 2920 ms.
 > east
+  Sewer Company steps from [3, 0] to [4, 0] (2920-3260 ms).
+  Kobold Slinger's Pebble Sling: commit (3200-3200 ms).
+  Kobold Slinger's Pebble Sling: effect (3200-3280 ms).
+  Shot 3 flies from [6, 0] toward [1, 0] (3200-3800 ms).
   The party moves to [4, 0], facing east.
+  Sewer Company reaches [4, 0] at 3260 ms.
 > south
-  The party moves to [4, 1], facing south.
+  Sewer Company steps from [4, 0] to [4, 1] (3260-3600 ms).
+  Kobold Slinger's Pebble Sling: recovery (3280-3800 ms).
+  Shot 3 (Kobold Slinger) strikes Bram of Sewer Company at [4, 0] at 3440 ms.
+  Bram loses 4 hit points (physical, 32 left).  [1d4: 3 = 3]
+  The party moves to [4, 1], facing east.
+  Sewer Company reaches [4, 1] at 3600 ms.
 > east
+  Sewer Company steps from [4, 1] to [5, 1] (3600-3940 ms).
+  Kobold Slinger goes from shoot to guard at 3600 ms, after Sewer Company.
+  Kobold Slinger finishes Pebble Sling at 3800 ms.
   You pass straight through an illusory wall!
   The party moves to [5, 1], facing east.
+  Sewer Company reaches [5, 1] at 3940 ms.
 > take stone_gem
   Bram picks up Carved Stone Gem.
 > west
-  The party moves to [4, 1], facing west.
+  Sewer Company steps from [5, 1] to [4, 1] (3940-4280 ms).
+  The party moves to [4, 1], facing east.
+  Sewer Company reaches [4, 1] at 4280 ms.
 > north
-  The party moves to [4, 0], facing north.
+  Sewer Company steps from [4, 1] to [4, 0] (4280-4620 ms).
+  The party moves to [4, 0], facing east.
   rations is now 9.
+  Sewer Company reaches [4, 0] at 4620 ms.
 > west
-  The party moves to [3, 0], facing west.
+  Sewer Company steps from [4, 0] to [3, 0] (4620-4960 ms).
+  Kobold Slinger goes from guard to shoot at 4800 ms, after Sewer Company.
+  Kobold Slinger's Pebble Sling: windup (4800-5200 ms).
+  Kobold Slinger's Pebble Sling aims at Sewer Company.
+  The party moves to [3, 0], facing east.
+  Sewer Company reaches [3, 0] at 4960 ms.
 > south
-  The party moves to [3, 1], facing south.
+  Sewer Company steps from [3, 0] to [3, 1] (4960-5300 ms).
+  Kobold Slinger's Pebble Sling: commit (5200-5200 ms).
+  Kobold Slinger's Pebble Sling: effect (5200-5280 ms).
+  Shot 4 flies from [6, 0] toward [1, 0] (5200-5800 ms).
+  Kobold Slinger's Pebble Sling: recovery (5280-5800 ms).
+  The party moves to [3, 1], facing east.
+  Sewer Company reaches [3, 1] at 5300 ms.
 > south
-  The party moves to [3, 2], facing south.
+  Sewer Company steps from [3, 1] to [3, 2] (5300-5640 ms).
+  Kobold Slinger goes from shoot to guard at 5400 ms, after Sewer Company.
+  The party moves to [3, 2], facing east.
+  Sewer Company reaches [3, 2] at 5640 ms.
 > east
+  Sewer Company steps from [3, 2] to [4, 2] (5640-5980 ms).
+  Kobold Slinger finishes Pebble Sling at 5800 ms.
+  Shot 4 falls spent at [1, 0] at 5800 ms.
+  Cistern Skeleton goes from guard to chase at 5800 ms, after Sewer Company.
+  Cistern Skeleton steps from [0, 2] to [1, 2] (5800-6340 ms).
   The party moves to [4, 2], facing east.
+  Sewer Company reaches [4, 2] at 5980 ms.
 > interact
   The Carved Stone Gem locks flush into the masonry with an emerald flash! The southern iron gate slides aside.
   The party opens the door east (event).
   gem_socketed is now true.
 > east
+  Sewer Company steps from [4, 2] to [5, 2] (5980-6320 ms).
+  Cistern Skeleton goes from chase to guard at 6000 ms, after Sewer Company.
   The party moves to [5, 2], facing east.
+  Sewer Company reaches [5, 2] at 6320 ms.
 > east
+  Sewer Company steps from [5, 2] to [6, 2] (6320-6660 ms).
+  Cistern Skeleton reaches [1, 2] at 6340 ms.
   The party moves to [6, 2], facing east.
   The open drainage shaft swallows your company—you plunge downward into the Sanctum of the Floating Eye!
-  Bram takes 4 physical fall damage (38 Hit Points left).
-  Serah takes 3 physical fall damage (35 Hit Points left).
-  Aldous takes 4 physical fall damage (26 Hit Points left).
-  Vesper takes 2 physical fall damage (22 Hit Points left).
+  Bram takes 4 physical fall damage (28 Hit Points left).
+  Serah takes 4 physical fall damage (34 Hit Points left).
+  Aldous takes 1 physical fall damage (29 Hit Points left).
+  Vesper takes 3 physical fall damage (21 Hit Points left).
   The party moves to [0, 1], facing east.
 > north
-  The party moves to [0, 0], facing north.
+  Sewer Company steps from [0, 1] to [0, 0] (6660-7000 ms).
+  The party moves to [0, 0], facing east.
+  Sewer Company reaches [0, 0] at 7000 ms.
 > east
+  Sewer Company steps from [0, 0] to [1, 0] (7000-7340 ms).
   The party moves to [1, 0], facing east.
   rations is now 8.
+  Sewer Company reaches [1, 0] at 7340 ms.
 > take brass_key
   Bram picks up Brass Sanctum Key.
 > interact
   The Sanctum brazier's warm amber glow drives the subterranean chill from your bones, restoring health, mana, and memorized spells.
 > west
-  The party moves to [0, 0], facing south.
+  Sewer Company steps from [1, 0] to [0, 0] (7340-7680 ms).
+  The party moves to [0, 0], facing west.
+  Sewer Company reaches [0, 0] at 7680 ms.
 > south
-  The party moves to [0, 1], facing south.
-> inspect 1 2
-  [1, 2] (2 tiles south, 2 occupants): Crypt Guard [crypt_skeletons] x2 (hostile, 28/28 Hit Points); Rook Stalker [rook_guard] (hostile, 18/18 Hit Points).
+  Sewer Company steps from [0, 0] to [0, 1] (7680-8020 ms).
+  The party moves to [0, 1], facing west.
+  Sewer Company reaches [0, 1] at 8020 ms.
+> look
+  Sanctum of the Floating Eye — Level 2 [0, 1], facing west. west: wall; north: open; east: open; south: open; Bodies: Crypt Guard [crypt_skeletons] x2 (monsters, south, 2), Rook Stalker [rook_guard] (monsters, south, 2) (use act <action> [actor] at <body>); Here: Climb Back to Sewers (west) (use read, press, or interact).
 > east
-  The party moves to [1, 1], facing east.
+  Sewer Company steps from [0, 1] to [1, 1] (8020-8360 ms).
+  The party moves to [1, 1], facing west.
+  Sewer Company reaches [1, 1] at 8360 ms.
 > east
-  The party moves to [2, 1], facing east.
+  Sewer Company steps from [1, 1] to [2, 1] (8360-8700 ms).
+  The party moves to [2, 1], facing west.
+  Sewer Company reaches [2, 1] at 8700 ms.
+> around
+  Sewer Company turns to face east (8700-9040 ms).
+  Bone Marksman goes from guard to shoot at 8860 ms, after Sewer Company.
+  Bone Marksman turns to face south (8860-9080 ms).
+  Sewer Company faces east at 9040 ms.
 > interact
   The Brass Sanctum Key turns heavily! The bronze seal swings open onto the Sanctum of the Floating Eye.
   The party opens the door east (event).
   sanctum_unlocked is now true.
 > east
+  Sewer Company steps from [2, 1] to [3, 1] (9040-9380 ms).
+  Floating Eye Tyrant goes from guard to fire at 9060 ms, after Sewer Company.
+  Floating Eye Tyrant's Disruption Ray: windup (9060-9520 ms).
+  Floating Eye Tyrant's Disruption Ray aims at Sewer Company.
+  Bone Marksman faces south at 9080 ms.
+  Bone Marksman's Bone Bow: windup (9260-9680 ms).
+  Bone Marksman's Bone Bow aims at Sewer Company.
   The party moves to [3, 1], facing east.
-> cast 4 flame_bolt floating_eye_boss
-  Vesper fires Flame Bolt east!
-> shoot 3 floating_eye_boss
-  Aldous fires Loose (Leather Sling) east!
-> tick
-  Vesper uses Flame Bolt on Floating Eye Tyrant.
-  Floating Eye Tyrant loses 9 hit points (fire, 43 left).  [2d6: 1+1 = 2]
-  Aldous uses Loose (Leather Sling) on Floating Eye Tyrant.
-  Aldous rolls Ranged Shot: 16 + 4 + 2 modifiers = 22 against 14: success.  [1d20: 16 = 16]
-  Floating Eye Tyrant loses 5 hit points (physical, 38 left).  [1d4: 3 = 3]
-  Bone Marksman uses Bone Bow on Bram.
-  Bone Marksman rolls Foe Strike: 19 + 3 = 22 against 17: success.  [1d20: 19 = 19]
-  Bram loses 7 hit points (physical, 35 left).  [1d6: 6 = 6]
-  Floating Eye Tyrant fires Disruption Ray west!
+  Sewer Company reaches [3, 1] at 9380 ms.
+> act flame_bolt_cast 4
+  Vesper's Flame Bolt: windup (9380-9620 ms).
+  Vesper's Flame Bolt aims at Floating Eye Tyrant.
+  Floating Eye Tyrant's Disruption Ray: commit (9520-9520 ms).
+  Floating Eye Tyrant's Disruption Ray: effect (9520-9620 ms).
+  Shot 5 flies from [5, 1] toward [0, 1] (9520-10170 ms).
+  Floating Eye Tyrant's Disruption Ray: recovery (9620-10200 ms).
+  Vesper's Flame Bolt: commit (9620-9680 ms).
+  Vesper loses 3 mana (20 left).
+  Vesper's Flame Bolt: effect (9680-9780 ms).
+  Vesper strikes Floating Eye Tyrant at [5, 1] at 9680 ms.
+  Floating Eye Tyrant loses 14 hit points (fire, 38 left).  [2d8: 5+5 = 10]
+  Bone Marksman's Bone Bow: commit (9680-9680 ms).
+  Bone Marksman's Bone Bow: effect (9680-9760 ms).
+  Bone Marksman's Bone Bow has nothing in reach.
+  Bone Marksman's Bone Bow: recovery (9760-10300 ms).
+  Vesper's Flame Bolt: recovery (9780-10060 ms).
+  Shot 5 (Floating Eye Tyrant) strikes Bram of Sewer Company at [3, 1] at 9780 ms.
+  Bram loses 7 hit points (magic, 35 left).  [2d4: 4+1 = 5]
+  Vesper finishes Flame Bolt at 10060 ms.
+> act magic_missile_cast 4
+  Vesper's Magic Missile: windup (10060-10280 ms).
+  Vesper's Magic Missile aims at Floating Eye Tyrant.
+  Floating Eye Tyrant finishes Disruption Ray at 10200 ms.
+  Vesper's Magic Missile: commit (10280-10340 ms).
+  Vesper loses 2 mana (18 left).
+  Bone Marksman finishes Bone Bow at 10300 ms.
+  Vesper's Magic Missile: effect (10340-10420 ms).
+  Shot 6 flies from [3, 1] toward [5, 1] (10340-10500 ms).
+  Vesper's Magic Missile: recovery (10420-10680 ms).
+  Bone Marksman turns to face east (10460-10680 ms).
+  Shot 6 (Vesper) strikes Floating Eye Tyrant at [5, 1] at 10500 ms.
+  Floating Eye Tyrant loses 10 hit points (magic, 28 left).  [2d6: 4+2 = 6]
+  Vesper finishes Magic Missile at 10680 ms.
+  Bone Marksman faces east at 10680 ms.
+> act ranged_shot 3
+  Aldous's Ranged Shot: windup (10680-10880 ms).
+  Aldous's Ranged Shot aims at Floating Eye Tyrant.
+  Floating Eye Tyrant's Disruption Ray: windup (10860-11320 ms).
+  Floating Eye Tyrant's Disruption Ray aims at Sewer Company.
+  Aldous's Ranged Shot: commit (10880-10940 ms).
+  Aldous's Ranged Shot: effect (10940-11020 ms).
+  Shot 7 flies from [3, 1] toward [5, 1] (10940-11120 ms).
+  Aldous's Ranged Shot: recovery (11020-11280 ms).
+  Shot 7 (Aldous) strikes Floating Eye Tyrant at [5, 1] at 11120 ms.
+  Floating Eye Tyrant loses 8 hit points (physical, 20 left).  [1d6: 1 = 1]
+  Aldous finishes Ranged Shot at 11280 ms.
 > north
-  The party moves to [3, 0], facing north.
-> tick 2
+  Sewer Company steps from [3, 1] to [3, 0] (11280-11620 ms).
+  Floating Eye Tyrant's Disruption Ray: commit (11320-11320 ms).
+  Floating Eye Tyrant's Disruption Ray: effect (11320-11420 ms).
+  Shot 8 flies from [5, 1] toward [0, 1] (11320-11970 ms).
+  Floating Eye Tyrant's Disruption Ray: recovery (11420-12000 ms).
+  Shot 8 (Floating Eye Tyrant) strikes Bram of Sewer Company at [3, 1] at 11580 ms.
+  Bram loses 5 hit points (magic, 30 left).  [2d4: 1+2 = 3]
+  The party moves to [3, 0], facing east.
+  Sewer Company reaches [3, 0] at 11620 ms.
 > south
-  The party moves to [3, 1], facing south.
-> cast 4 magic_missile floating_eye_boss
-  Vesper fires Magic Missile east!
-> shoot 3 floating_eye_boss
-  Aldous fires Loose (Leather Sling) east!
-> tick 2
-  Vesper uses Magic Missile on Floating Eye Tyrant.
-  Floating Eye Tyrant loses 9 hit points (arcane, 29 left).  [2d4: 1+1 = 2]
-  Aldous uses Loose (Leather Sling) on Floating Eye Tyrant.
-  Aldous rolls Ranged Shot: 6 + 4 + 2 modifiers = 12 against 14: failure.  [1d20: 6 = 6]
-  Bone Marksman uses Bone Bow on Bram.
-  Bone Marksman rolls Foe Strike: 19 + 3 = 22 against 17: success.  [1d20: 19 = 19]
-  Bram loses 5 hit points (physical, 30 left).  [1d6: 4 = 4]
-  Floating Eye Tyrant fires Disruption Ray west!
-  Floating Eye Tyrant uses Disruption Ray on Serah.
-  Floating Eye Tyrant rolls Foe Strike: 17 + 4 = 21 against 18: success.  [1d20: 17 = 17]
-  Serah loses 9 hit points (arcane, 29 left).  [2d6: 4+3 = 7]
-> east
-  The party moves to [4, 1], facing east.
-  rations is now 7.
-> attack 1 floating_eye_boss
-  Bram uses Strike (Dwarven Axe) on Floating Eye Tyrant.
-  Bram rolls Melee Strike: 1 + 5 + 2 modifiers = 8 against 14: failure.  [1d20: 1 = 1]
-> attack 2 floating_eye_boss
-  Serah uses Strike (Longsword) on Floating Eye Tyrant.
-  Serah rolls Melee Strike: 4 + 5 + 2 modifiers = 11 against 14: failure.  [1d20: 4 = 4]
-> shoot 3 floating_eye_boss
-  Aldous uses Loose (Leather Sling) on Floating Eye Tyrant.
-  Aldous rolls Ranged Shot: 11 + 4 + 2 modifiers = 17 against 14: success.  [1d20: 11 = 11]
-  Floating Eye Tyrant loses 4 hit points (physical, 25 left).  [1d4: 2 = 2]
-> cast 4 magic_missile floating_eye_boss
-  Vesper uses Magic Missile on Floating Eye Tyrant.
-  Floating Eye Tyrant loses 13 hit points (arcane, 12 left).  [2d4: 4+2 = 6]
-> tick 2
-  Floating Eye Tyrant's shot strikes a barrier.
-  Bone Marksman uses Bone Bow on Bram.
-  Bone Marksman rolls Foe Strike: 18 + 3 = 21 against 17: success.  [1d20: 18 = 18]
-  Bram loses 2 hit points (physical, 28 left).  [1d6: 1 = 1]
-  Floating Eye Tyrant uses Disruption Ray on Bram.
-  Floating Eye Tyrant rolls Foe Strike: 1 + 4 = 5 against 17: failure.  [1d20: 1 = 1]
-> cast 4 magic_missile floating_eye_boss
-  Vesper uses Magic Missile on Floating Eye Tyrant.
-  Floating Eye Tyrant loses 13 hit points (arcane, -1 left).  [2d4: 3+3 = 6]
-  Floating Eye Tyrant is out of the fight.
+  Sewer Company steps from [3, 0] to [3, 1] (11620-11960 ms).
+  Bone Marksman's Bone Bow: windup (11660-12080 ms).
+  Bone Marksman's Bone Bow aims at Sewer Company.
+  The party moves to [3, 1], facing east.
+  Sewer Company reaches [3, 1] at 11960 ms.
+> act flame_bolt_cast 4
+  Vesper's Flame Bolt: windup (11960-12200 ms).
+  Vesper's Flame Bolt aims at Floating Eye Tyrant.
+  Floating Eye Tyrant finishes Disruption Ray at 12000 ms.
+  Bone Marksman's Bone Bow: commit (12080-12080 ms).
+  Bone Marksman's Bone Bow: effect (12080-12160 ms).
+  Bone Marksman's Bone Bow has nothing in reach.
+  Bone Marksman's Bone Bow: recovery (12160-12700 ms).
+  Vesper's Flame Bolt: commit (12200-12260 ms).
+  Vesper loses 3 mana (15 left).
+  Vesper's Flame Bolt: effect (12260-12360 ms).
+  Vesper strikes Floating Eye Tyrant at [5, 1] at 12260 ms.
+  Floating Eye Tyrant loses 14 hit points (fire, 6 left).  [2d8: 6+4 = 10]
+  Vesper's Flame Bolt: recovery (12360-12640 ms).
+  Vesper finishes Flame Bolt at 12640 ms.
+> act magic_missile_cast 4
+  Vesper's Magic Missile: windup (12640-12860 ms).
+  Vesper's Magic Missile aims at Floating Eye Tyrant.
+  Floating Eye Tyrant's Disruption Ray: windup (12660-13120 ms).
+  Floating Eye Tyrant's Disruption Ray aims at Sewer Company.
+  Bone Marksman finishes Bone Bow at 12700 ms.
+  Vesper's Magic Missile: commit (12860-12920 ms).
+  Vesper loses 2 mana (13 left).
+  Vesper's Magic Missile: effect (12920-13000 ms).
+  Shot 9 flies from [3, 1] toward [5, 1] (12920-13080 ms).
+  Vesper's Magic Missile: recovery (13000-13260 ms).
+  Shot 9 (Vesper) strikes Floating Eye Tyrant at [5, 1] at 13080 ms.
+  Floating Eye Tyrant loses 14 hit points (magic, -8 left).  [2d6: 6+4 = 10]
+  Floating Eye Tyrant's Disruption Ray is cut short in its windup at 13080 ms (down).
+  Floating Eye Tyrant is down at 13080 ms.
+  Floating Eye Tyrant is defeated at [5, 1] at 13080 ms.
   Experience: Bram 87, Serah 87, Aldous 87, Vesper 87.
   tyrant_slain is now true.
   With a resonant shriek, the Floating Eye Tyrant's central iris shatters into fading motes of violet light! Its eyestalks curl lifelessly onto the basalt floor, leaving the Sanctum Altar unguarded at [5, 1].
+  Vesper finishes Magic Missile at 13260 ms.
 > east
+  Sewer Company steps from [3, 1] to [4, 1] (13260-13600 ms).
+  The party moves to [4, 1], facing east.
+  rations is now 7.
+  Sewer Company reaches [4, 1] at 13600 ms.
+> east
+  Sewer Company steps from [4, 1] to [5, 1] (13600-13940 ms).
   The party moves to [5, 1], facing east.
+  Sewer Company reaches [5, 1] at 13940 ms.
 > interact
   The party receives 1 × Scepter of the Deep.
   scepter_claimed is now true.

@@ -4,6 +4,7 @@
     "id": "vertigo_town",
     "name": "Vertigo Town",
     "view": "first_person",
+    "clock": { "mode": "turn" },
     "sky": {
       "color": "#4b9be8",
       "horizon": "#d4ecff",
@@ -207,32 +208,6 @@
         "label": "Read Mine Warning",
         "event": "sign_mine_warning"
       }
-    ],
-    "actors": [
-      {
-        "id": "goblin_raiders",
-        "name": "Goblin Raiders",
-        "sprite": "xeen-art:goblin_sprite",
-        "at": [3, 4],
-        "movement": "patrol",
-        "waypoints": [[3, 4], [2, 4], [3, 4], [3, 3]],
-        "monster": "xeen-rules:goblin",
-        "count": 2,
-        "aggro_range": 4,
-        "on_defeat": "goblins_cleared"
-      },
-      {
-        "id": "orc_archers",
-        "name": "Orc Archers",
-        "sprite": "xeen-art:orc_archer_sprite",
-        "at": [7, 4],
-        "movement": "patrol",
-        "waypoints": [[7, 4], [7, 3], [7, 5]],
-        "monster": "xeen-rules:orc_archer",
-        "count": 2,
-        "aggro_range": 5,
-        "on_defeat": "orcs_cleared"
-      }
     ]
   },
 
@@ -299,30 +274,6 @@
         "interact": true,
         "label": "Inspect Vault Door Rune",
         "event": "mine_door_rune"
-      }
-    ],
-    "actors": [
-      {
-        "id": "mine_skeletons",
-        "name": "Mine Skeletons",
-        "sprite": "xeen-art:skeleton_sprite",
-        "at": [2, 2],
-        "movement": "still",
-        "monster": "xeen-rules:skeleton",
-        "count": 2,
-        "aggro_range": 4,
-        "on_defeat": "skeletons_cleared"
-      },
-      {
-        "id": "mine_minotaur",
-        "name": "Mine Minotaur",
-        "sprite": "xeen-art:minotaur_sprite",
-        "at": [6, 2],
-        "movement": "still",
-        "monster": "xeen-rules:minotaur",
-        "count": 1,
-        "aggro_range": 4,
-        "on_defeat": "minotaur_slain"
       }
     ]
   }

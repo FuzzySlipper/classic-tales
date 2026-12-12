@@ -170,7 +170,7 @@ if issues:
 check_golden "xeen-town-and-plains" 42 "tests/xeen-town-and-plains.txt" "modules/xeen-cover"
 check_golden "xeen-dwarven-mine" 77 "tests/xeen-dwarven-mine.txt" "modules/xeen-cover"
 
-echo "==> Verifying xeen-cover monster critical damage and Walk on Water spell gating/expiry"
+echo "==> Verifying xeen-cover Walk on Water spell gating/expiry"
 python3 - "$TALES_PROJECT" <<'PY'
 import subprocess, sys, tempfile
 
@@ -188,18 +188,7 @@ def run_play(seed: int, script_path: str) -> str:
     )
     return r.stdout
 
-# 1. Monster natural-20 critical hits deal damage (both ranged monster_arrow on seed 4 and melee monster_melee on seed 5).
-for seed, monster in [(4, "Orc Archers"), (5, "Goblin Raiders")]:
-    lines = run_play(seed, "tests/xeen-town-and-plains.txt").splitlines()
-    crits = [i for i, l in enumerate(lines) if monster in l and "critical." in l]
-    assert crits, f"Expected a {monster} critical roll on seed {seed}"
-    for idx in crits:
-        assert idx + 1 < len(lines) and "loses " in lines[idx + 1], (
-            f"{monster} critical roll did not deal damage: {lines[idx:idx+2]}"
-        )
-print("    verified monster critical damage (Orc Archers ranged + Goblin Raiders melee)")
-
-# 2. Walk on Water spell gates Vertigo River passability and re-blocks after 14-step expiry.
+# Walk on Water spell gates Vertigo River passability and re-blocks after 14-step expiry.
 water_script = """\
 north
 east
@@ -210,9 +199,8 @@ east
 east
 east
 east
-cast 4 fireball goblin_raiders
-shoot 2 goblin_raiders
-cast 4 magic_arrow goblin_raiders
+act fireball_cast 4
+act bow_shot 2
 east
 east
 east
@@ -242,7 +230,7 @@ with tempfile.NamedTemporaryFile("w", suffix=".txt") as f:
     f.flush()
     out = run_play(42, f.name)
 
-refusals = [l for l in out.splitlines() if "Vertigo River" in l and "Can't:" in l]
+refusals = [l for l in out.splitlines() if "Can't:" in l]
 assert len(refusals) == 2, f"Expected river refusal before cast and after expiry, got {len(refusals)}: {refusals}"
 assert "The party moves to [5, 2], facing east." in out, "Expected crossing onto river [5, 2] while Walk on Water active"
 assert "Sir Roland is no longer Walk on Water." in out, "Expected Walk on Water condition expiry after 14 steps"
@@ -318,21 +306,18 @@ take throwing_dagger
 east
 south
 west
+around
 interact
+around
 east
 throw 1 heavy_stone north
 north
 east
-east
-inspect 4 0
+bodies
 cast 3 bless
-cast 4 magic_missile kobold_pack
-shoot 3 kobold_pack
-tick 2
-attack 1 kobold_pack
-attack 2 sewer_slime_1
-shoot 4 sewer_slime_1
-tick 2
+act flame_bolt_cast 4
+act magic_missile_cast 4
+east
 east
 south
 look

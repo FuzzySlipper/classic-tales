@@ -4,21 +4,18 @@ take throwing_dagger
 east
 south
 west
+around
 interact
+around
 east
 throw 1 heavy_stone north
 north
 east
-east
-inspect 4 0
+bodies
 cast 3 bless
-cast 4 magic_missile kobold_pack
-shoot 3 kobold_pack
-tick 2
-attack 1 kobold_pack
-attack 2 sewer_slime_1
-shoot 4 sewer_slime_1
-tick 2
+act flame_bolt_cast 4
+act magic_missile_cast 4
+east
 east
 south
 look
@@ -36,7 +33,7 @@ south
 east
 interact
 east
-inspect 6 2
+look
 east
 look
 status

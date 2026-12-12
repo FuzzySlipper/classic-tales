@@ -50,7 +50,14 @@
       "border": "#287c5d",
       "inset": "#06100d",
       "button": "#10282000",
-      "button_text": "#e8fff2"
+      "button_text": "#e8fff2",
+      "page": "#07130f",
+      "page_text": "#c4f7dc",
+      "page_accent": "#3cf2a6",
+      "page_link": "#72ffd0"
+    },
+    "layout": {
+      "dock_share": 0.40
     },
     "panel": "abcc_panel",
     "frame": { "picture": "abcc_frame", "slice": 6 },

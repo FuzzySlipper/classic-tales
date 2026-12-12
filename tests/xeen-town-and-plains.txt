@@ -42,12 +42,13 @@ east
 east
 look
 # Roaming Goblin Raiders charge west along the road! Engage them at range, let them close into melee, and finish with Sir Roland's Broadsword!
-shoot 2 goblin_raiders
+act bow_shot 2
 look
-cast 4 magic_arrow goblin_raiders
+act magic_arrow_cast 4
 look
-attack 1 goblin_raiders
-attack 1 goblin_raiders
+act melee_strike 1
+act melee_strike 1
+act melee_strike 1
 look
 # Advance to signpost (4,4), read Mine Warning, step north to riverbank (4,2), cast Walk on Water (14 steps) and ford river to Well of Precision (8,2)
 east

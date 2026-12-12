@@ -1,0 +1,235 @@
+[
+  {
+    "type": "slot_layout",
+    "id": "xeen_quad",
+    "name": "Xeen Cell Quadrant",
+    "slots": [
+      { "id": "nw", "x": -0.25, "y": -0.25 },
+      { "id": "ne", "x": 0.25, "y": -0.25 },
+      { "id": "sw", "x": -0.25, "y": 0.25 },
+      { "id": "se", "x": 0.25, "y": 0.25 }
+    ],
+    "groups": [
+      { "id": "west", "slots": ["nw", "sw"] },
+      { "id": "east", "slots": ["ne", "se"] }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "melee_strike",
+    "name": "Melee Strike",
+    "uses": "melee",
+    "windup_ms": "180",
+    "commit_ms": "60",
+    "effect_ms": "120",
+    "recovery_ms": "240",
+    "target": { "shape": "line", "range": 1 },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "1d8 + 4 + floor((self.might - 10) / 2)", "damage_type": "physical" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "bow_shot",
+    "name": "Bow Shot",
+    "uses": "ranged",
+    "windup_ms": "200",
+    "commit_ms": "60",
+    "effect_ms": "80",
+    "recovery_ms": "260",
+    "target": { "shape": "line", "range": 5, "cell_ms": 90 },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "1d8 + 3 + floor((self.accuracy - 10) / 2)", "damage_type": "physical" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "magic_arrow_cast",
+    "name": "Magic Arrow",
+    "requires": "self.sp >= 2",
+    "unready": "needs 2 SP",
+    "windup_ms": "220",
+    "commit_ms": "60",
+    "effect_ms": "80",
+    "recovery_ms": "260",
+    "commit": [
+      { "op": "damage", "track": "sp", "amount": "2" }
+    ],
+    "target": { "shape": "line", "range": 5, "cell_ms": 80 },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "2d6 + 4", "damage_type": "magic" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "fireball_cast",
+    "name": "Fireball",
+    "requires": "self.sp >= 4",
+    "unready": "needs 4 SP",
+    "windup_ms": "260",
+    "commit_ms": "60",
+    "effect_ms": "120",
+    "recovery_ms": "320",
+    "commit": [
+      { "op": "damage", "track": "sp", "amount": "4" }
+    ],
+    "target": { "shape": "area", "range": 5, "lanes": 1 },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "3d6 + 5", "damage_type": "fire" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "goblin_scimitar",
+    "name": "Goblin Scimitar",
+    "windup_ms": "360",
+    "effect_ms": "100",
+    "recovery_ms": "480",
+    "cooldown_ms": "900",
+    "target": { "shape": "line", "range": 1 },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "1d6 + 1", "damage_type": "physical" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "orc_warbow",
+    "name": "Orc Warbow",
+    "windup_ms": "420",
+    "effect_ms": "80",
+    "recovery_ms": "540",
+    "cooldown_ms": "1100",
+    "target": { "shape": "line", "range": 5, "cell_ms": 110 },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "1d8 + 1", "damage_type": "physical" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "skeleton_pick",
+    "name": "Rusted Pickaxe",
+    "windup_ms": "380",
+    "effect_ms": "100",
+    "recovery_ms": "500",
+    "cooldown_ms": "1000",
+    "target": { "shape": "line", "range": 1 },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "1d8 + 2", "damage_type": "physical" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "minotaur_cleave",
+    "name": "Great Axe Cleave",
+    "windup_ms": "440",
+    "effect_ms": "120",
+    "recovery_ms": "580",
+    "cooldown_ms": "1200",
+    "target": { "shape": "area", "range": 1, "lanes": 0 },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "1d8 + 2", "damage_type": "physical" }
+    ]
+  },
+  {
+    "type": "body",
+    "id": "xeen_party",
+    "name": "Vertigo Adventurers",
+    "size": 4,
+    "faction": "party",
+    "step_ms": 360,
+    "turn_ms": 180,
+    "actions": ["melee_strike", "bow_shot", "magic_arrow_cast", "fireball_cast"]
+  },
+  {
+    "type": "body",
+    "id": "goblin_body",
+    "name": "Goblin Raiders",
+    "size": 4,
+    "faction": "monsters",
+    "step_ms": 500,
+    "turn_ms": 220,
+    "actions": ["goblin_scimitar"]
+  },
+  {
+    "type": "body",
+    "id": "orc_archer_body",
+    "name": "Orc Archers",
+    "size": 4,
+    "faction": "monsters",
+    "step_ms": 540,
+    "turn_ms": 220,
+    "actions": ["orc_warbow"]
+  },
+  {
+    "type": "body",
+    "id": "skeleton_body",
+    "name": "Mine Skeletons",
+    "size": 4,
+    "faction": "monsters",
+    "step_ms": 540,
+    "turn_ms": 240,
+    "actions": ["skeleton_pick"]
+  },
+  {
+    "type": "body",
+    "id": "minotaur_body",
+    "name": "Mine Minotaur",
+    "size": 4,
+    "faction": "monsters",
+    "step_ms": 560,
+    "turn_ms": 240,
+    "actions": ["minotaur_cleave"]
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "xeen_raider_ai",
+    "name": "Xeen Raider AI",
+    "think_ms": 200,
+    "sight": 4,
+    "hearing": 2,
+    "start": "patrol",
+    "states": {
+      "patrol": { "do": "patrol", "to": [{ "state": "chase", "when": "behavior.foes_seen > 0" }] },
+      "chase": { "do": "chase", "act": "goblin_scimitar", "to": [{ "state": "patrol", "when": "behavior.foes_seen == 0" }] }
+    }
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "xeen_archer_ai",
+    "name": "Xeen Archer AI",
+    "think_ms": 200,
+    "sight": 5,
+    "hearing": 2,
+    "start": "patrol",
+    "states": {
+      "patrol": { "do": "patrol", "to": [{ "state": "engage", "when": "behavior.foes_seen > 0" }] },
+      "engage": { "do": "hold_range", "act": "orc_warbow", "min": 1, "max": 5, "to": [{ "state": "patrol", "when": "behavior.foes_seen == 0" }] }
+    }
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "xeen_skeleton_ai",
+    "name": "Xeen Skeleton AI",
+    "think_ms": 200,
+    "sight": 4,
+    "hearing": 2,
+    "start": "guard",
+    "states": {
+      "guard": { "do": "alert", "to": [{ "state": "chase", "when": "behavior.foes_seen > 0" }] },
+      "chase": { "do": "chase", "act": "skeleton_pick", "to": [{ "state": "guard", "when": "behavior.foes_seen == 0" }] }
+    }
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "xeen_minotaur_ai",
+    "name": "Xeen Minotaur AI",
+    "think_ms": 200,
+    "sight": 4,
+    "hearing": 3,
+    "start": "guard",
+    "states": {
+      "guard": { "do": "alert", "to": [{ "state": "chase", "when": "behavior.foes_seen > 0" }] },
+      "chase": { "do": "chase", "act": "minotaur_cleave", "to": [{ "state": "guard", "when": "behavior.foes_seen == 0" }] }
+    }
+  }
+]

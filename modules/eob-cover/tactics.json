@@ -1,0 +1,109 @@
+[
+  {
+    "type": "tactics",
+    "id": "upper_sewers_tactics",
+    "area": "upper_sewers",
+    "bodies": [
+      { "id": "party", "body": "eob-rules:eob_party", "party": true },
+      {
+        "id": "kobold_pack",
+        "name": "Kobold Raiders",
+        "body": "eob-rules:kobold_pack_body",
+        "at": [4, 0],
+        "facing": "west",
+        "behavior": "eob-rules:kobold_melee_ai",
+        "members": [
+          { "id": "kobold_1", "name": "Kobold Raider 1", "monster": "eob-rules:kobold_skirmisher" },
+          { "id": "kobold_2", "name": "Kobold Raider 2", "monster": "eob-rules:kobold_skirmisher" }
+        ]
+      },
+      {
+        "id": "sewer_slime_1",
+        "name": "Sewer Leech-Slime",
+        "body": "eob-rules:sewer_slime_body",
+        "at": [4, 0],
+        "facing": "west",
+        "behavior": "eob-rules:slime_ai",
+        "members": [
+          { "id": "slime_1", "name": "Sewer Leech-Slime", "monster": "eob-rules:sewer_slime" }
+        ]
+      },
+      {
+        "id": "kobold_slinger_1",
+        "name": "Kobold Slinger",
+        "body": "eob-rules:kobold_slinger_body",
+        "at": [6, 0],
+        "facing": "west",
+        "behavior": "eob-rules:slinger_ai",
+        "members": [
+          { "id": "slinger_1", "name": "Kobold Slinger", "monster": "eob-rules:kobold_slinger" }
+        ]
+      },
+      {
+        "id": "cistern_skeleton",
+        "name": "Cistern Skeleton",
+        "body": "eob-rules:crypt_skeleton_body",
+        "at": [0, 2],
+        "facing": "east",
+        "behavior": "eob-rules:skeleton_ai",
+        "members": [
+          { "id": "skel_1", "name": "Cistern Skeleton", "monster": "eob-rules:crypt_skeleton" }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "tactics",
+    "id": "eye_sanctum_tactics",
+    "area": "eye_sanctum",
+    "bodies": [
+      { "id": "party", "body": "eob-rules:eob_party", "party": true },
+      {
+        "id": "crypt_skeletons",
+        "name": "Crypt Guard",
+        "body": "eob-rules:crypt_skeleton_body",
+        "at": [1, 2],
+        "facing": "west",
+        "behavior": "eob-rules:skeleton_ai",
+        "members": [
+          { "id": "guard_1", "name": "Crypt Guard 1", "monster": "eob-rules:crypt_skeleton" },
+          { "id": "guard_2", "name": "Crypt Guard 2", "monster": "eob-rules:crypt_skeleton" }
+        ]
+      },
+      {
+        "id": "rook_guard",
+        "name": "Rook Stalker",
+        "body": "eob-rules:rook_stalker_body",
+        "at": [1, 2],
+        "facing": "west",
+        "behavior": "eob-rules:rook_ai",
+        "members": [
+          { "id": "rook_1", "name": "Rook Stalker", "monster": "eob-rules:rook_stalker" }
+        ]
+      },
+      {
+        "id": "sanctum_archer",
+        "name": "Bone Marksman",
+        "body": "eob-rules:bone_archer_body",
+        "at": [2, 0],
+        "facing": "west",
+        "behavior": "eob-rules:archer_ai",
+        "members": [
+          { "id": "archer_1", "name": "Bone Marksman", "monster": "eob-rules:bone_archer" }
+        ]
+      },
+      {
+        "id": "floating_eye_boss",
+        "name": "Floating Eye Tyrant",
+        "body": "eob-rules:floating_eye_body",
+        "at": [5, 1],
+        "facing": "west",
+        "behavior": "eob-rules:tyrant_ai",
+        "on_defeat": "tyrant_defeated_event",
+        "members": [
+          { "id": "tyrant_1", "name": "Floating Eye Tyrant", "monster": "eob-rules:floating_eye_tyrant" }
+        ]
+      }
+    ]
+  }
+]

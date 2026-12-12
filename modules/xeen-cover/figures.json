@@ -1,0 +1,6 @@
+[
+  { "type": "figure", "id": "body_goblin", "body": "xeen-rules:goblin_body", "sprite": "xeen-art:goblin_sprite" },
+  { "type": "figure", "id": "body_orc_archer", "body": "xeen-rules:orc_archer_body", "sprite": "xeen-art:orc_archer_sprite" },
+  { "type": "figure", "id": "body_skeleton", "body": "xeen-rules:skeleton_body", "sprite": "xeen-art:skeleton_sprite" },
+  { "type": "figure", "id": "body_minotaur", "body": "xeen-rules:minotaur_body", "sprite": "xeen-art:minotaur_sprite" }
+]

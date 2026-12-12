@@ -87,62 +87,130 @@ seed 42
 > east
   The party is in Sector A1 — Vertigo Plains at [0, 4], facing east.
 > look
-  Sector A1 — Vertigo Plains [0, 4], facing east. east: open; south: wall; west: open; north: wall; Hostiles: Goblin Raiders [goblin_raiders] x2 (east, 2, 28/28 Hit Points) (use attack, shoot, cast, or quick).
-> shoot 2 goblin_raiders
-  Sandro uses Strike (Elven Long Bow) on Goblin Raiders 1.
-  Sandro rolls Attack Roll: 7 + 7 = 14 against 10: success.  [1d20: 7 = 7]
-  Goblin Raiders 1 loses 11 hit points (physical, 3 left).  [2d6: 3+2 = 5]
+  Sector A1 — Vertigo Plains [0, 4], facing east. east: open; south: wall; west: open; north: wall; Bodies: Goblin Raiders [goblin_raiders] x2 (monsters, east, 3) (use act <action> [actor] at <body>).
+> act bow_shot 2
+  Sandro's Bow Shot: windup (0-200 ms).
+  Sandro's Bow Shot aims at Goblin Raiders.
+  Goblin Raiders goes from patrol to chase at 0 ms, after Vertigo Adventurers.
+  Goblin Raiders steps from [3, 4] to [2, 4] (0-500 ms).
+  Orc Archers steps from [7, 4] to [8, 4] (0-540 ms).
+  Sandro's Bow Shot: commit (200-260 ms).
+  Sandro's Bow Shot: effect (260-340 ms).
+  Shot 1 flies from [0, 4] toward [5, 4] (260-710 ms).
+  Sandro's Bow Shot: recovery (340-600 ms).
+  Goblin Raiders reaches [2, 4] at 500 ms.
+  Orc Archers reaches [8, 4] at 540 ms.
+  Orc Archers steps from [8, 4] to [7, 4] (540-1080 ms).
+  Sandro finishes Bow Shot at 600 ms.
 > look
-  Sector A1 — Vertigo Plains [0, 4], facing east. east: open; south: wall; west: open; north: wall; Hostiles: Goblin Raiders [goblin_raiders] x2 (east, 1, 17/28 Hit Points) (use attack, shoot, cast, or quick).
-> cast 4 magic_arrow goblin_raiders
-  Crag uses Magic Arrow on Goblin Raiders 1.
-  Goblin Raiders 1 loses 9 hit points (energy, -6 left).  [2d5: 4+3 = 7]
-  Goblin Raiders 1 is out of the fight.
-  Goblin Raiders 2 uses Scimitar on Crag.
-  Goblin Raiders 2 rolls Attack Roll: 5 against 12: failure.  [1d20: 5 = 5]
+  Sector A1 — Vertigo Plains [0, 4], facing east. east: open; south: wall; west: open; north: wall; Bodies: Goblin Raiders [goblin_raiders] x2 (monsters, east, 2) (use act <action> [actor] at <body>).
+> act magic_arrow_cast 4
+  Crag's Magic Arrow: windup (600-820 ms).
+  Crag's Magic Arrow aims at Goblin Raiders.
+  Goblin Raiders steps from [2, 4] to [1, 4] (600-1100 ms).
+  Shot 1 falls spent at [5, 4] at 710 ms.
+  Crag's Magic Arrow: commit (820-880 ms).
+  Crag loses 2 spell points (34 left).
+  Crag's Magic Arrow: effect (880-960 ms).
+  Shot 2 flies from [0, 4] toward [5, 4] (880-1280 ms).
+  Crag's Magic Arrow: recovery (960-1220 ms).
+  Shot 2 (Crag) strikes Goblin Raider 1 of Goblin Raiders at [2, 4] at 1040 ms.
+  Goblin Raider 1 loses 12 hit points (magic, 2 left).  [2d6: 2+6 = 8]
+  Orc Archers reaches [7, 4] at 1080 ms.
+  Orc Archers steps from [7, 4] to [8, 4] (1080-1620 ms).
+  Goblin Raiders reaches [1, 4] at 1100 ms.
+  Goblin Raider 1's Goblin Scimitar: windup (1200-1560 ms).
+  Goblin Raider 1's Goblin Scimitar aims at Vertigo Adventurers.
+  Crag finishes Magic Arrow at 1220 ms.
 > look
-  Sector A1 — Vertigo Plains [0, 4], facing east. east: open; south: wall; west: open; north: wall; Hostiles: Goblin Raiders [goblin_raiders] (east, 1, 14/14 Hit Points) (use attack, shoot, cast, or quick).
-> attack 1 goblin_raiders
-  Sir Roland uses Strike (Steel Broadsword) on Goblin Raiders 2.
-  Sir Roland rolls Attack Roll: 15 + 4 = 19 against 10: success.  [1d20: 15 = 15]
-  Goblin Raiders 2 loses 12 hit points (physical, 2 left).  [2d4: 3+1 = 4]
-  Goblin Raiders 2 uses Scimitar on Crag.
-  Goblin Raiders 2 rolls Attack Roll: 7 against 12: failure.  [1d20: 7 = 7]
-> attack 1 goblin_raiders
-  Sir Roland uses Strike (Steel Broadsword) on Goblin Raiders 2.
-  Sir Roland rolls Attack Roll: 19 + 4 = 23 against 10: success.  [1d20: 19 = 19]
-  Goblin Raiders 2 loses 14 hit points (physical, -12 left).  [2d4: 3+3 = 6]
-  Goblin Raiders 2 is out of the fight.
+  Sector A1 — Vertigo Plains [0, 4], facing east. east: open; south: wall; west: open; north: wall; Bodies: Goblin Raiders [goblin_raiders] x2 (monsters, east, 1) (use act <action> [actor] at <body>).
+> act melee_strike 1
+  Sir Roland's Melee Strike: windup (1220-1400 ms).
+  Sir Roland's Melee Strike aims at Goblin Raiders.
+  Sir Roland's Melee Strike: commit (1400-1460 ms).
+  Goblin Raider 2's Goblin Scimitar: windup (1400-1760 ms).
+  Goblin Raider 2's Goblin Scimitar aims at Vertigo Adventurers.
+  Sir Roland's Melee Strike: effect (1460-1580 ms).
+  Sir Roland strikes Goblin Raider 1 of Goblin Raiders at [1, 4] at 1460 ms.
+  Goblin Raider 1 loses 8 hit points (physical, -6 left).  [1d8: 4 = 4]
+  Goblin Raider 1's Goblin Scimitar is cut short in its windup at 1460 ms (down).
+  Goblin Raider 1 of Goblin Raiders is down at 1460 ms.
+  Sir Roland's Melee Strike: recovery (1580-1820 ms).
+  Orc Archers reaches [8, 4] at 1620 ms.
+  Orc Archers steps from [8, 4] to [7, 4] (1620-2160 ms).
+  Goblin Raider 2's Goblin Scimitar: commit (1760-1760 ms).
+  Goblin Raider 2's Goblin Scimitar: effect (1760-1860 ms).
+  Goblin Raider 2 strikes Sir Roland of Vertigo Adventurers at [0, 4] at 1760 ms.
+  Sir Roland loses 7 hit points (physical, 31 left).  [1d6: 6 = 6]
+  Sir Roland finishes Melee Strike at 1820 ms.
+> act melee_strike 1
+  Sir Roland's Melee Strike: windup (1820-2000 ms).
+  Sir Roland's Melee Strike aims at Goblin Raiders.
+  Goblin Raider 2's Goblin Scimitar: recovery (1860-2340 ms).
+  Sir Roland's Melee Strike: commit (2000-2060 ms).
+  Sir Roland's Melee Strike: effect (2060-2180 ms).
+  Sir Roland strikes Goblin Raider 2 of Goblin Raiders at [1, 4] at 2060 ms.
+  Goblin Raider 2 loses 8 hit points (physical, 6 left).  [1d8: 4 = 4]
+  Orc Archers reaches [7, 4] at 2160 ms.
+  Orc Archers steps from [7, 4] to [8, 4] (2160-2700 ms).
+  Sir Roland's Melee Strike: recovery (2180-2420 ms).
+  Goblin Raider 2 finishes Goblin Scimitar at 2340 ms.
+  Sir Roland finishes Melee Strike at 2420 ms.
+> act melee_strike 1
+  Sir Roland's Melee Strike: windup (2420-2600 ms).
+  Sir Roland's Melee Strike aims at Goblin Raiders.
+  Sir Roland's Melee Strike: commit (2600-2660 ms).
+  Sir Roland's Melee Strike: effect (2660-2780 ms).
+  Sir Roland strikes Goblin Raider 2 of Goblin Raiders at [1, 4] at 2660 ms.
+  Goblin Raider 2 loses 12 hit points (physical, -6 left).  [1d8: 8 = 8]
+  Goblin Raider 2 of Goblin Raiders is down at 2660 ms.
+  Goblin Raiders is defeated at [1, 4] at 2660 ms.
   Experience: Sir Roland 17, Sandro 17, Luna 17, Crag 17.
-  The party finds 46 gold pieces, Pitch Torch, Red Healing Potion.  [2d10: 8+4 = 12; 1d6: 4 = 4; 2d10: 3+1 = 4; 1d6: 1 = 1]
+  The party finds 49 gold pieces, Herbal Antidote, Red Healing Potion.  [2d10: 9+3 = 12; 1d6: 6 = 6; 2d10: 5+2 = 7; 1d6: 3 = 3]
   goblins_defeated is now true.
   The Goblin Raiders scatter into the pine brush, leaving the western road clear!
+  Orc Archers reaches [8, 4] at 2700 ms.
+  Orc Archers steps from [8, 4] to [7, 4] (2700-3240 ms).
+  Sir Roland's Melee Strike: recovery (2780-3020 ms).
+  Sir Roland finishes Melee Strike at 3020 ms.
 > look
   Sector A1 — Vertigo Plains [0, 4], facing east. east: open; south: wall; west: open; north: wall.
 > east
+  Vertigo Adventurers steps from [0, 4] to [1, 4] (3020-3380 ms).
+  Orc Archers reaches [7, 4] at 3240 ms.
+  Orc Archers steps from [7, 4] to [8, 4] (3240-3780 ms).
   The party moves to [1, 4], facing east.
+  Vertigo Adventurers reaches [1, 4] at 3380 ms.
 > east
+  Vertigo Adventurers steps from [1, 4] to [2, 4] (3380-3740 ms).
   The party moves to [2, 4], facing east.
+  Vertigo Adventurers reaches [2, 4] at 3740 ms.
 > east
+  Vertigo Adventurers steps from [2, 4] to [3, 4] (3740-4100 ms).
+  Orc Archers reaches [8, 4] at 3780 ms.
+  Orc Archers steps from [8, 4] to [7, 4] (3780-4320 ms).
   The party moves to [3, 4], facing east.
-  Orc Archers 1 uses Warbow on Sandro.
-  Orc Archers 1 rolls Attack Roll: 18 + 2 = 20 against 14: success.  [1d20: 18 = 18]
-  Sandro loses 2 hit points (physical, 28 left).  [1d8: 1 = 1]
-  Orc Archers 2 uses Warbow on Sir Roland.
-  Orc Archers 2 rolls Attack Roll: 7 + 2 = 9 against 15: failure.  [1d20: 7 = 7]
+  Vertigo Adventurers reaches [3, 4] at 4100 ms.
 > east
+  Vertigo Adventurers steps from [3, 4] to [4, 4] (4100-4460 ms).
+  Orc Archers reaches [7, 4] at 4320 ms.
+  Orc Archers steps from [7, 4] to [8, 4] (4320-4860 ms).
+  Orc Archers goes from patrol to engage at 4400 ms, after Vertigo Adventurers.
   The party moves to [4, 4], facing east.
-  Orc Archers 1 uses Warbow on Crag.
-  Orc Archers 1 rolls Attack Roll: 17 + 2 = 19 against 12: success.  [1d20: 17 = 17]
-  Crag loses 5 hit points (physical, 21 left).  [1d8: 4 = 4]
-  Orc Archers 2 uses Warbow on Crag.
-  Orc Archers 2 rolls Attack Roll: 1 + 2 = 3 against 12: failure.  [1d20: 1 = 1]
+  Vertigo Adventurers reaches [4, 4] at 4460 ms.
 > read
   A nailed warning board facing east reads: "BEWARE! Orc Archers command the eastern riverbank, and the Dwarven Mine beyond is dark—cast Torch Light before entering!"
 > north
-  The party moves to [4, 3], facing north.
+  Vertigo Adventurers steps from [4, 4] to [4, 3] (4460-4820 ms).
+  The party moves to [4, 3], facing east.
+  Vertigo Adventurers reaches [4, 3] at 4820 ms.
 > north
-  The party moves to [4, 2], facing north.
+  Vertigo Adventurers steps from [4, 3] to [4, 2] (4820-5180 ms).
+  Orc Archers reaches [8, 4] at 4860 ms.
+  Orc Archers goes from engage to patrol at 5000 ms, after Vertigo Adventurers.
+  Orc Archers steps from [8, 4] to [7, 4] (5000-5540 ms).
+  The party moves to [4, 2], facing east.
+  Vertigo Adventurers reaches [4, 2] at 5180 ms.
 > cast 3 walk_on_water
   Luna casts Walk on Water on the party (4 spell points, 21 left).
   Silvery eddies buoy your boots, warding off frost and lightning and bearing the party atop moving water.
@@ -151,21 +219,27 @@ seed 42
   Luna is Walk on Water.
   Crag is Walk on Water.
 > east
+  Vertigo Adventurers steps from [4, 2] to [5, 2] (5180-5540 ms).
+  Orc Archers reaches [7, 4] at 5540 ms.
   The party moves to [5, 2], facing east.
+  Vertigo Adventurers reaches [5, 2] at 5540 ms.
 > east
+  Vertigo Adventurers steps from [5, 2] to [6, 2] (5540-5900 ms).
+  Orc Archers steps from [7, 4] to [8, 4] (5540-6080 ms).
+  Orc Archers goes from patrol to engage at 5600 ms, after Vertigo Adventurers.
   The party moves to [6, 2], facing east.
-  Orc Archers 1 uses Warbow on Luna.
-  Orc Archers 1 rolls Attack Roll: 2 + 2 = 4 against 14: failure.  [1d20: 2 = 2]
-  Orc Archers 2 uses Warbow on Sandro.
-  Orc Archers 2 rolls Attack Roll: 9 + 2 = 11 against 14: failure.  [1d20: 9 = 9]
+  Vertigo Adventurers reaches [6, 2] at 5900 ms.
 > east
+  Vertigo Adventurers steps from [6, 2] to [7, 2] (5900-6260 ms).
+  Orc Archers reaches [8, 4] at 6080 ms.
+  Orc Archers goes from engage to patrol at 6200 ms, after Vertigo Adventurers.
+  Orc Archers steps from [8, 4] to [7, 4] (6200-6740 ms).
   The party moves to [7, 2], facing east.
-  Orc Archers 1 uses Warbow on Sir Roland.
-  Orc Archers 1 rolls Attack Roll: 3 + 2 = 5 against 15: failure.  [1d20: 3 = 3]
-  Orc Archers 2 uses Warbow on Luna.
-  Orc Archers 2 rolls Attack Roll: 11 + 2 = 13 against 14: failure.  [1d20: 11 = 11]
+  Vertigo Adventurers reaches [7, 2] at 6260 ms.
 > east
+  Vertigo Adventurers steps from [7, 2] to [8, 2] (6260-6620 ms).
   The party moves to [8, 2], facing east.
+  Vertigo Adventurers reaches [8, 2] at 6620 ms.
 > interact
   Sir Roland is Well of Precision.
   Sandro is Well of Precision.
@@ -173,62 +247,73 @@ seed 42
   Crag is Well of Precision.
   Crystal spring water sharpens every eye along bowstring and blade (+10 Accuracy until you rest!).
 > status
-  Sir Roland (hit points 38/38, 137 xp) | Sandro (hit points 28/30, spell points 12/12, 137 xp) | Luna (hit points 28/28, spell points 21/25, 137 xp) | Crag (hit points 21/26, spell points 34/36, 137 xp) | gold pieces 193 + 131 + 111 + 111 | gems 12 + 10 + 15 + 20 | carrying Red Healing Potion, Pitch Torch, Herbal Antidote, Red Healing Potion, Pitch Torch, Blue Spell Elixir, Herbal Antidote, Blue Spell Elixir, Pitch Torch, Red Healing Potion
+  Sir Roland (hit points 31/38, 137 xp) | Sandro (hit points 30/30, spell points 12/12, 137 xp) | Luna (hit points 28/28, spell points 21/25, 137 xp) | Crag (hit points 26/26, spell points 34/36, 137 xp) | gold pieces 193 + 132 + 112 + 112 | gems 12 + 10 + 15 + 20 | carrying Red Healing Potion, Pitch Torch, Herbal Antidote, Red Healing Potion, Pitch Torch, Blue Spell Elixir, Herbal Antidote, Blue Spell Elixir, Herbal Antidote, Red Healing Potion
 > west
-  The party moves to [7, 2], facing west.
-  Orc Archers 1 uses Warbow on Sandro.
-  Orc Archers 1 rolls Attack Roll: 3 + 2 = 5 against 14: failure.  [1d20: 3 = 3]
-  Orc Archers 2 uses Warbow on Luna.
-  Orc Archers 2 rolls Attack Roll: 8 + 2 = 10 against 14: failure.  [1d20: 8 = 8]
+  Vertigo Adventurers steps from [8, 2] to [7, 2] (6620-6980 ms).
+  Orc Archers reaches [7, 4] at 6740 ms.
+  Orc Archers steps from [7, 4] to [8, 4] (6740-7280 ms).
+  The party moves to [7, 2], facing east.
+  Vertigo Adventurers reaches [7, 2] at 6980 ms.
 > west
-  The party moves to [6, 2], facing west.
-  Orc Archers 1 uses Warbow on Luna.
-  Orc Archers 1 rolls Attack Roll: 14 + 2 = 16 against 14: success.  [1d20: 14 = 14]
-  Luna loses 7 hit points (physical, 21 left).  [1d8: 6 = 6]
-  Orc Archers 2 uses Warbow on Luna.
-  Orc Archers 2 rolls Attack Roll: 11 + 2 = 13 against 14: failure.  [1d20: 11 = 11]
+  Vertigo Adventurers steps from [7, 2] to [6, 2] (6980-7340 ms).
+  Orc Archers goes from patrol to engage at 7000 ms, after Vertigo Adventurers.
+  Orc Archers reaches [8, 4] at 7280 ms.
+  The party moves to [6, 2], facing east.
+  Vertigo Adventurers reaches [6, 2] at 7340 ms.
 > west
-  The party moves to [5, 2], facing west.
+  Vertigo Adventurers steps from [6, 2] to [5, 2] (7340-7700 ms).
+  Orc Archers goes from engage to patrol at 7400 ms, after Vertigo Adventurers.
+  Orc Archers steps from [8, 4] to [7, 4] (7400-7940 ms).
+  The party moves to [5, 2], facing east.
+  Vertigo Adventurers reaches [5, 2] at 7700 ms.
 > west
-  The party moves to [4, 2], facing west.
+  Vertigo Adventurers steps from [5, 2] to [4, 2] (7700-8060 ms).
+  Orc Archers reaches [7, 4] at 7940 ms.
+  Orc Archers steps from [7, 4] to [8, 4] (7940-8480 ms).
+  Orc Archers goes from patrol to engage at 8000 ms, after Vertigo Adventurers.
+  The party moves to [4, 2], facing east.
+  Vertigo Adventurers reaches [4, 2] at 8060 ms.
 > south
-  The party moves to [4, 3], facing south.
-  Orc Archers 1 uses Warbow on Sir Roland.
-  Orc Archers 1 rolls Attack Roll: 7 + 2 = 9 against 15: failure.  [1d20: 7 = 7]
-  Orc Archers 2 uses Warbow on Sandro.
-  Orc Archers 2 rolls Attack Roll: 10 + 2 = 12 against 14: failure.  [1d20: 10 = 10]
+  Vertigo Adventurers steps from [4, 2] to [4, 3] (8060-8420 ms).
+  The party moves to [4, 3], facing east.
+  Vertigo Adventurers reaches [4, 3] at 8420 ms.
 > south
-  The party moves to [4, 4], facing south.
-  Orc Archers 1 uses Warbow on Sir Roland.
-  Orc Archers 1 rolls Attack Roll: 15 + 2 = 17 against 15: success.  [1d20: 15 = 15]
-  Sir Roland loses 7 hit points (physical, 31 left).  [1d8: 6 = 6]
-  Orc Archers 2 uses Warbow on Crag.
-  Orc Archers 2 rolls Attack Roll: 2 + 2 = 4 against 12: failure.  [1d20: 2 = 2]
+  Vertigo Adventurers steps from [4, 3] to [4, 4] (8420-8780 ms).
+  Orc Archers reaches [8, 4] at 8480 ms.
+  Orc Archers goes from engage to patrol at 8600 ms, after Vertigo Adventurers.
+  Orc Archers steps from [8, 4] to [7, 4] (8600-9140 ms).
+  The party moves to [4, 4], facing east.
+  Vertigo Adventurers reaches [4, 4] at 8780 ms.
 > west
-  The party moves to [3, 4], facing west.
-  Orc Archers 1 uses Warbow on Sandro.
-  Orc Archers 1 rolls Attack Roll: 4 + 2 = 6 against 14: failure.  [1d20: 4 = 4]
-  Orc Archers 2 uses Warbow on Sandro.
-  Orc Archers 2 rolls Attack Roll: 5 + 2 = 7 against 14: failure.  [1d20: 5 = 5]
+  Vertigo Adventurers steps from [4, 4] to [3, 4] (8780-9140 ms).
+  Orc Archers reaches [7, 4] at 9140 ms.
+  The party moves to [3, 4], facing east.
+  Vertigo Adventurers reaches [3, 4] at 9140 ms.
 > west
-  The party moves to [2, 4], facing west.
-  Orc Archers 1 uses Warbow on Sir Roland.
-  Orc Archers 1 rolls Attack Roll: 16 + 2 = 18 against 15: success.  [1d20: 16 = 16]
-  Sir Roland loses 4 hit points (physical, 27 left).  [1d8: 3 = 3]
-  Orc Archers 2 uses Warbow on Sandro.
-  Orc Archers 2 rolls Attack Roll: 7 + 2 = 9 against 14: failure.  [1d20: 7 = 7]
+  Vertigo Adventurers steps from [3, 4] to [2, 4] (9140-9500 ms).
+  Orc Archers steps from [7, 4] to [8, 4] (9140-9680 ms).
+  Orc Archers goes from patrol to engage at 9200 ms, after Vertigo Adventurers.
+  The party moves to [2, 4], facing east.
+  Vertigo Adventurers reaches [2, 4] at 9500 ms.
 > west
-  The party moves to [1, 4], facing west.
+  Vertigo Adventurers steps from [2, 4] to [1, 4] (9500-9860 ms).
+  Orc Archers reaches [8, 4] at 9680 ms.
+  Orc Archers goes from engage to patrol at 9800 ms, after Vertigo Adventurers.
+  Orc Archers steps from [8, 4] to [7, 4] (9800-10340 ms).
+  The party moves to [1, 4], facing east.
+  Vertigo Adventurers reaches [1, 4] at 9860 ms.
 > west
-  The party moves to [0, 4], facing west.
+  Vertigo Adventurers steps from [1, 4] to [0, 4] (9860-10220 ms).
+  The party moves to [0, 4], facing east.
   Sir Roland is no longer Walk on Water.
   Sandro is no longer Walk on Water.
   Luna is no longer Walk on Water.
   Crag is no longer Walk on Water.
+  Vertigo Adventurers reaches [0, 4] at 10220 ms.
 > west
-  The party is in Vertigo Town at [8, 4], facing west.
+  The party is in Vertigo Town at [8, 4], facing east.
 > look
-  Vertigo Town [8, 4], facing west. west: open; north: wall; east: open; south: wall.
+  Vertigo Town [8, 4], facing east. east: open; south: wall; west: open; north: wall.
 > west
   The party moves to [7, 4], facing west.
 > west
@@ -246,10 +331,10 @@ seed 42
 > interact
   You sleep soundly beneath wool quilts at The Clouded Flagon. Every wound heals, Spell Points refill, and temporary fountain blessings fade with the dawn.
   Rest period 1/1 (days); campaign time: 1 days.
-  Sir Roland recovers 11 hit points.
-  Sandro recovers 2 hit points.
-  Luna recovers 7 hit points.
-  Crag recovers 5 hit points.
+  Sir Roland recovers 7 hit points.
+  Sandro recovers 0 hit points.
+  Luna recovers 0 hit points.
+  Crag recovers 0 hit points.
   Sir Roland recovers 0 spell points.
   Sandro recovers 0 spell points.
   Luna recovers 4 spell points.
@@ -263,4 +348,4 @@ seed 42
   Crag is no longer Fountain of Might.
   Crag is no longer Well of Precision.
 > status
-  Sir Roland (hit points 38/38, 137 xp) | Sandro (hit points 30/30, spell points 12/12, 137 xp) | Luna (hit points 28/28, spell points 25/25, 137 xp) | Crag (hit points 26/26, spell points 36/36, 137 xp) | gold pieces 193 + 131 + 111 + 111 | gems 12 + 10 + 15 + 20 | carrying Red Healing Potion, Pitch Torch, Herbal Antidote, Red Healing Potion, Pitch Torch, Blue Spell Elixir, Herbal Antidote, Blue Spell Elixir, Pitch Torch, Red Healing Potion
+  Sir Roland (hit points 38/38, 137 xp) | Sandro (hit points 30/30, spell points 12/12, 137 xp) | Luna (hit points 28/28, spell points 25/25, 137 xp) | Crag (hit points 26/26, spell points 36/36, 137 xp) | gold pieces 193 + 132 + 112 + 112 | gems 12 + 10 + 15 + 20 | carrying Red Healing Potion, Pitch Torch, Herbal Antidote, Red Healing Potion, Pitch Torch, Blue Spell Elixir, Herbal Antidote, Blue Spell Elixir, Herbal Antidote, Red Healing Potion

@@ -5,6 +5,7 @@
     "title": "MELTDOWN ALERT",
     "source": "scripts",
     "placement": "hud",
+    "dock": "beside_log",
     "when": "core_armed",
     "body": [
       { "kind": "text", "style": "title", "text": "DETONATION IN {countdown_sec}s" },

@@ -31,101 +31,146 @@ seed 77
   The party moves to [8, 4], facing east.
 > east
   The party is in Sector A1 — Vertigo Plains at [0, 4], facing east.
-> cast 4 fireball goblin_raiders
-  Crag uses Fireball on Goblin Raiders 1, Goblin Raiders 2.
-  Goblin Raiders 1 loses 9 hit points (fire, 5 left).  [2d6: 4+3 = 7]
-  Goblin Raiders 2 loses 10 hit points (fire, 4 left).  [2d6: 4+4 = 8]
-> shoot 2 goblin_raiders
-  Sandro uses Strike (Elven Long Bow) on Goblin Raiders 2.
-  Sandro rolls Attack Roll: 12 + 7 = 19 against 10: success.  [1d20: 12 = 12]
-  Goblin Raiders 2 loses 15 hit points (physical, -11 left).  [2d6: 4+5 = 9]
-  Goblin Raiders 2 is out of the fight.
-  Goblin Raiders 1 uses Scimitar on Luna.
-  Goblin Raiders 1 rolls Attack Roll: 11 against 19: failure.  [1d20: 11 = 11]
-> cast 4 magic_arrow goblin_raiders
-  Crag uses Magic Arrow on Goblin Raiders 1.
-  Goblin Raiders 1 loses 10 hit points (energy, -5 left).  [2d5: 5+3 = 8]
-  Goblin Raiders 1 is out of the fight.
+> act fireball_cast 4
+  Crag's Fireball: windup (0-260 ms).
+  Crag's Fireball aims at Goblin Raiders.
+  Goblin Raiders goes from patrol to chase at 0 ms, after Vertigo Adventurers.
+  Goblin Raiders steps from [3, 4] to [2, 4] (0-500 ms).
+  Orc Archers steps from [7, 4] to [8, 4] (0-540 ms).
+  Crag's Fireball: commit (260-320 ms).
+  Crag loses 4 spell points (32 left).
+  Crag's Fireball: effect (320-440 ms).
+  Crag strikes Goblin Raider 1 of Goblin Raiders at [3, 4] at 320 ms.
+  Goblin Raider 1 loses 16 hit points (fire, -2 left).  [3d6: 4+3+4 = 11]
+  Goblin Raider 1 of Goblin Raiders is down at 320 ms.
+  Crag strikes Goblin Raider 2 of Goblin Raiders at [3, 4] at 320 ms.
+  Goblin Raider 2 loses 13 hit points (fire, 1 left).  [3d6: 5+1+2 = 8]
+  Crag's Fireball: recovery (440-760 ms).
+  Goblin Raiders reaches [2, 4] at 500 ms.
+  Orc Archers reaches [8, 4] at 540 ms.
+  Orc Archers steps from [8, 4] to [7, 4] (540-1080 ms).
+  Goblin Raiders steps from [2, 4] to [1, 4] (600-1100 ms).
+  Crag finishes Fireball at 760 ms.
+> act bow_shot 2
+  Sandro's Bow Shot: windup (760-960 ms).
+  Sandro's Bow Shot aims at Goblin Raiders.
+  Sandro's Bow Shot: commit (960-1020 ms).
+  Sandro's Bow Shot: effect (1020-1100 ms).
+  Shot 1 flies from [0, 4] toward [5, 4] (1020-1470 ms).
+  Orc Archers reaches [7, 4] at 1080 ms.
+  Orc Archers steps from [7, 4] to [8, 4] (1080-1620 ms).
+  Sandro's Bow Shot: recovery (1100-1360 ms).
+  Goblin Raiders reaches [1, 4] at 1100 ms.
+  Shot 1 (Sandro) strikes Goblin Raider 2 of Goblin Raiders at [1, 4] at 1110 ms.
+  Goblin Raider 2 loses 6 hit points (physical, -5 left).  [1d8: 3 = 3]
+  Goblin Raider 2 of Goblin Raiders is down at 1110 ms.
+  Goblin Raiders is defeated at [1, 4] at 1110 ms.
   Experience: Sir Roland 17, Sandro 17, Luna 17, Crag 17.
-  The party finds 55 gold pieces, Red Healing Potion, Red Healing Potion.  [2d10: 6+5 = 11; 1d6: 3 = 3; 2d10: 5+9 = 14; 1d6: 3 = 3]
+  The party finds 62 gold pieces, Pitch Torch, Herbal Antidote.  [2d10: 5+8 = 13; 1d6: 4 = 4; 2d10: 9+10 = 19; 1d6: 6 = 6]
   goblins_defeated is now true.
   The Goblin Raiders scatter into the pine brush, leaving the western road clear!
+  Sandro finishes Bow Shot at 1360 ms.
 > east
+  Vertigo Adventurers steps from [0, 4] to [1, 4] (1360-1720 ms).
+  Orc Archers reaches [8, 4] at 1620 ms.
+  Orc Archers steps from [8, 4] to [7, 4] (1620-2160 ms).
   The party moves to [1, 4], facing east.
+  Vertigo Adventurers reaches [1, 4] at 1720 ms.
 > east
+  Vertigo Adventurers steps from [1, 4] to [2, 4] (1720-2080 ms).
   The party moves to [2, 4], facing east.
+  Vertigo Adventurers reaches [2, 4] at 2080 ms.
 > east
+  Vertigo Adventurers steps from [2, 4] to [3, 4] (2080-2440 ms).
+  Orc Archers reaches [7, 4] at 2160 ms.
+  Orc Archers steps from [7, 4] to [8, 4] (2160-2700 ms).
+  Orc Archers goes from patrol to engage at 2200 ms, after Vertigo Adventurers.
   The party moves to [3, 4], facing east.
-  Orc Archers 1 uses Warbow on Crag.
-  Orc Archers 1 rolls Attack Roll: 12 + 2 = 14 against 17: failure.  [1d20: 12 = 12]
-  Orc Archers 2 uses Warbow on Sir Roland.
-  Orc Archers 2 rolls Attack Roll: 13 + 2 = 15 against 20: failure.  [1d20: 13 = 13]
+  Vertigo Adventurers reaches [3, 4] at 2440 ms.
 > east
+  Vertigo Adventurers steps from [3, 4] to [4, 4] (2440-2800 ms).
+  Orc Archers reaches [8, 4] at 2700 ms.
   The party moves to [4, 4], facing east.
-  Orc Archers 1 uses Warbow on Sir Roland.
-  Orc Archers 1 rolls Attack Roll: 6 + 2 = 8 against 20: failure.  [1d20: 6 = 6]
-  Orc Archers 2 uses Warbow on Sir Roland.
-  Orc Archers 2 rolls Attack Roll: 1 + 2 = 3 against 20: failure.  [1d20: 1 = 1]
-> cast 4 fireball orc_archers
-  Crag uses Fireball on Orc Archers 1, Orc Archers 2.
-  Orc Archers 1 loses 8 hit points (fire, 10 left).  [2d6: 2+4 = 6]
-  Orc Archers 2 loses 7 hit points (fire, 11 left).  [2d6: 4+1 = 5]
-  Orc Archers 1 uses Warbow on Sandro.
-  Orc Archers 1 rolls Attack Roll: 9 + 2 = 11 against 19: failure.  [1d20: 9 = 9]
-  Orc Archers 2 uses Warbow on Sir Roland.
-  Orc Archers 2 rolls Attack Roll: 14 + 2 = 16 against 20: failure.  [1d20: 14 = 14]
-> shoot 2 orc_archers
-  Sandro uses Strike (Elven Long Bow) on Orc Archers 1.
-  Sandro rolls Attack Roll: 3 + 7 = 10 against 11: failure.  [1d20: 3 = 3]
-  Orc Archers 1 uses Warbow on Luna.
-  Orc Archers 1 rolls Attack Roll: 18 + 2 = 20 against 19: success.  [1d20: 18 = 18]
-  Luna loses 8 hit points (physical, 20 left).  [1d8: 7 = 7]
-  Orc Archers 2 uses Warbow on Crag.
-  Orc Archers 2 rolls Attack Roll: 1 + 2 = 3 against 17: failure.  [1d20: 1 = 1]
-> cast 4 magic_arrow orc_archers
-  Crag uses Magic Arrow on Orc Archers 1.
-  Orc Archers 1 loses 9 hit points (energy, 1 left).  [2d5: 5+2 = 7]
-  Orc Archers 1 uses Warbow on Sir Roland.
-  Orc Archers 1 rolls Attack Roll: 18 + 2 = 20 against 20: success.  [1d20: 18 = 18]
-  Sir Roland loses 2 hit points (physical, 36 left).  [1d8: 1 = 1]
-  Orc Archers 2 uses Warbow on Crag.
-  Orc Archers 2 rolls Attack Roll: 11 + 2 = 13 against 17: failure.  [1d20: 11 = 11]
-> quick
-  Sir Roland uses Strike (Short Bow) on Orc Archers 1.
-  Sir Roland rolls Attack Roll: 13 + 4 = 17 against 11: success.  [1d20: 13 = 13]
-  Orc Archers 1 loses 10 hit points (physical, -9 left).  [1d8: 3 = 3]
-  Orc Archers 1 is out of the fight.
-  Sandro uses Strike (Elven Long Bow) on Orc Archers 2.
-  Sandro rolls Attack Roll: 2 + 7 = 9 against 11: failure.  [1d20: 2 = 2]
-  Luna uses Strike (Short Bow) on Orc Archers 2.
-  Luna rolls Attack Roll: 16 + 1 = 17 against 11: success.  [1d20: 16 = 16]
-  Orc Archers 2 loses 6 hit points (physical, 5 left).  [1d8: 2 = 2]
-  Crag uses Strike (Short Bow) on Orc Archers 2.
-  Crag rolls Attack Roll: 15 + 2 = 17 against 11: success.  [1d20: 15 = 15]
-  Orc Archers 2 loses 13 hit points (physical, -8 left).  [1d8: 8 = 8]
-  Orc Archers 2 is out of the fight.
+  Vertigo Adventurers reaches [4, 4] at 2800 ms.
+> act fireball_cast 4
+  Crag's Fireball: windup (2800-3060 ms).
+  Crag's Fireball aims at Orc Archers.
+  Orc Archers goes from engage to patrol at 2800 ms, after Vertigo Adventurers.
+  Orc Archers steps from [8, 4] to [7, 4] (2800-3340 ms).
+  Crag's Fireball: commit (3060-3120 ms).
+  Crag loses 4 spell points (28 left).
+  Crag's Fireball: effect (3120-3240 ms).
+  Crag strikes Orc Archer 1 of Orc Archers at [8, 4] at 3120 ms.
+  Orc Archer 1 loses 11 hit points (fire, 7 left).  [3d6: 2+3+1 = 6]
+  Crag strikes Orc Archer 2 of Orc Archers at [8, 4] at 3120 ms.
+  Orc Archer 2 loses 16 hit points (fire, 2 left).  [3d6: 2+3+6 = 11]
+  Crag's Fireball: recovery (3240-3560 ms).
+  Orc Archers reaches [7, 4] at 3340 ms.
+  Orc Archers steps from [7, 4] to [8, 4] (3340-3880 ms).
+  Orc Archers goes from patrol to engage at 3400 ms, after Vertigo Adventurers.
+  Crag finishes Fireball at 3560 ms.
+> act bow_shot 2
+  Sandro's Bow Shot: windup (3560-3760 ms).
+  Sandro's Bow Shot aims at Orc Archers.
+  Sandro's Bow Shot: commit (3760-3820 ms).
+  Sandro's Bow Shot: effect (3820-3900 ms).
+  Shot 2 flies from [4, 4] toward [9, 4] (3820-4270 ms).
+  Orc Archers reaches [8, 4] at 3880 ms.
+  Sandro's Bow Shot: recovery (3900-4160 ms).
+  Orc Archers goes from engage to patrol at 4000 ms, after Vertigo Adventurers.
+  Orc Archers steps from [8, 4] to [7, 4] (4000-4540 ms).
+  Sandro finishes Bow Shot at 4160 ms.
+> act magic_arrow_cast 4
+  Crag's Magic Arrow: windup (4160-4380 ms).
+  Crag's Magic Arrow aims at Orc Archers.
+  Shot 2 (Sandro) strikes Orc Archer 1 of Orc Archers at [8, 4] at 4180 ms.
+  Orc Archer 1 loses 12 hit points (physical, -5 left).  [1d8: 7 = 7]
+  Orc Archer 1 of Orc Archers is down at 4180 ms.
+  Crag's Magic Arrow: commit (4380-4440 ms).
+  Crag loses 2 spell points (26 left).
+  Crag's Magic Arrow: effect (4440-4520 ms).
+  Shot 3 flies from [4, 4] toward [9, 4] (4440-4840 ms).
+  Crag's Magic Arrow: recovery (4520-4780 ms).
+  Orc Archers reaches [7, 4] at 4540 ms.
+  Orc Archers steps from [7, 4] to [8, 4] (4540-5080 ms).
+  Orc Archers goes from patrol to engage at 4600 ms, after Vertigo Adventurers.
+  Shot 3 (Crag) strikes Orc Archer 2 of Orc Archers at [7, 4] at 4680 ms.
+  Orc Archer 2 loses 8 hit points (magic, -6 left).  [2d6: 1+3 = 4]
+  Orc Archer 2 of Orc Archers is down at 4680 ms.
+  Orc Archers is defeated at [7, 4] at 4680 ms.
   Experience: Sir Roland 27, Sandro 27, Luna 27, Crag 27.
   Sir Roland has the experience for a new level; use train 1 at a training event.
   Sandro has the experience for a new level; use train 2 at a training event.
   Luna has the experience for a new level; use train 3 at a training event.
   Crag has the experience for a new level; use train 4 at a training event.
-  The party finds 76 gold pieces, Blue Spell Elixir, Blue Spell Elixir.  [3d10: 1+2+9 = 12; 1d6: 1 = 1; 3d10: 5+8+1 = 14; 1d6: 2 = 2]
+  The party finds 81 gold pieces, Blue Spell Elixir, Short Bow.  [3d10: 7+10+1 = 18; 1d6: 2 = 2; 3d10: 4+4+5 = 13; 1d6: 6 = 6]
   orcs_defeated is now true.
   The last Orc Archer drops his warbow! The path to the Dwarven Mine gate stands open.
+  Crag finishes Magic Arrow at 4780 ms.
 > east
+  Vertigo Adventurers steps from [4, 4] to [5, 4] (4780-5140 ms).
   The party moves to [5, 4], facing east.
+  Vertigo Adventurers reaches [5, 4] at 5140 ms.
 > east
+  Vertigo Adventurers steps from [5, 4] to [6, 4] (5140-5500 ms).
   The party moves to [6, 4], facing east.
+  Vertigo Adventurers reaches [6, 4] at 5500 ms.
 > east
+  Vertigo Adventurers steps from [6, 4] to [7, 4] (5500-5860 ms).
   The party moves to [7, 4], facing east.
+  Vertigo Adventurers reaches [7, 4] at 5860 ms.
 > east
+  Vertigo Adventurers steps from [7, 4] to [8, 4] (5860-6220 ms).
   The party moves to [8, 4], facing east.
+  Vertigo Adventurers reaches [8, 4] at 6220 ms.
 > east
+  Vertigo Adventurers steps from [8, 4] to [9, 4] (6220-6580 ms).
   The party moves to [9, 4], facing east.
+  Vertigo Adventurers reaches [9, 4] at 6580 ms.
 > interact
   The party is in Dwarven Mine at [0, 2], facing east.
 > look
-  Dwarven Mine [0, 2], facing east. east: open; south: open; west: wall; north: open; Hostiles: Mine Skeletons [mine_skeletons] x2 (east, 2, 40/40 Hit Points) (use attack, shoot, cast, or quick); Here: Climb Ladder to Sector A1 (use read, press, or interact).
+  Dwarven Mine [0, 2], facing east. east: open; south: open; west: wall; north: open; Bodies: Mine Skeletons [mine_skeletons] x2 (monsters, east, 2) (use act <action> [actor] at <body>); Here: Climb Ladder to Sector A1 (use read, press, or interact).
 > cast 3 torch_light
   Luna casts Torch Light on the party (2 spell points, 23 left).
   A golden lantern-globe blossoms above the party, chasing shadows from the mine shafts.
@@ -133,88 +178,198 @@ seed 77
   Sandro is Torch Light.
   Luna is Torch Light.
   Crag is Torch Light.
-> cast 4 fireball mine_skeletons
-  Crag uses Fireball on Mine Skeletons 1, Mine Skeletons 2.
-  Mine Skeletons 1 loses 10 hit points (fire, 10 left).  [2d6: 3+5 = 8]
-  Mine Skeletons 2 loses 13 hit points (fire, 7 left).  [2d6: 5+6 = 11]
-> shoot 2 mine_skeletons
-  Sandro uses Strike (Elven Long Bow) on Mine Skeletons 2.
-  Sandro rolls Attack Roll: 4 + 7 = 11 against 12: failure.  [1d20: 4 = 4]
-> cast 4 magic_arrow mine_skeletons
-  Crag uses Magic Arrow on Mine Skeletons 2.
-  Mine Skeletons 2 loses 7 hit points (energy, 0 left).  [2d5: 1+4 = 5]
-  Mine Skeletons 2 is out of the fight.
-> quick
-  Sir Roland uses Strike (Short Bow) on Mine Skeletons 1.
-  Sir Roland rolls Attack Roll: 15 + 4 = 19 against 12: success.  [1d20: 15 = 15]
-  Mine Skeletons 1 loses 15 hit points (physical, -5 left).  [1d8: 8 = 8]
-  Mine Skeletons 1 is out of the fight.
+> act fireball_cast 4
+  Crag's Fireball: windup (6580-6840 ms).
+  Crag's Fireball aims at Mine Skeletons.
+  Mine Skeletons goes from guard to chase at 6580 ms, after Vertigo Adventurers.
+  Mine Skeletons steps from [2, 2] to [1, 2] (6580-7120 ms).
+  Crag's Fireball: commit (6840-6900 ms).
+  Crag loses 4 spell points (22 left).
+  Crag's Fireball: effect (6900-7020 ms).
+  Crag strikes Mine Skeleton 1 of Mine Skeletons at [2, 2] at 6900 ms.
+  Mine Skeleton 1 loses 14 hit points (fire, 6 left).  [3d6: 1+4+4 = 9]
+  Crag strikes Mine Skeleton 2 of Mine Skeletons at [2, 2] at 6900 ms.
+  Mine Skeleton 2 loses 14 hit points (fire, 6 left).  [3d6: 2+4+3 = 9]
+  Crag's Fireball: recovery (7020-7340 ms).
+  Mine Skeletons reaches [1, 2] at 7120 ms.
+  Mine Skeleton 1's Rusted Pickaxe: windup (7180-7560 ms).
+  Mine Skeleton 1's Rusted Pickaxe aims at Vertigo Adventurers.
+  Crag finishes Fireball at 7340 ms.
+> act bow_shot 2
+  Sandro's Bow Shot: windup (7340-7540 ms).
+  Sandro's Bow Shot aims at Mine Skeletons.
+  Mine Skeleton 2's Rusted Pickaxe: windup (7380-7760 ms).
+  Mine Skeleton 2's Rusted Pickaxe aims at Vertigo Adventurers.
+  Sandro's Bow Shot: commit (7540-7600 ms).
+  Mine Skeleton 1's Rusted Pickaxe: commit (7560-7560 ms).
+  Mine Skeleton 1's Rusted Pickaxe: effect (7560-7660 ms).
+  Mine Skeleton 1 strikes Sir Roland of Vertigo Adventurers at [0, 2] at 7560 ms.
+  Sir Roland loses 4 hit points (physical, 34 left).  [1d8: 2 = 2]
+  Sandro's Bow Shot: effect (7600-7680 ms).
+  Shot 4 flies from [0, 2] toward [3, 2] (7600-7870 ms).
+  Mine Skeleton 1's Rusted Pickaxe: recovery (7660-8160 ms).
+  Sandro's Bow Shot: recovery (7680-7940 ms).
+  Shot 4 (Sandro) strikes Mine Skeleton 1 of Mine Skeletons at [1, 2] at 7690 ms.
+  Mine Skeleton 1 loses 5 hit points (physical, 1 left).  [1d8: 1 = 1]
+  Mine Skeleton 2's Rusted Pickaxe: commit (7760-7760 ms).
+  Mine Skeleton 2's Rusted Pickaxe: effect (7760-7860 ms).
+  Mine Skeleton 2 strikes Sir Roland of Vertigo Adventurers at [0, 2] at 7760 ms.
+  Sir Roland loses 3 hit points (physical, 31 left).  [1d8: 1 = 1]
+  Mine Skeleton 2's Rusted Pickaxe: recovery (7860-8360 ms).
+  Sandro finishes Bow Shot at 7940 ms.
+> act magic_arrow_cast 4
+  Crag's Magic Arrow: windup (7940-8160 ms).
+  Crag's Magic Arrow aims at Mine Skeletons.
+  Mine Skeleton 1 finishes Rusted Pickaxe at 8160 ms.
+  Crag's Magic Arrow: commit (8160-8220 ms).
+  Crag loses 2 spell points (20 left).
+  Crag's Magic Arrow: effect (8220-8300 ms).
+  Shot 5 flies from [0, 2] toward [3, 2] (8220-8460 ms).
+  Crag's Magic Arrow: recovery (8300-8560 ms).
+  Shot 5 (Crag) strikes Mine Skeleton 1 of Mine Skeletons at [1, 2] at 8300 ms.
+  Mine Skeleton 1 loses 9 hit points (magic, -8 left).  [2d6: 2+3 = 5]
+  Mine Skeleton 1 of Mine Skeletons is down at 8300 ms.
+  Mine Skeleton 2 finishes Rusted Pickaxe at 8360 ms.
+  Crag finishes Magic Arrow at 8560 ms.
+> act melee_strike 1
+  Sir Roland's Melee Strike: windup (8560-8740 ms).
+  Sir Roland's Melee Strike aims at Mine Skeletons.
+  Sir Roland's Melee Strike: commit (8740-8800 ms).
+  Mine Skeleton 2's Rusted Pickaxe: windup (8780-9160 ms).
+  Mine Skeleton 2's Rusted Pickaxe aims at Vertigo Adventurers.
+  Sir Roland's Melee Strike: effect (8800-8920 ms).
+  Sir Roland strikes Mine Skeleton 2 of Mine Skeletons at [1, 2] at 8800 ms.
+  Mine Skeleton 2 loses 7 hit points (physical, -1 left).  [1d8: 2 = 2]
+  Mine Skeleton 2's Rusted Pickaxe is cut short in its windup at 8800 ms (down).
+  Mine Skeleton 2 of Mine Skeletons is down at 8800 ms.
+  Mine Skeletons is defeated at [1, 2] at 8800 ms.
   Experience: Sir Roland 32, Sandro 32, Luna 32, Crag 32.
   Sir Roland has the experience for a new level; use train 1 at a training event.
   Sandro has the experience for a new level; use train 2 at a training event.
   Luna has the experience for a new level; use train 3 at a training event.
   Crag has the experience for a new level; use train 4 at a training event.
-  The party finds 101 gold pieces, Red Healing Potion, Red Healing Potion.  [3d12: 2+3+7 = 12; 1d5: 3 = 3; 3d12: 8+11+10 = 29; 1d5: 3 = 3]
+  The party finds 83 gold pieces, Blue Spell Elixir, Red Healing Potion.  [3d12: 2+4+6 = 12; 1d5: 5 = 5; 3d12: 1+5+5 = 11; 1d5: 3 = 3]
   skeletons_defeated is now true.
   Rattling bones collapse onto the iron ore tracks. Ahead on the north wall gleams an iron Ore Gate Lever.
+  Sir Roland's Melee Strike: recovery (8920-9160 ms).
+  Sir Roland finishes Melee Strike at 9160 ms.
 > east
+  Vertigo Adventurers steps from [0, 2] to [1, 2] (9160-9520 ms).
   The party moves to [1, 2], facing east.
+  Vertigo Adventurers reaches [1, 2] at 9520 ms.
 > east
+  Vertigo Adventurers steps from [1, 2] to [2, 2] (9520-9880 ms).
   The party moves to [2, 2], facing east.
+  Vertigo Adventurers reaches [2, 2] at 9880 ms.
 > east
+  Vertigo Adventurers steps from [2, 2] to [3, 2] (9880-10240 ms).
   The party moves to [3, 2], facing east.
+  Vertigo Adventurers reaches [3, 2] at 10240 ms.
 > read
   Dwarven runes chiseled beside the iron-banded vault door warn: "Throw the North Lever before claiming the Sun-Gear, and beware the Horned Warden beyond."
 > left
-  The party faces north.
+  Vertigo Adventurers turns to face north (10240-10420 ms).
+  Mine Minotaur goes from guard to chase at 10380 ms, after Vertigo Adventurers.
+  Mine Minotaur steps from [6, 2] to [5, 2] (10380-10940 ms).
+  Vertigo Adventurers faces north at 10420 ms.
 > interact
   mine_lever_pulled is now true.
   With a deep dwarven rumble, counterweight chains drop inside the granite wall—the ward sealing the Sun-Gear plinth to the southeast disengages!
 > right
-  The party faces east.
+  Vertigo Adventurers turns to face east (10420-10600 ms).
+  Vertigo Adventurers faces east at 10600 ms.
 > east
+  Vertigo Adventurers steps from [3, 2] to [4, 2] (10600-10960 ms).
+  Mine Minotaur reaches [5, 2] at 10940 ms.
   The party moves to [4, 2], facing east.
-> cast 4 fireball mine_minotaur
-  Crag uses Fireball on Mine Minotaur.
-  Mine Minotaur loses 12 hit points (fire, 34 left).  [2d6: 5+5 = 10]
-> shoot 2 mine_minotaur
-  Sandro uses Strike (Elven Long Bow) on Mine Minotaur.
-  Sandro rolls Attack Roll: 1 + 7 = 8 against 13: failure.  [1d20: 1 = 1]
-> cast 4 magic_arrow mine_minotaur
-  Crag uses Magic Arrow on Mine Minotaur.
-  Mine Minotaur loses 10 hit points (energy, 24 left).  [2d5: 4+4 = 8]
-> cast 3 first_aid 1
-  Luna casts First Aid on Sir Roland (2 spell points, 21 left).
-  Warm clerical light knits your companion's wounds.
-  Sir Roland regains 2 hit points (38).  [2d6: 1+5 = 6]
-> quick
-  Sir Roland uses Strike (Short Bow) on Mine Minotaur.
-  Sir Roland rolls Attack Roll: 2 + 4 = 6 against 13: failure.  [1d20: 2 = 2]
-  Sandro uses Strike (Elven Long Bow) on Mine Minotaur.
-  Sandro rolls Attack Roll: 20 + 7 = 27 against 13: critical.  [1d20: 20 = 20]
-  Mine Minotaur loses 19 hit points (physical, 5 left).  [2d6: 2+6 = 8; 2d6: 2+1 = 3]
-  Luna uses Strike (Short Bow) on Mine Minotaur.
-  Luna rolls Attack Roll: 6 + 1 = 7 against 13: failure.  [1d20: 6 = 6]
-  Crag uses Strike (Short Bow) on Mine Minotaur.
-  Crag rolls Attack Roll: 19 + 2 = 21 against 13: success.  [1d20: 19 = 19]
-  Mine Minotaur loses 7 hit points (physical, -2 left).  [1d8: 2 = 2]
-  Mine Minotaur is out of the fight.
+  Vertigo Adventurers reaches [4, 2] at 10960 ms.
+> act fireball_cast 4
+  Crag's Fireball: windup (10960-11220 ms).
+  Crag's Fireball aims at Mine Minotaur.
+  Mine Minotaur's Great Axe Cleave: windup (10980-11420 ms).
+  Mine Minotaur's Great Axe Cleave aims at Vertigo Adventurers.
+  Crag's Fireball: commit (11220-11280 ms).
+  Crag loses 4 spell points (16 left).
+  Crag's Fireball: effect (11280-11400 ms).
+  Crag strikes Mine Minotaur at [5, 2] at 11280 ms.
+  Mine Minotaur loses 18 hit points (fire, 28 left).  [3d6: 2+6+5 = 13]
+  Crag's Fireball: recovery (11400-11720 ms).
+  Mine Minotaur's Great Axe Cleave: commit (11420-11420 ms).
+  Mine Minotaur's Great Axe Cleave: effect (11420-11540 ms).
+  Mine Minotaur strikes Sir Roland of Vertigo Adventurers at [4, 2] at 11420 ms.
+  Sir Roland loses 6 hit points (physical, 25 left).  [1d8: 4 = 4]
+  Mine Minotaur strikes Sandro of Vertigo Adventurers at [4, 2] at 11420 ms.
+  Sandro loses 4 hit points (physical, 26 left).  [1d8: 2 = 2]
+  Mine Minotaur strikes Luna of Vertigo Adventurers at [4, 2] at 11420 ms.
+  Luna loses 4 hit points (physical, 24 left).  [1d8: 2 = 2]
+  Mine Minotaur strikes Crag of Vertigo Adventurers at [4, 2] at 11420 ms.
+  Crag loses 10 hit points (physical, 16 left).  [1d8: 8 = 8]
+  Mine Minotaur's Great Axe Cleave: recovery (11540-12120 ms).
+  Crag finishes Fireball at 11720 ms.
+> act bow_shot 2
+  Sandro's Bow Shot: windup (11720-11920 ms).
+  Sandro's Bow Shot aims at Mine Minotaur.
+  Sandro's Bow Shot: commit (11920-11980 ms).
+  Sandro's Bow Shot: effect (11980-12060 ms).
+  Shot 6 flies from [4, 2] toward [6, 2] (11980-12160 ms).
+  Sandro's Bow Shot: recovery (12060-12320 ms).
+  Shot 6 (Sandro) strikes Mine Minotaur at [5, 2] at 12070 ms.
+  Mine Minotaur loses 12 hit points (physical, 16 left).  [1d8: 7 = 7]
+  Mine Minotaur finishes Great Axe Cleave at 12120 ms.
+  Sandro finishes Bow Shot at 12320 ms.
+> act magic_arrow_cast 4
+  Crag's Magic Arrow: windup (12320-12540 ms).
+  Crag's Magic Arrow aims at Mine Minotaur.
+  Crag's Magic Arrow: commit (12540-12600 ms).
+  Crag loses 2 spell points (14 left).
+  Crag's Magic Arrow: effect (12600-12680 ms).
+  Shot 7 flies from [4, 2] toward [6, 2] (12600-12760 ms).
+  Crag's Magic Arrow: recovery (12680-12940 ms).
+  Shot 7 (Crag) strikes Mine Minotaur at [5, 2] at 12680 ms.
+  Mine Minotaur loses 12 hit points (magic, 4 left).  [2d6: 4+4 = 8]
+  Mine Minotaur's Great Axe Cleave: windup (12780-13220 ms).
+  Mine Minotaur's Great Axe Cleave aims at Vertigo Adventurers.
+  Crag finishes Magic Arrow at 12940 ms.
+> act melee_strike 1
+  Sir Roland's Melee Strike: windup (12940-13120 ms).
+  Sir Roland's Melee Strike aims at Mine Minotaur.
+  Sir Roland's Melee Strike: commit (13120-13180 ms).
+  Sir Roland's Melee Strike: effect (13180-13300 ms).
+  Sir Roland strikes Mine Minotaur at [5, 2] at 13180 ms.
+  Mine Minotaur loses 12 hit points (physical, -8 left).  [1d8: 4 = 4]
+  Mine Minotaur's Great Axe Cleave is cut short in its windup at 13180 ms (down).
+  Mine Minotaur is down at 13180 ms.
+  Mine Minotaur is defeated at [5, 2] at 13180 ms.
   Experience: Sir Roland 55, Sandro 55, Luna 55, Crag 55.
   Sir Roland has the experience for a new level; use train 1 at a training event.
   Sandro has the experience for a new level; use train 2 at a training event.
   Luna has the experience for a new level; use train 3 at a training event.
   Crag has the experience for a new level; use train 4 at a training event.
-  The party finds 170 gold pieces, Red Healing Potion, Ring of Xeen Elements.  [6d20: 6+10+1+7+14+12 = 50; 1d7: 7 = 7; 1d7: 5 = 5]
+  The party finds 174 gold pieces, Ring of Xeen Elements, Obsidian Greatsword.  [6d20: 4+3+18+19+5+5 = 54; 1d7: 5 = 5; 1d7: 3 = 3]
   minotaur_defeated is now true.
   The towering Mine Minotaur crashes to the granite floor! Down the southern gallery glows the golden Dwarven Sun-Gear.
+  Sir Roland's Melee Strike: recovery (13300-13540 ms).
+  Sir Roland finishes Melee Strike at 13540 ms.
+> cast 3 first_aid 1
+  Luna casts First Aid on Sir Roland (2 spell points, 21 left).
+  Warm clerical light knits your companion's wounds.
+  Sir Roland regains 13 hit points (38).  [2d6: 5+5 = 10]
 > east
+  Vertigo Adventurers steps from [4, 2] to [5, 2] (13540-13900 ms).
   The party moves to [5, 2], facing east.
+  Vertigo Adventurers reaches [5, 2] at 13900 ms.
 > east
+  Vertigo Adventurers steps from [5, 2] to [6, 2] (13900-14260 ms).
   The party moves to [6, 2], facing east.
+  Vertigo Adventurers reaches [6, 2] at 14260 ms.
 > south
-  The party moves to [6, 3], facing south.
+  Vertigo Adventurers steps from [6, 2] to [6, 3] (14260-14620 ms).
+  The party moves to [6, 3], facing east.
+  Vertigo Adventurers reaches [6, 3] at 14620 ms.
 > south
-  The party moves to [6, 4], facing south.
+  Vertigo Adventurers steps from [6, 3] to [6, 4] (14620-14980 ms).
+  The party moves to [6, 4], facing east.
+  Vertigo Adventurers reaches [6, 4] at 14980 ms.
 > interact
   sun_gear_claimed is now true.
   The party receives 1 × Dwarven Sun-Gear.
@@ -224,39 +379,71 @@ seed 77
   [Dwarven Mine] Ore Gate Lever: You threw the north Ore Gate Lever inside the Dwarven Mine, releasing the iron seal around the Sun-Gear plinth.
   [Quests] The Dwarven Sun-Gear: The radiant Dwarven Sun-Gear rests in your pack—return to Vertigo Guild to stabilize the sky-orrery.
 > north
-  The party moves to [6, 3], facing north.
+  Vertigo Adventurers steps from [6, 4] to [6, 3] (14980-15340 ms).
+  The party moves to [6, 3], facing east.
+  Vertigo Adventurers reaches [6, 3] at 15340 ms.
 > north
-  The party moves to [6, 2], facing north.
+  Vertigo Adventurers steps from [6, 3] to [6, 2] (15340-15700 ms).
+  The party moves to [6, 2], facing east.
+  Vertigo Adventurers reaches [6, 2] at 15700 ms.
 > west
-  The party moves to [5, 2], facing west.
+  Vertigo Adventurers steps from [6, 2] to [5, 2] (15700-16060 ms).
+  The party moves to [5, 2], facing east.
+  Vertigo Adventurers reaches [5, 2] at 16060 ms.
 > west
-  The party moves to [4, 2], facing west.
+  Vertigo Adventurers steps from [5, 2] to [4, 2] (16060-16420 ms).
+  The party moves to [4, 2], facing east.
+  Vertigo Adventurers reaches [4, 2] at 16420 ms.
 > west
-  The party moves to [3, 2], facing west.
+  Vertigo Adventurers steps from [4, 2] to [3, 2] (16420-16780 ms).
+  The party moves to [3, 2], facing east.
+  Vertigo Adventurers reaches [3, 2] at 16780 ms.
 > west
-  The party moves to [2, 2], facing west.
+  Vertigo Adventurers steps from [3, 2] to [2, 2] (16780-17140 ms).
+  The party moves to [2, 2], facing east.
+  Vertigo Adventurers reaches [2, 2] at 17140 ms.
 > west
-  The party moves to [1, 2], facing west.
+  Vertigo Adventurers steps from [2, 2] to [1, 2] (17140-17500 ms).
+  The party moves to [1, 2], facing east.
+  Vertigo Adventurers reaches [1, 2] at 17500 ms.
 > west
-  The party moves to [0, 2], facing west.
+  Vertigo Adventurers steps from [1, 2] to [0, 2] (17500-17860 ms).
+  The party moves to [0, 2], facing east.
+  Vertigo Adventurers reaches [0, 2] at 17860 ms.
 > interact
   The party is in Sector A1 — Vertigo Plains at [8, 4], facing west.
 > west
+  Vertigo Adventurers steps from [8, 4] to [7, 4] (17860-18220 ms).
   The party moves to [7, 4], facing west.
+  Vertigo Adventurers reaches [7, 4] at 18220 ms.
 > west
+  Vertigo Adventurers steps from [7, 4] to [6, 4] (18220-18580 ms).
   The party moves to [6, 4], facing west.
+  Vertigo Adventurers reaches [6, 4] at 18580 ms.
 > west
+  Vertigo Adventurers steps from [6, 4] to [5, 4] (18580-18940 ms).
   The party moves to [5, 4], facing west.
+  Vertigo Adventurers reaches [5, 4] at 18940 ms.
 > west
+  Vertigo Adventurers steps from [5, 4] to [4, 4] (18940-19300 ms).
   The party moves to [4, 4], facing west.
+  Vertigo Adventurers reaches [4, 4] at 19300 ms.
 > west
+  Vertigo Adventurers steps from [4, 4] to [3, 4] (19300-19660 ms).
   The party moves to [3, 4], facing west.
+  Vertigo Adventurers reaches [3, 4] at 19660 ms.
 > west
+  Vertigo Adventurers steps from [3, 4] to [2, 4] (19660-20020 ms).
   The party moves to [2, 4], facing west.
+  Vertigo Adventurers reaches [2, 4] at 20020 ms.
 > west
+  Vertigo Adventurers steps from [2, 4] to [1, 4] (20020-20380 ms).
   The party moves to [1, 4], facing west.
+  Vertigo Adventurers reaches [1, 4] at 20380 ms.
 > west
+  Vertigo Adventurers steps from [1, 4] to [0, 4] (20380-20740 ms).
   The party moves to [0, 4], facing west.
+  Vertigo Adventurers reaches [0, 4] at 20740 ms.
 > west
   The party is in Vertigo Town at [8, 4], facing west.
 > west
@@ -297,4 +484,4 @@ seed 77
 > leave
   The party leaves the trainer.
 > status
-  Sir Roland (hit points 50/50, 501 xp, level ready) | Sandro (hit points 30/30, spell points 12/12, 501 xp, level ready) | Luna (hit points 20/28, spell points 21/25, 501 xp, level ready) | Crag (hit points 26/26, spell points 8/36, 501 xp, level ready) | gold pieces 185 + 219 + 199 + 199 | gems 12 + 10 + 15 + 20 | carrying Red Healing Potion, Pitch Torch, Herbal Antidote, Red Healing Potion, Pitch Torch, Blue Spell Elixir, Herbal Antidote, Blue Spell Elixir, Red Healing Potion, Red Healing Potion, Blue Spell Elixir, Blue Spell Elixir, Red Healing Potion, Red Healing Potion, Red Healing Potion, Ring of Xeen Elements, Dwarven Sun-Gear
+  Sir Roland (hit points 50/50, 501 xp, level ready) | Sandro (hit points 26/30, spell points 12/12, 501 xp, level ready) | Luna (hit points 24/28, spell points 21/25, 501 xp, level ready) | Crag (hit points 16/26, spell points 14/36, 501 xp, level ready) | gold pieces 186 + 218 + 198 + 198 | gems 12 + 10 + 15 + 20 | carrying Red Healing Potion, Pitch Torch, Herbal Antidote, Red Healing Potion, Pitch Torch, Blue Spell Elixir, Herbal Antidote, Blue Spell Elixir, Pitch Torch, Herbal Antidote, Blue Spell Elixir, Short Bow, Blue Spell Elixir, Red Healing Potion, Ring of Xeen Elements, Obsidian Greatsword, Dwarven Sun-Gear

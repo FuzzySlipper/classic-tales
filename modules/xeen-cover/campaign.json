@@ -14,6 +14,8 @@
     "name": "Clouds of Xeen (in a Minor Key)",
     "intro": "intro_welcome",
     "start": { "area": "vertigo_town", "entry": "start" },
+    "clock": { "mode": "stepped" },
+    "cell_slots": "xeen-rules:xeen_quad",
     "party": { "min": 1, "max": 6 },
     "starting_party": ["roland", "sandro", "luna", "crag"],
     "hud": [

@@ -13,5 +13,13 @@
   { "type": "figure", "id": "monster_crypt_skeleton", "monster": "eob-rules:crypt_skeleton", "sprite": "eob-art:skeleton_sprite" },
   { "type": "figure", "id": "monster_bone_archer", "monster": "eob-rules:bone_archer", "sprite": "eob-art:bone_archer_sprite" },
   { "type": "figure", "id": "monster_rook_stalker", "monster": "eob-rules:rook_stalker", "sprite": "eob-art:rook_stalker_sprite" },
-  { "type": "figure", "id": "monster_floating_eye_tyrant", "monster": "eob-rules:floating_eye_tyrant", "sprite": "eob-art:floating_eye_tyrant_sprite" }
+  { "type": "figure", "id": "monster_floating_eye_tyrant", "monster": "eob-rules:floating_eye_tyrant", "sprite": "eob-art:floating_eye_tyrant_sprite" },
+
+  { "type": "figure", "id": "body_kobold_pack", "body": "eob-rules:kobold_pack_body", "sprite": "eob-art:kobold_sprite" },
+  { "type": "figure", "id": "body_sewer_slime", "body": "eob-rules:sewer_slime_body", "sprite": "eob-art:sewer_slime_sprite" },
+  { "type": "figure", "id": "body_kobold_slinger", "body": "eob-rules:kobold_slinger_body", "sprite": "eob-art:kobold_slinger_sprite" },
+  { "type": "figure", "id": "body_crypt_skeleton", "body": "eob-rules:crypt_skeleton_body", "sprite": "eob-art:skeleton_sprite" },
+  { "type": "figure", "id": "body_rook_stalker", "body": "eob-rules:rook_stalker_body", "sprite": "eob-art:rook_stalker_sprite" },
+  { "type": "figure", "id": "body_bone_archer", "body": "eob-rules:bone_archer_body", "sprite": "eob-art:bone_archer_sprite" },
+  { "type": "figure", "id": "body_floating_eye", "body": "eob-rules:floating_eye_body", "sprite": "eob-art:floating_eye_tyrant_sprite" }
 ]

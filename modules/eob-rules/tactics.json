@@ -1,0 +1,333 @@
+[
+  {
+    "type": "slot_layout",
+    "id": "eob_quad",
+    "name": "Sewer Cell Quadrant",
+    "slots": [
+      { "id": "nw", "x": -0.25, "y": -0.25 },
+      { "id": "ne", "x": 0.25, "y": -0.25 },
+      { "id": "sw", "x": -0.25, "y": 0.25 },
+      { "id": "se", "x": 0.25, "y": 0.25 }
+    ],
+    "groups": [
+      { "id": "west", "slots": ["nw", "sw"] },
+      { "id": "east", "slots": ["ne", "se"] }
+    ]
+  },
+  {
+    "type": "formation",
+    "id": "eob_2x2",
+    "name": "2×2 Dungeon Formation",
+    "positions": [
+      { "at": [-1, -1], "label": "front-left" },
+      { "at": [1, -1], "label": "front-right" },
+      { "at": [-1, 1], "label": "back-left" },
+      { "at": [1, 1], "label": "back-right" }
+    ],
+    "fill": [[-1, -1], [1, -1], [-1, 1], [1, 1]],
+    "strikeable": "self.hp > 0"
+  },
+  {
+    "type": "timed_action",
+    "id": "melee_strike",
+    "name": "Melee Strike",
+    "windup_ms": "180",
+    "commit_ms": "60",
+    "effect_ms": "120",
+    "recovery_ms": "240",
+    "target": { "shape": "line", "range": 1, "depth": 0 },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "1d8 + 4 + self.damage_bonus", "damage_type": "physical" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "ranged_shot",
+    "name": "Ranged Shot",
+    "windup_ms": "200",
+    "commit_ms": "60",
+    "effect_ms": "80",
+    "recovery_ms": "260",
+    "target": { "shape": "line", "range": 5, "cell_ms": 90 },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "1d6 + 3 + self.ranged_bonus", "damage_type": "physical" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "magic_missile_cast",
+    "name": "Magic Missile",
+    "requires": "self.mp >= 2",
+    "unready": "needs 2 MP",
+    "windup_ms": "220",
+    "commit_ms": "60",
+    "effect_ms": "80",
+    "recovery_ms": "260",
+    "commit": [
+      { "op": "damage", "track": "mp", "amount": "2" }
+    ],
+    "target": { "shape": "line", "range": 5, "cell_ms": 80 },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "2d6 + 4", "damage_type": "magic" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "flame_bolt_cast",
+    "name": "Flame Bolt",
+    "requires": "self.mp >= 3",
+    "unready": "needs 3 MP",
+    "windup_ms": "240",
+    "commit_ms": "60",
+    "effect_ms": "100",
+    "recovery_ms": "280",
+    "commit": [
+      { "op": "damage", "track": "mp", "amount": "3" }
+    ],
+    "target": { "shape": "area", "range": 5, "lanes": 1 },
+    "hit": [
+      { "op": "damage", "track": "hp", "amount": "2d8 + 4", "damage_type": "fire" }
+    ]
+  },
+  {
+    "type": "timed_action",
+    "id": "kobold_spear",
+    "name": "Rusty Spear",
+    "windup_ms": "360",
+    "effect_ms": "100",
+    "recovery_ms": "480",
+    "cooldown_ms": "900",
+    "target": { "shape": "line", "range": 1 },
+    "hit": [{ "op": "damage", "track": "hp", "amount": "1d4 + 1", "damage_type": "physical" }]
+  },
+  {
+    "type": "timed_action",
+    "id": "slinger_pebble",
+    "name": "Pebble Sling",
+    "windup_ms": "400",
+    "effect_ms": "80",
+    "recovery_ms": "520",
+    "cooldown_ms": "1100",
+    "target": { "shape": "line", "range": 5, "cell_ms": 120 },
+    "hit": [{ "op": "damage", "track": "hp", "amount": "1d4 + 1", "damage_type": "physical" }]
+  },
+  {
+    "type": "timed_action",
+    "id": "slime_acid",
+    "name": "Acid Pseudopod",
+    "windup_ms": "420",
+    "effect_ms": "100",
+    "recovery_ms": "520",
+    "cooldown_ms": "1000",
+    "target": { "shape": "line", "range": 1 },
+    "hit": [{ "op": "damage", "track": "hp", "amount": "1d4 + 1", "damage_type": "acid" }]
+  },
+  {
+    "type": "timed_action",
+    "id": "skeleton_scimitar",
+    "name": "Notched Scimitar",
+    "windup_ms": "380",
+    "effect_ms": "100",
+    "recovery_ms": "500",
+    "cooldown_ms": "1000",
+    "target": { "shape": "line", "range": 1 },
+    "hit": [{ "op": "damage", "track": "hp", "amount": "1d6 + 1", "damage_type": "physical" }]
+  },
+  {
+    "type": "timed_action",
+    "id": "archer_arrow",
+    "name": "Bone Bow",
+    "windup_ms": "420",
+    "effect_ms": "80",
+    "recovery_ms": "540",
+    "cooldown_ms": "1100",
+    "target": { "shape": "line", "range": 5, "cell_ms": 110 },
+    "hit": [{ "op": "damage", "track": "hp", "amount": "1d6 + 1", "damage_type": "physical" }]
+  },
+  {
+    "type": "timed_action",
+    "id": "rook_talons",
+    "name": "Curved Talons",
+    "windup_ms": "360",
+    "effect_ms": "100",
+    "recovery_ms": "460",
+    "cooldown_ms": "900",
+    "target": { "shape": "line", "range": 1 },
+    "hit": [{ "op": "damage", "track": "hp", "amount": "1d6 + 2", "damage_type": "physical" }]
+  },
+  {
+    "type": "timed_action",
+    "id": "tyrant_ray",
+    "name": "Disruption Ray",
+    "windup_ms": "460",
+    "effect_ms": "100",
+    "recovery_ms": "580",
+    "cooldown_ms": "1300",
+    "target": { "shape": "line", "range": 5, "cell_ms": 130 },
+    "hit": [{ "op": "damage", "track": "hp", "amount": "2d4 + 2", "damage_type": "magic" }]
+  },
+  {
+    "type": "body",
+    "id": "eob_party",
+    "name": "Sewer Company",
+    "size": 4,
+    "faction": "party",
+    "step_ms": 340,
+    "turn_ms": 170,
+    "actions": ["melee_strike", "ranged_shot", "magic_missile_cast", "flame_bolt_cast"]
+  },
+  {
+    "type": "body",
+    "id": "kobold_pack_body",
+    "name": "Kobold Raiders",
+    "size": 2,
+    "faction": "monsters",
+    "step_ms": 500,
+    "turn_ms": 220,
+    "actions": ["kobold_spear"]
+  },
+  {
+    "type": "body",
+    "id": "sewer_slime_body",
+    "name": "Sewer Leech-Slime",
+    "size": 2,
+    "faction": "monsters",
+    "step_ms": 620,
+    "turn_ms": 260,
+    "actions": ["slime_acid"]
+  },
+  {
+    "type": "body",
+    "id": "kobold_slinger_body",
+    "name": "Kobold Slinger",
+    "size": 2,
+    "faction": "monsters",
+    "step_ms": 540,
+    "turn_ms": 220,
+    "actions": ["slinger_pebble"]
+  },
+  {
+    "type": "body",
+    "id": "crypt_skeleton_body",
+    "name": "Crypt Skeleton",
+    "size": 2,
+    "faction": "monsters",
+    "step_ms": 540,
+    "turn_ms": 240,
+    "actions": ["skeleton_scimitar"]
+  },
+  {
+    "type": "body",
+    "id": "rook_stalker_body",
+    "name": "Rook Stalker",
+    "size": 2,
+    "faction": "monsters",
+    "step_ms": 500,
+    "turn_ms": 220,
+    "actions": ["rook_talons"]
+  },
+  {
+    "type": "body",
+    "id": "bone_archer_body",
+    "name": "Bone Marksman",
+    "size": 2,
+    "faction": "monsters",
+    "step_ms": 540,
+    "turn_ms": 220,
+    "actions": ["archer_arrow"]
+  },
+  {
+    "type": "body",
+    "id": "floating_eye_body",
+    "name": "Floating Eye Tyrant",
+    "size": 4,
+    "faction": "monsters",
+    "step_ms": 580,
+    "turn_ms": 240,
+    "actions": ["tyrant_ray"]
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "kobold_melee_ai",
+    "name": "Kobold Melee AI",
+    "think_ms": 200,
+    "sight": 4,
+    "start": "guard",
+    "states": {
+      "guard": { "do": "alert", "to": [{ "state": "chase", "when": "behavior.foes_seen > 0" }] },
+      "chase": { "do": "chase", "act": "kobold_spear", "to": [{ "state": "guard", "when": "behavior.foes_seen == 0" }] }
+    }
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "slime_ai",
+    "name": "Slime AI",
+    "think_ms": 200,
+    "sight": 3,
+    "start": "guard",
+    "states": {
+      "guard": { "do": "alert", "to": [{ "state": "chase", "when": "behavior.foes_seen > 0" }] },
+      "chase": { "do": "chase", "act": "slime_acid", "to": [{ "state": "guard", "when": "behavior.foes_seen == 0" }] }
+    }
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "slinger_ai",
+    "name": "Slinger AI",
+    "think_ms": 200,
+    "sight": 5,
+    "start": "guard",
+    "states": {
+      "guard": { "do": "alert", "to": [{ "state": "shoot", "when": "behavior.foes_seen > 0" }] },
+      "shoot": { "do": "hold_range", "act": "slinger_pebble", "min": 1, "max": 5, "to": [{ "state": "guard", "when": "behavior.foes_seen == 0" }] }
+    }
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "skeleton_ai",
+    "name": "Skeleton AI",
+    "think_ms": 200,
+    "sight": 3,
+    "start": "guard",
+    "states": {
+      "guard": { "do": "alert", "to": [{ "state": "chase", "when": "behavior.foes_seen > 0" }] },
+      "chase": { "do": "chase", "act": "skeleton_scimitar", "to": [{ "state": "guard", "when": "behavior.foes_seen == 0" }] }
+    }
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "rook_ai",
+    "name": "Rook Stalker AI",
+    "think_ms": 200,
+    "sight": 3,
+    "start": "guard",
+    "states": {
+      "guard": { "do": "alert", "to": [{ "state": "chase", "when": "behavior.foes_seen > 0" }] },
+      "chase": { "do": "chase", "act": "rook_talons", "to": [{ "state": "guard", "when": "behavior.foes_seen == 0" }] }
+    }
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "archer_ai",
+    "name": "Bone Archer AI",
+    "think_ms": 200,
+    "sight": 4,
+    "start": "guard",
+    "states": {
+      "guard": { "do": "alert", "to": [{ "state": "shoot", "when": "behavior.foes_seen > 0" }] },
+      "shoot": { "do": "hold_range", "act": "archer_arrow", "min": 1, "max": 5, "to": [{ "state": "guard", "when": "behavior.foes_seen == 0" }] }
+    }
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "tyrant_ai",
+    "name": "Floating Eye Tyrant AI",
+    "think_ms": 200,
+    "sight": 5,
+    "start": "guard",
+    "states": {
+      "guard": { "do": "alert", "to": [{ "state": "fire", "when": "behavior.foes_seen > 0" }] },
+      "fire": { "do": "hold_range", "act": "tyrant_ray", "min": 1, "max": 5, "to": [{ "state": "guard", "when": "behavior.foes_seen == 0" }] }
+    }
+  }
+]

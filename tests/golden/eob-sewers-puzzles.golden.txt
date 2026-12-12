@@ -8,34 +8,65 @@ seed 42
 > take throwing_dagger
   Bram picks up Throwing Dagger.
 > east
+  Sewer Company steps from [0, 0] to [1, 0] (0-340 ms).
   The party moves to [1, 0], facing east.
   A recessed flagstone sinks with a damp clunk! The iron sewer grate ahead grinds open.
   The party opens the door east (event).
   grate_open is now true.
+  Sewer Company reaches [1, 0] at 340 ms.
 > south
-  The party moves to [1, 1], facing south.
+  Sewer Company steps from [1, 0] to [1, 1] (340-680 ms).
+  Kobold Raiders goes from guard to chase at 400 ms, after Sewer Company.
+  Kobold Raiders steps from [4, 0] to [3, 0] (400-900 ms).
+  Sewer Leech-Slime goes from guard to chase at 400 ms, after Sewer Company.
+  Sewer Leech-Slime steps from [4, 0] to [3, 0] (400-1020 ms).
+  The party moves to [1, 1], facing east.
   The pressure plate rises and the iron sewer grate slams shut!
   grate_open is now false.
+  Sewer Company reaches [1, 1] at 680 ms.
 > west
-  The party moves to [0, 1], facing west.
+  Sewer Company steps from [1, 1] to [0, 1] (680-1020 ms).
+  Kobold Raiders goes from chase to guard at 800 ms, after Sewer Company.
+  Sewer Leech-Slime goes from chase to guard at 800 ms, after Sewer Company.
+  Kobold Raiders reaches [3, 0] at 900 ms.
+  The party moves to [0, 1], facing east.
+  Sewer Company reaches [0, 1] at 1020 ms.
+  Sewer Leech-Slime reaches [3, 0] at 1020 ms.
+> around
+  Sewer Company turns to face west (1020-1360 ms).
+  Sewer Company faces west at 1360 ms.
 > interact
   brick_pressed is now true.
   The loose sewer brick depresses with a crisp snap, revealing a damp alcove inscription: 'Weight holds the iron grate. Step straight through the false masonry east of the kobold alcove to claim the Carved Stone Gem.'
+> around
+  Sewer Company turns to face east (1360-1700 ms).
+  Sewer Company faces east at 1700 ms.
 > east
+  Sewer Company steps from [0, 1] to [1, 1] (1700-2040 ms).
   The party moves to [1, 1], facing east.
+  Sewer Company reaches [1, 1] at 2040 ms.
 > throw 1 heavy_stone north
   Bram throws Heavy Stone north; it bounces off a wall and lands at (1, 0).
   A recessed flagstone sinks with a damp clunk! The iron sewer grate ahead grinds open.
   The party opens the door east (event).
   grate_open is now true.
 > north
-  The party moves to [1, 0], facing north.
+  Sewer Company steps from [1, 1] to [1, 0] (2040-2380 ms).
+  The party moves to [1, 0], facing east.
+  Sewer Company reaches [1, 0] at 2380 ms.
 > east
+  Sewer Company steps from [1, 0] to [2, 0] (2380-2720 ms).
+  Kobold Raiders goes from guard to chase at 2400 ms, after Sewer Company.
+  Sewer Leech-Slime goes from guard to chase at 2400 ms, after Sewer Company.
   The party moves to [2, 0], facing east.
-> east
-  The party moves to [3, 0], facing east.
-> inspect 4 0
-  [4, 0] (1 tile east, 2 occupants): Kobold Raiders [kobold_pack] x2 (hostile, 20/20 Hit Points); Sewer Leech-Slime [sewer_slime_1] (hostile, 15/15 Hit Points).
+  Sewer Company reaches [2, 0] at 2720 ms.
+> bodies
+  Bodies at 2720 ms:
+  cistern_skeleton (Cistern Skeleton) at [0, 2] facing east in nw,sw: ready
+  kobold_pack (Kobold Raiders) at [3, 0] facing west in nw,sw: ready
+  kobold_slinger_1 (Kobold Slinger) at [6, 0] facing west in nw,sw: ready
+  party (Sewer Company) at [2, 0] facing east in nw,ne,sw,se: ready
+  sewer_slime_1 (Sewer Leech-Slime) at [3, 0] facing west in ne,se: ready
 > cast 3 bless
   Aldous casts Bless on the party (2 mana, 18 left).
   A steady golden ward settles over the company, steadying blade and bow (+2 attack).
@@ -43,97 +74,158 @@ seed 42
   Serah is Blessed.
   Aldous is Blessed.
   Vesper is Blessed.
-> cast 4 magic_missile kobold_pack
-  Vesper uses Magic Missile on Kobold Raiders 1.
-  Kobold Raiders 1 loses 11 hit points (arcane, -1 left).  [2d4: 3+1 = 4]
-  Kobold Raiders 1 is out of the fight.
-> shoot 3 kobold_pack
-  Aldous uses Loose (Leather Sling) on Kobold Raiders 2.
-  Aldous rolls Ranged Shot: 15 + 4 + 2 modifiers = 21 against 11: success.  [1d20: 15 = 15]
-  Kobold Raiders 2 loses 3 hit points (physical, 7 left).  [1d4: 1 = 1]
-> tick 2
-  Kobold Raiders 2 uses Rusty Spear on Bram.
-  Kobold Raiders 2 rolls Foe Strike: 14 + 1 = 15 against 17: failure.  [1d20: 14 = 14]
-  Sewer Leech-Slime uses Acid Pseudopod on Bram.
-  Sewer Leech-Slime rolls Foe Strike: 9 + 2 = 11 against 17: failure.  [1d20: 9 = 9]
-  Kobold Slinger fires Pebble Sling west!
-> attack 1 kobold_pack
-  Bram uses Strike (Dwarven Axe) on Kobold Raiders 2.
-  Bram rolls Melee Strike: 5 + 5 + 2 modifiers = 12 against 11: success.  [1d20: 5 = 5]
-  Kobold Raiders 2 loses 8 hit points (physical, -1 left).  [1d10: 3 = 3]
-  Kobold Raiders 2 is out of the fight.
+> act flame_bolt_cast 4
+  Vesper's Flame Bolt: windup (2720-2960 ms).
+  Vesper's Flame Bolt aims at Kobold Raiders.
+  Kobold Raider 1's Rusty Spear: windup (2800-3160 ms).
+  Kobold Raider 1's Rusty Spear aims at Sewer Company.
+  Sewer Leech-Slime's Acid Pseudopod: windup (2800-3220 ms).
+  Sewer Leech-Slime's Acid Pseudopod aims at Sewer Company.
+  Vesper's Flame Bolt: commit (2960-3020 ms).
+  Vesper loses 3 mana (20 left).
+  Kobold Raider 2's Rusty Spear: windup (3000-3360 ms).
+  Kobold Raider 2's Rusty Spear aims at Sewer Company.
+  Vesper's Flame Bolt: effect (3020-3120 ms).
+  Vesper strikes Kobold Raider 1 of Kobold Raiders at [3, 0] at 3020 ms.
+  Kobold Raider 1 loses 11 hit points (fire, -1 left).  [2d8: 1+6 = 7]
+  Kobold Raider 1's Rusty Spear is cut short in its windup at 3020 ms (down).
+  Kobold Raider 1 of Kobold Raiders is down at 3020 ms.
+  Vesper strikes Kobold Raider 2 of Kobold Raiders at [3, 0] at 3020 ms.
+  Kobold Raider 2 loses 18 hit points (fire, -8 left).  [2d8: 7+7 = 14]
+  Kobold Raider 2's Rusty Spear is cut short in its windup at 3020 ms (down).
+  Kobold Raider 2 of Kobold Raiders is down at 3020 ms.
+  Kobold Raiders is defeated at [3, 0] at 3020 ms.
   Experience: Bram 17, Serah 17, Aldous 17, Vesper 17.
-> attack 2 sewer_slime_1
-  Serah uses Strike (Longsword) on Sewer Leech-Slime.
-  Serah rolls Melee Strike: 14 + 5 + 2 modifiers = 21 against 9: success.  [1d20: 14 = 14]
-  Sewer Leech-Slime loses 12 hit points (physical, 3 left).  [1d8: 7 = 7]
-> shoot 4 sewer_slime_1
-  Vesper uses Loose (Short Bow) on Sewer Leech-Slime.
-  Vesper rolls Ranged Shot: 3 + 6 + 2 modifiers = 11 against 9: success.  [1d20: 3 = 3]
-  Sewer Leech-Slime loses 4 hit points (physical, -1 left).  [1d6: 2 = 2]
-  Sewer Leech-Slime is out of the fight.
+  Vesper strikes Sewer Leech-Slime at [3, 0] at 3020 ms.
+  Sewer Leech-Slime loses 14 hit points (fire, 1 left).  [2d8: 4+6 = 10]
+  Vesper's Flame Bolt: recovery (3120-3400 ms).
+  Sewer Leech-Slime's Acid Pseudopod: commit (3220-3220 ms).
+  Sewer Leech-Slime's Acid Pseudopod: effect (3220-3320 ms).
+  Sewer Leech-Slime strikes Bram of Sewer Company at [2, 0] at 3220 ms.
+  Bram loses 4 hit points (acid, 38 left).  [1d4: 3 = 3]
+  Sewer Leech-Slime's Acid Pseudopod: recovery (3320-3840 ms).
+  Vesper finishes Flame Bolt at 3400 ms.
+> act magic_missile_cast 4
+  Vesper's Magic Missile: windup (3400-3620 ms).
+  Vesper's Magic Missile aims at Sewer Leech-Slime.
+  Vesper's Magic Missile: commit (3620-3680 ms).
+  Vesper loses 2 mana (18 left).
+  Vesper's Magic Missile: effect (3680-3760 ms).
+  Shot 1 flies from [2, 0] toward [6, 0] (3680-4000 ms).
+  Vesper's Magic Missile: recovery (3760-4020 ms).
+  Shot 1 (Vesper) strikes Sewer Leech-Slime at [3, 0] at 3760 ms.
+  Sewer Leech-Slime loses 15 hit points (magic, -14 left).  [2d6: 6+5 = 11]
+  Sewer Leech-Slime's Acid Pseudopod is cut short in its recovery at 3760 ms (down).
+  Sewer Leech-Slime is down at 3760 ms.
+  Sewer Leech-Slime is defeated at [3, 0] at 3760 ms.
   Experience: Bram 13, Serah 13, Aldous 13, Vesper 13.
-> tick 2
-  Kobold Slinger uses Pebble Sling on Bram.
-  Kobold Slinger rolls Foe Strike: 18 + 2 = 20 against 17: success.  [1d20: 18 = 18]
-  Bram loses 2 hit points (physical, 40 left).  [1d4: 1 = 1]
-  Kobold Slinger fires Pebble Sling west!
+  Kobold Slinger goes from guard to shoot at 3800 ms, after Sewer Company.
+  Kobold Slinger's Pebble Sling: windup (3800-4200 ms).
+  Kobold Slinger's Pebble Sling aims at Sewer Company.
+  Vesper finishes Magic Missile at 4020 ms.
 > east
+  Sewer Company steps from [2, 0] to [3, 0] (4020-4360 ms).
+  Kobold Slinger's Pebble Sling: commit (4200-4200 ms).
+  Kobold Slinger's Pebble Sling: effect (4200-4280 ms).
+  Shot 2 flies from [6, 0] toward [1, 0] (4200-4800 ms).
+  Kobold Slinger's Pebble Sling: recovery (4280-4800 ms).
+  The party moves to [3, 0], facing east.
+  Sewer Company reaches [3, 0] at 4360 ms.
+> east
+  Sewer Company steps from [3, 0] to [4, 0] (4360-4700 ms).
+  Shot 2 (Kobold Slinger) strikes Bram of Sewer Company at [3, 0] at 4560 ms.
+  Bram loses 5 hit points (physical, 33 left).  [1d4: 4 = 4]
   The party moves to [4, 0], facing east.
   rations is now 9.
+  Sewer Company reaches [4, 0] at 4700 ms.
 > south
-  The party moves to [4, 1], facing south.
+  Sewer Company steps from [4, 0] to [4, 1] (4700-5040 ms).
+  Kobold Slinger finishes Pebble Sling at 4800 ms.
+  The party moves to [4, 1], facing east.
+  Sewer Company reaches [4, 1] at 5040 ms.
 > look
-  Upper Cistern Sewers — Level 1 [4, 1], facing south. south: wall; west: wall; north: open; east: wall.
+  Upper Cistern Sewers — Level 1 [4, 1], facing east. east: wall; south: wall; west: wall; north: open.
 > cast 4 detect_secrets
-  Vesper casts Detect Secrets on the party (2 mana, 19 left).
+  Vesper casts Detect Secrets on the party (2 mana, 16 left).
   Pale blue lantern-fire rims every seam in the brickwork—illusions shimmer faintly (+10 Spot Hidden Masonry; reveals illusory masonry hints).
   Bram is Detect Secrets.
   Serah is Detect Secrets.
   Aldous is Detect Secrets.
   Vesper is Detect Secrets.
 > look
-  Upper Cistern Sewers — Level 1 [4, 1], facing south. south: wall; west: wall; north: open; east: wall; Here: Sense Shimmering Masonry (East) (use read, press, or interact).
+  Upper Cistern Sewers — Level 1 [4, 1], facing east. east: wall; south: wall; west: wall; north: open; Here: Sense Shimmering Masonry (East) (use read, press, or interact).
 > interact
   Guided by Detect Secrets, pale blue lantern-fire outlines a phantom seam along the eastern wall—it is an illusory wall! Step east straight through the stone into the hidden vault at [5, 1].
   illusion_sensed is now true.
 > east
+  Sewer Company steps from [4, 1] to [5, 1] (5040-5380 ms).
+  Kobold Slinger goes from shoot to guard at 5200 ms, after Sewer Company.
   You pass straight through an illusory wall!
   The party moves to [5, 1], facing east.
+  Sewer Company reaches [5, 1] at 5380 ms.
 > take stone_gem
   Bram picks up Carved Stone Gem.
 > take healing_draught
   Bram picks up Healing Draught.
 > west
-  The party moves to [4, 1], facing west.
+  Sewer Company steps from [5, 1] to [4, 1] (5380-5720 ms).
+  The party moves to [4, 1], facing east.
+  Sewer Company reaches [4, 1] at 5720 ms.
 > north
-  The party moves to [4, 0], facing north.
+  Sewer Company steps from [4, 1] to [4, 0] (5720-6060 ms).
+  The party moves to [4, 0], facing east.
+  Sewer Company reaches [4, 0] at 6060 ms.
 > west
-  The party moves to [3, 0], facing west.
+  Sewer Company steps from [4, 0] to [3, 0] (6060-6400 ms).
+  Kobold Slinger goes from guard to shoot at 6200 ms, after Sewer Company.
+  Kobold Slinger's Pebble Sling: windup (6200-6600 ms).
+  Kobold Slinger's Pebble Sling aims at Sewer Company.
+  The party moves to [3, 0], facing east.
+  Sewer Company reaches [3, 0] at 6400 ms.
 > south
-  The party moves to [3, 1], facing south.
+  Sewer Company steps from [3, 0] to [3, 1] (6400-6740 ms).
+  Kobold Slinger's Pebble Sling: commit (6600-6600 ms).
+  Kobold Slinger's Pebble Sling: effect (6600-6680 ms).
+  Shot 3 flies from [6, 0] toward [1, 0] (6600-7200 ms).
+  Kobold Slinger's Pebble Sling: recovery (6680-7200 ms).
+  The party moves to [3, 1], facing east.
+  Sewer Company reaches [3, 1] at 6740 ms.
 > south
-  The party moves to [3, 2], facing south.
+  Sewer Company steps from [3, 1] to [3, 2] (6740-7080 ms).
+  Kobold Slinger goes from shoot to guard at 6800 ms, after Sewer Company.
+  The party moves to [3, 2], facing east.
+  Sewer Company reaches [3, 2] at 7080 ms.
 > east
+  Sewer Company steps from [3, 2] to [4, 2] (7080-7420 ms).
+  Kobold Slinger finishes Pebble Sling at 7200 ms.
+  Shot 3 falls spent at [1, 0] at 7200 ms.
+  Cistern Skeleton goes from guard to chase at 7200 ms, after Sewer Company.
+  Cistern Skeleton steps from [0, 2] to [1, 2] (7200-7740 ms).
   The party moves to [4, 2], facing east.
   rations is now 8.
+  Sewer Company reaches [4, 2] at 7420 ms.
 > interact
   The Carved Stone Gem locks flush into the masonry with an emerald flash! The southern iron gate slides aside.
   The party opens the door east (event).
   gem_socketed is now true.
 > east
+  Sewer Company steps from [4, 2] to [5, 2] (7420-7760 ms).
+  Cistern Skeleton goes from chase to guard at 7600 ms, after Sewer Company.
+  Cistern Skeleton reaches [1, 2] at 7740 ms.
   The party moves to [5, 2], facing east.
-> inspect 6 2
-  [6, 2] (1 tile east): open pit to Sanctum of the Floating Eye — Level 2.
+  Sewer Company reaches [5, 2] at 7760 ms.
+> look
+  Upper Cistern Sewers — Level 1 [5, 2], facing east. east: open; south: wall; west: open; north: wall; Bodies: Cistern Skeleton [cistern_skeleton] (monsters, west, 4) (use act <action> [actor] at <body>).
 > east
+  Sewer Company steps from [5, 2] to [6, 2] (7760-8100 ms).
   The party moves to [6, 2], facing east.
   The open drainage shaft swallows your company—you plunge downward into the Sanctum of the Floating Eye!
-  Bram takes 4 physical fall damage (36 Hit Points left).
-  Serah takes 2 physical fall damage (36 Hit Points left).
+  Bram takes 1 physical fall damage (32 Hit Points left).
+  Serah takes 3 physical fall damage (35 Hit Points left).
   Aldous takes 2 physical fall damage (28 Hit Points left).
-  Vesper takes 2 physical fall damage (22 Hit Points left).
+  Vesper takes 1 physical fall damage (23 Hit Points left).
   The party moves to [0, 1], facing east.
 > look
-  Sanctum of the Floating Eye — Level 2 [0, 1], facing east. east: open; south: open; west: wall; north: open; Hostiles: Crypt Guard [crypt_skeletons] x2 (south, 2, 28/28 Hit Points), Rook Stalker [rook_guard] (south, 2, 18/18 Hit Points) (use attack, shoot, cast, or quick).
+  Sanctum of the Floating Eye — Level 2 [0, 1], facing east. east: open; south: open; west: wall; north: open; Bodies: Crypt Guard [crypt_skeletons] x2 (monsters, south, 2), Rook Stalker [rook_guard] (monsters, south, 2) (use act <action> [actor] at <body>).
 > status
-  Bram (hit points 36/42, 30 xp) | Serah (hit points 36/38, mana 14/14, 30 xp) | Aldous (hit points 28/30, mana 18/20, 30 xp) | Vesper (hit points 22/24, mana 19/23, 30 xp) | gold 40 + 35 + 30 + 25 | carrying Throwing Dagger, Iron Ration, Healing Draught, Iron Ration, Healing Draught, Iron Ration, Steel Darts, Throwing Dagger, Healing Draught
+  Bram (hit points 32/42, 30 xp) | Serah (hit points 35/38, mana 14/14, 30 xp) | Aldous (hit points 28/30, mana 18/20, 30 xp) | Vesper (hit points 23/24, mana 16/23, 30 xp) | gold 40 + 35 + 30 + 25 | carrying Throwing Dagger, Iron Ration, Healing Draught, Iron Ration, Healing Draught, Iron Ration, Steel Darts, Throwing Dagger, Healing Draught

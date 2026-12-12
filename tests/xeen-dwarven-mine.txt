@@ -11,19 +11,17 @@ east
 east
 east
 east
-# Clear Goblin Raiders at (3,4) in non-modal first-person combat
-cast 4 fireball goblin_raiders
-shoot 2 goblin_raiders
-cast 4 magic_arrow goblin_raiders
+# Clear Goblin Raiders at (3,4) in stepped first-person tactical combat
+act fireball_cast 4
+act bow_shot 2
 # Advance to the river bridge and engage the Orc Archers at (7,4)
 east
 east
 east
 east
-cast 4 fireball orc_archers
-shoot 2 orc_archers
-cast 4 magic_arrow orc_archers
-quick
+act fireball_cast 4
+act bow_shot 2
+act magic_arrow_cast 4
 # Enter the Dwarven Mine at (9,4)
 east
 east
@@ -34,10 +32,10 @@ interact
 look
 # Cast Torch Light to illuminate the mine, then clear Mine Skeletons at (2,2)
 cast 3 torch_light
-cast 4 fireball mine_skeletons
-shoot 2 mine_skeletons
-cast 4 magic_arrow mine_skeletons
-quick
+act fireball_cast 4
+act bow_shot 2
+act magic_arrow_cast 4
+act melee_strike 1
 # Advance to Ore Gate Lever (3,2): inspect east rune, pull north lever, open vault door and fight Mine Minotaur at (6,2)
 east
 east
@@ -47,11 +45,11 @@ left
 interact
 right
 east
-cast 4 fireball mine_minotaur
-shoot 2 mine_minotaur
-cast 4 magic_arrow mine_minotaur
+act fireball_cast 4
+act bow_shot 2
+act magic_arrow_cast 4
+act melee_strike 1
 cast 3 first_aid 1
-quick
 # Walk to the southern relic chamber (6,4) and claim the Dwarven Sun-Gear!
 east
 east
