@@ -1,0 +1,122 @@
+[
+  {
+    "type": "item",
+    "id": "pneumatic_ram",
+    "name": "Pneumatic Ram",
+    "kind": "weapon",
+    "tags": ["ram", "melee"],
+    "cost": 35,
+    "currency": "credits",
+    "weight": 4
+  },
+  {
+    "type": "item",
+    "id": "arc_pike",
+    "name": "Arc Pike",
+    "kind": "weapon",
+    "tags": ["pike", "melee"],
+    "cost": 40,
+    "currency": "credits",
+    "weight": 3
+  },
+  {
+    "type": "item",
+    "id": "pulse_carbine",
+    "name": "Pulse Carbine",
+    "kind": "weapon",
+    "tags": ["carbine", "ranged"],
+    "state": { "charged": "true" },
+    "cost": 45,
+    "currency": "credits",
+    "weight": 3
+  },
+  {
+    "type": "item",
+    "id": "scatter_booster",
+    "name": "Scatter Booster",
+    "kind": "weapon",
+    "tags": ["booster", "ranged"],
+    "cost": 55,
+    "currency": "credits",
+    "weight": 4
+  },
+  {
+    "type": "item",
+    "id": "field_welder",
+    "name": "Field Welder",
+    "kind": "support",
+    "tags": ["welder", "support"],
+    "cost": 30,
+    "currency": "credits",
+    "weight": 2
+  },
+  {
+    "type": "item",
+    "id": "visor_optic",
+    "name": "Visor Optic IV",
+    "kind": "optic",
+    "tags": ["light", "visor"],
+    "cost": 25,
+    "currency": "credits",
+    "weight": 1
+  },
+  {
+    "type": "item",
+    "id": "radar_optic",
+    "name": "Radar Scanner Optic",
+    "kind": "optic",
+    "tags": ["radar"],
+    "cost": 30,
+    "currency": "credits",
+    "weight": 1
+  },
+  {
+    "type": "item",
+    "id": "bulkhead_keycard",
+    "name": "Bulkhead Override Keycard",
+    "kind": "misc",
+    "tags": ["keycard"],
+    "cost": 0,
+    "currency": "credits",
+    "weight": 0
+  },
+  {
+    "type": "item",
+    "id": "breach_charge",
+    "name": "Core Breach Charge",
+    "kind": "misc",
+    "tags": ["explosive"],
+    "cost": 0,
+    "currency": "credits",
+    "weight": 1
+  },
+  {
+    "type": "item",
+    "id": "repair_cell",
+    "name": "Nano-Repair Cell",
+    "kind": "consumable",
+    "cost": 20,
+    "currency": "credits",
+    "weight": 1,
+    "use": {
+      "target": "self",
+      "text": "Nano-welders seal hull fractures and recharge the cell bank.",
+      "operations": [
+        { "op": "heal", "track": "hp", "amount": "10" },
+        { "op": "heal", "track": "energy", "amount": "8" }
+      ]
+    }
+  },
+  {
+    "type": "item",
+    "id": "composite_plate",
+    "name": "Composite Chassis Plate",
+    "kind": "armor",
+    "cost": 35,
+    "currency": "credits",
+    "weight": 3,
+    "modifiers": [
+      { "stat": "chassis", "value": "2" }
+    ]
+  }
+]

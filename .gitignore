@@ -1,4 +1,5 @@
 .tales/
+.runtime/
 .asset-studio/
 imported/
 *.rpak

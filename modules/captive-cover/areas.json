@@ -1,0 +1,70 @@
+[
+  {
+    "type": "area",
+    "id": "airlock",
+    "name": "Shuttle Airlock Bay",
+    "renderer": "voxels",
+    "clock": { "mode": "real_time" },
+    "voxels": {
+      "surfaces": "captive-art:foundry_bulkhead",
+      "walls": "bulkhead",
+      "floors": "grating",
+      "ceilings": "conduit",
+      "doors": "airlock_door",
+      "resolution": 8,
+      "wall_thickness": 1,
+      "ceiling": 10,
+      "door_height": 6,
+      "cell_size": 3.0,
+      "eye_height": 1.65,
+      "profiles": {
+        "r": { "shape": "slope", "rises": "east", "rise": 2, "floors": "catwalk" },
+        "c": { "floor": 2, "floors": "catwalk", "walls": "core_wall" }
+      },
+      "cells": [
+        ".rc",
+        ".rc",
+        ".rc"
+      ]
+    },
+    "lighting": {
+      "ambient": "0.48",
+      "carried": { "color": "#88ffcf", "intensity": 2.0, "range": 6.0, "decay": 1.5, "shadows": true }
+    },
+    "map": [
+      "+--+--+--+",
+      "|        |",
+      "+  +  +  +",
+      "|        |",
+      "+  +  +  +",
+      "|        |",
+      "+--+--+--+"
+    ],
+    "cells": [
+      { "at": [0, 1], "event": "shuttle_hatch", "interact": true, "label": "Shuttle Extraction Hatch" },
+      { "at": [1, 1], "event": "parts_fabricator", "interact": true, "label": "ABCC Parts Fabricator" },
+      { "at": [2, 1], "event": "deploy_foundry", "interact": true, "label": "Breach Relay Foundry Bulkhead" }
+    ],
+    "entries": {
+      "bay": { "at": [0, 1], "facing": "east" }
+    }
+  },
+  {
+    "type": "tactics",
+    "id": "airlock",
+    "area": "airlock",
+    "bodies": [
+      { "id": "party", "body": "captive-rules:abcc_squad", "party": true }
+    ]
+  },
+  {
+    "type": "area",
+    "id": "foundry_wing",
+    "name": "Relay Foundry — Sub-Level 01",
+    "generate": {
+      "generator": "base_foundry",
+      "seed": 4,
+      "instance": "sector_1"
+    }
+  }
+]

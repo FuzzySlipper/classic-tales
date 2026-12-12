@@ -1,0 +1,134 @@
+[
+  {
+    "type": "npc",
+    "id": "vanguard",
+    "character": {
+      "name": "Vanguard",
+      "creation": "captive-rules:abcc_chassis",
+      "race": "captive-rules:mk4_droid",
+      "levels": [{ "class": "captive-rules:vanguard", "gain": 22 }],
+      "experience": 0,
+      "attributes": { "chassis": 15, "optics": 11, "reactor": 10 },
+      "tracks": {
+        "hp": { "current": 22, "max": 22 },
+        "energy": { "current": 10, "max": 10 }
+      },
+      "balances": { "credits": 50 },
+      "equipment": ["captive-rules:pneumatic_ram", "captive-rules:visor_optic", "captive-rules:composite_plate"],
+      "pack": [],
+      "spells": [],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "lancer",
+    "character": {
+      "name": "Lancer",
+      "creation": "captive-rules:abcc_chassis",
+      "race": "captive-rules:mk4_droid",
+      "levels": [{ "class": "captive-rules:lancer", "gain": 18 }],
+      "experience": 0,
+      "attributes": { "chassis": 13, "optics": 13, "reactor": 10 },
+      "tracks": {
+        "hp": { "current": 18, "max": 18 },
+        "energy": { "current": 10, "max": 10 }
+      },
+      "balances": { "credits": 40 },
+      "equipment": ["captive-rules:arc_pike"],
+      "pack": [],
+      "spells": [],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "volt",
+    "character": {
+      "name": "Volt",
+      "creation": "captive-rules:abcc_chassis",
+      "race": "captive-rules:mk4_droid",
+      "levels": [{ "class": "captive-rules:volt", "gain": 16 }],
+      "experience": 0,
+      "attributes": { "chassis": 11, "optics": 15, "reactor": 12 },
+      "tracks": {
+        "hp": { "current": 16, "max": 16 },
+        "energy": { "current": 12, "max": 12 }
+      },
+      "balances": { "credits": 40 },
+      "equipment": ["captive-rules:pulse_carbine", "captive-rules:radar_optic"],
+      "pack": [],
+      "spells": [],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "mend",
+    "character": {
+      "name": "Mend",
+      "creation": "captive-rules:abcc_chassis",
+      "race": "captive-rules:mk4_droid",
+      "levels": [{ "class": "captive-rules:mend", "gain": 16 }],
+      "experience": 0,
+      "attributes": { "chassis": 11, "optics": 13, "reactor": 14 },
+      "tracks": {
+        "hp": { "current": 16, "max": 16 },
+        "energy": { "current": 14, "max": 14 }
+      },
+      "balances": { "credits": 40 },
+      "equipment": ["captive-rules:scatter_booster", "captive-rules:field_welder"],
+      "pack": [],
+      "spells": [],
+      "conditions": []
+    }
+  },
+  {
+    "type": "npc",
+    "id": "uplink",
+    "character": {
+      "name": "Uplink",
+      "creation": "captive-rules:abcc_chassis",
+      "race": "captive-rules:mk4_droid",
+      "levels": [{ "class": "captive-rules:relay", "gain": 10 }],
+      "experience": 0,
+      "attributes": { "chassis": 8, "optics": 14, "reactor": 10 },
+      "tracks": {
+        "hp": { "current": 10, "max": 10 },
+        "energy": { "current": 10, "max": 10 }
+      },
+      "balances": { "credits": 0 },
+      "equipment": [],
+      "pack": [],
+      "spells": [],
+      "conditions": []
+    }
+  },
+  {
+    "type": "variable",
+    "id": "core_armed",
+    "value_type": "boolean",
+    "initial": "false"
+  },
+  {
+    "type": "variable",
+    "id": "core_detonated",
+    "value_type": "boolean",
+    "initial": "false"
+  },
+  {
+    "type": "campaign",
+    "id": "signal_zero",
+    "name": "Signal Zero",
+    "skin": "captive-art:abcc_crt",
+    "clock": { "mode": "real_time", "step_ms": 20 },
+    "cell_slots": "captive-rules:quad",
+    "formation": "captive-rules:abcc_ring",
+    "inventory": { "shared": true, "spaces": 12, "columns": 4 },
+    "rendering": { "shadows": true, "shadow_budget": 12 },
+    "start": { "area": "airlock", "entry": "bay" },
+    "intro": "intro_brig",
+    "party": { "min": 1, "max": 5 },
+    "starting_party": ["vanguard", "lancer", "volt", "mend", "uplink"]
+  }
+]

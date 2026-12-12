@@ -1,0 +1,718 @@
+seed 42
+  The party is in Shuttle Airlock Bay at [0, 1], facing east.
+  [picture captive-art:intro_brig]
+  ORBITAL BRIG CELL 114 — ABCC BRIEFCASE LINK ESTABLISHED. Four Mk-IV droids and your central UPLINK relay stand inside the Shuttle Airlock Bay of Detention Base 01. Equip at the Parts Fabricator, breach the Relay Foundry bulkhead, plant the Core Breach Charge on the fusion generator, and extract back to the shuttle before the meltdown timer expires. Remember: droids cannot heal by resting, and any unscreened gap in your 3x3 ring exposes UPLINK directly.
+  The party receives 1 × Bulkhead Override Keycard.
+  The party receives 1 × Core Breach Charge.
+  The party receives 2 × Nano-Repair Cell.
+> formation
+  Formation ABCC Escort Ring (x to the right, y toward the rear):
+  y -1: -1,-1 front-left Lancer | 0,-1 point Vanguard | 1,-1 front-right Volt
+  y 0: -1,0 left-flank Mend | 0,0 uplink-core* Uplink | 1,0 right-flank -
+  y 1: -1,1 rear-left - | 0,1 rear-guard - | 1,1 rear-right -
+  a blow from 0,-1 Vanguard, 1,-1 Volt, 1,0 Uplink, 1,1 Uplink, 0,1 Uplink, -1,1 Uplink, -1,0 Mend, -1,-1 Lancer
+  exposed from: 1,0, 1,1, 0,1, -1,1
+> forward
+  ABCC Droid Squad steps from [0, 1] to [1, 1] (0-360 ms).
+> wait 400ms
+  The party moves to [1, 1], facing east.
+  ABCC Droid Squad reaches [1, 1] at 360 ms.
+> interact
+  ABCC Parts Fabricator — offering field repair cells and spare chassis modules for Corporate Scrip. Balances: 170 credits. Buy: [1] Nano-Repair Cell 20 credits  [2] Composite Chassis Plate 35 credits  [3] Visor Optic IV 25 credits  [4] Radar Scanner Optic 30 credits. Sell: [1] Bulkhead Override Keycard 0 credits (cannot sell: Bulkhead Override Keycard cannot be sold.)  [2] Core Breach Charge 0 credits (cannot sell: Core Breach Charge cannot be sold.)  [3] Nano-Repair Cell 10 credits  [4] Nano-Repair Cell 10 credits  [5] Pneumatic Ram (Vanguard) 17.5 credits  [6] Visor Optic IV (Vanguard) 12.5 credits  [7] Composite Chassis Plate (Vanguard) 17.5 credits  [8] Arc Pike (Lancer) 20 credits  [9] Pulse Carbine (Volt) 22.5 credits  [10] Radar Scanner Optic (Volt) 15 credits  [11] Scatter Booster (Mend) 27.5 credits  [12] Field Welder (Mend) 15 credits. Commands: buy <n>, sell <n>, leave.
+> buy 1
+  The party buys Nano-Repair Cell for 20 credits.
+  ABCC Parts Fabricator — offering field repair cells and spare chassis modules for Corporate Scrip. Balances: 150 credits. Buy: [1] Nano-Repair Cell 20 credits  [2] Composite Chassis Plate 35 credits  [3] Visor Optic IV 25 credits  [4] Radar Scanner Optic 30 credits. Sell: [1] Bulkhead Override Keycard 0 credits (cannot sell: Bulkhead Override Keycard cannot be sold.)  [2] Core Breach Charge 0 credits (cannot sell: Core Breach Charge cannot be sold.)  [3] Nano-Repair Cell 10 credits  [4] Nano-Repair Cell 10 credits  [5] Nano-Repair Cell 10 credits  [6] Pneumatic Ram (Vanguard) 17.5 credits  [7] Visor Optic IV (Vanguard) 12.5 credits  [8] Composite Chassis Plate (Vanguard) 17.5 credits  [9] Arc Pike (Lancer) 20 credits  [10] Pulse Carbine (Volt) 22.5 credits  [11] Radar Scanner Optic (Volt) 15 credits  [12] Scatter Booster (Mend) 27.5 credits  [13] Field Welder (Mend) 15 credits. Commands: buy <n>, sell <n>, leave.
+> leave
+  The party leaves the shop.
+> formation place Mend 1,0
+  Formation ABCC Escort Ring, draft (x to the right, y toward the rear):
+  y -1: -1,-1 front-left Lancer | 0,-1 point Vanguard | 1,-1 front-right Volt
+  y 0: -1,0 left-flank - | 0,0 uplink-core* Uplink | 1,0 right-flank Mend
+  y 1: -1,1 rear-left - | 0,1 rear-guard - | 1,1 rear-right -
+  a blow from 0,-1 Vanguard, 1,-1 Volt, 1,0 Mend, 1,1 Uplink, 0,1 Uplink, -1,1 Uplink, -1,0 Uplink, -1,-1 Lancer
+  exposed from: 1,1, 0,1, -1,1, -1,0
+  moves: Mend -1,0 -> 1,0
+> formation execute
+  The party starts to re-form (ABCC Escort Ring) at 400 ms: Mend -1,0 -> 1,0.
+  Mend's Re-form Chassis: windup (400-1000 ms).
+> wait 900ms
+  Mend's Re-form Chassis: commit (1000-1000 ms).
+  Mend's Re-form Chassis: effect (1000-1000 ms).
+  The party has re-formed (ABCC Escort Ring) at 1000 ms: Mend -1,0 -> 1,0.
+  Mend's Re-form Chassis: recovery (1000-1200 ms).
+  Mend finishes Re-form Chassis at 1200 ms.
+> formation
+  Formation ABCC Escort Ring (x to the right, y toward the rear):
+  y -1: -1,-1 front-left Lancer | 0,-1 point Vanguard | 1,-1 front-right Volt
+  y 0: -1,0 left-flank - | 0,0 uplink-core* Uplink | 1,0 right-flank Mend
+  y 1: -1,1 rear-left - | 0,1 rear-guard - | 1,1 rear-right -
+  a blow from 0,-1 Vanguard, 1,-1 Volt, 1,0 Mend, 1,1 Uplink, 0,1 Uplink, -1,1 Uplink, -1,0 Uplink, -1,-1 Lancer
+  exposed from: 1,1, 0,1, -1,1, -1,0
+> forward
+  ABCC Droid Squad steps from [1, 1] to [2, 1] (1300-1660 ms).
+> wait 400ms
+  The party moves to [2, 1], facing east.
+  ABCC Droid Squad reaches [2, 1] at 1660 ms.
+> interact
+  The party is in Relay Foundry — Sub-Level 01 at [10, 7], facing north.
+  Pneumatic seals hiss open into Relay Foundry Sub-Level 01. Radar pings hostile patrol signatures through the bulkhead grating. Locate the fusion core, plant the Breach Charge, and get back to this airlock.
+> bodies
+  Bodies at 1700 ms:
+  enforcers (Enforcer Pair) at [8, 3] facing north in nw,ne,sw,se: ready
+  flamer (Thermal Bot) at [6, 3] facing north in nw,sw: ready
+  party (ABCC Droid Squad) at [10, 7] facing north in nw,ne,sw,se: ready
+  sentry_1 (Sentry Drone) at [10, 6] facing north in nw,sw: ready
+  sentry_2 (Sentry Drone) at [7, 2] facing east in nw,sw: ready
+  turret (Rail Turret) at [3, 5] facing east in nw,sw: ready
+> volley
+  captive-rules: {"op":"start_action","actor":"Volt","action":"captive-rules:pulse_fire"}.
+  Volt's Pulse Fire: windup (1700-1940 ms).
+  Volt's Pulse Fire aims at Sentry Drone.
+  captive-rules: {"op":"start_action","actor":"Mend","action":"captive-rules:scatter_blast"}.
+  Mend's Scatter Blast: windup (1700-1980 ms).
+  Mend's Scatter Blast aims at Sentry Drone.
+  captive-rules: {"op":"start_action","actor":"Lancer","action":"captive-rules:pike_thrust"}.
+  Lancer's Arc Pike: windup (1700-1960 ms).
+  Lancer's Arc Pike aims at Sentry Drone.
+  captive-rules: {"op":"start_action","actor":"Vanguard","action":"captive-rules:ram_strike"}.
+  Vanguard's Ram Strike: windup (1700-1920 ms).
+  Vanguard's Ram Strike aims at Sentry Drone.
+  captive-rules: status_line is now ORDER: FORWARD VOLLEY.
+> wait 1600ms
+  Sentry Drone goes from patrol to alert at 1700 ms, after ABCC Droid Squad.
+  Sentry Drone turns to face south (1700-2140 ms).
+  Enforcer Pair steps from [8, 3] to [8, 2] (1700-2280 ms).
+  Thermal Bot steps from [6, 3] to [6, 2] (1700-2320 ms).
+  Sentry Drone waits for [8, 2] at 1700 ms: [8, 2] has no room for Sentry Drone.
+  Sentry Drone goes from alert to chase at 1900 ms, after ABCC Droid Squad.
+  Vanguard's Ram Strike: commit (1920-1980 ms).
+  Volt's Pulse Fire: commit (1940-1980 ms).
+  Volt's Pulse Carbine: charged is now false.
+  Lancer's Arc Pike: commit (1960-2020 ms).
+  Vanguard's Ram Strike: effect (1980-2100 ms).
+  Vanguard strikes Sentry Drone at [10, 6] at 1980 ms.
+  Sentry Drone loses 7 hull (3 left).
+  Volt's Pulse Fire: effect (1980-2060 ms).
+  Shot 1 flies from [10, 7] toward [10, 4] (1980-2220 ms).
+  Mend's Scatter Blast: commit (1980-2040 ms).
+  Mend loses 2 battery (12 left).
+  Lancer's Arc Pike: effect (2020-2140 ms).
+  Lancer strikes Sentry Drone at [10, 6] at 2020 ms.
+  Sentry Drone loses 3 hull (0 left).
+  Sentry Drone is down at 2020 ms.
+  Sentry Drone is defeated at [10, 6] at 2020 ms.
+  Experience: Vanguard 3, Lancer 3, Volt 3, Mend 3, Uplink 3.
+  captive-rules: hostiles_down is now 1.
+  captive-rules: status_line is now HOSTILE NEUTRALISED (1 TOTAL).
+  Mend's Scatter Blast: effect (2040-2160 ms).
+  Mend's Scatter Blast has nothing in reach.
+  Volt's Pulse Fire: recovery (2060-2380 ms).
+  Vanguard's Ram Strike: recovery (2100-2460 ms).
+  Lancer's Arc Pike: recovery (2140-2520 ms).
+  Mend's Scatter Blast: recovery (2160-2600 ms).
+  Shot 1 strikes the wall at [10, 4] at 2220 ms.
+  Enforcer Pair reaches [8, 2] at 2280 ms.
+  Enforcer Pair waits for [7, 2] at 2280 ms: [7, 2] has no room for Enforcer Pair.
+  Thermal Bot reaches [6, 2] at 2320 ms.
+  Thermal Bot steps from [6, 2] to [7, 2] (2320-2940 ms).
+  Volt finishes Pulse Fire at 2380 ms.
+  ABCC: Volt capacitor spent — cycling heat vents.
+  Volt goes on to Vent Capacitor: windup (2380-3080 ms).
+  Vanguard finishes Ram Strike at 2460 ms.
+  Lancer finishes Arc Pike at 2520 ms.
+  Mend finishes Scatter Blast at 2600 ms.
+  Thermal Bot reaches [7, 2] at 2940 ms.
+  Thermal Bot steps from [7, 2] to [6, 2] (2940-3560 ms).
+  Volt's Vent Capacitor: commit (3080-3080 ms).
+  Volt's Vent Capacitor: effect (3080-3140 ms).
+  Volt's Pulse Carbine: charged is now true.
+  Volt's Vent Capacitor: recovery (3140-3280 ms).
+  Volt finishes Vent Capacitor at 3280 ms.
+> bodies
+  Bodies at 3300 ms:
+  enforcers (Enforcer Pair) at [8, 2] facing north in nw,ne,sw,se: ready
+  flamer (Thermal Bot) at [7, 2] facing east in ne,se: step to [6, 2] facing west until 3560 ms
+  party (ABCC Droid Squad) at [10, 7] facing north in nw,ne,sw,se: ready
+  sentry_2 (Sentry Drone) at [7, 2] facing east in nw,sw: ready
+  turret (Rail Turret) at [3, 5] facing east in nw,sw: ready
+> forward
+  ABCC Droid Squad steps from [10, 7] to [10, 6] (3300-3660 ms).
+> wait 400ms
+  Thermal Bot reaches [6, 2] at 3560 ms.
+  Thermal Bot steps from [6, 2] to [6, 3] (3560-4180 ms).
+  The party moves to [10, 6], facing north.
+  ABCC Droid Squad reaches [10, 6] at 3660 ms.
+> forward
+  ABCC Droid Squad steps from [10, 6] to [10, 5] (3700-4060 ms).
+> wait 400ms
+  The party moves to [10, 5], facing north.
+  ABCC Droid Squad reaches [10, 5] at 4060 ms.
+> forward
+  ABCC Droid Squad steps from [10, 5] to [10, 4] (4100-4460 ms).
+> wait 400ms
+  Thermal Bot reaches [6, 3] at 4180 ms.
+  Thermal Bot steps from [6, 3] to [6, 2] (4180-4800 ms).
+  The party moves to [10, 4], facing north.
+  ABCC Droid Squad reaches [10, 4] at 4460 ms.
+> left
+  ABCC Droid Squad turns to face west (4500-4680 ms).
+> wait 200ms
+  ABCC Droid Squad faces west at 4680 ms.
+> open west
+  The party opens the door west (key).
+> forward
+  ABCC Droid Squad steps from [10, 4] to [9, 4] (4700-5060 ms).
+> wait 400ms
+  Thermal Bot reaches [6, 2] at 4800 ms.
+  Thermal Bot steps from [6, 2] to [7, 2] (4800-5420 ms).
+  The party moves to [9, 4], facing west.
+  ABCC Droid Squad reaches [9, 4] at 5060 ms.
+> open west
+  The party opens the door west (key).
+> forward
+  ABCC Droid Squad steps from [9, 4] to [8, 4] (5100-5460 ms).
+> wait 400ms
+  Enforcer Pair goes from patrol to chase at 5100 ms, after ABCC Droid Squad.
+  Thermal Bot reaches [7, 2] at 5420 ms.
+  Thermal Bot steps from [7, 2] to [6, 2] (5420-6040 ms).
+  The party moves to [8, 4], facing west.
+  ABCC Droid Squad reaches [8, 4] at 5460 ms.
+> bodies
+  Bodies at 5500 ms:
+  enforcers (Enforcer Pair) at [8, 2] facing north in nw,ne,sw,se: ready
+  flamer (Thermal Bot) at [7, 2] facing east in ne,se: step to [6, 2] facing west until 6040 ms
+  party (ABCC Droid Squad) at [8, 4] facing west in nw,ne,sw,se: ready
+  sentry_2 (Sentry Drone) at [7, 2] facing east in nw,sw: ready
+  turret (Rail Turret) at [3, 5] facing east in nw,sw: ready
+> breach
+  captive-rules: breaching is now true.
+  captive-rules: status_line is now ORDER: BREACH RUSH — DRIVE LOCKED.
+  ABCC: Breach Rush engaged! Front chassis surging forward.
+  captive-rules: timer breach_done is due at 6200 ms.
+  captive-rules: {"op":"start_action","actor":"Vanguard","action":"captive-rules:ram_strike"}.
+  captive-rules's op start_action was refused: Vanguard can't Ram Strike: nothing in reach.
+  captive-rules: {"op":"start_action","actor":"Lancer","action":"captive-rules:pike_thrust"}.
+  captive-rules's op start_action was refused: Lancer can't Arc Pike: nothing in reach.
+  captive-rules: {"op":"start_action","actor":"Mend","action":"captive-rules:scatter_blast"}.
+  captive-rules's op start_action was refused: Mend can't Scatter Blast: nothing in reach.
+> wait 800ms
+  Enforcer Pair steps from [8, 2] to [8, 3] (5500-6080 ms).
+  Thermal Bot goes from patrol to chase at 5500 ms, after ABCC Droid Squad.
+  Sentry Drone goes from patrol to alert at 5500 ms, after ABCC Droid Squad.
+  Sentry Drone turns to face south (5500-5720 ms).
+  Sentry Drone goes from alert to chase at 5700 ms, after ABCC Droid Squad.
+  Sentry Drone faces south at 5720 ms.
+  Sentry Drone steps from [7, 2] to [7, 3] (5900-6440 ms).
+  Thermal Bot reaches [6, 2] at 6040 ms.
+  Enforcer Pair reaches [8, 3] at 6080 ms.
+  Enforcer Unit 1's Arc Baton: windup (6100-6460 ms).
+  Enforcer Unit 1's Arc Baton aims at ABCC Droid Squad.
+  Thermal Bot steps from [6, 2] to [7, 2] (6100-6720 ms).
+  captive-rules: timer breach_done runs.
+  captive-rules: breaching is now false.
+  captive-rules: status_line is now BREACH COMPLETE — DRIVE UNLOCKED.
+> right
+  ABCC Droid Squad turns to face north (6300-6480 ms).
+> wait 200ms
+  Enforcer Unit 2's Arc Baton: windup (6300-6660 ms).
+  Enforcer Unit 2's Arc Baton aims at ABCC Droid Squad.
+  Sentry Drone reaches [7, 3] at 6440 ms.
+  Enforcer Unit 1's Arc Baton: commit (6460-6460 ms).
+  Enforcer Unit 1's Arc Baton: effect (6460-6560 ms).
+  Enforcer Unit 1 strikes Uplink of ABCC Droid Squad at [8, 4] at 6460 ms.
+  Uplink loses 4 hull (6 left).
+  ABCC Droid Squad faces north at 6480 ms.
+> volley
+  captive-rules: {"op":"start_action","actor":"Volt","action":"captive-rules:pulse_fire"}.
+  Volt's Pulse Fire: windup (6500-6740 ms).
+  Volt's Pulse Fire aims at Enforcer Pair.
+  captive-rules: {"op":"start_action","actor":"Mend","action":"captive-rules:scatter_blast"}.
+  Mend's Scatter Blast: windup (6500-6780 ms).
+  Mend's Scatter Blast aims at Enforcer Pair.
+  captive-rules: {"op":"start_action","actor":"Lancer","action":"captive-rules:pike_thrust"}.
+  Lancer's Arc Pike: windup (6500-6760 ms).
+  Lancer's Arc Pike aims at Enforcer Pair.
+  captive-rules: {"op":"start_action","actor":"Vanguard","action":"captive-rules:ram_strike"}.
+  Vanguard's Ram Strike: windup (6500-6720 ms).
+  Vanguard's Ram Strike aims at Enforcer Pair.
+  captive-rules: status_line is now ORDER: FORWARD VOLLEY.
+> wait 1400ms
+  Sentry Drone steps from [7, 3] to [7, 4] (6500-7040 ms).
+  Enforcer Unit 1's Arc Baton: recovery (6560-7000 ms).
+  Enforcer Unit 2's Arc Baton: commit (6660-6660 ms).
+  Enforcer Unit 2's Arc Baton: effect (6660-6760 ms).
+  Enforcer Unit 2 strikes Lancer of ABCC Droid Squad at [8, 4] at 6660 ms.
+  Lancer loses 4 hull (14 left).
+  Vanguard's Ram Strike: commit (6720-6780 ms).
+  Thermal Bot reaches [7, 2] at 6720 ms.
+  Volt's Pulse Fire: commit (6740-6780 ms).
+  Volt's Pulse Carbine: charged is now false.
+  Enforcer Unit 2's Arc Baton: recovery (6760-7200 ms).
+  Lancer's Arc Pike: commit (6760-6820 ms).
+  Vanguard's Ram Strike: effect (6780-6900 ms).
+  Vanguard strikes Enforcer Unit 1 of Enforcer Pair at [8, 3] at 6780 ms.
+  Enforcer Unit 1 loses 7 hull (1 left).
+  Volt's Pulse Fire: effect (6780-6860 ms).
+  Shot 2 flies from [8, 4] toward [8, 2] (6780-6940 ms).
+  Mend's Scatter Blast: commit (6780-6840 ms).
+  Mend loses 2 battery (10 left).
+  Lancer's Arc Pike: effect (6820-6940 ms).
+  Lancer strikes Enforcer Unit 2 of Enforcer Pair at [8, 3] at 6820 ms.
+  Enforcer Unit 2 loses 6 hull (2 left).
+  Mend's Scatter Blast: effect (6840-6960 ms).
+  Mend strikes Enforcer Unit 1 of Enforcer Pair at [8, 3] at 6840 ms.
+  Enforcer Unit 1 loses 1 hull (0 left).
+  Enforcer Unit 1's Arc Baton is cut short in its recovery at 6840 ms (down).
+  Enforcer Unit 1 of Enforcer Pair is down at 6840 ms.
+  Mend strikes Enforcer Unit 2 of Enforcer Pair at [8, 3] at 6840 ms.
+  Enforcer Unit 2 loses 2 hull (0 left).
+  Enforcer Unit 2's Arc Baton is cut short in its recovery at 6840 ms (down).
+  Enforcer Unit 2 of Enforcer Pair is down at 6840 ms.
+  Enforcer Pair is defeated at [8, 3] at 6840 ms.
+  Experience: Vanguard 6, Lancer 6, Volt 6, Mend 6, Uplink 6.
+  captive-rules: hostiles_down is now 2.
+  captive-rules: status_line is now HOSTILE NEUTRALISED (2 TOTAL).
+  Volt's Pulse Fire: recovery (6860-7180 ms).
+  Vanguard's Ram Strike: recovery (6900-7260 ms).
+  Thermal Bot steps from [7, 2] to [8, 2] (6900-7520 ms).
+  Lancer's Arc Pike: recovery (6940-7320 ms).
+  Shot 2 strikes the wall at [8, 2] at 6940 ms.
+  Mend's Scatter Blast: recovery (6960-7400 ms).
+  Sentry Drone reaches [7, 4] at 7040 ms.
+  Sentry Drone turns to face east (7100-7320 ms).
+  Volt finishes Pulse Fire at 7180 ms.
+  ABCC: Volt capacitor spent — cycling heat vents.
+  Volt goes on to Vent Capacitor: windup (7180-7880 ms).
+  Vanguard finishes Ram Strike at 7260 ms.
+  Lancer finishes Arc Pike at 7320 ms.
+  Sentry Drone faces east at 7320 ms.
+  Mend finishes Scatter Blast at 7400 ms.
+  Sentry Drone's Sentry Laser: windup (7500-7920 ms).
+  Sentry Drone's Sentry Laser aims at ABCC Droid Squad.
+  Thermal Bot reaches [8, 2] at 7520 ms.
+  Thermal Bot steps from [8, 2] to [8, 3] (7700-8320 ms).
+  Volt's Vent Capacitor: commit (7880-7880 ms).
+  Volt's Vent Capacitor: effect (7880-7940 ms).
+  Volt's Pulse Carbine: charged is now true.
+> bodies
+  Bodies at 7900 ms:
+  flamer (Thermal Bot) at [8, 2] facing east in ne,se: step to [8, 3] facing south until 8320 ms
+  party (ABCC Droid Squad) at [8, 4] facing north in nw,ne,sw,se: ready
+  sentry_2 (Sentry Drone) at [7, 4] facing east in nw,sw: ready
+  turret (Rail Turret) at [3, 5] facing east in nw,sw: ready
+> left
+  ABCC Droid Squad turns to face west (7900-8080 ms).
+> wait 200ms
+  Sentry Drone's Sentry Laser: commit (7920-7920 ms).
+  Sentry Drone's Sentry Laser: effect (7920-8000 ms).
+  Shot 3 flies from [7, 4] toward [11, 4] (7920-8360 ms).
+  Volt's Vent Capacitor: recovery (7940-8080 ms).
+  Sentry Drone's Sentry Laser: recovery (8000-8500 ms).
+  Shot 3 (Sentry Drone) strikes Uplink of ABCC Droid Squad at [8, 4] at 8030 ms.
+  Uplink loses 4 hull (2 left).
+  Volt finishes Vent Capacitor at 8080 ms.
+  ABCC Droid Squad faces west at 8080 ms.
+> volley
+  captive-rules: {"op":"start_action","actor":"Volt","action":"captive-rules:pulse_fire"}.
+  Volt's Pulse Fire: windup (8100-8340 ms).
+  Volt's Pulse Fire aims at Sentry Drone.
+  captive-rules: {"op":"start_action","actor":"Mend","action":"captive-rules:scatter_blast"}.
+  Mend's Scatter Blast: windup (8100-8380 ms).
+  Mend's Scatter Blast aims at Sentry Drone.
+  captive-rules: {"op":"start_action","actor":"Lancer","action":"captive-rules:pike_thrust"}.
+  Lancer's Arc Pike: windup (8100-8360 ms).
+  Lancer's Arc Pike aims at Sentry Drone.
+  captive-rules: {"op":"start_action","actor":"Vanguard","action":"captive-rules:ram_strike"}.
+  Vanguard's Ram Strike: windup (8100-8320 ms).
+  Vanguard's Ram Strike aims at Sentry Drone.
+  captive-rules: status_line is now ORDER: FORWARD VOLLEY.
+> wait 1400ms
+  Vanguard's Ram Strike: commit (8320-8380 ms).
+  Thermal Bot reaches [8, 3] at 8320 ms.
+  Volt's Pulse Fire: commit (8340-8380 ms).
+  Volt's Pulse Carbine: charged is now false.
+  Lancer's Arc Pike: commit (8360-8420 ms).
+  Vanguard's Ram Strike: effect (8380-8500 ms).
+  Vanguard strikes Sentry Drone at [7, 4] at 8380 ms.
+  Sentry Drone loses 7 hull (3 left).
+  Volt's Pulse Fire: effect (8380-8460 ms).
+  Shot 4 flies from [8, 4] toward [5, 4] (8380-8620 ms).
+  Mend's Scatter Blast: commit (8380-8440 ms).
+  Mend loses 2 battery (8 left).
+  Lancer's Arc Pike: effect (8420-8540 ms).
+  Lancer strikes Sentry Drone at [7, 4] at 8420 ms.
+  Sentry Drone loses 3 hull (0 left).
+  Sentry Drone's Sentry Laser is cut short in its recovery at 8420 ms (down).
+  Sentry Drone is down at 8420 ms.
+  Sentry Drone is defeated at [7, 4] at 8420 ms.
+  Experience: Vanguard 3, Lancer 3, Volt 3, Mend 3, Uplink 3.
+  captive-rules: hostiles_down is now 3.
+  captive-rules: status_line is now HOSTILE NEUTRALISED (3 TOTAL).
+  Mend's Scatter Blast: effect (8440-8560 ms).
+  Mend's Scatter Blast has nothing in reach.
+  Volt's Pulse Fire: recovery (8460-8780 ms).
+  Vanguard's Ram Strike: recovery (8500-8860 ms).
+  Thermal Bot's Thermal Sweep: windup (8500-8980 ms).
+  Thermal Bot's Thermal Sweep aims at ABCC Droid Squad.
+  Lancer's Arc Pike: recovery (8540-8920 ms).
+  Mend's Scatter Blast: recovery (8560-9000 ms).
+  Shot 4 strikes the wall at [5, 4] at 8620 ms.
+  Volt finishes Pulse Fire at 8780 ms.
+  ABCC: Volt capacitor spent — cycling heat vents.
+  Volt goes on to Vent Capacitor: windup (8780-9480 ms).
+  Vanguard finishes Ram Strike at 8860 ms.
+  Lancer finishes Arc Pike at 8920 ms.
+  Thermal Bot's Thermal Sweep: commit (8980-8980 ms).
+  Thermal Bot's Thermal Sweep: effect (8980-9100 ms).
+  Thermal Bot strikes Vanguard of ABCC Droid Squad at [8, 4] at 8980 ms.
+  Vanguard loses 3 hull (19 left).
+  Thermal Bot strikes Lancer of ABCC Droid Squad at [8, 4] at 8980 ms.
+  Lancer loses 3 hull (11 left).
+  Thermal Bot strikes Volt of ABCC Droid Squad at [8, 4] at 8980 ms.
+  Volt loses 3 hull (13 left).
+  Thermal Bot strikes Mend of ABCC Droid Squad at [8, 4] at 8980 ms.
+  Mend loses 3 hull (13 left).
+  Thermal Bot strikes Uplink of ABCC Droid Squad at [8, 4] at 8980 ms.
+  Uplink loses 2 hull (0 left).
+  Uplink of ABCC Droid Squad is down at 8980 ms.
+  CRITICAL ALERT: Central UPLINK relay severed — remote control degrading!
+  captive-rules: status_line is now CRITICAL: UPLINK RELAY DOWN.
+  Mend finishes Scatter Blast at 9000 ms.
+  Thermal Bot's Thermal Sweep: recovery (9100-9700 ms).
+  Volt's Vent Capacitor: commit (9480-9480 ms).
+  Volt's Vent Capacitor: effect (9480-9540 ms).
+  Volt's Pulse Carbine: charged is now true.
+> act field_weld Mend at Vanguard
+  Mend's Field Weld: windup (9500-9800 ms).
+  Mend's Field Weld aims at Vanguard.
+> wait 800ms
+  Volt's Vent Capacitor: recovery (9540-9680 ms).
+  Volt finishes Vent Capacitor at 9680 ms.
+  Thermal Bot finishes Thermal Sweep at 9700 ms.
+  Mend's Field Weld: commit (9800-9860 ms).
+  Mend loses 2 battery (6 left).
+  Mend's Field Weld: effect (9860-9980 ms).
+  Mend strikes Vanguard of ABCC Droid Squad at [8, 4] at 9860 ms.
+  Vanguard regains 3 hull (22).
+  Mend's Field Weld: recovery (9980-10300 ms).
+  Mend finishes Field Weld at 10300 ms.
+> bodies
+  Bodies at 10300 ms:
+  flamer (Thermal Bot) at [8, 3] facing south in ne,se: ready
+  party (ABCC Droid Squad) at [8, 4] facing west in nw,ne,sw,se: ready
+  turret (Rail Turret) at [3, 5] facing east in nw,sw: ready
+> members
+  Members at 10300 ms:
+  Thermal Bot (flamer) of Thermal Bot: energy 10, hp 14/14
+  Vanguard (Vanguard) of ABCC Droid Squad: energy 10/10, hp 22/22
+  Lancer (Lancer) of ABCC Droid Squad: energy 10/10, hp 11/18
+  Volt (Volt) of ABCC Droid Squad: energy 12/12, hp 13/16
+  Mend (Mend) of ABCC Droid Squad: energy 6/14, hp 13/16
+  Uplink (Uplink) of ABCC Droid Squad: energy 10/10, hp 0/10; down
+  Rail Turret (turret) of Rail Turret: energy 10, hp 12/12
+  defeated here: enforcers, sentry_1, sentry_2
+> forward
+  ABCC Droid Squad steps from [8, 4] to [7, 4] (10300-10660 ms).
+> wait 400ms
+  The party moves to [7, 4], facing west.
+  ABCC Droid Squad reaches [7, 4] at 10660 ms.
+> forward
+  ABCC Droid Squad steps from [7, 4] to [6, 4] (10700-11060 ms).
+> wait 400ms
+  Thermal Bot steps from [8, 3] to [8, 4] (10700-11320 ms).
+  The party moves to [6, 4], facing west.
+  ABCC Droid Squad reaches [6, 4] at 11060 ms.
+> forward
+  ABCC Droid Squad steps from [6, 4] to [5, 4] (11100-11460 ms).
+> wait 400ms
+  Thermal Bot reaches [8, 4] at 11320 ms.
+  The party moves to [5, 4], facing west.
+  ABCC Droid Squad reaches [5, 4] at 11460 ms.
+> left
+  ABCC Droid Squad turns to face south (11500-11680 ms).
+> wait 200ms
+  Thermal Bot steps from [8, 4] to [7, 4] (11500-12120 ms).
+  ABCC Droid Squad faces south at 11680 ms.
+> forward
+  ABCC Droid Squad steps from [5, 4] to [5, 5] (11700-12060 ms).
+> wait 400ms
+  The party moves to [5, 5], facing south.
+  ABCC Droid Squad reaches [5, 5] at 12060 ms.
+> right
+  ABCC Droid Squad turns to face west (12100-12280 ms).
+> wait 200ms
+  Thermal Bot reaches [7, 4] at 12120 ms.
+  ABCC Droid Squad faces west at 12280 ms.
+> open west
+  The party opens the door west (key).
+> forward
+  ABCC Droid Squad steps from [5, 5] to [4, 5] (12300-12660 ms).
+> wait 400ms
+  Thermal Bot steps from [7, 4] to [7, 5] (12300-12920 ms).
+  The party moves to [4, 5], facing west.
+  ABCC Droid Squad reaches [4, 5] at 12660 ms.
+> open west
+  The party opens the door west (key).
+> volley
+  captive-rules: {"op":"start_action","actor":"Volt","action":"captive-rules:pulse_fire"}.
+  Volt's Pulse Fire: windup (12700-12940 ms).
+  Volt's Pulse Fire aims at Rail Turret.
+  captive-rules: {"op":"start_action","actor":"Mend","action":"captive-rules:scatter_blast"}.
+  Mend's Scatter Blast: windup (12700-12980 ms).
+  Mend's Scatter Blast aims at Rail Turret.
+  captive-rules: {"op":"start_action","actor":"Lancer","action":"captive-rules:pike_thrust"}.
+  Lancer's Arc Pike: windup (12700-12960 ms).
+  Lancer's Arc Pike aims at Rail Turret.
+  captive-rules: {"op":"start_action","actor":"Vanguard","action":"captive-rules:ram_strike"}.
+  Vanguard's Ram Strike: windup (12700-12920 ms).
+  Vanguard's Ram Strike aims at Rail Turret.
+  captive-rules: status_line is now ORDER: FORWARD VOLLEY.
+> wait 1400ms
+  Rail Turret goes from watch to fire at 12700 ms, after ABCC Droid Squad.
+  Rail Turret's Rail Beam: windup (12700-13220 ms).
+  Rail Turret's Rail Beam aims at ABCC Droid Squad.
+  Vanguard's Ram Strike: commit (12920-12980 ms).
+  Thermal Bot reaches [7, 5] at 12920 ms.
+  Volt's Pulse Fire: commit (12940-12980 ms).
+  Volt's Pulse Carbine: charged is now false.
+  Lancer's Arc Pike: commit (12960-13020 ms).
+  Vanguard's Ram Strike: effect (12980-13100 ms).
+  Vanguard strikes Rail Turret at [3, 5] at 12980 ms.
+  Rail Turret loses 7 hull (5 left).
+  Volt's Pulse Fire: effect (12980-13060 ms).
+  Shot 5 flies from [4, 5] toward [1, 5] (12980-13220 ms).
+  Mend's Scatter Blast: commit (12980-13040 ms).
+  Mend loses 2 battery (4 left).
+  Lancer's Arc Pike: effect (13020-13140 ms).
+  Lancer strikes Rail Turret at [3, 5] at 13020 ms.
+  Rail Turret loses 5 hull (0 left).
+  Rail Turret's Rail Beam is cut short in its windup at 13020 ms (down).
+  Rail Turret is down at 13020 ms.
+  Rail Turret is defeated at [3, 5] at 13020 ms.
+  Experience: Vanguard 5, Lancer 5, Volt 5, Mend 5.
+  captive-rules: hostiles_down is now 4.
+  captive-rules: status_line is now HOSTILE NEUTRALISED (4 TOTAL).
+  Mend's Scatter Blast: effect (13040-13160 ms).
+  Mend's Scatter Blast has nothing in reach.
+  Volt's Pulse Fire: recovery (13060-13380 ms).
+  Vanguard's Ram Strike: recovery (13100-13460 ms).
+  Thermal Bot steps from [7, 5] to [6, 5] (13100-13720 ms).
+  Lancer's Arc Pike: recovery (13140-13520 ms).
+  Mend's Scatter Blast: recovery (13160-13600 ms).
+  Shot 5 strikes the wall at [1, 5] at 13220 ms.
+  Volt finishes Pulse Fire at 13380 ms.
+  ABCC: Volt capacitor spent — cycling heat vents.
+  Volt goes on to Vent Capacitor: windup (13380-14080 ms).
+  Vanguard finishes Ram Strike at 13460 ms.
+  Lancer finishes Arc Pike at 13520 ms.
+  Mend finishes Scatter Blast at 13600 ms.
+  Thermal Bot reaches [6, 5] at 13720 ms.
+  Thermal Bot steps from [6, 5] to [5, 5] (13900-14520 ms).
+  Volt's Vent Capacitor: commit (14080-14080 ms).
+  Volt's Vent Capacitor: effect (14080-14140 ms).
+  Volt's Pulse Carbine: charged is now true.
+> bodies
+  Bodies at 14100 ms:
+  flamer (Thermal Bot) at [6, 5] facing west in ne,se: step to [5, 5] facing west until 14520 ms
+  party (ABCC Droid Squad) at [4, 5] facing west in nw,ne,sw,se: ready
+> forward
+  ABCC Droid Squad steps from [4, 5] to [3, 5] (14100-14460 ms).
+> wait 400ms
+  Volt's Vent Capacitor: recovery (14140-14280 ms).
+  Volt finishes Vent Capacitor at 14280 ms.
+  The party moves to [3, 5], facing west.
+  ABCC Droid Squad reaches [3, 5] at 14460 ms.
+> forward
+  ABCC Droid Squad steps from [3, 5] to [2, 5] (14500-14860 ms).
+> wait 400ms
+  Thermal Bot reaches [5, 5] at 14520 ms.
+  Thermal Bot steps from [5, 5] to [4, 5] (14700-15320 ms).
+  The party moves to [2, 5], facing west.
+  ABCC Droid Squad reaches [2, 5] at 14860 ms.
+> forward
+  ABCC Droid Squad steps from [2, 5] to [1, 5] (14900-15260 ms).
+> wait 400ms
+  The party moves to [1, 5], facing west.
+  ABCC Droid Squad reaches [1, 5] at 15260 ms.
+> left
+  ABCC Droid Squad turns to face south (15300-15480 ms).
+> wait 200ms
+  Thermal Bot reaches [4, 5] at 15320 ms.
+  ABCC Droid Squad faces south at 15480 ms.
+> forward
+  ABCC Droid Squad steps from [1, 5] to [1, 6] (15500-15860 ms).
+> wait 400ms
+  Thermal Bot steps from [4, 5] to [3, 5] (15500-16120 ms).
+  The party moves to [1, 6], facing south.
+  ABCC Droid Squad reaches [1, 6] at 15860 ms.
+> forward
+  ABCC Droid Squad steps from [1, 6] to [1, 7] (15900-16260 ms).
+> wait 400ms
+  Thermal Bot reaches [3, 5] at 16120 ms.
+  The party moves to [1, 7], facing south.
+  ABCC Droid Squad reaches [1, 7] at 16260 ms.
+> forward
+  ABCC Droid Squad steps from [1, 7] to [1, 8] (16300-16660 ms).
+> wait 400ms
+  Thermal Bot steps from [3, 5] to [3, 6] (16300-16920 ms).
+  The party moves to [1, 8], facing south.
+  ABCC Droid Squad reaches [1, 8] at 16660 ms.
+> interact
+  captive-cover: core_armed is now true.
+  captive-cover: countdown_sec is now 45.
+  captive-cover: timer core_tick is due at 17700 ms.
+  core_armed is now true.
+  BREACH CHARGE ARMED! The fusion column shrieks as coolant vents rupture — 45 SECONDS TO BASE DETONATION! Fight back to the airlock hatch!
+  The party hands over 1 × Core Breach Charge.
+> around
+  ABCC Droid Squad turns to face north (16700-17060 ms).
+> wait 400ms
+  Thermal Bot goes from chase to search at 16700 ms, after ABCC Droid Squad.
+  Thermal Bot reaches [3, 6] at 16920 ms.
+  ABCC Droid Squad faces north at 17060 ms.
+> forward
+  ABCC Droid Squad steps from [1, 8] to [1, 7] (17100-17460 ms).
+> wait 400ms
+  Thermal Bot goes from search to chase at 17100 ms, after ABCC Droid Squad.
+  Thermal Bot steps from [3, 6] to [3, 7] (17100-17720 ms).
+  The party moves to [1, 7], facing north.
+  ABCC Droid Squad reaches [1, 7] at 17460 ms.
+> forward
+  ABCC Droid Squad steps from [1, 7] to [1, 6] (17500-17860 ms).
+> wait 400ms
+  captive-cover: timer core_tick runs.
+  captive-cover: countdown_sec is now 44.
+  captive-cover: timer core_tick is due at 18700 ms.
+  Thermal Bot reaches [3, 7] at 17720 ms.
+  The party moves to [1, 6], facing north.
+  ABCC Droid Squad reaches [1, 6] at 17860 ms.
+> forward
+  ABCC Droid Squad steps from [1, 6] to [1, 5] (17900-18260 ms).
+> wait 400ms
+  Thermal Bot steps from [3, 7] to [3, 6] (17900-18520 ms).
+  The party moves to [1, 5], facing north.
+  ABCC Droid Squad reaches [1, 5] at 18260 ms.
+> right
+  ABCC Droid Squad turns to face east (18300-18480 ms).
+> wait 200ms
+  ABCC Droid Squad faces east at 18480 ms.
+> forward
+  ABCC Droid Squad steps from [1, 5] to [2, 5] (18500-18860 ms).
+> wait 400ms
+  Thermal Bot reaches [3, 6] at 18520 ms.
+  captive-cover: timer core_tick runs.
+  captive-cover: countdown_sec is now 43.
+  captive-cover: timer core_tick is due at 19700 ms.
+  Thermal Bot steps from [3, 6] to [2, 6] (18700-19320 ms).
+  The party moves to [2, 5], facing east.
+  ABCC Droid Squad reaches [2, 5] at 18860 ms.
+> forward
+  ABCC Droid Squad steps from [2, 5] to [3, 5] (18900-19260 ms).
+> wait 400ms
+  The party moves to [3, 5], facing east.
+  ABCC Droid Squad reaches [3, 5] at 19260 ms.
+> forward
+  ABCC Droid Squad steps from [3, 5] to [4, 5] (19300-19660 ms).
+> wait 400ms
+  Thermal Bot reaches [2, 6] at 19320 ms.
+  Thermal Bot steps from [2, 6] to [2, 5] (19500-20120 ms).
+  The party moves to [4, 5], facing east.
+  ABCC Droid Squad reaches [4, 5] at 19660 ms.
+  captive-cover: timer core_tick runs.
+  captive-cover: countdown_sec is now 42.
+  captive-cover: timer core_tick is due at 20700 ms.
+> forward
+  ABCC Droid Squad steps from [4, 5] to [5, 5] (19700-20060 ms).
+> wait 400ms
+  The party moves to [5, 5], facing east.
+  ABCC Droid Squad reaches [5, 5] at 20060 ms.
+> left
+  ABCC Droid Squad turns to face north (20100-20280 ms).
+> wait 200ms
+  Thermal Bot reaches [2, 5] at 20120 ms.
+  ABCC Droid Squad faces north at 20280 ms.
+> forward
+  ABCC Droid Squad steps from [5, 5] to [5, 4] (20300-20660 ms).
+> wait 400ms
+  Thermal Bot steps from [2, 5] to [3, 5] (20300-20920 ms).
+  The party moves to [5, 4], facing north.
+  ABCC Droid Squad reaches [5, 4] at 20660 ms.
+  captive-cover: timer core_tick runs.
+  captive-cover: countdown_sec is now 41.
+  captive-cover: timer core_tick is due at 21700 ms.
+> right
+  ABCC Droid Squad turns to face east (20700-20880 ms).
+> wait 200ms
+  ABCC Droid Squad faces east at 20880 ms.
+> forward
+  ABCC Droid Squad steps from [5, 4] to [6, 4] (20900-21260 ms).
+> wait 400ms
+  Thermal Bot reaches [3, 5] at 20920 ms.
+  Thermal Bot steps from [3, 5] to [4, 5] (21100-21720 ms).
+  The party moves to [6, 4], facing east.
+  ABCC Droid Squad reaches [6, 4] at 21260 ms.
+> forward
+  ABCC Droid Squad steps from [6, 4] to [7, 4] (21300-21660 ms).
+> wait 400ms
+  The party moves to [7, 4], facing east.
+  ABCC Droid Squad reaches [7, 4] at 21660 ms.
+  captive-cover: timer core_tick runs.
+  captive-cover: countdown_sec is now 40.
+  captive-cover: timer core_tick is due at 22700 ms.
+> forward
+  ABCC Droid Squad steps from [7, 4] to [8, 4] (21700-22060 ms).
+> wait 400ms
+  Thermal Bot goes from chase to search at 21700 ms, after ABCC Droid Squad.
+  Thermal Bot reaches [4, 5] at 21720 ms.
+  Thermal Bot goes from search to chase at 21900 ms, after ABCC Droid Squad.
+  Thermal Bot steps from [4, 5] to [5, 5] (21900-22520 ms).
+  The party moves to [8, 4], facing east.
+  ABCC Droid Squad reaches [8, 4] at 22060 ms.
+> forward
+  ABCC Droid Squad steps from [8, 4] to [9, 4] (22100-22460 ms).
+> wait 400ms
+  Thermal Bot goes from chase to search at 22100 ms, after ABCC Droid Squad.
+  The party moves to [9, 4], facing east.
+  ABCC Droid Squad reaches [9, 4] at 22460 ms.
+> forward
+  ABCC Droid Squad steps from [9, 4] to [10, 4] (22500-22860 ms).
+> wait 400ms
+  Thermal Bot reaches [5, 5] at 22520 ms.
+  captive-cover: timer core_tick runs.
+  captive-cover: countdown_sec is now 39.
+  captive-cover: timer core_tick is due at 23700 ms.
+  Thermal Bot steps from [5, 5] to [5, 4] (22700-23320 ms).
+  The party moves to [10, 4], facing east.
+  ABCC Droid Squad reaches [10, 4] at 22860 ms.
+> right
+  ABCC Droid Squad turns to face south (22900-23080 ms).
+> wait 200ms
+  ABCC Droid Squad faces south at 23080 ms.
+> forward
+  ABCC Droid Squad steps from [10, 4] to [10, 5] (23100-23460 ms).
+> wait 400ms
+  Thermal Bot reaches [5, 4] at 23320 ms.
+  The party moves to [10, 5], facing south.
+  ABCC Droid Squad reaches [10, 5] at 23460 ms.
+> forward
+  ABCC Droid Squad steps from [10, 5] to [10, 6] (23500-23860 ms).
+> wait 400ms
+  Thermal Bot steps from [5, 4] to [6, 4] (23500-24120 ms).
+  captive-cover: timer core_tick runs.
+  captive-cover: countdown_sec is now 38.
+  captive-cover: timer core_tick is due at 24700 ms.
+  The party moves to [10, 6], facing south.
+  ABCC Droid Squad reaches [10, 6] at 23860 ms.
+> forward
+  ABCC Droid Squad steps from [10, 6] to [10, 7] (23900-24260 ms).
+> wait 400ms
+  Thermal Bot reaches [6, 4] at 24120 ms.
+  The party moves to [10, 7], facing south.
+  ABCC Droid Squad reaches [10, 7] at 24260 ms.
+> interact
+  The party is in Shuttle Airlock Bay at [0, 1], facing east.
+  [picture captive-art:victory_extract]
+  The shuttle engines roar as Detention Base 01 shatters behind you.
+  captive-cover: core_armed is now false.
+  captive-cover: countdown_sec is now 0.
+  The adventure ends. EXTRACTION COMPLETE! Across orbit, your brig cell's force field flickers and dies — SIGNAL ZERO ACHIEVED.

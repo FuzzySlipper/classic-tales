@@ -1,0 +1,51 @@
+[
+  { "type": "attribute", "id": "chassis", "name": "Chassis", "min": 1, "max": 20, "default": 12 },
+  { "type": "attribute", "id": "optics", "name": "Optics", "min": 1, "max": 20, "default": 12 },
+  { "type": "attribute", "id": "reactor", "name": "Reactor", "min": 1, "max": 20, "default": 10 },
+
+  { "type": "track", "id": "hp", "name": "Hull", "from_levels": true, "min": "0" },
+  { "type": "track", "id": "energy", "name": "Battery", "max": "self.reactor", "start": "self.reactor", "min": "0" },
+
+  { "type": "currency", "id": "credits", "name": "Credits" },
+  { "type": "economy", "id": "corp_fabricator", "sell_fraction": 0.5 },
+
+  { "type": "slot", "id": "weapon", "name": "Weapon Mount", "kinds": ["weapon"], "count": 1 },
+  { "type": "slot", "id": "tool", "name": "Utility Arm", "kinds": ["support"], "count": 1 },
+  { "type": "slot", "id": "optic", "name": "Optic Bus", "kinds": ["optic"], "count": 1 },
+  { "type": "slot", "id": "armor", "name": "Chassis Plating", "kinds": ["armor"], "count": 1 },
+
+  { "type": "item_state", "id": "charged", "value_type": "boolean", "initial": "true" },
+
+  {
+    "type": "character-creation",
+    "id": "abcc_chassis",
+    "name": "ABCC Droid Chassis",
+    "default": true,
+    "attributes": ["chassis", "optics", "reactor"],
+    "attribute_roll": "3d6",
+    "assignment": "in-order"
+  },
+
+  { "type": "race", "id": "mk4_droid", "name": "Mk-IV Droid", "classes": ["vanguard", "lancer", "volt", "mend", "relay"] },
+
+  { "type": "class", "id": "vanguard", "name": "Vanguard", "levels": [{ "xp": 0, "hp": "22" }] },
+  { "type": "class", "id": "lancer", "name": "Lancer", "levels": [{ "xp": 0, "hp": "18" }] },
+  { "type": "class", "id": "volt", "name": "Volt", "levels": [{ "xp": 0, "hp": "16" }] },
+  { "type": "class", "id": "mend", "name": "Mend", "levels": [{ "xp": 0, "hp": "16" }] },
+  { "type": "class", "id": "relay", "name": "ABCC Relay", "levels": [{ "xp": 0, "hp": "10" }] },
+
+  {
+    "type": "combat",
+    "id": "tactical_defeat",
+    "name": "Tactical Defeat Rules",
+    "initiative": "1d10",
+    "initiative_by": "creature",
+    "initiative_order": "highest-first",
+    "initiative_each": "round",
+    "round_seconds": 6,
+    "budget": [{ "id": "action", "per_turn": "1" }],
+    "track": "hp",
+    "defeated": "self.hp <= 0",
+    "field": { "width": 5, "height": 5 }
+  }
+]

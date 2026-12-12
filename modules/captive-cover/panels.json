@@ -1,0 +1,14 @@
+[
+  {
+    "type": "panel",
+    "id": "core_countdown_hud",
+    "title": "MELTDOWN ALERT",
+    "source": "scripts",
+    "placement": "hud",
+    "when": "core_armed",
+    "body": [
+      { "kind": "text", "style": "title", "text": "DETONATION IN {countdown_sec}s" },
+      { "kind": "text", "style": "note", "text": "Return to the Shuttle Airlock Bay to extract! (Redeploys: {redeploy_count})" }
+    ]
+  }
+]

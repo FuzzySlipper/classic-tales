@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "captive-cover",
+  "kind": "campaign",
+  "version": "0.1.0",
+  "title": "Signal Zero (Captive Tactical Cover)",
+  "requires": [
+    { "id": "captive-rules", "version": ">=0.1.0" },
+    { "id": "captive-art", "version": ">=0.1.0" }
+  ],
+  "scripts": {
+    "files": ["scripts/mission.ts"],
+    "state": {
+      "core_armed": false,
+      "countdown_sec": 0,
+      "redeploy_count": 0
+    }
+  },
+  "provenance": "Original clean-room tactical combat cover inspired by Captive (1990). Exercises voxels, emit.tactics, 3x3 screening formations, movement locks, ally/area targets, hearing, Radar/Visor optics, defeat respawn, and real-time countdown extraction."
+}

@@ -404,4 +404,82 @@ check_golden "qfg-fighter" 7 "tests/qfg-fighter.txt" "modules/qfg-cover"
 check_golden "qfg-mage" 7 "tests/qfg-mage.txt" "modules/qfg-cover"
 check_golden "qfg-thief" 7 "tests/qfg-thief.txt" "modules/qfg-cover"
 
+echo "==> Validating captive-rules"
+run_tales module validate modules/captive-rules
+
+echo "==> Validating captive-art"
+run_tales module validate modules/captive-art
+
+echo "==> Validating captive-cover"
+run_tales module validate modules/captive-cover
+
+echo "==> Checking captive-cover module graph diagnostics"
+run_tales module graph modules/captive-cover --json | python3 -c '
+import json, sys
+g = json.load(sys.stdin)
+areas = len(g.get("areas", []))
+events = len(g.get("events", []))
+bad = [d for d in g.get("issues", []) if d.get("severity") in ("error", "warning")]
+print(f"Graph: {areas} areas, {events} events, {len(bad)} errors/warnings")
+if bad:
+    for d in bad:
+        print("  ISSUE:", d)
+    sys.exit(1)
+'
+
+check_golden "captive-tactical-run" 42 "tests/captive-tactical-run.txt" "modules/captive-cover"
+
+echo "==> Verifying captive-cover tactics.may_move drive-lock during re-form and party.defeat ABCC respawn"
+python3 - "$TALES_PROJECT" <<'PY'
+import subprocess, sys, tempfile
+
+tales_project = sys.argv[1]
+
+def run_play(seed: int, script: str) -> str:
+    with tempfile.NamedTemporaryFile("w", suffix=".txt") as f:
+        f.write(script)
+        f.flush()
+        r = subprocess.run(
+            [
+                "dotnet", "run", "--no-build", "--project", tales_project, "--",
+                "play", "--campaign", "modules/captive-cover",
+                "--seed", str(seed), "--script", f.name,
+            ],
+            capture_output=True, text=True, check=True,
+        )
+        return r.stdout
+
+# 1. tactics.may_move locks movement while re-forming formation
+lock_out = run_play(42, """\
+formation place Mend 1,0
+formation execute
+forward
+wait 900ms
+forward
+wait 400ms
+""")
+assert "Chassis formation shift in progress — drive motors locked." in lock_out, f"Expected tactics.may_move lock during re-form:\n{lock_out}"
+assert "The party moves to [1, 1], facing east." in lock_out, f"Expected step to succeed once re-form completes:\n{lock_out}"
+print("    verified tactics.may_move locks movement during timed re-form and releases on completion")
+
+# 2. party.defeat hook intercepts squad wipe and redeploys to Shuttle Airlock Bay
+respawn_script = """\
+forward
+wait 400ms
+forward
+wait 400ms
+interact
+wait 50000ms
+"""
+respawn_out = run_play(42, respawn_script)
+assert "ABCC EMERGENCY RECALL #1: Fresh droid chassis bay deployed at Shuttle Airlock Bay." in respawn_out, (
+    f"Expected party.defeat ABCC redeploy message:\n{respawn_out[-1200:]}"
+)
+assert "The party is in Shuttle Airlock Bay at [0, 1], facing east." in respawn_out.split("ABCC EMERGENCY RECALL #1", 1)[1], (
+    f"Expected respawn transfer back to Shuttle Airlock Bay:\n{respawn_out[-1200:]}"
+)
+assert "The adventure ends." not in respawn_out, "Respawn hook should prevent game-over end"
+print("    verified party.defeat hook intercepts squad wipe and redeploys at airlock/bay")
+PY
+
 echo "==> All classic-tales checks passed."

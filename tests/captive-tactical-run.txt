@@ -1,0 +1,150 @@
+# Signal Zero (captive-cover) — full zero-refusal real-time tactical victory run
+# Exercises: Parts Fabricator, 3x3 formation shift, voxels generated base with emit.tactics,
+# volley + auto-vent follow-up, breach rush, locked bulkheads, scatter area blast on a 2-unit squad,
+# enemy area flamer sweep, enemy hearing pull, ally field weld, generator core countdown, and extraction.
+
+# 1. Inspect starting 3x3 formation (4 combat droids screening fixed central Uplink)
+formation
+
+# 2. Walk east up the voxel catwalk ramp to the Parts Fabricator & buy a Nano-Repair Cell
+forward
+wait 400ms
+interact
+buy 1
+leave
+
+# 3. Shift Mend to right-flank (1,0) via timed re-form to cover north approaches when facing west
+formation place Mend 1,0
+formation execute
+wait 900ms
+formation
+
+# 4. Walk to the Deployment Bulkhead at [2, 1] and breach into generated Relay Foundry
+forward
+wait 400ms
+interact
+
+# 5. Inside Relay Foundry [10, 7] facing north: sentry_1 is straight ahead at [10, 6]!
+bodies
+volley
+wait 1600ms
+bodies
+
+# 6. Move north to [10, 4], face west, unlock bulkheads to the central chamber
+forward
+wait 400ms
+forward
+wait 400ms
+forward
+wait 400ms
+left
+wait 200ms
+open west
+forward
+wait 400ms
+open west
+forward
+wait 400ms
+
+# 7. At [8, 4] facing west: breach against approaching Thermal Bot, then pivot north to crush Enforcer Pair
+bodies
+breach
+wait 800ms
+right
+wait 200ms
+volley
+wait 1400ms
+bodies
+
+# 8. Pivot back west to clear Sentry Drone at [7, 4] and heal with Field Weld
+left
+wait 200ms
+volley
+wait 1400ms
+act field_weld Mend at Vanguard
+wait 800ms
+bodies
+members
+
+# 9. Advance west to [5, 5], unlock west reactor bulkheads, destroy Rail Turret at [3, 5]
+forward
+wait 400ms
+forward
+wait 400ms
+forward
+wait 400ms
+left
+wait 200ms
+forward
+wait 400ms
+right
+wait 200ms
+open west
+forward
+wait 400ms
+open west
+volley
+wait 1400ms
+bodies
+
+# 10. Advance into Reactor Chamber to [1, 8], plant the Breach Charge (starts 45s countdown!)
+forward
+wait 400ms
+forward
+wait 400ms
+forward
+wait 400ms
+left
+wait 200ms
+forward
+wait 400ms
+forward
+wait 400ms
+forward
+wait 400ms
+interact
+
+# 11. Sprint back through the open bulkheads to the Shuttle Airlock at [10, 7] before detonation!
+around
+wait 400ms
+forward
+wait 400ms
+forward
+wait 400ms
+forward
+wait 400ms
+right
+wait 200ms
+forward
+wait 400ms
+forward
+wait 400ms
+forward
+wait 400ms
+forward
+wait 400ms
+left
+wait 200ms
+forward
+wait 400ms
+right
+wait 200ms
+forward
+wait 400ms
+forward
+wait 400ms
+forward
+wait 400ms
+forward
+wait 400ms
+forward
+wait 400ms
+right
+wait 200ms
+forward
+wait 400ms
+forward
+wait 400ms
+forward
+wait 400ms
+interact

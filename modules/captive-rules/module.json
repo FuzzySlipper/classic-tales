@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "captive-rules",
+  "kind": "ruleset",
+  "version": "0.1.0",
+  "title": "Signal Zero Cybernetic Tactics Ruleset",
+  "requires": [],
+  "scripts": {
+    "files": ["scripts/abcc.ts"],
+    "state": {
+      "breaching": false,
+      "core_armed": false,
+      "countdown_sec": 0,
+      "hostiles_down": 0,
+      "redeploy_count": 0,
+      "status_line": "ABCC UPLINK NOMINAL — SQUAD READY"
+    }
+  },
+  "provenance": "Original clean-room cybernetic tactical ruleset inspired by 1990 real-time droid dungeon crawlers; copies no published rules or tables."
+}

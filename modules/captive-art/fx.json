@@ -1,0 +1,85 @@
+[
+  {
+    "type": "fx",
+    "id": "pulse_flash",
+    "name": "Pulse Carbine Flash",
+    "particles": [
+      {
+        "mode": "burst",
+        "blend": "additive",
+        "sampling": "linear",
+        "burst": 14,
+        "max_particles": 24,
+        "lifetime": [0.12, 0.28],
+        "offset": [0, 0.3, 0],
+        "velocity_min": [-0.8, -0.3, -0.8],
+        "velocity_max": [0.8, 0.6, 0.8],
+        "softness": 0.15,
+        "size_curve": [
+          { "age": 0.0, "value": 0.12 },
+          { "age": 1.0, "value": 0.02 }
+        ],
+        "color_curve": [
+          { "age": 0.0, "color": "#a8ffeaff" },
+          { "age": 1.0, "color": "#26c48a00" }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "fx",
+    "id": "plasma_burst",
+    "name": "Plasma Scatter Burst",
+    "particles": [
+      {
+        "mode": "burst",
+        "blend": "additive",
+        "sampling": "linear",
+        "burst": 22,
+        "max_particles": 36,
+        "lifetime": [0.18, 0.42],
+        "offset": [0, 0.3, 0],
+        "velocity_min": [-1.2, -0.2, -1.2],
+        "velocity_max": [1.2, 0.9, 1.2],
+        "softness": 0.18,
+        "size_curve": [
+          { "age": 0.0, "value": 0.18 },
+          { "age": 1.0, "value": 0.03 }
+        ],
+        "color_curve": [
+          { "age": 0.0, "color": "#ffe28aff" },
+          { "age": 0.5, "color": "#ff6e2ccc" },
+          { "age": 1.0, "color": "#9a221000" }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "fx",
+    "id": "weld_sparks",
+    "name": "Field Welder Sparks",
+    "particles": [
+      {
+        "mode": "burst",
+        "blend": "additive",
+        "sampling": "linear",
+        "burst": 16,
+        "max_particles": 24,
+        "lifetime": [0.16, 0.35],
+        "offset": [0, 0.25, 0],
+        "velocity_min": [-0.5, 0.1, -0.5],
+        "velocity_max": [0.5, 0.8, 0.5],
+        "softness": 0.12,
+        "size_curve": [
+          { "age": 0.0, "value": 0.1 },
+          { "age": 1.0, "value": 0.02 }
+        ],
+        "color_curve": [
+          { "age": 0.0, "color": "#ffffffff" },
+          { "age": 0.4, "color": "#5ef8b8e6" },
+          { "age": 1.0, "color": "#1a886000" }
+        ]
+      }
+    ]
+  }
+]

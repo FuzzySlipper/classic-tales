@@ -1,0 +1,305 @@
+[
+  {
+    "type": "slot_layout",
+    "id": "quad",
+    "name": "Corridor Quadrants",
+    "slots": [
+      { "id": "nw", "x": -0.25, "y": -0.25 },
+      { "id": "ne", "x": 0.25, "y": -0.25 },
+      { "id": "sw", "x": -0.25, "y": 0.25 },
+      { "id": "se", "x": 0.25, "y": 0.25 }
+    ],
+    "groups": [
+      { "id": "west", "slots": ["nw", "sw"] },
+      { "id": "east", "slots": ["ne", "se"] }
+    ]
+  },
+
+  {
+    "type": "timed_action",
+    "id": "reform",
+    "name": "Re-form Chassis",
+    "windup_ms": "600",
+    "recovery_ms": "200"
+  },
+  {
+    "type": "formation",
+    "id": "abcc_ring",
+    "name": "ABCC Escort Ring",
+    "positions": [
+      { "at": [-1, -1], "label": "front-left" },
+      { "at": [0, -1], "label": "point" },
+      { "at": [1, -1], "label": "front-right" },
+      { "at": [-1, 0], "label": "left-flank" },
+      { "at": [0, 0], "label": "uplink-core", "roles": ["relay"], "fixed": true },
+      { "at": [1, 0], "label": "right-flank" },
+      { "at": [-1, 1], "label": "rear-left" },
+      { "at": [0, 1], "label": "rear-guard" },
+      { "at": [1, 1], "label": "rear-right" }
+    ],
+    "fill": [[0, -1], [-1, -1], [1, -1], [-1, 0], [0, 0], [1, 0], [0, 1], [-1, 1], [1, 1]],
+    "change": "reform",
+    "strikeable": "self.hp > 0"
+  },
+  {
+    "type": "formation",
+    "id": "sec_line",
+    "name": "Security Pair",
+    "positions": [
+      { "at": [-1, 0], "label": "left-unit" },
+      { "at": [1, 0], "label": "right-unit" }
+    ],
+    "fill": [[-1, 0], [1, 0]],
+    "strikeable": "self.hp > 0"
+  },
+
+  {
+    "type": "timed_action",
+    "id": "ram_strike",
+    "name": "Ram Strike",
+    "uses": "ram",
+    "windup_ms": "220",
+    "commit_ms": "60",
+    "effect_ms": "120",
+    "recovery_ms": "360",
+    "cooldown_ms": "700",
+    "interrupts": ["vent_cycle"],
+    "target": { "shape": "line", "range": 1, "depth": 0 },
+    "hit": [{ "op": "damage", "track": "hp", "amount": "7" }]
+  },
+  {
+    "type": "timed_action",
+    "id": "pike_thrust",
+    "name": "Arc Pike",
+    "uses": "pike",
+    "windup_ms": "260",
+    "commit_ms": "60",
+    "effect_ms": "120",
+    "recovery_ms": "380",
+    "cooldown_ms": "800",
+    "interrupts": ["vent_cycle"],
+    "target": { "shape": "line", "range": 1, "depth": 1 },
+    "hit": [{ "op": "damage", "track": "hp", "amount": "6" }]
+  },
+  {
+    "type": "timed_action",
+    "id": "pulse_fire",
+    "name": "Pulse Fire",
+    "uses": "carbine",
+    "requires": "item.state.charged",
+    "unready": "capacitor discharged (needs vent)",
+    "windup_ms": "240",
+    "commit_ms": "40",
+    "effect_ms": "80",
+    "recovery_ms": "320",
+    "cooldown_ms": "600",
+    "commit": [{ "op": "set_item_state", "state": "charged", "value": "false" }],
+    "follow_ups": [{ "action": "vent_cycle", "when": "not item.state.charged" }],
+    "target": { "shape": "lane", "range": 5, "lanes": 1, "select": "centre", "cell_ms": 80 },
+    "hit": [{ "op": "damage", "track": "hp", "amount": "6" }]
+  },
+  {
+    "type": "timed_action",
+    "id": "vent_cycle",
+    "name": "Vent Capacitor",
+    "uses": "carbine",
+    "requires": "not item.state.charged",
+    "unready": "capacitor already charged",
+    "windup_ms": "700",
+    "effect_ms": "60",
+    "recovery_ms": "140",
+    "interruptible": ["windup"],
+    "effect": [{ "op": "set_item_state", "state": "charged", "value": "true" }]
+  },
+  {
+    "type": "timed_action",
+    "id": "scatter_blast",
+    "name": "Scatter Blast",
+    "uses": "booster",
+    "requires": "self.energy >= 2",
+    "unready": "battery too low (needs 2)",
+    "windup_ms": "280",
+    "commit_ms": "60",
+    "effect_ms": "120",
+    "recovery_ms": "440",
+    "cooldown_ms": "1100",
+    "commit": [{ "op": "damage", "track": "energy", "amount": "2" }],
+    "target": { "shape": "area", "range": 2, "lanes": 1 },
+    "hit": [{ "op": "damage", "track": "hp", "amount": "5" }]
+  },
+  {
+    "type": "timed_action",
+    "id": "field_weld",
+    "name": "Field Weld",
+    "uses": "welder",
+    "requires": "self.energy >= 2",
+    "unready": "battery too low (needs 2)",
+    "windup_ms": "300",
+    "commit_ms": "60",
+    "effect_ms": "120",
+    "recovery_ms": "320",
+    "cooldown_ms": "1200",
+    "commit": [{ "op": "damage", "track": "energy", "amount": "2" }],
+    "target": { "shape": "ally" },
+    "hit": [{ "op": "heal", "track": "hp", "amount": "7" }]
+  },
+
+  {
+    "type": "timed_action",
+    "id": "drone_laser",
+    "name": "Sentry Laser",
+    "windup_ms": "420",
+    "effect_ms": "80",
+    "recovery_ms": "500",
+    "cooldown_ms": "1300",
+    "target": { "shape": "line", "range": 4, "cell_ms": 110 },
+    "hit": [{ "op": "damage", "track": "hp", "amount": "4" }]
+  },
+  {
+    "type": "timed_action",
+    "id": "turret_beam",
+    "name": "Rail Beam",
+    "windup_ms": "520",
+    "effect_ms": "80",
+    "recovery_ms": "560",
+    "cooldown_ms": "1600",
+    "target": { "shape": "line", "range": 5 },
+    "hit": [{ "op": "damage", "track": "hp", "amount": "5" }]
+  },
+  {
+    "type": "timed_action",
+    "id": "flamer_sweep",
+    "name": "Thermal Sweep",
+    "windup_ms": "480",
+    "effect_ms": "120",
+    "recovery_ms": "600",
+    "cooldown_ms": "1800",
+    "target": { "shape": "area", "range": 1, "lanes": 0 },
+    "hit": [{ "op": "damage", "track": "hp", "amount": "3" }]
+  },
+  {
+    "type": "timed_action",
+    "id": "baton_bash",
+    "name": "Arc Baton",
+    "windup_ms": "360",
+    "effect_ms": "100",
+    "recovery_ms": "440",
+    "cooldown_ms": "1100",
+    "target": { "shape": "cone", "range": 1 },
+    "hit": [{ "op": "damage", "track": "hp", "amount": "4" }]
+  },
+
+  { "type": "monster", "id": "sentry_drone", "name": "Sentry Drone", "tracks": { "hp": "10" }, "actions": [], "xp": 15 },
+  { "type": "monster", "id": "rail_turret", "name": "Rail Turret", "tracks": { "hp": "12" }, "actions": [], "xp": 20 },
+  { "type": "monster", "id": "flamer_bot", "name": "Thermal Bot", "tracks": { "hp": "14" }, "actions": [], "xp": 25 },
+  { "type": "monster", "id": "enforcer_unit", "name": "Enforcer Unit", "tracks": { "hp": "8" }, "actions": [], "xp": 15 },
+
+  {
+    "type": "body",
+    "id": "abcc_squad",
+    "name": "ABCC Droid Squad",
+    "size": 4,
+    "faction": "droids",
+    "step_ms": 360,
+    "turn_ms": 180,
+    "dodge_ms": 220,
+    "actions": ["ram_strike", "pike_thrust", "pulse_fire", "vent_cycle", "scatter_blast", "field_weld"]
+  },
+  {
+    "type": "body",
+    "id": "sentry_body",
+    "name": "Sentry Drone",
+    "size": 2,
+    "faction": "security",
+    "step_ms": 540,
+    "turn_ms": 220,
+    "actions": ["drone_laser"]
+  },
+  {
+    "type": "body",
+    "id": "turret_body",
+    "name": "Rail Turret",
+    "size": 2,
+    "faction": "security",
+    "step_ms": 1200,
+    "turn_ms": 240,
+    "actions": ["turret_beam"]
+  },
+  {
+    "type": "body",
+    "id": "flamer_body",
+    "name": "Thermal Bot",
+    "size": 2,
+    "faction": "security",
+    "step_ms": 620,
+    "turn_ms": 260,
+    "actions": ["flamer_sweep"]
+  },
+  {
+    "type": "body",
+    "id": "enforcer_pack",
+    "name": "Enforcer Pair",
+    "size": 4,
+    "faction": "security",
+    "step_ms": 580,
+    "turn_ms": 240,
+    "actions": ["baton_bash"]
+  },
+
+  {
+    "type": "tactical_behavior",
+    "id": "sentry_ai",
+    "name": "Sentry Patrol AI",
+    "think_ms": 200,
+    "sight": 4,
+    "hearing": 3,
+    "start": "patrol",
+    "states": {
+      "patrol": { "do": "patrol", "to": [{ "state": "alert", "when": "behavior.foes_seen > 0" }] },
+      "alert": { "do": "alert", "to": [{ "state": "chase", "when": "behavior.state_ms >= 200" }] },
+      "chase": { "do": "chase", "act": "drone_laser", "to": [{ "state": "search", "when": "behavior.foes_seen == 0" }] },
+      "search": { "do": "search", "to": [{ "state": "chase", "when": "behavior.foes_seen > 0" }, { "state": "patrol", "when": "behavior.state_ms >= 3000" }] }
+    }
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "turret_ai",
+    "name": "Turret Overwatch AI",
+    "think_ms": 200,
+    "sight": 5,
+    "view": "around",
+    "start": "watch",
+    "states": {
+      "watch": { "do": "alert", "to": [{ "state": "fire", "when": "behavior.foes_seen > 0" }] },
+      "fire": { "do": "hold_range", "act": "turret_beam", "min": 1, "max": 5, "to": [{ "state": "watch", "when": "behavior.foes_seen == 0" }] }
+    }
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "flamer_ai",
+    "name": "Thermal Flamer AI",
+    "think_ms": 200,
+    "sight": 4,
+    "hearing": 4,
+    "start": "patrol",
+    "states": {
+      "patrol": { "do": "patrol", "to": [{ "state": "chase", "when": "behavior.foes_seen > 0" }] },
+      "chase": { "do": "chase", "act": "flamer_sweep", "to": [{ "state": "search", "when": "behavior.foes_seen == 0" }] },
+      "search": { "do": "search", "to": [{ "state": "chase", "when": "behavior.foes_seen > 0" }, { "state": "patrol", "when": "behavior.state_ms >= 3500" }] }
+    }
+  },
+  {
+    "type": "tactical_behavior",
+    "id": "enforcer_ai",
+    "name": "Enforcer Squad AI",
+    "think_ms": 200,
+    "sight": 4,
+    "hearing": 3,
+    "start": "patrol",
+    "states": {
+      "patrol": { "do": "patrol", "to": [{ "state": "chase", "when": "behavior.foes_seen > 0" }] },
+      "chase": { "do": "chase", "act": "baton_bash", "to": [{ "state": "search", "when": "behavior.foes_seen == 0" }] },
+      "search": { "do": "search", "to": [{ "state": "chase", "when": "behavior.foes_seen > 0" }, { "state": "patrol", "when": "behavior.state_ms >= 3000" }] }
+    }
+  }
+]

@@ -1,0 +1,40 @@
+[
+  { "type": "figure", "id": "vanguard_fig", "class": "captive-rules:vanguard", "sprite": "captive-art:drone_enforcer", "portrait": "captive-art:portrait_vanguard" },
+  { "type": "figure", "id": "lancer_fig", "class": "captive-rules:lancer", "sprite": "captive-art:drone_enforcer", "portrait": "captive-art:portrait_lancer" },
+  { "type": "figure", "id": "volt_fig", "class": "captive-rules:volt", "sprite": "captive-art:drone_sentry", "portrait": "captive-art:portrait_volt" },
+  { "type": "figure", "id": "mend_fig", "class": "captive-rules:mend", "sprite": "captive-art:drone_sentry", "portrait": "captive-art:portrait_mend" },
+  { "type": "figure", "id": "relay_fig", "class": "captive-rules:relay", "sprite": "captive-art:obj_generator", "portrait": "captive-art:portrait_uplink" },
+
+  { "type": "figure", "id": "sentry_fig", "body": "captive-rules:sentry_body", "sprite": "captive-art:drone_sentry", "icon": "captive-art:drone_sentry" },
+  { "type": "figure", "id": "turret_fig", "body": "captive-rules:turret_body", "sprite": "captive-art:drone_turret", "icon": "captive-art:drone_turret" },
+  { "type": "figure", "id": "flamer_fig", "body": "captive-rules:flamer_body", "sprite": "captive-art:drone_flamer", "icon": "captive-art:drone_flamer" },
+  { "type": "figure", "id": "enforcer_fig", "body": "captive-rules:enforcer_pack", "sprite": "captive-art:drone_enforcer", "icon": "captive-art:drone_enforcer" },
+
+  {
+    "type": "fx_cue",
+    "id": "pulse_fire_cue",
+    "timed_action": "captive-rules:pulse_fire",
+    "effect": { "fx": "captive-art:pulse_flash", "forward": 0.65 },
+    "hit": { "fx": "captive-art:pulse_flash" }
+  },
+  {
+    "type": "fx_cue",
+    "id": "scatter_blast_cue",
+    "timed_action": "captive-rules:scatter_blast",
+    "effect": { "fx": "captive-art:plasma_burst", "forward": 0.7 },
+    "hit": { "fx": "captive-art:plasma_burst" }
+  },
+  {
+    "type": "fx_cue",
+    "id": "field_weld_cue",
+    "timed_action": "captive-rules:field_weld",
+    "effect": { "fx": "captive-art:weld_sparks", "forward": 0.45 }
+  },
+  {
+    "type": "fx_cue",
+    "id": "flamer_sweep_cue",
+    "timed_action": "captive-rules:flamer_sweep",
+    "effect": { "fx": "captive-art:plasma_burst", "forward": 0.55 },
+    "hit": { "fx": "captive-art:plasma_burst" }
+  }
+]

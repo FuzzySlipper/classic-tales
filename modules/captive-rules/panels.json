@@ -1,0 +1,49 @@
+[
+  {
+    "type": "panel",
+    "id": "formation_planner",
+    "title": "ABCC Formation Ring: {name}",
+    "source": "formation",
+    "key": "F",
+    "placement": "overlay",
+    "body": [
+      { "kind": "text", "style": "note", "text": "Front is up. Place your 4 combat droids around the fixed UPLINK core (0,0). Any uncovered approach exposes UPLINK directly." },
+      { "kind": "text", "style": "title", "text": "Draft queued — press Execute to shift chassis", "when": "draft" },
+      { "kind": "text", "text": "Shifting chassis: {change.arrived} of {change.moves} locked in.", "when": "change" },
+      { "kind": "section", "layout": "row", "body": [
+        { "kind": "section", "title": "3×3 Chassis Ring", "body": [
+          { "kind": "grid", "cells": "positions", "row": "at.1", "col": "at.0",
+            "label": "{member}", "detail": "{label}", "tip": "{label} ({at.0},{at.1})", "empty": "open",
+            "badges": [{ "text": "FIXED", "when": "fixed" }, { "text": "RELAY", "tone": "good", "when": "roles" }],
+            "pick": "mover",
+            "place": { "label": "Move {from.member} here", "command": "formation place {from.member} {to.at.0},{to.at.1}", "enabled": "to.at" } }
+        ] },
+        { "kind": "section", "title": "Incoming Fire Screening", "body": [
+          { "kind": "grid", "cells": "coverage", "row": "from.1", "col": "from.0", "label": "{member}", "empty": "UPLINK",
+            "badges": [{ "text": "EXPOSED", "tone": "bad", "when": "exposed" }] }
+        ] }
+      ] },
+      { "kind": "actions", "actions": [
+        { "label": "Preview", "command": "formation preview", "key": "P", "enabled": "draft" },
+        { "label": "Execute Shift", "command": "formation execute", "key": "E", "enabled": "draft" },
+        { "label": "Cancel Draft", "command": "formation cancel", "key": "C", "enabled": "draft" }
+      ] }
+    ]
+  },
+  {
+    "type": "panel",
+    "id": "abcc_hud",
+    "title": "ABCC Telemetry",
+    "source": "scripts",
+    "placement": "hud",
+    "body": [
+      { "kind": "text", "style": "mono", "text": "{status_line}" },
+      { "kind": "text", "style": "note", "text": "Hostiles neutralised: {hostiles_down}" },
+      { "kind": "actions", "actions": [
+        { "label": "Volley", "command": "volley", "key": "V" },
+        { "label": "Breach", "command": "breach", "key": "B" },
+        { "label": "Vent", "command": "vent", "key": "R" }
+      ] }
+    ]
+  }
+]

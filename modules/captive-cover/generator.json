@@ -1,0 +1,91 @@
+[
+  {
+    "type": "generator",
+    "id": "base_foundry",
+    "name": "Detention Base 01 — Relay Foundry",
+    "size": [14, 10],
+    "terrain": {
+      "rock": { "glyph": "#", "solid": true },
+      "floor": { "glyph": "." }
+    },
+    "attempts": 12,
+    "layers": [
+      { "id": "rooms", "step": "rooms", "count": "4", "width": [3, 4], "height": [3, 4], "terrain": "floor", "feature": "room" },
+      { "id": "halls", "step": "connect", "terrain": "floor", "loops": 0.25, "doors": 1, "door_fields": { "id": "bulkhead", "key": "captive-rules:bulkhead_keycard" } },
+      { "id": "airlock", "step": "place", "feature": "airlock", "fields": { "event": "return_airlock", "interact": true, "label": "Board Shuttle Airlock" } },
+      { "id": "core", "step": "place", "feature": "core", "pick": "best", "weight": "cell.distance.airlock", "fields": { "event": "generator_core", "interact": true, "label": "Plant Breach Charge on Core", "prop": { "sprite": "captive-art:obj_generator" } } },
+      { "id": "sentries", "step": "place", "feature": "sentry", "count": "2", "spacing": 3, "weight": "cell.distance.airlock" },
+      { "id": "enforcers", "step": "place", "feature": "enforcers", "count": "1", "weight": "cell.distance.airlock" },
+      { "id": "flamer", "step": "place", "feature": "flamer", "count": "1", "weight": "cell.distance.airlock" },
+      { "id": "turret", "step": "place", "feature": "turret", "count": "1", "weight": "cell.distance.airlock" }
+    ],
+    "require": [
+      { "connected": ["airlock", "core", "sentry", "enforcers", "flamer", "turret"] },
+      { "holds": "gen.count.room >= 3", "message": "need at least 3 base chambers" }
+    ],
+    "emit": {
+      "view": "first_person",
+      "area": {
+        "name": "Relay Foundry — Sub-Level 01",
+        "renderer": "voxels",
+        "clock": { "mode": "real_time" },
+        "voxels": {
+          "surfaces": "captive-art:foundry_bulkhead",
+          "walls": "bulkhead",
+          "floors": "grating",
+          "ceilings": "conduit",
+          "doors": "airlock_door",
+          "resolution": 8,
+          "wall_thickness": 1,
+          "ceiling": 8,
+          "door_height": 6,
+          "cell_size": 3.0,
+          "eye_height": 1.65
+        },
+        "lighting": {
+          "ambient": "0.26",
+          "carried": { "color": "#88ffcf", "intensity": 2.2, "range": 6.5, "decay": 1.5, "shadows": true }
+        },
+        "atmosphere": {
+          "fog": { "mode": "linear", "color": "#07100d", "start": 3.0, "end": 8.5 }
+        }
+      },
+      "entries": {
+        "airlock": "airlock"
+      },
+      "tactics": {
+        "party": { "body": "captive-rules:abcc_squad" },
+        "bodies": {
+          "sentry": {
+            "id": "sentry",
+            "body": "captive-rules:sentry_body",
+            "behavior": "captive-rules:sentry_ai",
+            "members": [{ "monster": "captive-rules:sentry_drone" }],
+            "patrol": 3
+          },
+          "enforcers": {
+            "id": "enforcers",
+            "body": "captive-rules:enforcer_pack",
+            "behavior": "captive-rules:enforcer_ai",
+            "formation": "captive-rules:sec_line",
+            "members": [{ "monster": "captive-rules:enforcer_unit", "count": 2 }],
+            "patrol": 3
+          },
+          "flamer": {
+            "id": "flamer",
+            "body": "captive-rules:flamer_body",
+            "behavior": "captive-rules:flamer_ai",
+            "members": [{ "monster": "captive-rules:flamer_bot" }],
+            "patrol": 3
+          },
+          "turret": {
+            "id": "turret",
+            "body": "captive-rules:turret_body",
+            "behavior": "captive-rules:turret_ai",
+            "members": [{ "monster": "captive-rules:rail_turret" }]
+          }
+        }
+      }
+    }
+  }
+]

@@ -43,3 +43,7 @@
 - **Reference inspirations:** Classic SSI Gold Box tactical RPGs (especially *Pools of Darkness*): turn-based 1st-person sealed citadel exploration paired with hand-crafted 2D tactical grid combat (LOS pillars, rough terrain, memorized spells, elemental resistances/vulnerabilities, combined-arms AI behaviors, and strict camp-ration attrition).
 - **Content & artwork:** 100% clean-room original rules, maps, encounters, prose, and procedural VGA pixel art (`modules/darkpools-art/source/generate_art.py`) with no copied text, artwork, or third-party trademarks.
 - **Cover notes:** See `modules/darkpools-cover/COVER_NOTES.md`.
+
+### `captive-rules`, `captive-art` & `captive-cover`
+- **Reference inspirations:** Classic 1990 Amiga/Atari ST sci-fi droid crawler *Captive* (remote briefcase ABCC droid squad control, modular chassis upgrades, non-resting battery/hull maintenance, Radar Eye tactical minimap tracking, procedural detention-base infiltration, and fusion-generator sabotage countdown + shuttle extraction), combined with Rusty Tales' real-time 3×3 formation screening, `voxels` area rendering, and Tactics domain hooks.
+- **Content & artwork:** 100% clean-room original rules, generators, TypeScript scripts, prose, and procedural industrial/CRT pixel art (`modules/captive-art/source/generate_captive_art.py`) with no copied text, artwork, or third-party trademarks.

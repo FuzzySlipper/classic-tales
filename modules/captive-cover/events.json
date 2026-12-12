@@ -1,0 +1,145 @@
+[
+  {
+    "type": "event",
+    "id": "intro_brig",
+    "kind": "text",
+    "picture": "captive-art:intro_brig",
+    "text": "ORBITAL BRIG CELL 114 — ABCC BRIEFCASE LINK ESTABLISHED. Four Mk-IV droids and your central UPLINK relay stand inside the Shuttle Airlock Bay of Detention Base 01. Equip at the Parts Fabricator, breach the Relay Foundry bulkhead, plant the Core Breach Charge on the fusion generator, and extract back to the shuttle before the meltdown timer expires. Remember: droids cannot heal by resting, and any unscreened gap in your 3x3 ring exposes UPLINK directly.",
+    "next": "grant_keycard"
+  },
+  {
+    "type": "event",
+    "id": "grant_keycard",
+    "kind": "give",
+    "item": "captive-rules:bulkhead_keycard",
+    "next": "grant_charge"
+  },
+  {
+    "type": "event",
+    "id": "grant_charge",
+    "kind": "give",
+    "item": "captive-rules:breach_charge",
+    "next": "grant_cells"
+  },
+  {
+    "type": "event",
+    "id": "grant_cells",
+    "kind": "give",
+    "item": "captive-rules:repair_cell",
+    "count": 2
+  },
+  {
+    "type": "event",
+    "id": "parts_fabricator",
+    "kind": "shop",
+    "text": "ABCC Parts Fabricator — offering field repair cells and spare chassis modules for Corporate Scrip.",
+    "items": [
+      { "item": "captive-rules:repair_cell" },
+      { "item": "captive-rules:composite_plate" },
+      { "item": "captive-rules:visor_optic" },
+      { "item": "captive-rules:radar_optic" }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "deploy_foundry",
+    "kind": "teleport",
+    "area": "foundry_wing",
+    "entry": "airlock",
+    "next": "foundry_brief"
+  },
+  {
+    "type": "event",
+    "id": "foundry_brief",
+    "kind": "text",
+    "text": "Pneumatic seals hiss open into Relay Foundry Sub-Level 01. Radar pings hostile patrol signatures through the bulkhead grating. Locate the fusion core, plant the Breach Charge, and get back to this airlock."
+  },
+  {
+    "type": "event",
+    "id": "return_airlock",
+    "kind": "teleport",
+    "area": "airlock",
+    "entry": "bay",
+    "next": "check_extract_on_return"
+  },
+  {
+    "type": "event",
+    "id": "check_extract_on_return",
+    "kind": "branch",
+    "branches": [
+      { "when": "campaign.var.core_detonated", "next": "core_detonate" },
+      { "when": "campaign.var.core_armed", "next": "victory_banner" }
+    ]
+  },
+  {
+    "type": "event",
+    "id": "shuttle_hatch",
+    "kind": "branch",
+    "branches": [
+      { "when": "campaign.var.core_armed", "next": "victory_banner" }
+    ],
+    "otherwise": "shuttle_waiting"
+  },
+  {
+    "type": "event",
+    "id": "shuttle_waiting",
+    "kind": "text",
+    "text": "The escape shuttle's thrusters idle in standby. The prison force field still holds — plant the Breach Charge on the Relay Foundry's fusion core first."
+  },
+  {
+    "type": "event",
+    "id": "generator_core",
+    "kind": "branch",
+    "branches": [
+      { "when": "campaign.var.core_armed", "next": "core_already_armed" }
+    ],
+    "otherwise": "plant_charge"
+  },
+  {
+    "type": "event",
+    "id": "core_already_armed",
+    "kind": "text",
+    "text": "The Breach Charge is already counting down on the fusion column! Retreat to the Shuttle Airlock Bay immediately!"
+  },
+  {
+    "type": "event",
+    "id": "plant_charge",
+    "kind": "set",
+    "variable": "core_armed",
+    "value": "true",
+    "next": "arm_core_text"
+  },
+  {
+    "type": "event",
+    "id": "arm_core_text",
+    "kind": "text",
+    "text": "BREACH CHARGE ARMED! The fusion column shrieks as coolant vents rupture — 45 SECONDS TO BASE DETONATION! Fight back to the airlock hatch!",
+    "next": "arm_core_confirm"
+  },
+  {
+    "type": "event",
+    "id": "arm_core_confirm",
+    "kind": "take",
+    "item": "captive-rules:breach_charge"
+  },
+  {
+    "type": "event",
+    "id": "core_detonate",
+    "kind": "end",
+    "text": "ZERO SECONDS. The Relay Foundry collapses in a blinding flash of plasma — your droids vanish in static, and Orbital Brig Cell 114 stays sealed."
+  },
+  {
+    "type": "event",
+    "id": "victory_banner",
+    "kind": "text",
+    "picture": "captive-art:victory_extract",
+    "text": "The shuttle engines roar as Detention Base 01 shatters behind you.",
+    "next": "victory_extract"
+  },
+  {
+    "type": "event",
+    "id": "victory_extract",
+    "kind": "end",
+    "text": "EXTRACTION COMPLETE! Across orbit, your brig cell's force field flickers and dies — SIGNAL ZERO ACHIEVED."
+  }
+]

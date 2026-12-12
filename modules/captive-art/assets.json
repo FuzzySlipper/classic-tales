@@ -1,0 +1,59 @@
+[
+  { "type": "asset", "id": "bulkhead_wall", "media": "image", "sampling": "nearest", "file": "surfaces/bulkhead_wall.png" },
+  { "type": "asset", "id": "grating_floor", "media": "image", "sampling": "nearest", "file": "surfaces/grating_floor.png" },
+  { "type": "asset", "id": "catwalk_floor", "media": "image", "sampling": "nearest", "file": "surfaces/catwalk_floor.png" },
+  { "type": "asset", "id": "conduit_ceiling", "media": "image", "sampling": "nearest", "file": "surfaces/conduit_ceiling.png" },
+  { "type": "asset", "id": "airlock_door", "media": "image", "sampling": "nearest", "file": "surfaces/airlock_door.png" },
+  { "type": "asset", "id": "core_wall", "media": "image", "sampling": "nearest", "file": "surfaces/core_wall.png" },
+
+  {
+    "type": "surface_set",
+    "id": "foundry_bulkhead",
+    "surfaces": {
+      "bulkhead": { "texture": "bulkhead_wall", "size": [1.5, 1.5], "roughness": 0.65 },
+      "grating": { "texture": "grating_floor", "size": [1.5, 1.5], "roughness": 0.72 },
+      "catwalk": { "texture": "catwalk_floor", "size": [1.5, 1.5], "roughness": 0.68 },
+      "conduit": { "texture": "conduit_ceiling", "size": [1.5, 1.5], "roughness": 0.55, "glow": "#1e4d40" },
+      "airlock_door": { "texture": "airlock_door", "size": [1.5, 2.25], "roughness": 0.6 },
+      "core_wall": { "texture": "core_wall", "size": [1.5, 1.5], "roughness": 0.45, "glow": "#1d5c42" }
+    }
+  },
+
+  { "type": "asset", "id": "portrait_vanguard", "media": "image", "sampling": "nearest", "file": "portraits/portrait_vanguard.png" },
+  { "type": "asset", "id": "portrait_lancer", "media": "image", "sampling": "nearest", "file": "portraits/portrait_lancer.png" },
+  { "type": "asset", "id": "portrait_volt", "media": "image", "sampling": "nearest", "file": "portraits/portrait_volt.png" },
+  { "type": "asset", "id": "portrait_mend", "media": "image", "sampling": "nearest", "file": "portraits/portrait_mend.png" },
+  { "type": "asset", "id": "portrait_uplink", "media": "image", "sampling": "nearest", "file": "portraits/portrait_uplink.png" },
+
+  { "type": "asset", "id": "drone_sentry", "media": "sheet", "sampling": "nearest", "file": "sprites/drone_sentry.png", "frame_size": [64, 64], "faces": "left", "height": 0.85 },
+  { "type": "asset", "id": "drone_turret", "media": "sheet", "sampling": "nearest", "file": "sprites/drone_turret.png", "frame_size": [64, 64], "faces": "left", "height": 0.95 },
+  { "type": "asset", "id": "drone_flamer", "media": "sheet", "sampling": "nearest", "file": "sprites/drone_flamer.png", "frame_size": [64, 64], "faces": "left", "height": 1.05 },
+  { "type": "asset", "id": "drone_enforcer", "media": "sheet", "sampling": "nearest", "file": "sprites/drone_enforcer.png", "frame_size": [64, 64], "faces": "left", "height": 1.15 },
+  { "type": "asset", "id": "obj_generator", "media": "sheet", "sampling": "nearest", "file": "sprites/obj_generator.png", "frame_size": [64, 64], "faces": "left", "height": 1.2 },
+
+  { "type": "asset", "id": "intro_brig", "media": "image", "sampling": "nearest", "file": "pictures/intro_brig.png" },
+  { "type": "asset", "id": "victory_extract", "media": "image", "sampling": "nearest", "file": "pictures/victory_extract.png" },
+
+  { "type": "asset", "id": "abcc_panel", "media": "image", "sampling": "nearest", "file": "skins/abcc_panel.png" },
+  { "type": "asset", "id": "abcc_frame", "media": "image", "sampling": "nearest", "file": "skins/abcc_frame.png" },
+  { "type": "asset", "id": "abcc_button", "media": "image", "sampling": "nearest", "file": "skins/abcc_button.png" },
+
+  {
+    "type": "skin",
+    "id": "abcc_crt",
+    "name": "ABCC Briefcase CRT",
+    "colors": {
+      "background": "#0a1613f2",
+      "text": "#d9f7e5",
+      "muted": "#7ba896",
+      "accent": "#3cf2a6",
+      "border": "#287c5d",
+      "inset": "#06100d",
+      "button": "#10282000",
+      "button_text": "#e8fff2"
+    },
+    "panel": "abcc_panel",
+    "frame": { "picture": "abcc_frame", "slice": 6 },
+    "button": { "picture": "abcc_button", "slice": 4 }
+  }
+]

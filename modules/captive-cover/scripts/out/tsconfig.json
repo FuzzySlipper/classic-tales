@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "none",
+    "noLib": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noEmitOnError": true,
+    "newLine": "lf",
+    "rootDir": "..",
+    "outDir": ".",
+    "types": []
+  },
+  "files": [
+    "tales-lib.d.ts",
+    "tales.d.ts",
+    "../mission.ts"
+  ]
+}
